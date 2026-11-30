@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { test } from "node:test";
 import { checkEntry, checkHub, items } from "./check_hub.ts";
@@ -213,6 +214,17 @@ test("a symbolic link in the hub root is named and not followed", () => {
   const found = checkHub(hub);
   assert.equal(found.length, 1, found.join("\n"));
   assert.match(found[0] ?? "", /alias: the hub root holds no symbolic link/);
+});
+
+test("the CLI reports a dangling link in the hub root and completes its summary", () => {
+  const hub = makeTree({
+    "demo/SKILL.md": `---\n${GOOD}---\n\n${BODY}`,
+    alias: { symlink: "missing" },
+  });
+  const result = spawnSync(process.execPath, ["scripts/check_hub.ts", hub], { encoding: "utf8" });
+  assert.equal(result.status, 1);
+  assert.match(result.stdout, /alias: the hub root holds no symbolic link/);
+  assert.equal(result.stderr, "hub: 1 entry, 1 problem(s)\n");
 });
 
 test("a symbolic link and a dot-named file in an entry are named", () => {

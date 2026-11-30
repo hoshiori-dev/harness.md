@@ -172,7 +172,7 @@ function main(argv: string[]): number {
   }
   const problems = checkHub(hub);
   for (const problem of problems) console.log(problem);
-  const entries = readdirSync(hub).filter((entry) => statSync(join(hub, entry)).isDirectory());
+  const entries = readdirSync(hub, { withFileTypes: true }).filter((entry) => entry.isDirectory());
   console.error(
     `hub: ${entries.length} entr${entries.length === 1 ? "y" : "ies"}, ${problems.length} problem(s)`,
   );
