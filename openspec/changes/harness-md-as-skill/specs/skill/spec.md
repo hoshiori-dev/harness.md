@@ -3,17 +3,21 @@
 ## ADDED Requirements
 
 ### Requirement: Where a document is written
-A skill that writes a `HARNESS.md` SHALL propose its location in the plan
-and write only after the user confirmed it, with the name settled before
-the location. It SHALL propose the project's knowledge folder, where one
-exists, for the project's own design, and a temporary place outside the
-project for a portable or adopted design, and SHALL NOT propose a skills
-directory. When the document is to be the project's design, the plan SHALL
-list the one entrypoint line, which the writing skill adds.
+A skill that writes a `HARNESS.md` SHALL settle the name, then propose the
+location in the plan, and write only after the user confirmed it.
+For the project's own design it SHALL propose the project's knowledge
+folder, and with none SHALL ask for a location and propose none; for a
+portable or adopted design, a temporary place outside the project.
+It SHALL NOT propose a skills directory. For the project's design the plan
+SHALL list the one entrypoint line, which the writing skill adds.
 
 #### Scenario: Design kept by a project with a knowledge folder
 - **WHEN** the user wants the finished design kept as the project's design and the project has a knowledge folder
 - **THEN** the plan proposes a directory named after the document inside that folder and lists the one line added to the entrypoint, and after approval the skill that writes the document also adds that line
+
+#### Scenario: Design kept by a project without a knowledge folder
+- **WHEN** the user wants the finished design kept as the project's design, the project has no knowledge folder, and the agreed design creates none
+- **THEN** the skill proposes no location and asks the user to name one, and nothing is written before the user named it and approved the plan
 
 #### Scenario: Portable design
 - **WHEN** the user asks for a design to hand to another project and names no location

@@ -254,6 +254,8 @@ The directory is `<location>/<name>/`, and the name is settled with the
 user before the location.
 A document kept as the project's design is proposed in the project's
 knowledge folder where one exists;
+with none, the skill asks the user for a location and proposes none,
+because any default path would decide the project's layout;
 a portable design or an adopted design is proposed in a temporary place
 outside the project, as today, so that the project is not left with
 a marked document its entrypoint does not name.
