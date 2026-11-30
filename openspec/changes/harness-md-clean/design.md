@@ -142,7 +142,8 @@ should not ride along with the others).
 
 A pointer is the directory's path, written relative or absolute,
 or a link that resolves to it.
-The tool searches the current project only.
+The tool searches every place it searched for documents,
+so a pointer in a place the user named is reported.
 It edits only Markdown files of the project that lie outside every
 marked directory, and only by removing a whole unit
 (a list item, a table row, a sentence) that does nothing

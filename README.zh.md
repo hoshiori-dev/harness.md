@@ -105,8 +105,10 @@ description 以 `[HARNESS.md]` 开头，`metadata.type` 是 `harness-design`。
 | 查出现有配置哪里有问题，需要的话顺手修好 | `harness-improve` |
 | 把自己项目的全部或部分设计写下来，用来分享或留存 | `harness-distill` |
 | 想要一套和另一个项目类似的 harness | 先 `harness-adopt`，再 `harness-create` 或 `harness-improve` |
+| 清掉项目里不再需要的 `HARNESS.md` 文档 | `harness-md-clean` |
 
-这四个 skill 是入口，只在你点名调用时运行：
+前四个 skill 是入口，`harness-md-clean` 是一个工具。
+这五个都只在你点名调用时运行：
 在 Claude Code 里输入 `/harness-md:harness-create`，
 在 Codex 里输入 `$harness-create`。
 

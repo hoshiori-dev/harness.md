@@ -123,3 +123,11 @@ harness 是修还是重建，以及受影响的各层今后做到多厚。
 入口不改动你自己项目里的任何东西。
 它最后会告诉你接下来该运行哪个入口：
 `harness-create` 或 `harness-improve`，并把这份新设计作为参考。
+
+## 不是入口：harness-md-clean
+
+还有一个 skill 也只在你点名调用时运行。
+`harness-md-clean` 不做任何设计：
+它列出项目里的 `HARNESS.md` 目录，
+把确切要删的内容给你看过之后，删掉你选中的那些。
+它的说明在[其他 skill](../skills/)那一页。

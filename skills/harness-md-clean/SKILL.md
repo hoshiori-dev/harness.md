@@ -52,9 +52,9 @@ The unit of removal is such a directory, never a single file.
 - **Edits only remove.** Add no sentence, note, or comment to any file.
 - **Only this job.** When the user asks whether a document is still useful,
   or anything about how the harness should be (stricter checks, another
-  layout), say that the question belongs to the skills that design
-  or improve a harness, which the user runs by name,
-  and go on with this job. Move, convert, and repair nothing.
+  layout), say that the question belongs to `harness-improve`
+  (or `harness-create` for a project without a harness),
+  which the user runs by name, and go on with this job. Move, convert, and repair nothing.
   A file named `HARNESS.md` without the marker is ordinary Markdown:
   do not look for one, list one, or mention one.
 

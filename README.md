@@ -118,8 +118,10 @@ You need [`uv`](https://docs.astral.sh/uv/) to run them.
 | Find out what is wrong with an existing setup, and fix it if you like | `harness-improve` |
 | Write down all or part of your project's design, to share it or to keep it | `harness-distill` |
 | Get a harness like the one another project has | `harness-adopt`, then `harness-create` or `harness-improve` |
+| Remove `HARNESS.md` documents a project no longer needs | `harness-md-clean` |
 
-These four skills are the entries. They run only when you invoke them by name:
+The first four skills are the entries; `harness-md-clean` is a tool.
+All five run only when you invoke them by name:
 `/harness-md:harness-create` in Claude Code, `$harness-create` in Codex.
 
 An entry does not hand you a finished design to approve.

@@ -38,7 +38,7 @@ a weaker one breaks without it.
   ("the skill that owns the Gates layer", "the methodology manual skill"),
   never by name. Two exceptions: entries dispatch the agents
   (`harness-verifier`, `harness-reader`) by name,
-  and an entry that tells the user which entry to run next gives its name,
+  and an entry or a tool that tells the user which entry to run gives its name,
   because the user has to type it.
 - No step depends on a client's tool name, configuration key, or version,
   in `SKILL.md`, a reference, or an asset: the skill describes the property

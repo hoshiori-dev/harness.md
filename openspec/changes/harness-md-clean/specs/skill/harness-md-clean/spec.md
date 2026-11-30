@@ -229,7 +229,7 @@ directory is reported with what remains of it.
 - **THEN** the deletions and edits show as uncommitted changes, and nothing was staged or committed by the skill
 
 ### Requirement: Pointers to a removed document
-Before the confirmation the skill SHALL search the current project for
+Before the confirmation the skill SHALL search every searched place for
 each chosen directory's path and for links that resolve to it. It SHALL
 prepare an edit only in a Markdown file of the current project that lies
 outside every marked directory, and only where a list item, a table row,
