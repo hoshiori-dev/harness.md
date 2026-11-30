@@ -56,7 +56,10 @@ never one question at a time.
 Any script, hook, check, CI step, or task-runner recipe written into the target project
 is its own management code: written in its agreed language, readable first,
 failing with what to fix, with no fallback hiding unexpected errors,
-and never calling a script in a skill directory.
+and never calling a script in one of this plugin's skill directories
+or inside any `HARNESS.md` directory.
+An asset of a `HARNESS.md` is a reference copy:
+adapt it into the project's own code, and only when the approved plan names it.
 Tell the user that later fixes to this plugin do not reach the delivered copy.
 <!-- /shared:management-code-ownership -->
 
@@ -66,7 +69,7 @@ then the project's specification contract
 often `.agents/knowledge/spec-workflow.md`), then the defaults below.
 The contract is the working copy of these rules;
 where the project adopted a `HARNESS.md` as its anchor document,
-that file holds the design behind it and is not opened for a change. Every reply that applies a rule says which source it came from
+that document holds the design behind it and is not opened for a change. Every reply that applies a rule says which source it came from
 ("the contract says a maintainer archives", "no contract rule;
 the default applied").
 

@@ -41,6 +41,12 @@ Assumed: one agent writes to the repository at a time. <!-- # CONFIGURE: replace
 | --- | --- | --- |
 | {{REFERENCE}} | {{INHERITED}} | {{NOT_INHERITED}} | <!-- # CONFIGURE: one row per reference; premises that differ go in the last column; delete the section when no reference was given. -->
 
+Assets of a reference the project will use. Each is rewritten as the project's own code by the builder of its layer; the reference's copy is never run, called, or pointed to.
+
+| Asset | Layer | Becomes |
+| --- | --- | --- |
+| {{ASSET}} | {{ASSET_LAYER}} | {{ASSET_TARGET}} | <!-- # CONFIGURE: one row per asset the user chose; {{ASSET}}: the reference and the asset's path inside it; {{ASSET_LAYER}}: one layer name; {{ASSET_TARGET}}: the project-relative path of the file it becomes, also listed under that layer's files; delete the table and the sentence above it when the user chose none. -->
+
 ## Thickness
 
 omitted: nothing is built. light: one sentence or one entry.
@@ -68,6 +74,12 @@ thick: enforced by a machine.
 | File | Action | Realises | Verified by |
 | --- | --- | --- | --- |
 | {{PATH}} | {{ACTION}} | {{REALISES}} | {{VERIFICATION}} | <!-- # CONFIGURE: one row per file; {{PATH}}: project-relative; {{ACTION}}: create, change, or delete; {{REALISES}}: the decision above, quoted; {{VERIFICATION}}: the command, or the read-back. -->
+
+## Anchor document
+
+| Name | Directory | Written | Line added to the entrypoint |
+| --- | --- | --- | --- |
+| {{ANCHOR_NAME}} | {{ANCHOR_DIR}} | {{ANCHOR_FILES}} | {{ANCHOR_LINE}} | <!-- # CONFIGURE: only when the user asked for an anchor document, else delete the section; {{ANCHOR_NAME}}: the name the user settled; {{ANCHOR_DIR}}: the confirmed location followed by the name; {{ANCHOR_FILES}}: `SKILL.md` and any other file of the directory; {{ANCHOR_LINE}}: the entrypoint file and the one line, word for word; for an existing anchor, list instead each agreed change of intent with the file that holds the sentence. -->
 
 ## Skeleton
 

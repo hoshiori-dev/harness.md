@@ -72,17 +72,25 @@ Both go into the closing message.
    A layer the source has nothing in is left out of the design
    and added to the left-out list;
    the introduction says the design does not cover it.
-8. **Frontmatter.** `name`: a short name for the design,
-   not the source project's.
-   `description`: what the design covers and the kind of project it suits.
+8. **Frontmatter.** `name`: the name settled with the user,
+   a short name for the design, not the source project's;
+   the directory has the same name.
+   `description`: a block scalar (`description: >-`)
+   that starts with `[HARNESS.md]`, then says what the design covers,
+   the kind of project it suits, and when it is worth opening.
+   `metadata.type: harness-design`, always.
+   `metadata.version`: only when the user wants a version,
+   as a quoted string (`"1.0"`).
    `license`: only the one the user states; ask when the user said
-   the file will be shared. Leave `metadata` to the user.
+   the document will be shared.
+   Leave every other `metadata` entry to the user.
 9. **References.** Keep the outside documents the design rests on.
    Do not name the source project.
 
 ## Checks before step 6
 
-- Search the file for every name on the generalised list: none remains.
+- Search the file, and every asset beside it,
+  for every name on the generalised list: none remains.
 - Search for "inferred" and "reason not recorded": neither remains.
 - Every decision has a reason and a premise,
   and every premise appears among the stated conditions.

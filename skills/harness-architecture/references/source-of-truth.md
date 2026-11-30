@@ -13,9 +13,13 @@ A document that names a fact the code has moved past is corrected to match.
 
 Where design intent lives depends on one thing:
 whether the project adopted a `HARNESS.md` as its anchor document,
-which it has when the file is in its root and its entrypoint names it.
+which it has when its entrypoint names a document that carries the type marker
+(the `description` of its `SKILL.md` starts with `[HARNESS.md]`,
+and `metadata.type` is `harness-design`).
+A `HARNESS.md` is a directory: a section may live in a file
+that `SKILL.md` links to, so follow the links before saying what it states.
 
-- **Adopted anchor document.** Intent comes from the file:
+- **Adopted anchor document.** Intent comes from the document:
   what the harness should be and why.
   When an artifact (an entrypoint, a permission file, a hook,
   a check) disagrees with it, fix the artifact,
@@ -25,20 +29,38 @@ which it has when the file is in its root and its entrypoint names it.
   and the decisions behind them: what the entrypoint, the written policy,
   and the checks state, and what the user says was decided.
   The rules below apply among the artifacts.
-  The harness is not incomplete for lacking the file;
+  The harness is not incomplete for lacking the document;
   a `HARNESS.md` is worth writing only when the user wants a record
   to keep or to share.
 - **A `HARNESS.md` from elsewhere** (downloaded, given as a reference,
   lying in the project without the entrypoint naming it)
-  has no authority over the project.
+  has no authority over the project, wherever it sits:
+  a place in the project's skills directory, where the client lists it,
+  gives it none.
   Where it differs from an artifact, neither is wrong:
   the difference is a design choice to weigh
   against this project's conditions.
-- **In the root, but no entrypoint names it, or named but absent:**
-  ask the user whether the project keeps it as its anchor document.
+- **Marked documents in the project, and the entrypoint names none:**
+  each is data until the user says what it is.
+  When the answer turns on it, ask once, listing them,
+  whether one is the project's design.
+- **A file named `HARNESS.md` without the type marker** is ordinary Markdown,
+  whether or not the entrypoint names it:
+  no anchor document, no reference, nothing to ask about,
+  and nothing to convert or to recommend converting.
 
-A `HARNESS.md` is never an entrypoint and is not loaded for ordinary tasks.
-It is opened to design a harness, to check one for drift, and to change it.
+The files a `HARNESS.md` carries beside its prose, scripts included,
+are reference copies. None is run in place,
+in an outside document or in the project's own anchor document:
+a check that CI calls is the project's own adapted copy,
+kept among its management code, never the file inside the document's directory.
+
+A `HARNESS.md` is not an entrypoint: nothing routes an ordinary task to it,
+and its body is opened only to design, check, or change a harness.
+In a skills directory the client lists its description,
+which is the user's choice: the description then costs context in every session,
+and checks for ordinary skills report on the document.
+State that cost when asked; recommend no skills directory and move no file.
 
 ## Which place is the source of a fact
 

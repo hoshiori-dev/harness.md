@@ -37,6 +37,10 @@ and registered tool, record four facts:
   (the task runner, the CI configuration, a manifest), or none;
 - **kept current by**: a check, a sync rule, a person, or nothing.
 
+A directory whose `SKILL.md` carries the type marker is a design document,
+not a project skill, wherever it sits: record it by its path only,
+as step 2 says, and open nothing in it here.
+
 With no agent-facing file at all, the inventory records only
 the task runner, the checks, and the conventions the harness will keep
 and route to.

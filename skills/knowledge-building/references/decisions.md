@@ -81,19 +81,40 @@ and return only the decisions that exist at that thickness.
    - **Outside documentation**: a routing row naming the URL and the situation,
      only when the maintained truth lives there;
      tell the layer that owns Environment the host has to be reachable.
-6. **Existing files that fail.** Per file, by its classification in step 1:
+6. **Existing files that fail.** Per file outside a marked directory,
+   by its classification in step 1:
    route an invisible one that passes the four questions,
    merge a duplicate into the current copy,
    drop what restates or contradicts the code.
    Name each move and each removal;
    a removal is a decision of its own, with the file's rules moved first.
 7. **`HARNESS.md` line.** Settled from the handover or step 1:
-   when the project adopted the file as its anchor document,
-   one Always line names it as the design to open when the harness
-   is checked or changed; otherwise no mention.
-   A root `HARNESS.md` that no entrypoint and no handover names
-   is returned as open,
-   "no mention" first: nothing shows the project treats it as its design.
+   when the project adopted a document as its anchor document,
+   one Always line names its `SKILL.md`, by the confirmed path,
+   as the design to open when the harness is checked or changed;
+   otherwise no mention.
+   A marked document that no entrypoint and no handover names
+   is not settled here: the rule on the anchor document decides
+   whether a question is due
+   (asked once when this skill runs directly,
+   returned as an open decision under an entry).
+   Until it is answered the entrypoint names none,
+   and a second marked document beside a named one is a reference,
+   never asked about.
+
+## What the decisions state
+
+State them so the layer can be built from them alone:
+the entrypoint file and its line budget;
+every Always rule in its final wording,
+or the statement that they are the assigned invariants one line each;
+every knowledge file by path with its "Read this when" situation
+and what it holds; every project skill by the procedure it carries,
+the conditions of the bar it passed, and whether a row routes to it;
+the folders; the `CLAUDE.md` decision with its reason;
+each move and removal of an existing file;
+and what is deliberately left undocumented (the directory tree,
+the recipe list) with the reason.
 
 Read [entrypoint.md](entrypoint.md) when sorting rules between Always and routing rows,
 when the entrypoint would exceed its budget,

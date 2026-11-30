@@ -10,8 +10,13 @@ per-change documents), how many specs and changes each holds and the paths
 it owns, every agent-entrypoint line that points at a spec artifact, and
 every document that looks like it restates requirements or acceptance
 criteria outside the tools' directories and outside installed skill trees,
-and whether the checkout holds a harness design document (HARNESS.md), which
-is never listed as a restating document.
+and every harness design document: a directory whose SKILL.md carries the
+type marker in its frontmatter (a description that starts with [HARNESS.md]
+and "type: harness-design" under metadata). Only the frontmatter lines of a
+SKILL.md are read to recognise one, and no file of such a directory is
+listed as a restating document. The script lists them as candidates; which
+one, if any, is the project's anchor document is not decided here. A file
+named HARNESS.md without the marker is treated as any other Markdown file.
 
 JSON on stdout, a one-line summary and diagnostics on stderr. Nothing is
 written to the checkout, so repeated runs print the same output.
@@ -86,9 +91,15 @@ SIGNALS = (
     ("scenario-heading", re.compile(r"^#+\s+scenario\b", re.IGNORECASE | re.MULTILINE)),
 )
 
-# The harness design document states design intent in requirement-like words;
-# it is reported on its own and never as a restating document.
-DESIGN_DOCUMENT = "HARNESS.md"
+# A harness design document is a directory whose SKILL.md carries both halves
+# of the type marker. It states design intent in requirement-like words, so it
+# is reported on its own and no file in it is listed as a restating document.
+MAIN_FILE = "SKILL.md"
+MARKER_PREFIX = "[HARNESS.md]"
+MARKER_TYPE = re.compile(r"""^\s+type:\s*(["']?)harness-design\1\s*(?:#.*)?$""")
+TOP_LEVEL_KEY = re.compile(r"^([A-Za-z0-9_-]+):(.*)$")
+BLOCK_SCALAR = re.compile(r"^[>|][0-9+-]*\s*(?:#.*)?$")
+FRONTMATTER_LINES = 400
 
 TEMPLATE_SUFFIXES = (".md", ".yml", ".yaml")
 TEMPLATE_DIRS = (
@@ -109,6 +120,7 @@ class Inventory:
     def __init__(self, root: Path) -> None:
         self.root = root
         self.errors: list[dict] = []
+        self.reported: set[str] = set()
 
     def rel(self, path: Path) -> str:
         return path.relative_to(self.root).as_posix()
@@ -118,6 +130,9 @@ class Inventory:
             shown = self.rel(Path(path))
         except ValueError:
             shown = str(path)
+        if shown in self.reported:
+            return  # the checkout is walked more than once
+        self.reported.add(shown)
         self.errors.append({"path": shown, "error": err.strerror or str(err)})
         print(f"warning: cannot read {shown}: {err}", file=sys.stderr)
 
@@ -284,8 +299,95 @@ def is_skill_tree(current: Path, name: str, inv: Inventory) -> bool:
         return False  # an unreadable directory is reported by the walk itself
 
 
-def walk_documents(inv: Inventory, owned: set[str]):
+def frontmatter_lines(inv: Inventory, path: Path) -> list[str]:
+    """The lines between the two --- fences of a file; the body is never read."""
+    lines: list[str] = []
+    try:
+        with path.open(encoding="utf-8", errors="replace") as handle:
+            if handle.readline().lstrip("\ufeff").rstrip() != "---":
+                return []
+            for _ in range(FRONTMATTER_LINES):
+                line = handle.readline()
+                if not line:
+                    return []  # no closing fence: not frontmatter
+                line = line.rstrip("\r\n")
+                if line.rstrip() in ("---", "..."):
+                    return lines
+                lines.append(line)
+    except OSError as err:
+        inv.error(path, err)
+    return []
+
+
+def is_type_marked(lines: list[str]) -> bool:
+    """Both marker halves, read from frontmatter lines without a YAML parser.
+
+    The description is a block scalar or a quoted string whose text starts
+    with the prefix; "type: harness-design" is a line under "metadata:".
+    """
+    prefix = False
+    kind = False
+    key = None
+    awaiting_description = False
+    for line in lines:
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        top = TOP_LEVEL_KEY.match(line)
+        if top:
+            key, value = top.group(1), top.group(2).strip()
+            awaiting_description = False
+            if key == "description":
+                if not value or BLOCK_SCALAR.match(value):
+                    awaiting_description = True
+                elif value[0] in "\"'":
+                    prefix = value[1:].startswith(MARKER_PREFIX)
+            continue
+        if not line[0].isspace():
+            key = None
+            continue
+        if key == "description" and awaiting_description:
+            awaiting_description = False
+            prefix = line.strip().lstrip("\"'").startswith(MARKER_PREFIX)
+        elif key == "metadata" and MARKER_TYPE.match(line):
+            kind = True
+    return prefix and kind
+
+
+def design_documents(inv: Inventory) -> list[str]:
+    """Directories whose SKILL.md is type-marked, wherever they sit.
+
+    Skill trees are searched too: a design document may have been placed in
+    one. A marked directory is not searched further.
+    """
+    found: list[str] = []
+    seen: set[str] = set()
+
+    def onerror(err: OSError) -> None:
+        inv.error(err.filename, err)
+
+    for dirpath, dirnames, filenames in os.walk(
+        inv.root, onerror=onerror, followlinks=True
+    ):
+        current = Path(dirpath)
+        real = os.path.realpath(current)
+        if real in seen:
+            dirnames[:] = []
+            continue
+        seen.add(real)
+        if MAIN_FILE in filenames and is_type_marked(
+            frontmatter_lines(inv, current / MAIN_FILE)
+        ):
+            found.append(inv.rel(current))
+            dirnames[:] = []
+            continue
+        dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
+    return sorted(found)
+
+
+def walk_documents(inv: Inventory, owned: set[str], design: set[str]):
     """Yield markdown files once each, following symlinks once."""
+    if "." in design:
+        return  # the checkout itself is a design document: every file is part of it
     seen: set[str] = set()
 
     def onerror(err: OSError) -> None:
@@ -306,6 +408,7 @@ def walk_documents(inv: Inventory, owned: set[str]):
             if (
                 d in SKIP_DIRS
                 or inv.rel(child) in owned
+                or inv.rel(child) in design
                 or is_skill_tree(current, d, inv)
             ):
                 continue
@@ -315,8 +418,6 @@ def walk_documents(inv: Inventory, owned: set[str]):
         dirnames[:] = keep
         for filename in sorted(filenames):
             file = current / filename
-            if inv.rel(file) == DESIGN_DOCUMENT:
-                continue
             if filename.lower().endswith(".md") and inv.rel(file) not in owned:
                 real_file = os.path.realpath(file)
                 if real_file not in seen:
@@ -330,10 +431,10 @@ def identity(path: Path) -> tuple[int, int]:
 
 
 def requirement_candidates(
-    inv: Inventory, owned: set[str], limit: int
+    inv: Inventory, owned: set[str], design: set[str], limit: int
 ) -> tuple[list[dict], int]:
     found: dict[str, dict] = {}
-    for file in walk_documents(inv, owned):
+    for file in walk_documents(inv, owned, design):
         text = inv.read(file)
         if text is None:
             continue
@@ -367,7 +468,11 @@ def requirement_candidates(
 def summarise(report: dict) -> dict:
     """Shorten the long lists so stdout stays readable; --full disables this."""
     short = dict(report)
-    for key in ("entrypoint_pointers", "requirement_restating_candidates"):
+    for key in (
+        "design_documents",
+        "entrypoint_pointers",
+        "requirement_restating_candidates",
+    ):
         items = report[key]
         if len(items) > SUMMARY_ITEMS:
             short[key] = items[:SUMMARY_ITEMS]
@@ -390,13 +495,12 @@ def build_report(root: Path, limit: int) -> tuple[dict, Inventory]:
     if documents:
         tools.append(documents)
         owned.update(documents["owned_paths"])
-    candidates, not_listed = requirement_candidates(inv, owned, limit)
+    design = design_documents(inv)
+    candidates, not_listed = requirement_candidates(inv, owned, set(design), limit)
     report = {
         "root": str(root),
         "partial": bool(inv.errors),
-        "design_document": DESIGN_DOCUMENT
-        if (root / DESIGN_DOCUMENT).is_file()
-        else None,
+        "design_documents": design,
         "tools": tools,
         "tool_owned_paths": sorted(owned),
         "entrypoint_pointers": entrypoint_pointers(inv),
@@ -458,7 +562,8 @@ def main(argv: list[str] | None = None) -> int:
 
     names = ", ".join(t["tool"] for t in report["tools"]) or "none"
     print(
-        f"tools: {names}; entrypoint pointers: {len(report['entrypoint_pointers'])}; "
+        f"tools: {names}; design documents: {len(report['design_documents'])}; "
+        f"entrypoint pointers: {len(report['entrypoint_pointers'])}; "
         f"requirement-restating candidates: {len(report['requirement_restating_candidates'])} "
         f"(+{report['candidates_not_listed']} not listed)",
         file=sys.stderr,

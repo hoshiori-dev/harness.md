@@ -36,7 +36,10 @@ install nothing until the user agreed to it.
   Monthly for fast-moving projects, quarterly for slower ones;
   the anchor gives the routine a trigger instead of an intention.
 - **`Last run:`** with an absolute date.
-  The installation runs the first sweep and sets it to that day;
+  The installation runs the routine once as its first sweep
+  (every finding reported with its disposition and evidence,
+  nothing applied that the user has not approved)
+  and sets it to that day;
   "never" stays only when the user defers that sweep,
   recorded as a pending decision.
 

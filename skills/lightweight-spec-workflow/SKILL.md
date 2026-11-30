@@ -94,7 +94,7 @@ Record:
   location for per-change files, living specification, and freeze executor,
   each with the file that states it
   (where the project adopted a `HARNESS.md` as its anchor document,
-  that file holds the design behind the contract and is not opened here);
+  that document holds the design behind the contract and is not opened here);
 - the task runner's test or check recipe (`justfile`, `Makefile`,
   `package.json` scripts) — the done-check command;
 - a squash or checkpoint recipe, the base branch, and the change branch.

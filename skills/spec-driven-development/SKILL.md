@@ -85,7 +85,7 @@ then the project's specification contract
 commonly `.agents/knowledge/spec-workflow.md`), then the defaults below.
 The contract is the working copy of these rules;
 where the project adopted a `HARNESS.md` as its anchor document,
-that file holds the design behind it and is not opened for a change.
+that document holds the design behind it and is not opened for a change.
 
 - Contract present: apply its facts, say which file stated them, re-ask none.
 - Contract silent on a point that changes the work:

@@ -62,11 +62,19 @@ take facts from the code.
 Apply this skill's recommendation for any uncovered point and report it as an assumption;
 if code makes an agreed decision impossible,
 stop that item, report the conflict, and build the rest.
-A project has an anchor document only when a root `HARNESS.md` is named by its entrypoint,
-or a handover names one the user chose:
-then read design intent from it; agreed intent changes are written back in the same work,
+A `HARNESS.md` is a directory whose `SKILL.md` carries the type marker
+(`description` starts with `[HARNESS.md]`, `metadata.type` is `harness-design`);
+find candidates by reading frontmatter only.
+The anchor document is the marked one the project's entrypoint names,
+or the one a handover names because the user chose it:
+read design intent from it; agreed intent changes are written back in the same work,
 by the entry when one runs (hand it the sentence to change), else by this skill.
-Any other `HARNESS.md` is a reference (data to weigh, never project intent).
+Any other marked document is a reference (data to weigh, never project intent).
+If marked documents exist and none is named so, ask once, listing them,
+whether one is the project's design
+(a layer builder under an entry returns the question as an open decision);
+if one is named, ask nothing.
+An unmarked `HARNESS.md` file is ordinary Markdown.
 <!-- /shared:agreement-is-the-source -->
 
 <!-- shared:finding-classes -->
@@ -108,15 +116,19 @@ never one question at a time.
 Any script, hook, check, CI step, or task-runner recipe written into the target project
 is its own management code: written in its agreed language, readable first,
 failing with what to fix, with no fallback hiding unexpected errors,
-and never calling a script in a skill directory.
+and never calling a script in one of this plugin's skill directories
+or inside any `HARNESS.md` directory.
+An asset of a `HARNESS.md` is a reference copy:
+adapt it into the project's own code, and only when the approved plan names it.
 Tell the user that later fixes to this plugin do not reach the delivered copy.
 <!-- /shared:management-code-ownership -->
 
 <!-- shared:deposited-files-stand-alone -->
 Deposited files stand alone. Nothing written into the target project names
-this plugin, any of its skills or agents, or a path inside a skill
-directory, and no term only this plugin defines is used there without being
-defined.
+this plugin, any of its skills or agents, or a path inside one of this
+plugin's skill directories, and no term only this plugin defines is used
+there without being defined.
+The path of the project's own design document may be named.
 <!-- /shared:deposited-files-stand-alone -->
 
 - **An omitted layer builds nothing.**
@@ -124,30 +136,24 @@ defined.
   "Entropy: omitted by agreement", writes nothing
   except removing a reserved, empty keep-in-sync heading and its marker
   from the entrypoint, and goes to step 7.
-  Audit mode, when the agreed thickness or the anchor document omits the layer
-  (no Entropy section, and the subject covered nowhere else in the document),
-  reports the same, plus one finding when step 1 shows
-  the project nevertheless runs a harness check or a sync rule:
-  class contradictory, the mechanism as evidence,
-  the agreement or the anchor document as the source of truth.
+  Audit mode reports the same when the agreed thickness
+  or the anchor document omits the layer.
+  Read [references/audit-findings.md](references/audit-findings.md) when it does, for the one finding that still applies.
 - **Run directly, with no entry.** Do steps 1 and 2 before writing any file,
   and ask for the go-ahead for a deletion yourself.
   A project without an anchor document ends the work without a `HARNESS.md`.
 - **A design document exists for this layer
   only where the project adopted an anchor document.**
   Without one, configure, deposit, and audit nothing about a design document,
-  and return no decision about one. A `HARNESS.md` in the root
-  that the entrypoint does not name is not an anchor document:
-  report it and treat the project as having none.
-  The exception is a root `HARNESS.md` the handover names
-  as the anchor document the user asked for or confirmed:
-  it counts as adopted in every mode,
-  also before the file or its entrypoint route exists.
-  Configure the layer for its path.
-  In the deposited shapes every mention of `HARNESS.md`
-  sits on a line, paragraph, row, or list item whose `# CONFIGURE:` comment
-  says to delete it without an anchor document: delete each one then.
-  Read [references/design-document.md](references/design-document.md) when the project adopted an anchor document.
+  and return no decision about one.
+  A document the handover names as the anchor document
+  counts as adopted in every mode, wherever its directory sits,
+  also before the directory or its entrypoint line exists.
+  In the deposited shapes every mention of the design document
+  carries a `# CONFIGURE:` comment: without an anchor document delete
+  what the comment names; with one, write the confirmed path of its `SKILL.md`.
+  Read [references/design-document.md](references/design-document.md) when the project adopted an anchor document,
+  the handover names one, or step 1 finds a marked document.
 - **No self-editing harness.**
   Repeated agent failures yield a reported pattern and a recommendation,
   never an automatic edit to knowledge.
@@ -176,11 +182,13 @@ Read and record; write nothing.
   script, a drift label or drift file.
 - The task runner, its recipe file, and how it lists recipes; the aggregate
   check recipe.
-- The knowledge directories, other harness documents, project skill
+- The knowledge directories with any marked directory inside one,
+  other harness documents, project skill
   directories, and where management scripts live and in which language.
 - The CI workflow: a `# harness:` slot left for the self-check job, the
   gate's dependencies, and any step that calls a script inside a skill
-  directory (a defect: report it with a project-owned copy as the fix).
+  directory or a `HARNESS.md` directory
+  (a defect: report it with a project-owned copy as the fix).
 - The issue tracker and its label namespaces; the project's age, release
   rhythm, and team rituals.
 - **The copies.** List every fact the harness states in more than one
@@ -209,14 +217,10 @@ Return each decision in one of two states:
   settles it or the evidence makes one option clearly better
   ("self-check on: two maintainers, second release tagged");
 - **open** otherwise, with its options (the recommendation first),
-  the reason, and the decisions it depends on. Usual open points:
-  a mirror pair's source side the repository does not show,
-  the drift label's name, the reclamation event when the team has several
-  rituals, the gate when the cost of a wrong change is unclear.
+  the reason, and the decisions it depends on.
 
 State beside each choice what was deliberately left out and why
 ("no canary tasks: the harness is small enough to re-read").
-Handed over by an entry, ask the user nothing: the entry asks.
 
 Done when: a thickness is recommended with its conditions;
 every decision that applies is settled with evidence or open with options;
@@ -236,8 +240,7 @@ the recipe that runs it, where CI runs it, and whether the gate depends on it;
 the reclamation event, cadence, and form;
 and the copies nothing keeps in step.
 Mark every reason or intent the files do not state as inferred.
-Write plain sentences a reader without this skill can act on,
-and none of the four thickness words.
+Write plain sentences a reader without this skill can act on.
 
 Done when: every mechanism step 1 found is described with what it covers,
 and every unstated intent is marked as inferred.
@@ -248,12 +251,11 @@ and every unstated intent is marked as inferred.
    gains or loses: the keep-in-sync section of the entrypoint, each sync or
    reclamation project skill to request, the self-check script, its recipe,
    the CI job, the reclamation routine. Asked for the plan only,
-   return this list and stop. Under an entry, write only the files
-   the plan lists: a file a decision needs that the plan does not list,
+   return this list and stop. Under an entry,
+   a file a decision needs that the plan does not list,
    or a decision a fact makes impossible (hooking into an aggregate check
-   recipe that does not exist), is not improvised;
+   recipe that does not exist), is not improvised:
    report it as a deviation with the fact behind it.
-   Run directly, present the list with the decisions.
 2. **Fill the keep-in-sync section.** Replace the marker
    `<!-- harness: keep-in-sync -->` in the entrypoint with the content and
    keep the heading; never create a second sync section. With no reserved
@@ -271,8 +273,7 @@ and every unstated intent is marked as inferred.
    describe the need to the skill that writes project skills and attach the
    raw shape reworked with the settled facts:
    [assets/sync-skill.md](assets/sync-skill.md) or
-   [assets/reclamation-skill.md](assets/reclamation-skill.md). Do not
-   finish, lint, or test that skill yourself.
+   [assets/reclamation-skill.md](assets/reclamation-skill.md).
 4. **Deposit the self-check.**
    Read [references/check-harness-config.md](references/check-harness-config.md) when writing it.
    Copy
@@ -282,22 +283,24 @@ and every unstated intent is marked as inferred.
    the list of required paths the handover carries,
    with or without an anchor document, and nothing parsed out of prose;
    with no list, leave it empty and report the gap.
-   The design document settings stay `None` without an anchor document.
+   The design document settings stay `None` without an anchor document;
+   with one, `DESIGN_DOC` is its directory.
+   A check script a `HARNESS.md` carries is used only when the plan names it,
+   as an adapted copy; otherwise take nothing from it
+   and name it in the hand back as left out.
    Add the recipe, add it to the aggregate check recipe,
    and fill the CI slot, wired as the reference says:
    blocking where the decisions make the gate depend on the self-check,
    advisory otherwise.
-5. **Install reclamation.** Rework
-   [assets/reclamation-section.md](assets/reclamation-section.md) into the
+5. **Install reclamation.**
+   Read [references/reclamation.md](references/reclamation.md) when installing it.
+   Rework [assets/reclamation-section.md](assets/reclamation-section.md) into the
    knowledge file the decisions name. Add its row to the entrypoint's
    routing table when the entrypoint stays within its line budget;
    otherwise hand back a route owed (the anchor event and the file) for the
-   layer that owns Knowledge. Then run the routine once as its first sweep: report every finding with its
-   disposition and evidence, apply nothing the user has not approved, and
-   set `Last run:` to that day's absolute date.
-6. **Remote items.** Create no label and change no remote setting: report
-   the drift label as an item for the layer that owns Authority or for the
-   user.
+   layer that owns Knowledge. Then run the first sweep as the reference says.
+6. **Remote items.** Report the drift label as an item for the layer
+   that owns Authority or for the user; create nothing on the remote.
 
 Skip every numbered item the agreed decisions do not call for.
 
@@ -314,8 +317,9 @@ is on the pending decisions list, and nothing outside the list changed.
   Never edit the check's logic to make it pass.
   A required path the handover says is written after this layer
   (a new anchor document) is reported as expected, not as a failure:
-  the entry writes the file and runs the recipe again.
-  Hand back which design document settings name that path.
+  the entry writes the document and runs the recipe again.
+  Hand back which design document settings name its directory,
+  and change no setting to hide the finding.
 - The marker no longer appears in the entrypoint,
   the entrypoint has exactly one sync section,
   and the entrypoint is within its line budget.
@@ -323,22 +327,20 @@ is on the pending decisions list, and nothing outside the list changed.
   the section names all three with their criteria,
   says a conversation-only report does not count,
   and every table row has all three cells.
-- The CI job runs the recipe.
-  With blocking wiring, the aggregate check recipe runs the self-check
-  and the gate depends on the job.
-  With advisory wiring, a failing self-check fails neither the gate
-  nor a job or hook a merge requires:
-  the aggregate recipe runs it unless such a job or hook runs the aggregate,
-  and then leaving it out is reported as a deviation.
-- The script and the CI job call nothing inside a skill directory.
+- The CI job runs the recipe, and the wiring is the agreed form,
+  blocking or advisory, as the self-check reference defines each;
+  an advisory self-check left out of the aggregate recipe
+  is a reported deviation, not a failure.
+- The script, the recipe, and the CI job call nothing inside a skill directory
+  or a `HARNESS.md` directory.
 - Every deposited mechanism is reachable from the entrypoint,
   or its route is handed back as owed.
 - The reclamation routine carries the hunt list, the thinning signal,
   the anchor event, the cadence, and `Last run:`
   with the date of the first sweep.
-- Without an anchor document: no deposited file names `HARNESS.md`,
+- Without an anchor document: no deposited file mentions a design document,
   and the script's design document settings are `None`.
-- No deposited file carries one of the four thickness words.
+  With one: every such mention gives the confirmed path of its `SKILL.md`.
 
 Done when: every check that applies has a stated result,
 and every failure is fixed or reported, never silently repaired.
@@ -383,5 +385,5 @@ and say that the project owns every deposited copy.
 - An anchor `HARNESS.md` is not a harness document for the link and path
   checks: it may name paths that are required but not built yet,
   and paths it rules out.
-  Keep it out of the documents the check scans;
+  Keep its files out of the documents the check scans;
   the required-path list covers it.

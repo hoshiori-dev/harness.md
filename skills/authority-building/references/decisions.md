@@ -45,3 +45,26 @@ when the agent never read the policy;
 | Attribution | None in commits or requests; client settings that add it are turned off | The exact trailer a project that requires disclosure names |
 | Concurrency | One agent at a time | Parallel on evidence: branch ownership, one coordinator for platform writes, each write pre-authorised |
 | Step-by-step approval | Not in use | During bootstrap or specification with the user present, or where per-line accountability is required; state what ends it |
+
+## How each row is returned
+
+Return each row in one of three forms:
+
+- **Settled**, with its evidence (a file and line, a command's output,
+  or the handover's sentence), when the repository, the remote,
+  or the handover settles it, or the evidence makes one option clearly better:
+  the commit convention from the last 30 commits,
+  the platform from `origin`, the allow entries from the observed recipes.
+- **Open** otherwise: the options, the recommended one first, its reason,
+  and the decisions it depends on.
+  Always open when nothing observed or handed over shows it:
+  who reviews and merges, who owns remote settings,
+  whether several agents write at once,
+  whether outsiders open requests from forks, how unattended agents run.
+- **Does not apply**, in one sentence.
+
+Dependencies to name: every platform row depends on the hosting platform;
+permission lists and the Codex approval mode on the clients in use;
+the standing list and the ready rule on who reviews
+and on how unattended agents run;
+the required check on a gate job that runs green.

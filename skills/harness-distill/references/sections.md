@@ -1,7 +1,7 @@
 # What Each Part of the File Holds
 
-Read before writing the title, the introduction, or a section
-outside the layers, and when writing a layer's text yourself
+Read before writing the frontmatter, the title, the introduction,
+or a section outside the layers, and when writing a layer's text yourself
 because no installed skill claims the layer.
 For each part: what it usually holds in a description of an existing harness,
 where the content comes from, and what does not belong.
@@ -34,6 +34,26 @@ It applies to every section, a builder's text included.
   Do not compress, and do not pad.
 - **Harness, not inventory of the repository.** Facts the code states
   (a full directory listing, a command's flags) stay in the code.
+
+## The frontmatter
+
+The file is the document's `SKILL.md`. Its frontmatter holds:
+
+- `name`: the name settled with the user in step 1.
+  The document's directory has exactly this name.
+- `description`: a block scalar (`description: >-`).
+  It starts with `[HARNESS.md]`, then says what the document is
+  (what it covers, and that it describes a harness as found,
+  not as designed), whom it suits, and when it is worth opening.
+  Without the block scalar or quotes, YAML does not read
+  a value that starts with `[` as text.
+- `metadata.type: harness-design`, always:
+  with the start of the description it marks the document's type,
+  and a document missing either half does not validate.
+- `metadata.version`: only when the user wants a version,
+  written as a quoted string (`"1.0"`),
+  because every `metadata` value is a string.
+- `license` and any other `metadata` entry: only what the user states.
 
 ## The title
 

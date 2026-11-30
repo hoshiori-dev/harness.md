@@ -23,6 +23,9 @@ The rule against calling a script inside a skill directory covers the skills
 that built the harness, not the target project's own:
 a project skill's `scripts/` is the right place
 for a script only that skill's steps use.
+A script inside a `HARNESS.md` directory,
+the project's own design document included, is a reference copy:
+no recipe, hook, or step calls it where it lies.
 
 The recipe needs an agreed task runner;
 without one, the entrypoint names the script path and the missing recipe

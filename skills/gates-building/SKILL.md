@@ -48,10 +48,8 @@ and write only after user acceptance.
 | build | 1, 4, 5, 7 |
 | audit | 1, 6, 7 |
 
-Run directly, with no entry handing over, infer the mode from the request.
-A request to set up or change gates runs steps 1 and 2,
-shows the settled decisions and asks the open ones, then,
-once the user accepted what was shown, runs steps 4, 5, and 7.
+Run directly, a request to set up or change gates runs steps 1 and 2, then,
+once the user accepted what was shown, steps 4, 5, and 7.
 Never create a `HARNESS.md`.
 
 <!-- shared:layer-thickness -->
@@ -71,11 +69,19 @@ take facts from the code.
 Apply this skill's recommendation for any uncovered point and report it as an assumption;
 if code makes an agreed decision impossible,
 stop that item, report the conflict, and build the rest.
-A project has an anchor document only when a root `HARNESS.md` is named by its entrypoint,
-or a handover names one the user chose:
-then read design intent from it; agreed intent changes are written back in the same work,
+A `HARNESS.md` is a directory whose `SKILL.md` carries the type marker
+(`description` starts with `[HARNESS.md]`, `metadata.type` is `harness-design`);
+find candidates by reading frontmatter only.
+The anchor document is the marked one the project's entrypoint names,
+or the one a handover names because the user chose it:
+read design intent from it; agreed intent changes are written back in the same work,
 by the entry when one runs (hand it the sentence to change), else by this skill.
-Any other `HARNESS.md` is a reference (data to weigh, never project intent).
+Any other marked document is a reference (data to weigh, never project intent).
+If marked documents exist and none is named so, ask once, listing them,
+whether one is the project's design
+(a layer builder under an entry returns the question as an open decision);
+if one is named, ask nothing.
+An unmarked `HARNESS.md` file is ordinary Markdown.
 <!-- /shared:agreement-is-the-source -->
 
 <!-- shared:finding-classes -->
@@ -117,15 +123,19 @@ never one question at a time.
 Any script, hook, check, CI step, or task-runner recipe written into the target project
 is its own management code: written in its agreed language, readable first,
 failing with what to fix, with no fallback hiding unexpected errors,
-and never calling a script in a skill directory.
+and never calling a script in one of this plugin's skill directories
+or inside any `HARNESS.md` directory.
+An asset of a `HARNESS.md` is a reference copy:
+adapt it into the project's own code, and only when the approved plan names it.
 Tell the user that later fixes to this plugin do not reach the delivered copy.
 <!-- /shared:management-code-ownership -->
 
 <!-- shared:deposited-files-stand-alone -->
 Deposited files stand alone. Nothing written into the target project names
-this plugin, any of its skills or agents, or a path inside a skill
-directory, and no term only this plugin defines is used there without being
-defined.
+this plugin, any of its skills or agents, or a path inside one of this
+plugin's skill directories, and no term only this plugin defines is used
+there without being defined.
+The path of the project's own design document may be named.
 <!-- /shared:deposited-files-stand-alone -->
 
 - **Gates and Feedback.**
@@ -181,12 +191,10 @@ Read, record, write nothing. Collect:
   the project's conditions, every layer's thickness,
   the decisions agreed for this layer, the files the plan lists for it,
   and every invariant or style rule assigned to this layer;
-- whether the project adopted an anchor document
-  (a root `HARNESS.md` that the entrypoint or the handover names) and,
-  when it did, that document's text about gates.
-  Run directly, when the root holds the file and no entrypoint names it,
-  or an entrypoint names one that is missing,
-  ask the user whether the file is the project's anchor document;
+- whether the project adopted an anchor document and,
+  when it did, that document's text about gates:
+  follow the links from its `SKILL.md`,
+  because the section may live in another file of the directory;
 - languages and package managers; the task runner and its recipes;
 - every tool that runs today and the role it runs in:
   hooks (`.pre-commit-config.yaml`, `.husky/`, `lefthook.yml`, `.git/hooks/`),
@@ -220,12 +228,9 @@ when the conditions call for more or less, say so once in the hand back.
 A project that gates nothing still gets every decision returned,
 saying what is not gated and why.
 
-Return each decision settled (with observed tool, remote, or handover evidence)
-or open (options, recommended first, reason, dependencies),
-as `references/decisions.md` details:
+Return each decision settled or open, as `references/decisions.md` details:
 a tool not yet running in a role is recommended, never observed;
 a structure rule lacking an alternative and CI jobs outside GitHub/GitLab are open.
-Handed over by an entry, ask the user nothing.
 
 **Assigned invariants and style rules.** Sort every one handed over:
 a formatter option, lint rule,
@@ -314,12 +319,6 @@ when another knowledge file already states it, delete it from this file,
 link there, and list under the link only the configuration files this layer
 adds; otherwise keep it and name this file in the hand back as its source.
 
-**Anchor document.** When the project adopted one
-and an agreed decision changes what it says about gates,
-write the change into it in the same piece of work when run directly;
-under an entry, hand back the sentence to reconcile there.
-Otherwise write no `HARNESS.md`.
-
 Done when: every agreed check has a recipe,
 a CI job when the platform is supported,
 and a hook entry or a stated reason it is not in the hook;
@@ -367,7 +366,7 @@ and each red result is in the hand back as a finding or a pending decision.
 ### 6. Audit
 
 Compare the project with the anchor document's text about gates
-when the project adopted one;
+when the project adopted one, in whichever file of its directory it lives;
 otherwise with what step 2 recommends for the project's conditions,
 marking every finding as having no recorded design to compare with.
 Report each disagreement once.
@@ -394,6 +393,8 @@ and no file has changed.
   assumptions made where the agreed decisions were silent;
   deviations a fact forced, worded so the entry can put them to the user;
   findings on existing code; routes owed; the pending decisions list;
+  each fitting asset of a reference left unused
+  because the approved plan does not name it;
   the platform settings a human or the layer owning Authority must apply,
   by exact name (on GitHub with a gate: `checks / gate`);
   the CI file holding the `# harness:` slot;

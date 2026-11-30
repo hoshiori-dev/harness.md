@@ -70,6 +70,12 @@ The draft prefix (`checkpoint` in the asset)
 is what makes "no draft commit on the branch" machine-checkable;
 `push-one` enforces it.
 
+Exercise the reworked recipes only in a temporary clone
+(`git clone --quiet <target> <tmpdir>`, the target's recipe file run
+against it): `push-one` on the base branch and on a branch holding a
+draft, both refusing; `checkpoint` twice; `squash-task`; `rollback`.
+Never run a path that pushes; remove the clone.
+
 ## Commit convention
 
 Observed in history: keep it. Not observable:

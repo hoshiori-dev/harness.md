@@ -289,28 +289,78 @@ def validator(root: Path, body: str) -> list[str]:
     return [sys.executable, "scripts/lint_design.py"]
 
 
+# A harness design document: a directory whose SKILL.md carries both halves
+# of the type marker.
+MARKED = """---
+name: design
+description: >-
+  [HARNESS.md] The harness design of this project.
+license: MIT
+metadata:
+  version: "1.0"
+  type: harness-design
+---
+
+# Design
+
+Scripts will live in `build/not-built-yet.py`; see [the plan](missing.md).
+"""
+DOC = "design"
+KNOWLEDGE_DOC = ".agents/knowledge/design"
+NAMES_DOC = ENTRY + f"The harness design is `{KNOWLEDGE_DOC}/SKILL.md`.\n"
+
+
 def test_design_doc_missing_is_a_finding(repo, capsys, monkeypatch):
-    monkeypatch.setattr(check_harness, "DESIGN_DOC", "HARNESS.md")
+    monkeypatch.setattr(check_harness, "DESIGN_DOC", DOC)
     code, report, _ = run(repo, capsys)
     assert code == 1
     assert rules(report) == ["design-doc"]
+    assert report["findings"][0]["file"] == DOC
     assert "DESIGN_DOC = None" in report["findings"][0]["fix"]
 
 
+def test_design_doc_directory_without_main_file_is_a_finding(repo, capsys, monkeypatch):
+    monkeypatch.setattr(check_harness, "DESIGN_DOC", DOC)
+    write(repo, {f"{DOC}/notes.md": "# Notes\n"})
+    code, report, _ = run(repo, capsys)
+    assert code == 1
+    assert rules(report) == ["design-doc"]
+    assert report["findings"][0]["file"] == DOC
+    assert "SKILL.md" in report["findings"][0]["problem"]
+
+
+def test_design_doc_set_to_a_file_is_a_finding(repo, capsys, monkeypatch):
+    write(repo, {f"{DOC}/SKILL.md": MARKED, "HARNESS.md": "# Old shape\n"})
+    for setting in (f"{DOC}/SKILL.md", "HARNESS.md"):
+        monkeypatch.setattr(check_harness, "DESIGN_DOC", setting)
+        code, report, _ = run(repo, capsys)
+        assert code == 1
+        assert rules(report) == ["design-doc"]
+        assert report["findings"][0]["file"] == setting
+        assert "never a file" in report["findings"][0]["fix"]
+
+
 def test_design_doc_present_without_validator_is_clean(repo, capsys, monkeypatch):
-    monkeypatch.setattr(check_harness, "DESIGN_DOC", "HARNESS.md")
-    write(repo, {"HARNESS.md": "---\nname: x\n---\n"})
+    monkeypatch.setattr(check_harness, "DESIGN_DOC", DOC)
+    write(repo, {f"{DOC}/SKILL.md": MARKED})
     code, report, _ = run(repo, capsys)
     assert code == 0 and report["count"] == 0
 
 
-def test_design_validator_passes_and_fails(repo, capsys, monkeypatch):
-    write(repo, {"HARNESS.md": "---\nname: x\n---\n"})
-    monkeypatch.setattr(check_harness, "DESIGN_DOC", "HARNESS.md")
-    passing = validator(repo, "import sys\nassert sys.argv[1] == 'HARNESS.md'\n")
+def test_design_validator_passes_and_fails(repo, capsys, monkeypatch, tmp_path):
+    write(repo, {f"{DOC}/SKILL.md": MARKED})
+    monkeypatch.setattr(check_harness, "DESIGN_DOC", DOC)
+    calls = tmp_path / "validator-calls.txt"
+    passing = validator(
+        repo,
+        "import sys\n"
+        f"with open({str(calls)!r}, 'a') as log:\n"
+        "    log.write(' '.join(sys.argv[1:]) + '\\n')\n",
+    )
     monkeypatch.setattr(check_harness, "DESIGN_VALIDATOR", passing)
     code, report, _ = run(repo, capsys)
     assert code == 0 and report["count"] == 0
+    assert calls.read_text(encoding="utf-8").splitlines() == [DOC]
     failing = validator(
         repo,
         "import sys\nprint('missing section Gates', file=sys.stderr)\nsys.exit(1)\n",
@@ -326,12 +376,12 @@ def test_design_validator_inside_a_skill_directory_exits_2(repo, capsys, monkeyp
     write(
         repo,
         {
-            "HARNESS.md": "x\n",
+            f"{DOC}/SKILL.md": MARKED,
             ".agents/skills/fmt/SKILL.md": "---\nname: fmt\n---\n",
             ".agents/skills/fmt/scripts/lint.py": "",
         },
     )
-    monkeypatch.setattr(check_harness, "DESIGN_DOC", "HARNESS.md")
+    monkeypatch.setattr(check_harness, "DESIGN_DOC", DOC)
     monkeypatch.setattr(
         check_harness,
         "DESIGN_VALIDATOR",
@@ -341,14 +391,263 @@ def test_design_validator_inside_a_skill_directory_exits_2(repo, capsys, monkeyp
     out, err = capsys.readouterr()
     assert code == 2 and out == ""
     assert "inside the skill directory" in err
+    assert "replaced from outside" in err and "reference copy" in err
+    assert "own scripts" in err
+
+
+@pytest.mark.parametrize("doc", [DOC, KNOWLEDGE_DOC, "missing-main-file"])
+def test_design_validator_inside_the_design_document_exits_2(
+    repo, capsys, monkeypatch, tmp_path, doc
+):
+    ran = tmp_path / "ran.txt"
+    files = {
+        f"{doc}/scripts/lint.py": f"open({str(ran)!r}, 'w').close()\n",
+        "AGENTS.md": NAMES_DOC,
+    }
+    if doc != "missing-main-file":
+        files[f"{doc}/SKILL.md"] = MARKED
+    write(repo, files)
+    monkeypatch.setattr(check_harness, "DESIGN_DOC", doc)
+    monkeypatch.setattr(
+        check_harness, "DESIGN_VALIDATOR", [sys.executable, f"{doc}/scripts/lint.py"]
+    )
+    code = check_harness.main(["--root", str(repo)])
+    out, err = capsys.readouterr()
+    assert code == 2 and out == ""
+    assert "inside the design document's directory" in err
+    assert "reference copy" in err and "own scripts" in err
+    assert not ran.exists()
+
+
+def test_design_validator_inside_another_design_document_exits_2(
+    repo, capsys, monkeypatch
+):
+    write(
+        repo,
+        {
+            f"{DOC}/SKILL.md": MARKED,
+            "references/other/SKILL.md": MARKED,
+            "references/other/scripts/lint.py": "",
+        },
+    )
+    monkeypatch.setattr(check_harness, "DESIGN_DOC", DOC)
+    monkeypatch.setattr(
+        check_harness,
+        "DESIGN_VALIDATOR",
+        [sys.executable, "references/other/scripts/lint.py"],
+    )
+    code = check_harness.main(["--root", str(repo)])
+    out, err = capsys.readouterr()
+    assert code == 2 and out == ""
+    assert "reference copy" in err and "own scripts" in err
+
+
+def unit_files(directory: str, main: str = MARKED) -> dict[str, str]:
+    """A design document with a second Markdown file and a script, each of
+    which would draw findings if it were read as a knowledge file."""
+    return {
+        f"{directory}/SKILL.md": main,
+        f"{directory}/references/layers.md": "---\ntitle: Layers\n---\n"
+        "Run `just not-a-recipe`; see [gone](gone.md) and `build/gone.txt`.\n",
+        f"{directory}/scripts/check.py": "raise SystemExit('never run')\n",
+    }
+
+
+def test_design_doc_in_the_knowledge_directory_is_one_unit(
+    repo, capsys, monkeypatch, tmp_path
+):
+    write(repo, {**unit_files(KNOWLEDGE_DOC), "AGENTS.md": NAMES_DOC})
+    monkeypatch.setattr(check_harness, "DESIGN_DOC", KNOWLEDGE_DOC)
+    calls = tmp_path / "validator-calls.txt"
+    passing = validator(
+        repo,
+        "import sys\n"
+        f"with open({str(calls)!r}, 'a') as log:\n"
+        "    log.write(' '.join(sys.argv[1:]) + '\\n')\n",
+    )
+    monkeypatch.setattr(check_harness, "DESIGN_VALIDATOR", passing)
+    before = snapshot(repo)
+    code, report, _ = run(repo, capsys)
+    assert (code, report) == (0, {"count": 0, "findings": []})
+    assert calls.read_text(encoding="utf-8").splitlines() == [KNOWLEDGE_DOC]
+    assert snapshot(repo) == before
+
+
+def test_marked_directory_is_one_unit_without_design_doc_setting(repo, capsys):
+    write(repo, {**unit_files(KNOWLEDGE_DOC), "AGENTS.md": NAMES_DOC})
+    code, report, _ = run(repo, capsys)
+    assert (code, report["count"]) == (0, 0)
+
+
+def test_marked_directory_the_entrypoint_does_not_name_is_one_finding(repo, capsys):
+    write(repo, unit_files(".agents/knowledge/borrowed"))
+    code, report, err = run(repo, capsys)
+    assert code == 1
+    assert rules(report) == ["knowledge-reachable"]
+    (finding,) = report["findings"]
+    assert finding["file"] == ".agents/knowledge/borrowed/SKILL.md"
+    assert "design document" in finding["problem"]
+    assert "AGENTS.md" in finding["fix"]
+    assert "layers.md" not in err and "check.py" not in err
+
+
+def test_second_marked_directory_is_reported_once_beside_the_named_one(
+    repo, capsys, monkeypatch
+):
+    write(
+        repo,
+        {
+            **unit_files(KNOWLEDGE_DOC),
+            **unit_files(".agents/knowledge/nested/borrowed"),
+            "AGENTS.md": NAMES_DOC,
+        },
+    )
+    monkeypatch.setattr(check_harness, "DESIGN_DOC", KNOWLEDGE_DOC)
+    code, report, _ = run(repo, capsys)
+    assert code == 1
+    assert [(f["rule"], f["file"]) for f in report["findings"]] == [
+        ("knowledge-reachable", ".agents/knowledge/nested/borrowed/SKILL.md")
+    ]
+
+
+def test_naming_another_file_of_the_unit_does_not_reach_it(repo, capsys):
+    write(
+        repo,
+        {
+            **unit_files(KNOWLEDGE_DOC),
+            "AGENTS.md": ENTRY + f"See `{KNOWLEDGE_DOC}/references/layers.md`.\n",
+        },
+    )
+    code, report, _ = run(repo, capsys)
+    assert code == 1
+    assert [(f["rule"], f["file"]) for f in report["findings"]] == [
+        ("knowledge-reachable", f"{KNOWLEDGE_DOC}/SKILL.md")
+    ]
+
+
+def test_configured_design_doc_in_the_knowledge_directory_is_a_unit_unmarked(
+    repo, capsys, monkeypatch
+):
+    unmarked = MARKED.replace("  type: harness-design\n", "")
+    write(repo, {**unit_files(KNOWLEDGE_DOC, unmarked), "AGENTS.md": NAMES_DOC})
+    monkeypatch.setattr(check_harness, "DESIGN_DOC", KNOWLEDGE_DOC)
+    code, report, _ = run(repo, capsys)
+    assert (code, report["count"]) == (0, 0)
+
+
+def test_unmarked_skill_directory_in_the_knowledge_directory_is_knowledge(repo, capsys):
+    unmarked = MARKED.replace("  type: harness-design\n", "")
+    write(repo, {**unit_files(KNOWLEDGE_DOC, unmarked), "AGENTS.md": NAMES_DOC})
+    code, report, _ = run(repo, capsys)
+    assert code == 1
+    assert rules(report) == [
+        "doc-link",
+        "doc-link",
+        "doc-path",
+        "doc-path",
+        "doc-recipe",
+        "knowledge-reachable",
+    ]
+    reachable = next(
+        f for f in report["findings"] if f["rule"] == "knowledge-reachable"
+    )
+    assert reachable["file"] == f"{KNOWLEDGE_DOC}/references/layers.md"
+
+
+def test_marked_main_file_directly_in_the_knowledge_directory_makes_no_unit(
+    repo, capsys
+):
+    write(
+        repo,
+        {
+            ".agents/knowledge/SKILL.md": MARKED.replace(
+                "Scripts will live in `build/not-built-yet.py`; see [the plan](missing.md).\n",
+                "",
+            ),
+            ".agents/knowledge/orphan.md": "# Orphan\n",
+            "AGENTS.md": ENTRY + "The design is `.agents/knowledge/SKILL.md`.\n",
+        },
+    )
+    code, report, _ = run(repo, capsys)
+    assert code == 1
+    assert [(f["rule"], f["file"]) for f in report["findings"]] == [
+        ("knowledge-reachable", ".agents/knowledge/orphan.md")
+    ]
+
+
+def frontmatter_of(description: str, metadata: str) -> str:
+    return f"---\nname: design\n{description}{metadata}---\n\n# Design\n"
+
+
+BLOCK = "description: >-\n  [HARNESS.md] A design.\n  More.\n"
+TYPED = 'metadata:\n  version: "1.0"\n  type: harness-design\n'
+
+
+@pytest.mark.parametrize(
+    ("text", "marked"),
+    [
+        (frontmatter_of(BLOCK, TYPED), True),
+        (frontmatter_of("description: |\n  [HARNESS.md] A design.\n", TYPED), True),
+        (frontmatter_of("description: >\n\n  [HARNESS.md] A design.\n", TYPED), True),
+        (frontmatter_of('description: "[HARNESS.md] A design."\n', TYPED), True),
+        (frontmatter_of("description: '[HARNESS.md] A design.'\n", TYPED), True),
+        (frontmatter_of("description:\n  '[HARNESS.md] A design.'\n", TYPED), True),
+        (frontmatter_of(BLOCK, "metadata:\n  type: 'harness-design'  # kind\n"), True),
+        (frontmatter_of(TYPED, BLOCK), True),
+        # one half only
+        (frontmatter_of("description: >-\n  A design.\n", TYPED), False),
+        (frontmatter_of(BLOCK, 'metadata:\n  version: "1.0"\n'), False),
+        (frontmatter_of(BLOCK, "metadata:\n  type: harness-designs\n"), False),
+        (frontmatter_of(BLOCK, ""), False),
+        # the prefix is not where the description starts
+        (frontmatter_of("description: >-\n  A [HARNESS.md] design.\n", TYPED), False),
+        (
+            frontmatter_of(
+                "description: >-\n  A design.\n  [HARNESS.md] More.\n", TYPED
+            ),
+            False,
+        ),
+        # `type` is not under `metadata`
+        (frontmatter_of(BLOCK, "type: harness-design\n"), False),
+        (
+            frontmatter_of(
+                BLOCK, "metadata:\n  a: b\nother:\n  type: harness-design\n"
+            ),
+            False,
+        ),
+        # the markers appear in the body only, or the frontmatter never closes
+        ("# Design\n\n" + BLOCK + TYPED, False),
+        ("---\nname: x\n---\n\n" + BLOCK + TYPED, False),
+        ("---\nname: design\n" + BLOCK + TYPED, False),
+        ("", False),
+    ],
+)
+def test_type_marker_is_read_from_frontmatter_lines(tmp_path, text, marked):
+    main_file = tmp_path / "SKILL.md"
+    main_file.write_text(text, encoding="utf-8")
+    assert check_harness.design_marked(main_file) is marked
+
+
+def test_type_marker_reader_does_not_read_the_body(tmp_path):
+    main_file = tmp_path / "SKILL.md"
+    main_file.write_bytes(
+        frontmatter_of(BLOCK, TYPED).encode("utf-8") + b"\xff\xfe not UTF-8\n"
+    )
+    assert check_harness.design_marked(main_file) is True
+
+
+def test_non_utf8_frontmatter_is_not_a_marked_document(tmp_path):
+    main_file = tmp_path / "SKILL.md"
+    main_file.write_bytes(b"---\nname: \xff\xfe\n---\n")
+    assert check_harness.design_marked(main_file) is False
 
 
 def test_design_validator_settings_that_cannot_run_exit_2(repo, capsys, monkeypatch):
     monkeypatch.setattr(check_harness, "DESIGN_VALIDATOR", ["true"])
     assert check_harness.main(["--root", str(repo)]) == 2
     assert "DESIGN_DOC is None" in capsys.readouterr().err
-    write(repo, {"HARNESS.md": "x\n"})
-    monkeypatch.setattr(check_harness, "DESIGN_DOC", "HARNESS.md")
+    write(repo, {f"{DOC}/SKILL.md": MARKED})
+    monkeypatch.setattr(check_harness, "DESIGN_DOC", DOC)
     monkeypatch.setattr(check_harness, "DESIGN_VALIDATOR", ["no-such-validator"])
     assert check_harness.main(["--root", str(repo)]) == 2
     assert "could not be started" in capsys.readouterr().err

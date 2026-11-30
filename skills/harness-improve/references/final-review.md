@@ -25,11 +25,16 @@ and step 8 runs the project's checks before that commit.
 ## Self-containment
 
 - [ ] No changed file names this plugin, one of its skills or agents,
-      or a path inside a skill directory.
+      or a path inside one of this plugin's skill directories.
       Search the changed files for those names.
 - [ ] No check, hook, CI step, or task-runner recipe calls a script
-      inside a skill directory. Where one did, the project has its own copy
+      inside one of this plugin's skill directories
+      or inside any `HARNESS.md` directory.
+      Where one did, the project has its own copy
       and the user was told that later fixes do not reach it.
+- [ ] Every file written from a reference's asset is a row of the approved
+      plan, and none calls, imports, or points to the reference's copy.
+      No other file, file name, or passage of a reference is in the project.
 - [ ] Every term a changed file uses as if the reader knew it
       (a list of decisions waiting for the user, a thickness word)
       is defined in a project file.
@@ -73,8 +78,13 @@ and step 8 runs the project's checks before that commit.
 
 Only when the project has one; otherwise mark the group not applicable.
 
-- [ ] It validates, and the entrypoint names it.
-- [ ] Every realised change of intent is in it.
+- [ ] Its whole directory validates,
+      and the entrypoint names its `SKILL.md`.
+- [ ] One this work wrote was explicitly requested,
+      sits at the location the user confirmed,
+      and its entrypoint line is the one the plan listed.
+- [ ] Every realised change of intent is in it, in the file that holds
+      the sentence.
       Deferred changes of intent are in the pending decisions list.
 - [ ] Each fact it names matches the code after this work
       (command names, paths).
@@ -82,4 +92,4 @@ Only when the project has one; otherwise mark the group not applicable.
 
 Without an anchor document:
 
-- [ ] The project's root still has no `HARNESS.md` this work created.
+- [ ] This work wrote no `HARNESS.md` anywhere in the project.

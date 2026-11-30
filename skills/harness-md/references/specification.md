@@ -8,8 +8,17 @@ Its core purpose is to record how a coding agent runs in a particular project,
 what knowledge it obtains, which tools it calls, how it verifies its work,
 which deterministic checks protect it,
 and within what limits of authority it acts on its own.
-This specification defines the file's syntax, its metadata fields,
-the recommended body vocabulary, and the validation contract of the format.
+A `HARNESS.md` is a special kind of [Agent Skill](https://agentskills.io/specification) that also follows this specification:
+a directory named after its `name`,
+whose main file is `SKILL.md`.
+Throughout this specification,
+"a `HARNESS.md`" names the directory as a whole,
+and "its `SKILL.md`" names that main file.
+This specification defines the document's layout and syntax,
+its metadata contract,
+the recommended body vocabulary,
+and the validation rules,
+and gives writing guidance.
 A Chinese version is kept beside it as `spec.zh.md`;
 where the two differ in detail, this English specification takes precedence.
 
@@ -68,8 +77,7 @@ or an architecture design document plays for a software system:
 it carries the harness's design decisions, the premises under which they apply,
 the reasons for the trade-offs,
 and the expected mechanisms in structured metadata and a natural-language body.
-By abstracting the design into a file format
-that is independent of any concrete runtime configuration,
+By abstracting the design into a document format that is independent of any concrete runtime configuration,
 `HARNESS.md` becomes a representation of a design that can be stored, versioned,
 and exchanged across projects.
 Just as a general data-exchange format allows different systems to pass data
@@ -78,9 +86,15 @@ without sharing their internal implementation,
 between them, to be implemented again by the receiving person
 or agent according to the target project's actual technology stack
 and constraints.
+A `HARNESS.md` may also carry reference assets,
+such as scripts or templates,
+beside its prose to carry or illustrate a design decision.
+The design recorded in prose stays the subject:
+an asset is supporting material to adapt into a target project,
+and copying another project's configuration as it is remains what the format warns against.
 
 In a project's body of documentation,
-different files address their own audiences and moments of use,
+different documents address their own audiences and moments of use,
 and complement rather than replace one another:
 
 * **`README.md`**: mainly for human developers and users;
@@ -92,11 +106,13 @@ and complement rather than replace one another:
   it provides the immediate instructions, common commands,
   and knowledge index that have to be loaded for every task.
 
-* **Skills, MCP, and client configuration**:
+* **Ordinary skills, MCP, and client configuration**:
   concrete extensions of capability or means of runtime control,
-  used to inject steps, tool interfaces,
+  used to inject steps,
+  tool interfaces,
   or permission limits into an agent under particular trigger conditions;
-  they are not suited to holding, at length,
+  ordinary skills are kept short for frequent triggering and are not suited to holding,
+  at length,
   the overall design reasoning that cuts across layers.
 
 * **`HARNESS.md`**: mainly for **the people or agents who build, migrate,
@@ -104,12 +120,17 @@ and complement rather than replace one another:
   it preserves the overall design intent, the background assumptions,
   and the causal relations between the mechanisms.
 
-This specification defines only the minimum structure of `HARNESS.md`
-as a document format, its metadata contract, the recommended section vocabulary,
-and the mechanical validation rules.
+This specification defines only the document's layout,
+its metadata contract,
+the recommended section vocabulary,
+and the mechanical validation rules,
+together with writing guidance.
 It does not prescribe "which components an excellent harness must contain",
 does not mandate any engineering technology choice,
 and does not replace a concrete methodology of harness design.
+Even when a document carries a script or other asset for a mechanism it describes,
+the specification neither requires that asset nor prescribes what it must do,
+and the design is still recorded in prose.
 
 ## 2. Format goal and design principles
 
@@ -120,11 +141,11 @@ nor on any particular skill, MCP, client, or parsing tool.**
 
 An author (whether a human engineer or a coding agent)
 who writes the document by following this specification
-can produce a file with a predictable structure and consistent metadata,
+can produce a document with a predictable structure and consistent metadata,
 which is convenient for tools to search, archive, and validate.
 A reader (whether a developer taking over the project or an agent
 in another environment), even one who has never come across this specification,
-can directly understand the harness design the file describes, and build,
+can directly understand the harness design the document describes, and build,
 assess, or rework a harness accordingly,
 provided they are able to read an ordinary Markdown technical document.
 
@@ -132,18 +153,24 @@ Around this core goal,
 the format establishes the following four design principles:
 
 1. **Lightweight constraints.**
-   The specification defines only the outer structure of the file,
-   five top-level metadata fields, and the basic rules for recognising headings.
-   Lightweight means
-   that the specification itself has very few mechanical constraints,
+   The specification defines only the outer structure of the directory and its `SKILL.md`,
+   six top-level metadata keys,
+   a two-part type marker,
+   and the basic rules for recognising headings and internal links.
+   Lightweight means that the specification itself has very few mechanical constraints,
    not that the length of a document is limited;
-   to explain the design clearly, the body of a file may be of any length.
+   to explain the design clearly,
+   `SKILL.md` and the other files in the directory may be of any length.
 
 2. **Free-form body.**
-   The design content of a harness is written entirely in natural language
-   in the Markdown body. The specification has no required body section,
-   prescribes no form fields that the body must fill in,
-   and does not restrict authors from freely adding, removing,
+   The whole directory is the unit:
+   the design content of a harness is written in natural language in the Markdown body of `SKILL.md` and in any other Markdown files it links to,
+   and the directory may also carry reference assets beside the prose.
+   The specification has no required section,
+   in `SKILL.md` or in another file,
+   prescribes no form fields that must be filled in,
+   and does not restrict authors from freely adding,
+   removing,
    or combining extra sections as the project needs.
 
 3. **Self-explanatory.** The metadata key names,
@@ -153,6 +180,10 @@ the format establishes the following four design principles:
    background conditions, and design reasons clearly in the body,
    so that readers can understand the whole design
    without consulting an external format manual.
+   The two values of the type marker (`[HARNESS.md]` and `harness-design`) are plain words chosen for the same reason:
+   no key,
+   code,
+   or enumerated value requires consulting this specification to interpret.
 
 4. **Implementation-neutral and portable.**
    A `HARNESS.md` records the engineering mechanisms and behavioural boundaries
@@ -164,6 +195,12 @@ the format establishes the following four design principles:
    and the reason, so that other agents
    can implement the design again equivalently on a different toolchain
    or host environment.
+   Where a document carries a script,
+   template,
+   or other asset,
+   that asset is material that carries a design decision rather than an implementation to run in place:
+   the design stays the subject,
+   and copying another project's configuration as it is remains what the format warns against.
 
 To raise the efficiency of exchange across projects
 while keeping the body free-form,
@@ -187,44 +224,54 @@ Precisely because the shared vocabulary serves readability and predictability
 and is not enforced by machine,
 this specification strictly distinguishes "format conformance errors (Error)"
 from "advisory warnings (Warning)".
-Violating the basic syntax or the metadata contract makes a file non-conforming;
-departing from the recommended heading structure
-or naming conventions produces only a warning,
+Violating the directory layout,
+the frontmatter contract,
+the type marker,
+or the Agent Skills hard rules makes a document non-conforming;
+departing from the recommended heading structure,
+using an undefined top-level key or `allowed-tools`,
+or leaving a broken internal link or an unlinked file in the directory produces only a warning,
 which reminds the author to check whether it was intended,
-and never causes a `HARNESS.md` with sound content to be judged an invalid file.
+and never causes a `HARNESS.md` with sound content to be judged invalid.
 
 ## 3. Use and lifecycle
 
 Over the actual engineering lifecycle, a `HARNESS.md` goes through creation,
 handover, expansion into an implementation, retention for reference,
 drift checking, and iterative revision.
-A project team may decide how to use and dispose of the file
-according to its own needs;
+A project team may decide how to use and dispose of the document according to its own needs;
 the format stays neutral towards the different ways of use
 and does not favour any one mode in its syntax.
-Most often a file is a **portable design**, used in one of three ways:
+Most often a document is a **portable design**, used in one of three ways:
 as a summary written to be handed on, as a reference brought in from outside,
 or as the abstraction of a harness a team wants to imitate.
 A project may also keep one as its **anchor document**.
 No project needs a `HARNESS.md` of its own;
 keeping one is a decision a project takes explicitly.
 
-In any of these uses, an agent does **not need** to load `HARNESS.md`
-automatically for everyday business coding, bug fixing,
+In any of these uses,
+a `HARNESS.md` is not an agent entrypoint,
+nothing routes an ordinary task to it,
+and its body is opened only to design,
+check,
+or change a harness.
+An agent does not load its body for everyday business coding,
+bug fixing,
 or writing routine tests.
-It is not the entrypoint file for everyday tasks.
-Usually a person or an agent needs to read or write a `HARNESS.md` file
-on demand only in the following kinds of situation:
+The format prescribes no location:
+a document may sit in a knowledge folder,
+or in a skills directory where the client lists its description as it does for any skill.
+Placing a document in a skills directory is the user's choice and not a matter of conformance.
+Usually a person or an agent reads or writes a `HARNESS.md` on demand only in the following kinds of situation:
 
-1. **Writing or revising a file**:
+1. **Writing or revising a document**:
    drafting a harness design or updating an existing one,
-   including summarising the harness of an existing project
-   so that it can be handed on.
+   including summarising the harness of an existing project so that it can be handed on.
 
-2. **Designing or building a harness with one or more files as a reference**:
-   weighing the design decisions set out in those files
-   against the target project's conditions,
-   and generating or completing the repository's configuration, documents,
+2. **Designing or building a harness with one or more documents as a reference**:
+   weighing the design decisions set out in those documents against the target project's conditions,
+   and generating or completing the repository's configuration,
+   documents,
    and scripts from what is adopted.
 
 3. **Checking the harness for drift**
@@ -248,13 +295,12 @@ on demand only in the following kinds of situation:
 
 A team may write down all or part of a project's harness design as a summary
 so that it can be handed to others.
-A design may be written as one file or as several;
-when a file covers only part of a harness,
+A design may be written as one document or as several;
+when a document covers only part of a harness,
 its `description` field and its general introduction state what it covers.
 
 When a project designs or reworks its own harness,
-the people and agents doing so may read one or more files
-obtained from a public design repository (a hub) or from other projects.
+the people and agents doing so may read one or more documents obtained from a public design repository (a hub) or from other projects.
 Such a reference is read wherever it is;
 it does not have to be placed in the target project.
 Its decisions are weighed against the target project's own conditions
@@ -264,7 +310,7 @@ of the current repository (for example, generating an `AGENTS.md`,
 configuring check scripts, and setting up permission rules and CI gates).
 
 When a team wants a harness like that of another project,
-the other project's design is first written as a file,
+the other project's design is first written as a document,
 so that the team inherits the decisions and the reasons for them
 rather than the incidental details of that project's implementation.
 This is the case section 1 already describes,
@@ -274,45 +320,72 @@ and irrelevant complexity along.
 
 ### 3.2 Use as an anchor document
 
-A project may decide to keep a `HARNESS.md`
-in the root directory of its code repository for the long term,
+A project may decide to keep a `HARNESS.md` in its repository for the long term,
 as the authoritative basis of the project's harness design.
-This is a deliberate choice, not the default.
-In this mode the file normally stays stable, like an engineering charter,
-and is not changed frequently
-along with everyday business feature development.
+This is a deliberate choice,
+not the default.
+The format prescribes no directory for it:
+a project may keep it in a knowledge folder,
+in a skills directory,
+or in any other directory it chooses.
+An anchor document is recognised by two conditions together,
+wherever it sits:
+it carries the type marker (section 4.2),
+and the project's entrypoint names it.
+Naming the anchor document in the entrypoint identifies where the design lives without routing ordinary tasks to it:
+an agent still opens its body only to design,
+check,
+or change the harness.
+A type-marked document that sits in the repository without being named by the entrypoint is not the anchor document.
+Likewise,
+a Markdown file named by the entrypoint that lacks the type marker (even one called `HARNESS.md` in the repository root) is ordinary Markdown:
+neither a `HARNESS.md` nor an anchor document.
+In this mode the document normally stays stable,
+like an engineering charter,
+and is not changed frequently along with everyday business feature development.
 
 ### 3.3 Context cost and the trade-off on length
 
-The format sets no upper limit on the file length of a `HARNESS.md`
-or on the word count of a section.
-This design is directly related to the file being loaded on demand:
-an entrypoint file (such as `AGENTS.md`)
-is read into context when every everyday task starts,
-and a skill occupies the context window every time it triggers,
-so they must be highly condensed,
-to avoid long background discussion crowding out the space for everyday work.
-By comparison, a `HARNESS.md` consumes no context capacity while it is not open.
+Although a `HARNESS.md` uses the Agent Skill directory structure,
+it deliberately does not follow the usual authoring practices for ordinary skills:
+the format sets no upper limit on the length of a `HARNESS.md`,
+of any file in it,
+or of a section;
+its `description` is not written behaviour-first;
+and its prose is not compressed for agents.
+This follows directly from how rarely it is opened.
+An entrypoint file (such as `AGENTS.md`) is read into context when every everyday task starts,
+and an ordinary skill that triggers often occupies the context window each time it runs,
+so both must be short and condensed to avoid crowding out the space for everyday work.
+A `HARNESS.md` is not that kind of skill:
+it is opened rarely,
+only when designing,
+checking,
+or changing a harness,
+and its body consumes no context capacity while it is not open.
+(Where a user places a document in a skills directory,
+the client lists its `description` in the session catalogue,
+as with any skill;
+the body itself stays closed.)
 
 But this does not mean that reading on demand has no cost.
-When an agent carries out a task of building, reviewing,
-or refactoring the harness, once it opens `HARNESS.md`,
-all of the file's content still occupies the context window of that task
-and affects the efficiency of information retrieval.
-Setting no limit on length in the format
-is meant to allow authors to write out the necessary engineering premises,
-reasons for trade-offs, and boundary conditions thoroughly:
-a moderate amount of added,
-clear causal explanation can significantly reduce wrong guesses and rework
-during building and evolution.
+When an agent carries out a task of building,
+reviewing,
+or refactoring the harness,
+once it opens a `HARNESS.md`,
+the files it reads still occupy the context window of that task and affect the efficiency of information retrieval.
+Setting no limit on length in the format is meant to allow authors to write out the necessary engineering premises,
+reasons for trade-offs,
+and boundary conditions thoroughly:
+what matters is the design and its trade-offs,
+and a moderate amount of clear causal explanation can significantly reduce wrong guesses and rework during building and evolution.
 A good `HARNESS.md` should pursue information density and structural clarity,
-and be written until a reader can understand and build the expected harness
-from this one file together with the project's code,
+and be written until a reader can understand and build the expected harness from the document together with the project's code,
 rather than piling up irrelevant preamble.
 
 ### 3.4 Boundaries of authority: which source prevails
 
-When `HARNESS.md` is kept in the repository as an anchor document,
+When a `HARNESS.md` is kept in the repository as an anchor document,
 there is a clear boundary of responsibility and authority
 between it and the project's code and configuration files:
 
@@ -337,137 +410,268 @@ between it and the project's code and configuration files:
   without verifying the actual state of the repository,
   take a design description in `HARNESS.md` directly as a runtime fact
   that is already in effect in the system.
+  Likewise,
+  if the anchor document carries a script and the project runs a different one for the same purpose,
+  what the project actually does is read from the project's own script,
+  never from the asset.
 
-A file that a project has not adopted as its anchor document
-has no authority over that project.
-Its statements are material to weigh,
-not instructions to carry out and not a record of the project's intent;
-a difference between such a file and the repository is not design drift.
+* **Assets are reference copies.**
+  An asset inside a `HARNESS.md` is a reference copy in every document,
+  a project's anchor document included:
+  it is never the implementation of a project's harness,
+  and is never run in place.
+  No command,
+  hook,
+  or check of a project calls a script inside a `HARNESS.md` directory.
+  A project that wants what an asset does takes its own copy,
+  adapted to the project,
+  by a decision of the project.
 
-## 4. File format and metadata
+A `HARNESS.md` that a project has not adopted as its anchor document has no authority over that project,
+wherever it sits,
+including inside the project's own repository,
+a knowledge folder,
+or a skills directory.
+Its statements are material to weigh against the project's own conditions,
+never instructions to carry out and never a record of the project's intent;
+a difference between such a document and the repository is not design drift.
 
-So that a design document can be read directly as ordinary text by people
-and agents, and can also be reliably recognised and distributed
-by indexing tools, code repository platforms, and design hubs,
-`HARNESS.md` uses the same two-part structure
-as the `SKILL.md` of the Agent Skills specification:
+## 4. Document layout and metadata
 
-1. **YAML frontmatter**: at the start of the file,
-   used only to hold the file's own identity and basic metadata.
+So that a design document can be read directly as ordinary text by people and agents,
+and can also be reliably recognised and distributed by indexing tools,
+code repository platforms,
+and design hubs,
+a `HARNESS.md` follows the hard rules of the [Agent Skills specification](https://agentskills.io/specification) on directory layout,
+main file name,
+and frontmatter.
+Each of those rules is written out in full below so that an author needs only this specification.
+Its main file,
+`SKILL.md`,
+has two parts:
 
-2. **Markdown body**: immediately after the frontmatter,
-   used to carry all of the concrete harness design content.
+1. **YAML frontmatter**:
+   at the start of `SKILL.md`,
+   used only to hold the document's identity,
+   type marker,
+   and basic metadata.
 
-### 4.1 Basic file syntax and location
+2. **Markdown body**:
+   immediately after the frontmatter,
+   used together with any other files in the directory to carry all of the concrete harness design content.
 
-A `HARNESS.md` must be a plain-text file encoded in UTF-8.
-The YAML frontmatter must start on the first line of the file;
-the opening delimiter line and the closing delimiter line are each three hyphens
-(`---`) on a line of their own.
-The content between the two delimiter lines must parse as a valid YAML mapping
-(a collection of key-value pairs).
+### 4.1 Directory layout, basic syntax, and location
+
+A `HARNESS.md` is a directory named after its `name` field,
+containing a main file named `SKILL.md` (both rules come from the [Agent Skills specification](https://agentskills.io/specification)).
+A directory that holds the design under another file name (such as `HARNESS.md`) and has no `SKILL.md` does not conform.
+
+`SKILL.md` must be a plain-text file encoded in UTF-8.
+The YAML frontmatter must start on the first line of `SKILL.md`;
+the opening delimiter line and the closing delimiter line are each three hyphens (`---`) on a line of their own.
+The content between the two delimiter lines must parse as a valid YAML mapping (a collection of key-value pairs).
 All text after the closing delimiter line belongs to the Markdown body.
+If the opening delimiter line has no matching closing delimiter line,
+the frontmatter is invalid and no body exists.
 A validator must accept the following harmless variations:
-a UTF-8 BOM at the start of the file,
-spaces and tabs at the end of a delimiter line, and CRLF line endings.
-When writing a file, however,
-it is recommended to use UTF-8 encoding without a BOM
-and clean `---` delimiter lines.
+a UTF-8 BOM at the start of `SKILL.md`,
+spaces and tabs at the end of a delimiter line,
+and CRLF line endings.
+When writing `SKILL.md`,
+however,
+it is recommended to use UTF-8 encoding without a BOM and clean `---` delimiter lines.
 
-When a project keeps a file as its anchor document,
-the file should be placed in the repository root under the name `HARNESS.md`.
-For any other document
-(a summary, a reference obtained from elsewhere,
-or an entry in a design repository such as a public or internal hub),
-this specification prescribes neither a file name nor a location;
-such a document is still a file of exactly the same format.
+This specification prescribes no location for a `HARNESS.md`,
+whether it is an anchor document kept in a project,
+a summary written to be handed on,
+a reference obtained from elsewhere,
+or an entry in a public or internal hub.
+A validator checks a document directory in the same way wherever it sits.
 
-### 4.2 Frontmatter field definitions
+The whole directory is the unit.
+A document consisting of `SKILL.md` alone conforms,
+and nothing in the format treats it as incomplete.
+When a design uses additional files,
+they live inside the same directory and are found through relative links from `SKILL.md` or from a Markdown file reached from it.
+Following the [Agent Skills specification](https://agentskills.io/specification),
+`scripts/`,
+`references/`,
+and `assets/` are recommended subdirectory names for organising supporting files;
+they are never required and never checked by a validator.
 
-The sole responsibility of the frontmatter is to say "what this design document
-is"; it must not be used to carry specific design statements
-about the target project or the mechanisms of the harness.
-Any content that concerns project constraints, environment and tools,
-limits of authority, or workflow rules must be written in the Markdown body.
+### 4.2 Frontmatter fields and the type marker
 
-The format defines only the following five top-level frontmatter fields:
+The sole responsibility of the frontmatter is to say what this design document is;
+it must not be used to carry specific design statements about the target project or the mechanisms of the harness.
+Any content that concerns project constraints,
+environment and tools,
+limits of authority,
+or workflow rules must be written in the Markdown body of `SKILL.md` or in linked Markdown files of the directory.
 
-| Field | Required | Type and value requirements | Meaning | Validation result at the format level |
+Following the [Agent Skills specification](https://agentskills.io/specification),
+the format defines six top-level frontmatter keys:
+
+| Key | Required | Type and value requirements | Meaning | Validation result |
 | ----- | ----- | ----- | ----- | ----- |
-| `name` | yes | non-empty string; only ASCII lowercase letters, digits, and non-consecutive hyphens are recommended | the short name (identifier) of this harness design | missing, empty, or not a string: Error; violates the length or character naming rules: Warning |
-| `description` | yes | non-empty string; no more than 1024 characters is recommended | briefly says what this design is and what kind of project it suits | missing, empty, or not a string: Error; more than 1024 characters: Warning |
-| `version` | no | string; its form is not constrained | the version of this design itself; its form and meaning are decided by the author, and the format neither interprets nor compares it | present but not a string: Error |
-| `license` | no | string | declares the licence name of this `HARNESS.md` file itself, or points to a licence file shipped with the file | present but not a string: Error |
-| `metadata` | no | any YAML data structure | additional extension information for a specific platform, tool, or organisation | the format does not check its internal structure or content |
+| `name` | yes | non-empty string; 1 to 64 characters of ASCII lowercase letters, digits, and single hyphens, no hyphen at either end; equal to the directory name (from Agent Skills) | the identifier of this harness design | missing or empty: `key-missing` (Error); not a string: `key-type` (Error); length or characters invalid: `name-length` or `name-format` (Error); differs from directory name: `name-directory` (Error) |
+| `description` | yes | non-empty string; at most 1024 characters (from Agent Skills); must start with `[HARNESS.md]` | says what the design is, whom it suits, and when it is worth opening | missing or empty: `key-missing` (Error); not a string: `key-type` (Error); over 1024 characters: `description-length` (Error); missing prefix: `marker-prefix` (Error) |
+| `license` | no | string (from Agent Skills) | declares the licence of this `HARNESS.md` itself, or points to a licence file in the directory | not a string: `key-type` (Error) |
+| `compatibility` | no | string; 1 to 500 characters when present (from Agent Skills) | notes environment or toolchain requirements, if any | not a string: `key-type` (Error); empty or over 500 characters: `compatibility-length` (Error) |
+| `metadata` | yes (for `type`) | YAML mapping from strings to strings (from Agent Skills); must include `type: harness-design`; may include `version` and other keys | type marker, design version, and extension keys for a platform, tool, or organisation | missing or `type` absent or different: `marker-type` (Error); not a mapping or a value is not a string: `metadata-value` (Error) |
+| `allowed-tools` | no | string (from Agent Skills) | tool pre-approvals in Agent Skills; not used by a design document | not a string: `key-type` (Error); present as a string: `key-allowed-tools` (Warning) |
 
-Of these fields, `license` and `metadata` directly follow the design
-of the fields of the same names in the Agent Skills specification,
-to make it easier to reuse tools across ecosystems.
-Note that `license` describes the licence terms
-of this `HARNESS.md` design document itself,
-which are not necessarily the same
-as the source code licence of the software project it is in.
+Note that `license` describes the licence terms of this `HARNESS.md` design document itself,
+which are not necessarily the same as the source code licence of the software project it is in.
 
-### 4.3 Field constraints and rules for the extension space
+Every `HARNESS.md` must carry a **type marker** in two halves,
+both required:
 
-The specific rules for each top-level field are as follows:
+1. `description` starts with the exact text `[HARNESS.md]` (case-sensitive).
+2. `metadata.type` is the exact string `harness-design` (case-sensitive).
 
-* **Required fields and type constraints**:
-  `name` and `description` are required fields,
-  and their values must be non-empty strings
-  (a string containing only whitespace characters counts as empty).
-  `version` and `license` are optional fields;
-  once they appear in a file, their values must be of string type.
-  Violating any of these required or basic type requirements
-  is a format error (Error).
+The marker has two halves because its two consumers read different things:
+an agent scanning a skills list sees only `description` before opening the file,
+whereas a tool reads structured `metadata`.
+Together they identify a `HARNESS.md` without opening its body.
+A valid Agent Skill whose `SKILL.md` lacks the type marker is not a `HARNESS.md`.
 
-* **Soft constraints on naming and length**:
-  the format restrictions on `name` and `description`
-  are borrowed from the Agent Skills specification,
-  but in this format they are only advisory constraints
-  (a violation produces a Warning and does not count as an Error).
-  Specifically, `name` should not be longer than 64 characters,
-  and should consist only of ASCII lowercase letters (`a-z`), digits (`0-9`),
-  and hyphens (`-`); it must not start or end with a hyphen,
-  and must not contain two consecutive hyphens (`--`).
-  `description` should not be longer than 1024 characters.
-  Characters are counted as Unicode code points.
+In YAML,
+an unquoted `[` starts a flow sequence,
+so writing `description: [HARNESS.md] ...` without quotes is not a YAML string and fails parsing as `frontmatter-invalid`.
+Quote the value or write it as a block scalar (`description: >-`),
+as in the skeleton below:
 
-* **A closed top-level key space**:
-  the frontmatter may contain only the five top-level keys listed
-  in the table above (`name`, `description`, `version`, `license`, `metadata`).
-  Any other top-level key not defined by this specification counts
-  as a format error (Error);
-  the same top-level key appearing more than once in the frontmatter also counts
-  as a format error (Error).
+```yaml
+---
+name: <design-name>
+description: >-
+  [HARNESS.md] <What this design is, whom it suits, and when it is worth opening.>
+metadata:
+  type: harness-design
+  version: "<design-version>"
+---
+```
 
-* **The principle that `metadata` is entirely exempt from checking**:
-  if an author or a platform needs to record additional properties not defined
-  by this specification, they must be put inside the `metadata` field.
-  `metadata` may be any valid YAML structure, such as a mapping, a list,
-  or a scalar. The format neither defines nor constrains the key names
-  and values inside `metadata`;
-  format validation tools and general-purpose reading tools
-  should ignore its internal content completely:
-  they do not read its business semantics, do not perform structural validation,
-  and do not compare it at the format level.
-  Whichever external platform agrees on extension keys in `metadata`
-  is responsible for checking them itself at its intake or publishing stage.
-  For example, the official hub may agree to use `tags` and `based-on`
-  in `metadata` to mark classification and derivation;
-  that belongs to the hub's platform rules
-  and has nothing to do with whether a file conforms
-  to the `HARNESS.md` format specification.
+After the `[HARNESS.md]` prefix,
+authors should write a `description` that says what the design is,
+whom it suits,
+and when the document is worth opening,
+so that a reader who sees only the description can tell whether to open the body.
+Do not write the description in the behaviour-first style usual for an ordinary skill.
+This guidance is not checked by any validator:
+a validator checks only that `description` is a non-empty string of at most 1024 characters starting with `[HARNESS.md]`,
+and reports nothing about the wording after the prefix.
+
+### 4.3 Frontmatter rules and the metadata space
+
+The rules for the top-level keys and `metadata` are as follows:
+
+* **Required keys and type constraints**:
+  `name` and `description` are required keys,
+  and their values must be non-empty strings (a string containing only whitespace characters counts as empty).
+  `license`,
+  `compatibility`,
+  and `allowed-tools` are optional keys;
+  when present,
+  their values must be YAML strings.
+  Violating any of these requirements is a format error (Error).
+
+* **Hard rules on `name`, `description`, and `compatibility`**:
+  following the [Agent Skills specification](https://agentskills.io/specification),
+  these limits are format errors (Error).
+  `name` must be 1 to 64 characters long,
+  must consist only of ASCII lowercase letters (`a-z`),
+  digits (`0-9`),
+  and single hyphens (`-`),
+  must not start or end with a hyphen,
+  must not contain two consecutive hyphens (`--`),
+  and must equal the name of the directory holding `SKILL.md`.
+  The format does not require `name` to match the first-level heading of the body.
+  `description` must be at most 1024 characters long,
+  the `[HARNESS.md]` prefix included.
+  `compatibility`,
+  when present,
+  must be 1 to 500 characters long (an empty string is an error).
+  All lengths are counted as Unicode code points,
+  so a description of 600 Chinese characters counts as 600 characters even though it takes more than 1024 bytes in UTF-8.
+
+* **Unknown keys, `allowed-tools`, and repeated top-level keys**:
+  any top-level key other than the six defined keys (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`) produces a Warning (`key-unknown`),
+  not an Error,
+  and suggests moving the key under `metadata`;
+  for a top-level `version` key,
+  the warning points to `metadata.version`.
+  When `allowed-tools` is present as a string,
+  a validator reports a Warning (`key-allowed-tools`),
+  whatever its value,
+  and does not report `key-unknown`,
+  because a design document is only read and grants no tools;
+  if `allowed-tools` is present with a non-string value,
+  a validator reports `key-type` alone.
+  The same top-level key appearing more than once in the frontmatter is an Error (`key-duplicate`).
+
+* **`metadata`, `metadata.version`, and extension keys**:
+  following the [Agent Skills specification](https://agentskills.io/specification),
+  `metadata` must be a YAML mapping whose every value is a string.
+  If `metadata` is not a mapping,
+  a validator reports `metadata-value` alone (without `marker-type`).
+  If any key inside `metadata` holds a value that is not a string (a list, a nested mapping, a number, a boolean, or `null`),
+  a validator reports `metadata-value` for that key.
+  Note that YAML reads an unquoted `1.0` as a number,
+  so numeric-looking values must be quoted.
+  The version of a design lives at `metadata.version`;
+  when present,
+  it must be a string like every `metadata` value,
+  its form and meaning belong to the author (for example `"alpha"`, `"2026-11"`, or `"3"`),
+  and a validator neither interprets nor compares it and reports nothing about its wording.
+  (This specification itself is versioned with Semantic Versioning,
+  currently `1.0.0`.)
+  Apart from `metadata.type` and the string-value rule,
+  every key inside `metadata` belongs to whoever put it there:
+  a format validator does not interpret or compare its value,
+  and does not report keys inside `metadata` as unknown or repeated (even if a key is written twice or shares a name with a top-level key).
+  Whichever external platform agrees on extension keys inside `metadata` (for example, a hub defining `tags` and `based-on` as comma-separated strings) checks them at its own intake or publishing stage;
+  those rules belong to the platform and do not affect format conformance.
+
+### 4.4 Supporting files and assets
+
+A `HARNESS.md` may hold other files beside `SKILL.md` in its directory:
+both additional Markdown files carrying prose and assets,
+scripts included.
+
+Any Markdown file in the directory reached by relative links from `SKILL.md` (or from another reached Markdown file) is part of the design with the same standing as the body of `SKILL.md`.
+Any section,
+recommended or custom,
+may live in such a file.
+
+Assets are allowed beside the prose and are always **reference copies**,
+in a portable design and in a project's anchor document alike:
+an asset is never run in place,
+and a project that wants what it does adapts its own copy by a decision of the project.
+When including assets,
+authors should follow four points of writing guidance:
+
+* An asset is about the topic of the document.
+* It does not depend on one project's content.
+* It stays stable over time.
+* Where project-specific information cannot be avoided,
+  `SKILL.md` says what to replace and how.
+
+No validator checks this writing guidance;
+gaps in an asset are findings of a review.
 
 ## 5. Body organisation and the recommended vocabulary
 
-The Markdown body of a `HARNESS.md` is used
-to set out the project's harness design in full.
+The Markdown body of `SKILL.md`,
+together with any other files in the directory,
+sets out the project's harness design in full.
 The basic principle of the format for the body's structure is:
-**the body is entirely free-form, and there is no required section.**
+**the body is entirely free-form,
+and there is no required section,
+in `SKILL.md` or in another file.**
 
 Authors may decide freely how to organise the body
-according to the project's actual complexity, risk profile,
+according to the project's actual complexity, level of risk,
 and habits of expression. To help authors draft,
 and to let human readers and coding agents of different backgrounds
 quickly form an expectation of the document's structure,
@@ -477,14 +681,17 @@ and a shared vocabulary made up of thirteen recommended second-level sections.
 ### 5.1 The document's main title (H1) and the general introduction
 
 It is recommended to use one first-level ATX heading
-at the start of the Markdown body
+at the start of the Markdown body of `SKILL.md`
 (for example `# Name of the project or harness`)
 as the main title of the whole document.
 The text of this first-level heading may be written freely and is not required
 to match the `name` field in the frontmatter.
-If the body has no first-level heading at all, or has more than one,
+If the body of `SKILL.md` has no first-level heading at all,
+or has more than one,
 a validator gives a warning (Warning),
-but this does not affect the file's format conformance.
+once for the document,
+but this does not affect the document's format conformance.
+First-level headings in other files of the directory are not counted.
 
 After the first-level heading and before the first second-level heading,
 it is recommended to write a general introduction directly
@@ -549,9 +756,9 @@ when executing a task.
 When recognising body sections,
 validators and tools follow these explicit rules:
 
-* **Exact match on an English second-level ATX heading**:
-  a recommended section is recognised only through a second-level ATX heading
-  (such as `## Context`),
+* **Exact match on an English second-level ATX heading in `SKILL.md`**:
+  a recommended section is recognised only in `SKILL.md`,
+  through a second-level ATX heading (such as `## Context`),
   and the heading text must match the English name in the table
   in section 5.2 exactly (case-sensitive);
   for the syntax details see section 7.4.
@@ -565,7 +772,8 @@ validators and tools follow these explicit rules:
   if a document writes one of the terms as a third-level heading
   (such as `### Context`), changes its spelling or case (such as `## context`),
   translates it into another language (such as `## 背景`),
-  or the heading appears inside a fenced code block,
+  writes the heading inside a fenced code block,
+  or writes it in another file of the directory,
   a validator does not recognise it
   as the corresponding recommended second-level section.
   Such headings are treated only as ordinary free body text or custom headings,
@@ -586,17 +794,26 @@ validators and tools follow these explicit rules:
   to the project.
 
 * **The warning mechanism for order and repetition**:
-  if the recommended second-level sections actually adopted in a document
-  are not arranged in the relative order of the table in section 5.2
-  (for example, `Authority` is written before `Environment`),
-  or the same recommended second-level section appears more than once
-  in the document, a validator issues a warning (Warning),
-  but this likewise does not break the file's format conformance.
+  if the recommended second-level sections actually adopted in `SKILL.md` are not arranged in the relative order of the table in section 5.2 (for example, `Authority` is written before `Environment`),
+  or the same recommended second-level section appears more than once in `SKILL.md`,
+  a validator issues a warning (Warning),
+  but this likewise does not break the document's format conformance.
+  Headings in other files of the directory are never compared across files and do not count towards order or repetition.
+
+* **Sections in other files**:
+  the content of any section,
+  recommended or not,
+  may live in another file of the directory linked from `SKILL.md`,
+  whether `SKILL.md` keeps the heading with a link or links the file from its introduction.
+  Such a file is part of the design with the same standing as the body.
+  A reader who needs a recommended section follows the links of `SKILL.md` to the file that holds it and reads it as that section,
+  and must not treat the section as left out merely because `SKILL.md` lacks its text or its heading.
+  A validator does not report where a section lives.
 
 The recommended vocabulary **is not a form to be filled in**.
 When reading a `HARNESS.md`,
 readers and agents must understand the design
-on the basis of the natural-language content the body actually contains,
+on the basis of the natural-language content in `SKILL.md` and the other files of the directory,
 and must never treat the recommended sections
 as a checklist of feature switches:
 they cannot infer, merely because a document
@@ -606,7 +823,8 @@ that the project forbids gates or does not care at all
 about long-term maintenance;
 the relevant design intent may well already be merged
 into the narrative of the introduction, of other recommended sections,
-or of custom sections.
+of custom sections,
+or of another file in the directory.
 
 ## 6. Expressing design information in a free-form body
 
@@ -704,6 +922,15 @@ while the experimental `experiments/` directory allows relaxed checks),
 it is enough to explain this local difference and its reasons directly
 in the paragraph on the mechanism concerned.
 
+The same distinction applies when a document carries a script,
+template,
+or other asset in its directory.
+The design stays the subject:
+an asset is material that carries a decision,
+not a ready-made configuration to copy as it is or run in place.
+A reader still takes the intent from the prose and adapts any asset into the target project's own code and conventions,
+and copying another project's configuration verbatim remains what the format warns against.
+
 ### 6.3 Understanding the vocabulary as a whole, and the elasticity of its boundaries
 
 The headings of the recommended vocabulary represent different perspectives
@@ -783,6 +1010,9 @@ readers and agents should remain careful and restrained about omitted content:
    of its own under that standard heading;
    it cannot be inferred from this that the design rejects
    that kind of mechanism.
+   Likewise,
+   if `SKILL.md` links to a file in the directory for a subject and that file does not exist,
+   the reader treats that subject as not stated rather than guessing its content.
 
 2. **An action that is not mentioned is not authorised by default**:
    on safety and the limits of authority,
@@ -800,9 +1030,8 @@ readers and agents should remain careful and restrained about omitted content:
 3. **The adequacy of a design is judged by engineering review**:
    whether the feedback loops a `HARNESS.md` describes are closed,
    whether the strictness of its gates matches the project's risks,
-   and whether its information is enough for an agent
-   to build a usable harness all belong
-   to the domain of engineering design quality.
+   whether its information is enough for an agent to build a usable harness,
+   and whether any asset it carries works and follows the writing guidance all belong to the domain of engineering design quality.
    These problems should be discovered and made good by people or agents
    through substantive assessment in the course of creating, migrating,
    or reviewing a harness,
@@ -810,139 +1039,215 @@ readers and agents should remain careful and restrained about omitted content:
 
 ## 7. Conformance and validation
 
-Whether a `HARNESS.md` file conforms to this format specification
-is determined entirely by whether a format validator reports an error (Error):
-**as long as a validator reports no Error for a file,
-the file conforms to this format specification.**
-Warnings (Warning) are used to give the author feedback
-on structural suggestions,
-and do not affect the file's format conformance.
+The unit of validation is a directory (a `HARNESS.md`).
+Whether a `HARNESS.md` conforms to this format specification is determined entirely by whether a format validator reports an error (Error):
+**as long as a validator reports no Error for a directory,
+the document conforms to this format specification.**
+Warnings (Warning) give the author feedback on structural suggestions,
+and do not affect conformance.
 
 **Format conformance** and **design adequacy** must be clearly distinguished.
-Passing format validation means only
-that the file satisfies the file structure syntax, metadata contract,
-and heading recognition rules defined by this specification;
-whether the harness design described in the body is complete,
+Passing format validation means only that the document satisfies the directory layout,
+syntax,
+metadata contract,
+and heading rules defined by this specification.
+Whether the harness design described in the prose is complete,
 whether it suits the target project,
-and whether working engineering mechanisms
-can be successfully built from this file alone
-are assessments at the level of design content,
+whether working engineering mechanisms can be built from it,
+and whether any asset it carries works or follows the writing guidance are assessments at the level of engineering review,
 and are not among the responsibilities of machine format validation.
 
-This section lists in full everything a validator should report,
-and the range it explicitly does not check.
+This section lists every finding code a validator reports,
+what it explicitly does not check,
+its bounds on heading recognition and internal links,
+and its command-line contract.
 
 ### 7.1 Errors (Error: cause non-conformance)
 
-In any of the following cases, a validator must report an Error,
-and the file is judged not to conform to this format:
+In any of the following cases,
+a validator must report an Error with the code shown,
+and the document is judged not to conform to this format.
+Nothing about the Markdown body is an error.
 
-1. **The file is not valid UTF-8 text**:
-   the content of the file cannot be decoded as UTF-8.
-   The validator then reports this item only and checks nothing else.
+1. **`encoding-invalid`**:
+   `SKILL.md` is not valid UTF-8 text (the validator then reports this item only and checks nothing else for the directory);
+   or a Markdown file reached from `SKILL.md` is not valid UTF-8 text (the validator reports `encoding-invalid` for that file,
+   reads no links from it,
+   and checks the rest of the directory).
 
-2. **The frontmatter block is missing or its syntax is invalid**:
-   the file does not provide YAML frontmatter starting on the first line,
-   does not provide a matching closing delimiter line (`---`),
-   or the content between the delimiter lines cannot be parsed
-   as a valid YAML mapping.
+2. **`main-file-missing`**:
+   the directory has no `SKILL.md` file.
+   The validator reports this item only,
+   for the directory as a whole at line 1,
+   and checks nothing else for that directory.
 
-3. **A required field is missing, empty, or of the wrong type**:
-   the `name` or `description` field is missing;
-   its value is `null`, an empty string,
-   or a string containing only whitespace characters;
-   or its value is not of YAML string type.
+3. **`frontmatter-missing`**:
+   `SKILL.md` does not start on its first line with an opening `---` delimiter line.
 
-4. **An optional string field is of the wrong type**:
-   the file provides a `version` or `license` field,
-   but its value is not of string type (for example, it is written as a number,
-   a boolean, a list, a mapping, or a null value).
+4. **`frontmatter-invalid`**:
+   the opening `---` has no matching closing `---` delimiter line (in which case there is no body,
+   and `frontmatter-invalid` is the only finding for the directory);
+   or the content between the delimiter lines is empty,
+   cannot be parsed as valid YAML,
+   or is not a YAML mapping.
+   When `description` starts with an unquoted `[HARNESS.md]` (which YAML reads as a malformed list),
+   the validator reports `frontmatter-invalid` with a message saying to quote the value or use a block scalar.
 
-5. **Contains an unknown top-level key**:
-   the frontmatter contains any top-level key other than `name`, `description`,
-   `version`, `license`, and `metadata`.
+5. **`key-missing`**:
+   `name` or `description` is absent,
+   `null`,
+   an empty string,
+   or a string containing only whitespace characters.
+   When `description` is absent or empty,
+   `marker-prefix` is not also reported.
 
-6. **A top-level key is repeated**:
-   the same top-level key appears twice or more in the frontmatter.
+6. **`key-type`**:
+   `name`,
+   `description`,
+   `license`,
+   `compatibility`,
+   or `allowed-tools` is present with a value that is not a YAML string (for example a number, a boolean, a list, a mapping, or a `null` value on an optional key).
+   When `allowed-tools` is not a string,
+   `key-type` alone is reported (not `key-allowed-tools`).
+
+7. **`key-duplicate`**:
+   the same top-level key appears more than once in the frontmatter.
+
+8. **`name-format`**:
+   `name` contains characters other than ASCII lowercase letters (`a-z`),
+   digits (`0-9`),
+   and hyphens (`-`),
+   starts or ends with a hyphen,
+   or contains two consecutive hyphens (`--`).
+
+9. **`name-length`**:
+   `name` is longer than 64 characters (Unicode code points).
+
+10. **`name-directory`**:
+    `name` differs from the name of the directory holding `SKILL.md`;
+    the message names both.
+
+11. **`description-length`**:
+    `description` is longer than 1024 characters (Unicode code points, the `[HARNESS.md]` prefix included).
+
+12. **`compatibility-length`**:
+    `compatibility` is present as a string that is empty (0 characters) or longer than 500 characters (Unicode code points).
+
+13. **`marker-prefix`**:
+    `description` is present as a non-empty string,
+    but does not start with the exact text `[HARNESS.md]` (case-sensitive).
+
+14. **`marker-type`**:
+    `metadata` is absent,
+    `metadata` has no `type` key,
+    or `metadata.type` is not the exact string `harness-design` (case-sensitive).
+    When `metadata` is present and is not a mapping,
+    `metadata-value` alone is reported,
+    without `marker-type`.
+
+15. **`metadata-value`**:
+    `metadata` is not a YAML mapping,
+    or a value inside `metadata` is not a YAML string (for example a list, a nested mapping, a number such as an unquoted `1.0`, a boolean, or `null`).
 
 ### 7.2 Warnings (Warning: do not affect conformance)
 
-In any of the following cases, a validator should report a Warning,
-but the file still conforms to this format:
+In any of the following cases,
+a validator should report a Warning with the code shown,
+but the document still conforms to this format.
+The four heading warnings (`title-missing`, `title-multiple`, `section-duplicate`, `section-order`) are read from `SKILL.md` only.
 
-1. **The body lacks a first-level heading (H1)**:
-   there is no line in the Markdown body that is recognised
-   as a first-level ATX heading (`# ...`).
+1. **`key-unknown`**:
+   the frontmatter contains a top-level key outside the six defined keys (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`).
+   The message suggests moving the key under `metadata`;
+   for `version`,
+   it points to `metadata.version`.
 
-2. **The body has more than one first-level heading (H1)**:
-   two or more first-level ATX headings appear in the Markdown body;
-   it is suggested that a validator report problems of this kind once per file,
-   in aggregate.
+2. **`key-allowed-tools`**:
+   `allowed-tools` is present as a string in the frontmatter,
+   whatever its value.
+   (`key-unknown` is not reported for it.)
 
-3. **A recommended second-level section (H2) is repeated**:
+3. **`link-missing`**:
+   a relative link in `SKILL.md` or in a Markdown file reached from it targets a path inside the directory that does not exist;
+   reported on the line of the link (or on the line of the definition for a reference-style link).
+
+4. **`file-unreachable`**:
+   a file in the directory is not reached by any checked link from `SKILL.md` or from a Markdown file reached from it;
+   reported at line 1 of that file.
+
+5. **`title-missing`**:
+   there is no line in the Markdown body of `SKILL.md` that is recognised as a first-level ATX heading (`# ...`).
+
+6. **`title-multiple`**:
+   two or more first-level ATX headings appear in the Markdown body of `SKILL.md`;
+   reported once for the document.
+
+7. **`section-duplicate`**:
    among the thirteen recommended second-level headings defined in section 5.2,
-   the same heading appears as a second-level ATX heading
-   in the body more than once;
-   it is suggested that a validator report in aggregate
-   by the name of the repeated section,
-   to avoid the same section flooding the output several times.
+   the same heading appears as a second-level ATX heading in `SKILL.md` more than once;
+   reported once for each repeated section name.
 
-4. **The recommended second-level sections (H2) are out of order**:
-   the relative order of the recommended second-level headings
-   that actually appear in the body is inconsistent with the order defined
-   in the table in section 5.2.
-
-5. **`name` violates the naming or length advice**:
-   the `name` string is longer than 64 characters,
-   or contains characters other than ASCII lowercase letters (`a-z`),
-   digits (`0-9`), and hyphens (`-`), or starts with a hyphen,
-   ends with a hyphen, or contains two consecutive hyphens (`--`).
-
-6. **`description` exceeds the advised length**:
-   the `description` string is longer than 1024 characters.
+8. **`section-order`**:
+   the relative order of the recommended second-level headings that actually appear in `SKILL.md` is inconsistent with the order defined in the table in section 5.2.
 
 ### 7.3 What is not checked and not reported
 
-To guarantee the body's freedom of expression
-and the independence of platform extensions,
+To guarantee the body's freedom of expression and the independence of platform extensions,
 a validator **must not** report any error or warning for the following:
 
 * **Omitting any or all of the recommended second-level sections**:
-  one, several, or even all thirteen of the recommended second-level headings
-  in section 5.2 do not appear in the body
-  (the format has no required body section).
+  one,
+  several,
+  or all thirteen of the recommended second-level headings in section 5.2 do not appear in `SKILL.md` or in any other file (the format has no required section).
 
 * **The text of the H1 heading and the form of the introduction**:
-  the text of the body's H1 heading is inconsistent with `name`
-  in the frontmatter, or no general introduction paragraph
-  is written below the H1 heading.
+  the text of `SKILL.md`'s H1 heading differs from `name` in the frontmatter,
+  or no general introduction paragraph follows the H1 heading.
 
-* **Custom and extra heading structure**:
-  the body contains any second-level heading outside the recommended vocabulary
-  (including Chinese second-level headings or other custom headings),
-  and subheadings at any level (H3–H6).
+* **Custom headings and headings outside `SKILL.md`**:
+  any second-level heading outside the recommended vocabulary (including translated or custom headings),
+  subheadings at any level (H3–H6) in `SKILL.md`,
+  and headings of any kind in any file other than `SKILL.md`.
 
-* **The length and quality of the body content**:
-  how many words the body of any section has,
-  even if nothing follows a section heading,
-  and whether the design described in natural language in the body is accurate,
-  reasonable, complete, or executable.
+* **Where sections live and subdirectory names**:
+  which file of the directory holds a section,
+  and whether supporting files sit in `scripts/`,
+  `references/`,
+  `assets/`,
+  or another subdirectory.
 
-* **The internal content of `metadata`**:
-  the data structure, key names, and value types inside the `metadata` field,
-  whether it is empty, and whether it satisfies the extension rules
-  of a particular platform (such as a hub).
+* **The wording of `description` after `[HARNESS.md]`**:
+  whether the text following the marker prefix follows the description guidance or is written behaviour-first.
+
+* **The length and quality of prose and assets**:
+  the length of any file or section (even an empty section),
+  whether the design described in prose is accurate,
+  reasonable,
+  complete,
+  or executable,
+  and whether an asset works or follows the writing guidance.
+
+* **The contents of `metadata` beyond `type` and string values**:
+  the key names and wording of values inside `metadata` (including `metadata.version`),
+  repeated keys inside `metadata`,
+  keys inside `metadata` named like top-level keys,
+  and whether `metadata` satisfies extension rules of a particular platform (such as a hub).
+
+* **Where the directory sits**:
+  whether the document sits in a knowledge folder,
+  a skills directory,
+  a hub,
+  or a temporary directory outside any repository.
 
 * **Specific engineering and client details**:
-  whether the body mentions particular harness layers, particular tool commands,
+  whether the prose mentions particular harness layers,
+  particular tool commands,
   or the configuration of a particular coding agent client.
 
 ### 7.4 Syntax boundaries of heading recognition
 
-When recognising first-level headings (H1)
-and recommended second-level headings (H2) in the Markdown body,
-a validator follows the conventional syntax boundaries of CommonMark
-for ATX headings:
+When recognising first-level headings (H1) and recommended second-level headings (H2),
+a validator reads the Markdown body of `SKILL.md` only and follows the conventional syntax boundaries of CommonMark for ATX headings:
 
 * No line of text inside a fenced code block
   (a block formed by three or more backticks `` ` `` or tildes `~`)
@@ -961,7 +1266,114 @@ for ATX headings:
   the heading is identified as a recommended second-level section
   only when it matches one of the thirteen English names in the table
   in section 5.2 exactly, character by character (case-sensitive).
-  Headings at any other level, Setext-style underlined headings,
-  and second-level headings whose spelling does not match completely
-  are all handled as ordinary body content,
+  Headings at any other level,
+  Setext-style underlined headings,
+  second-level headings whose spelling does not match completely,
+  and headings in any file other than `SKILL.md` are all handled as ordinary body content,
   and do not trigger the order or duplicate checks for recommended sections.
+
+### 7.5 Bounds on links and reachability
+
+When checking internal links (`link-missing`) and file reachability (`file-unreachable`),
+a validator follows these bounds:
+
+* **Files read for links**:
+  links are read from the Markdown body of `SKILL.md` and from every Markdown file reached from it.
+  A Markdown file is one whose name ends in `.md` or `.markdown`,
+  in any letter case.
+  A file whose name starts with a dot is not read for links.
+
+* **Link constructs**:
+  inline links,
+  images,
+  and reference-style links count (a reference-style link counts through its link definition,
+  and a missing target is reported on the definition's line).
+  Text inside code spans,
+  fenced code blocks,
+  indented code blocks,
+  HTML comments,
+  and raw HTML is not read as links.
+
+* **Links not checked**:
+  a link with a URI scheme (such as `https:` or `mailto:`),
+  an absolute path (starting with `/`),
+  a fragment-only link (such as `#gates`),
+  or a relative link whose resolved target leaves the document directory is not checked,
+  whether or not its target exists.
+
+* **Fragments**:
+  a `#fragment` suffix on a relative link into the directory is ignored when checking whether the target exists;
+  the target file still counts as reached.
+
+* **Reachability**:
+  a file in the directory counts as reached when a checked link read from `SKILL.md`,
+  or recursively from a Markdown file already reached from `SKILL.md`,
+  targets it.
+  A file linked only from an unreached file is still reported as `file-unreachable`,
+  along with the unreached file itself.
+
+* **Links to directories**:
+  a relative link to a directory inside the document resolves when that directory exists (no `link-missing`),
+  is not followed,
+  and reaches no file inside it.
+
+* **Names starting with a dot**:
+  files and directories whose name starts with a dot (such as `.gitkeep` or `.cache/data.json`) are not checked for reachability and are not read for links.
+
+* **Unreadable main file or unclosed frontmatter**:
+  when `SKILL.md` is not valid UTF-8 (`encoding-invalid`) or has an unclosed frontmatter (`frontmatter-invalid`),
+  no links are read and no reachability warnings are reported for the directory.
+  When a reached Markdown file is not valid UTF-8,
+  the validator reports `encoding-invalid` for that file,
+  reads no links from it,
+  and checks the rest of the directory.
+
+### 7.6 Validator interface, output, and implementations
+
+A validator runs without prompting,
+offers `--help` with a usage example,
+writes findings to stdout,
+and writes diagnostics to stderr.
+It accepts one or more directories or paths of a `SKILL.md` file (each `SKILL.md` path stands for its containing directory);
+any other path (a path that does not exist,
+or a file that is neither a directory nor a `SKILL.md`) is treated as a bad argument:
+the validator prints what is wrong on stderr,
+validates nothing,
+and exits `2`.
+
+Each finding carries a severity (`error` or `warning`),
+a stable code from sections 7.1 and 7.2,
+a message stating what is wrong and how to fix it,
+and the file and 1-based line it concerns,
+printed in the form:
+
+```text
+path:line: severity[code]: message
+```
+
+A finding about a file as a whole carries line `1`;
+a finding about the directory as a whole (`main-file-missing`) carries the directory's path and line `1`.
+Every problem detectable in a single run is reported together,
+ordered with `SKILL.md` first,
+then the other files in path order,
+and within each file by line number.
+
+Exit statuses and options:
+
+* Exit `0` when no error was found,
+  `1` when at least one error was found,
+  and `2` on bad arguments.
+* `--strict`:
+  exits `1` when any warning is reported,
+  as well as on errors.
+* `--json`:
+  prints the findings as JSON,
+  one object per validated directory,
+  with each finding carrying a `file` path relative to that directory (for `main-file-missing`, `SKILL.md`) beside its line,
+  severity,
+  code,
+  and message.
+
+Two first-party implementations implement this specification:
+a Python validator shipped for users and a TypeScript validator used for repository checks.
+Each has its own unit test suite covering every finding code listed in sections 7.1 and 7.2.

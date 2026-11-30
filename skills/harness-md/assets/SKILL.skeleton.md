@@ -1,6 +1,9 @@
 ---
-name: "{{NAME}}"  # CONFIGURE: lowercase letters, digits, single hyphens; at most 64 characters.
-description: "{{DESCRIPTION}}"  # CONFIGURE: what this design is and what kind of project it suits; at most 1024 characters.
+name: "{{NAME}}"  # CONFIGURE: the name of the directory this file sits in: lowercase letters, digits, single hyphens; at most 64 characters.
+description: >-
+  [HARNESS.md] {{DESCRIPTION}}  # CONFIGURE: keep the prefix and replace the rest of this line, this note included (inside a block scalar it is text, not a comment): what the design is, whom it suits, and when it is worth opening; at most 1024 characters with the prefix.
+metadata:
+  type: harness-design
 ---
 
 # {{TITLE}} <!-- # CONFIGURE: free text; usually the project or design name. -->
