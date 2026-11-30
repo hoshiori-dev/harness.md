@@ -1,15 +1,28 @@
+import { posix } from "node:path";
 import { REPO_URL } from "./paths";
+
+/** A relative link target as a path from its source's directory: `./a/../b%20c.md` is `b c.md`. */
+function normalize(path: string): string {
+  let decoded = path;
+  try {
+    decoded = decodeURIComponent(path);
+  } catch {
+    // Not percent-encoding; take the path as written.
+  }
+  return posix.normalize(decoded);
+}
 
 /**
  * Rewrites relative links in rendered Markdown that came from a file outside
- * the site. `known` maps a relative target to a site URL; any other relative
- * target points at the file on GitHub, next to its source.
+ * the site. `known` maps a relative target (a path from the source's
+ * directory, without `./`) to a site URL; any other relative target points at
+ * the file on GitHub, next to its source.
  */
 export function rewriteLinks(html: string, sourceDir: string, known: Record<string, string> = {}): string {
   return html.replace(/(<a\b[^>]*?\shref=")([^"]+)(")/g, (match, before, target, after) => {
     if (/^([a-z][a-z0-9+.-]*:|#|\/)/i.test(target)) return match;
     const [path = "", hash] = target.split("#");
-    const mapped = known[path];
+    const mapped = known[path] ?? known[normalize(path)];
     const url = mapped ?? `${REPO_URL}/blob/main/${sourceDir}/${path}`;
     return `${before}${url}${hash ? `#${hash}` : ""}${after}`;
   });

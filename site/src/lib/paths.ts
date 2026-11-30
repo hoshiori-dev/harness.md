@@ -37,9 +37,12 @@ export function markdownPath(path: string): string {
   return path === "/" ? "/index.md" : `${path.replace(/\/$/, "")}.md`;
 }
 
-/** The raw `SKILL.md` of a hub entry, byte for byte, as a site URL. */
-export function hubFile(id: string): string {
-  return asset(`/hub/${id}/SKILL.md`);
+/**
+ * A file of a hub entry, byte for byte, as a site URL. `path` is the file's
+ * path inside the entry's directory; without it, the entry's `SKILL.md`.
+ */
+export function hubFile(id: string, path = "SKILL.md"): string {
+  return asset(`/hub/${id}/${path.split("/").map(encodeURIComponent).join("/")}`);
 }
 
 /** `getStaticPaths` entries for a page that exists once per language. */

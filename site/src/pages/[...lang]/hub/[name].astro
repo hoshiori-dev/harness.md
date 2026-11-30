@@ -1,6 +1,7 @@
 ---
 import AgentPrompt from "../../../components/AgentPrompt.astro";
 import AsideNav from "../../../components/AsideNav.astro";
+import FileTree from "../../../components/FileTree.astro";
 import PageActions from "../../../components/PageActions.astro";
 import { ui } from "../../../i18n/ui";
 import Base from "../../../layouts/Base.astro";
@@ -102,6 +103,12 @@ const NameTag = hasTopHeading(entry.html) ? "p" : "h1";
             </div>
           )
         }
+        <div>
+          <dt>{t.hub.files}</dt>
+          <dd>
+            <FileTree lang={lang} entry={entry.id} files={entry.files} />
+          </dd>
+        </div>
       </dl>
       {entry.tags.map((tag) => <span hidden data-pagefind-filter="tag">{tag}</span>)}
 

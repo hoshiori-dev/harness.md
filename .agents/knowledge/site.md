@@ -30,8 +30,23 @@ Its contract is `openspec/specs/site/spec.md`.
   is the index an agent starts from and lists every Markdown document.
   A new document type needs its `.md` endpoint, the menu,
   and a section in `llms.txt`.
-- On a hub entry's page the file's menu (copy, view, download,
-  GitHub) sits beside the button that copies the agent prompt.
+- Every file of an entry's directory is published at `/hub/<name>/<path>`,
+  byte for byte (`site/src/pages/hub/[name]/[...path].ts`),
+  except files and directories whose name starts with a dot:
+  the same set the format validator counts. The list comes from
+  `entryFiles()` in `site/src/lib/hub.ts`; a file added under `hub/<name>/`
+  needs no edit under `site/`. An entry may not hold `index.html`
+  at its top, the address of its own page: the build fails naming the entry.
+- An entry's page lists those files as a tree
+  (`site/src/components/FileTree.astro`) in the last row of the fact list,
+  above the body, for every entry; each file opens in a new tab.
+  A relative link in the body to a file of the entry is rewritten
+  to the published address, the same on the page of either language;
+  any other relative link points at GitHub. Images are not rewritten.
+- On a hub entry's page the menu (copy, view, download `SKILL.md`,
+  the entry's directory on GitHub) acts on `SKILL.md`
+  and sits beside the button that copies the agent prompt.
+  The agent prompt and `llms.txt` give the `SKILL.md` address only.
   The hub index shows buttons for the five most used tags only;
   other tags are found through the search box,
   and a `?tag=` address for one of them fills the box.

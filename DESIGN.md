@@ -123,6 +123,14 @@ components:
     typography: "{typography.mono}"
     rounded: "{rounded.md}"
     padding: 1rem
+  file-tree:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    typography: "{typography.mono}"
+  file-tree-link:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.primary}"
+    typography: "{typography.mono}"
   divider:
     backgroundColor: "{colors.rule}"
     height: 1px
@@ -298,7 +306,25 @@ Code blocks are on the wash with a hairline border.
 Links are cobalt and underlined.
 
 **Fact list.** Label and value pairs under an entry's title (tags, licence,
-format version, provenance): muted label, ink value, no borders.
+format version, provenance, files): muted label, ink value, no borders.
+
+**File tree.** The last row of a hub entry's fact list:
+every file of the entry's directory, so a reader sees what the entry holds
+before reading its body. It is shown for every entry,
+also when the only file is `SKILL.md`, which comes first.
+The names are set in mono, because they are file names.
+A directory is its name with a trailing slash in ink, and is not a link;
+what it holds is indented under it, hanging from a 1px rule hairline.
+A file is a link, cobalt and underlined like every link,
+and opens the published file in a new tab.
+The tree uses paper, ink, primary, and rule and adds no colour;
+the site has a light theme only, so it has no dark values.
+It is built from nested lists, with borders for the lines
+and no drawing characters, so a screen reader meets lists and links.
+Focus is the site's cobalt outline. Each row is at least 24px tall,
+and a long name wraps inside the column, so the page does not scroll
+sideways at 390px. There is no icon, no hover surface, and no collapsing:
+an entry holds few files.
 
 ## Do's and Don'ts
 

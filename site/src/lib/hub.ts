@@ -1,7 +1,10 @@
 import { getCollection } from "astro:content";
+import { readdirSync, statSync } from "node:fs";
 import { readFile } from "node:fs/promises";
+import { dirname, join, resolve } from "node:path";
 import type { MarkdownHeading } from "astro";
 import { prepare } from "./markdown";
+import { hubFile } from "./paths";
 
 export interface HubEntry {
   /** Directory name under `hub/`; the URL segment. */
@@ -16,6 +19,13 @@ export interface HubEntry {
   basedOn: string[];
   /** `SKILL.md` exactly as it is in the repository. */
   raw: string;
+  /** Absolute path of the entry's directory on disk. */
+  dir: string;
+  /**
+   * Every published file of the entry, as a path inside its directory with
+   * `/` separators: `SKILL.md` first, then the rest by path.
+   */
+  files: string[];
   html: string;
   headings: MarkdownHeading[];
 }
@@ -41,7 +51,38 @@ function commaList(value: unknown): string[] {
     .filter((item) => item !== "");
 }
 
-/** Every `hub/<name>/SKILL.md`, sorted by name. An empty hub is not an error. */
+/** The main file of an entry. */
+const MAIN_FILE = "SKILL.md";
+
+/**
+ * Every file below `dir` whose name, and whose directories' names, do not
+ * start with a dot: the files the format validator counts as the document's
+ * (`filesOf()` in `scripts/lib/harness_md.ts`). A link to a file is read
+ * through; a link to a directory, or to nothing, is left out.
+ */
+function filesOf(dir: string, prefix = ""): string[] {
+  const out: string[] = [];
+  for (const item of readdirSync(join(dir, prefix), { withFileTypes: true })) {
+    if (item.name.startsWith(".")) continue;
+    const path = prefix === "" ? item.name : `${prefix}/${item.name}`;
+    if (item.isDirectory()) out.push(...filesOf(dir, path));
+    else if (statSync(join(dir, path), { throwIfNoEntry: false })?.isFile()) out.push(path);
+  }
+  return out;
+}
+
+/** The published files of the entry at `dir`: the main file, then the rest by path. */
+function entryFiles(id: string, dir: string): string[] {
+  const files = filesOf(dir).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  // The entry's page is built at `/hub/<name>/index.html`; a file of that
+  // name could not be published at its own address.
+  if (files.includes("index.html")) {
+    throw new Error(`hub entry "${id}" holds index.html, the address of its own page on the site`);
+  }
+  return [...files.filter((file) => file === MAIN_FILE), ...files.filter((file) => file !== MAIN_FILE)];
+}
+
+/** Every `hub/<name>/`, read from its `SKILL.md` and sorted by name. An empty hub is not an error. */
 export async function hubEntries(): Promise<HubEntry[]> {
   const entries = await getCollection("hub");
   const loaded = await Promise.all(
@@ -49,6 +90,11 @@ export async function hubEntries(): Promise<HubEntry[]> {
       if (!entry.filePath) throw new Error(`hub entry "${entry.id}" has no file path`);
       const raw = await readFile(entry.filePath, "utf8");
       const metadata = entry.data.metadata ?? {};
+      const dir = resolve(dirname(entry.filePath));
+      const files = entryFiles(entry.id, dir);
+      // A relative link in the body to a file of the entry leads to the
+      // published file, the same address on the page of every language.
+      const published = Object.fromEntries(files.map((file) => [file, hubFile(entry.id, file)]));
       return {
         id: entry.id,
         name: entry.data.name,
@@ -58,7 +104,9 @@ export async function hubEntries(): Promise<HubEntry[]> {
         tags: commaList(metadata.tags),
         basedOn: commaList(metadata["based-on"]),
         raw,
-        html: prepare(entry.rendered?.html ?? "", `hub/${entry.id}`),
+        dir,
+        files,
+        html: prepare(entry.rendered?.html ?? "", `hub/${entry.id}`, published),
         headings: (entry.rendered?.metadata?.headings ?? []) as MarkdownHeading[],
       };
     }),
