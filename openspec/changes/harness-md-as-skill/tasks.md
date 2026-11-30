@@ -91,12 +91,12 @@
 
 ## 6. Verification
 
-- [ ] 6.1 `just gen`, `just skills-check`, `just check`.
+- [x] 6.1 `just gen`, `just skills-check`, `just check`.
   Verify: all pass with no warning.
 - [x] 6.2 Run the Agent Skills reference validator over the three hub
   entries and the repository's document.
   Verify: it reports no error; the result is in the pull request.
-- [ ] 6.3 Behavioural tests of every new or changed skill and agent
+- [x] 6.3 Behavioural tests of every new or changed skill and agent
   scenario, through clean-context subagents on the least capable tier.
   Verify: the results are recorded in the pull request.
 - [ ] 6.4 `just clients-validate`, and one listing of the plugin's skills
