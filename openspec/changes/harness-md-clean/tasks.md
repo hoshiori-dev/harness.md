@@ -50,7 +50,7 @@
   Verify: the results are recorded in the pull request, and after each
   destructive scenario a listing of the throwaway project shows exactly
   the expected removals.
-- [ ] 5.3 `just clients-validate`, and per client one request that
+- [x] 5.3 `just clients-validate`, and per client one request that
   resembles the tool's work without invoking it.
   Verify: no client loads the tool from a description match;
   a client that does is a stop for the maintainer's decision.
