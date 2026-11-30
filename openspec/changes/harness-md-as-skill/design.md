@@ -135,6 +135,13 @@ from it; inline links and images count, text in code spans and fenced
 blocks does not; a link with a scheme, an absolute path, or a target
 outside the directory is not checked; a fragment is ignored;
 files and directories whose name starts with a dot are not checked.
+A Markdown file is one whose name ends in `.md` or `.markdown`,
+in any letter case. No link is read from an indented code block
+or an HTML comment, and an address written as raw HTML is not a link.
+A dot-named file is not read for links,
+and a link to a directory is not followed into it.
+A non-string `allowed-tools` is `key-type` alone,
+and a frontmatter that is never closed is the only finding of its directory.
 YAML reads `version: 1.0` under `metadata` as a number,
 so it is `metadata-value`; repeated keys inside `metadata` are not reported.
 Reference-style links count like inline ones;

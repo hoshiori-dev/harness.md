@@ -42,6 +42,34 @@ Files and directories whose name starts with a dot SHALL NOT be checked.
 - **WHEN** the directory holds `.gitkeep` and `.cache/data.json`, and no link targets them
 - **THEN** the validator reports nothing about them
 
+### Requirement: Where links are read
+A Markdown file SHALL be a file whose name ends in `.md` or `.markdown`,
+in any letter case. The validator SHALL read no link from an indented code
+block or an HTML comment, and SHALL NOT take an address written as raw HTML
+for a link. A file whose name starts with a dot SHALL NOT be read for links,
+and a link to a directory inside the document SHALL NOT be followed
+into that directory.
+
+#### Scenario: Link inside an indented code block
+- **WHEN** the only mention of `missing.md` in the directory is a link on a line indented by four spaces after a blank line
+- **THEN** the validator reports no `link-missing` for it
+
+#### Scenario: Link inside an HTML comment
+- **WHEN** `SKILL.md` holds `<!-- [old](gone.md) -->` and the directory has no `gone.md`
+- **THEN** the validator reports no `link-missing` for it
+
+#### Scenario: Address written as raw HTML
+- **WHEN** the only mention of `scripts/check.py` is `<a href="scripts/check.py">check</a>`
+- **THEN** the validator reports `file-unreachable` for `scripts/check.py`
+
+#### Scenario: Markdown file with another ending
+- **WHEN** `SKILL.md` links to `NOTES.MD` and to `guide.markdown`, and each links to one further file
+- **THEN** both further files count as reached
+
+#### Scenario: Linked file whose name starts with a dot
+- **WHEN** `SKILL.md` links to `.hidden.md`, whose only link targets `missing.md`
+- **THEN** the validator reports no `link-missing` for `missing.md`
+
 ### Requirement: Arguments, exit status, and options
 The validator SHALL take as arguments directories or paths of a `SKILL.md`,
 each standing for its directory, and treat any other path as a bad argument.
@@ -105,6 +133,11 @@ The validator SHALL report as errors: `encoding-invalid`, `main-file-missing`,
 `description-length`, `compatibility-length`, `marker-prefix`, `marker-type`,
 and `metadata-value`, as defined by the `format/document` and
 `format/frontmatter` specs. Nothing about the body is an error.
+A frontmatter that is never closed SHALL be the only finding of its directory.
+
+#### Scenario: Frontmatter never closed
+- **WHEN** a `SKILL.md` opens with `---` and has no later line holding only `---`, and the directory holds a file no link reaches
+- **THEN** the validator reports `frontmatter-invalid` on line 1 and nothing else for that directory
 
 #### Scenario: File with no frontmatter and no headings
 - **WHEN** a directory's `SKILL.md` contains only a paragraph of text
@@ -177,6 +210,8 @@ The validator SHALL report as warnings `key-unknown`, `key-allowed-tools`,
 The title and section warnings SHALL be read from `SKILL.md` only.
 `title-multiple` SHALL be reported once for a document,
 and `section-duplicate` once for each repeated name.
+`key-allowed-tools` SHALL be reported only for a string value;
+any other value is `key-type` alone.
 
 #### Scenario: Section repeated three times
 - **WHEN** a `SKILL.md` has three `## Gates` headings
@@ -189,6 +224,10 @@ and `section-duplicate` once for each repeated name.
 #### Scenario: Allowed tools present
 - **WHEN** the frontmatter states `allowed-tools: Read`
 - **THEN** the validator reports the warning `key-allowed-tools` and no `key-unknown`
+
+#### Scenario: Allowed tools that is not a string
+- **WHEN** the frontmatter states `allowed-tools` as a list
+- **THEN** the validator reports the error `key-type` and no `key-allowed-tools`
 
 #### Scenario: Link that does not resolve
 - **WHEN** `SKILL.md` links to `references/gates.md` and the directory has no such file

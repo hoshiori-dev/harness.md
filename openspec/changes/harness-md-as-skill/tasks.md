@@ -107,13 +107,6 @@
 
 ## Workflow follow-up
 
-- Package edits to make in one go, because each one resets the approval:
-  state in `cli/lint` and in the design that links are not read from
-  indented code blocks, HTML comments, or raw HTML; that a Markdown file
-  ends in `.md` or `.markdown`, in any case; that a dot-named file is not
-  read for links; that a link to a directory inside the document is not
-  followed; that a non-string `allowed-tools` is `key-type` alone;
-  that an unclosed frontmatter is the only finding of its directory.
 - Known differences between the two validators, none on a scenario of
   `cli/lint`: YAML 1.1 scalars that the two YAML libraries resolve
   differently (`y`, `n`, `1e3`, `=`, `<<`), an alias to a string, the
