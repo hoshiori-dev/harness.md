@@ -12,12 +12,14 @@ Agent 在哪里运行，读什么，怎样检查自己的工作，什么会拦�
 哪些事它可以不问就做。
 
 插件关心的是 harness，而不是某份文档。
-`HARNESS.md` 是 harness 设计的可移植形式：
+`HARNESS.md` 是 harness 设计的可移植形式。
+它是一种特殊的 Agent Skill：一个主文件为 `SKILL.md` 的目录，
+带有说明它是 harness 设计的标记，也可以放脚本等附带文件。
 插件把它当参考来读，在你想分享或留存设计时把它写出来，
 但从不要求你的项目里有一份。
 
 用 `HARNESS.md` 不一定要装插件。
-这个格式的设计目标就是让什么都没装的 Agent 也能读懂文件并据此工作，
+这个格式的设计目标就是让什么都没装的 Agent 也能读懂它并据此工作，
 见[不装插件使用 HARNESS.md](without-plugin/)。插件多给你的是三样东西：
 一步一步和你一起做决定的方式，格式校验器，以及七个 builder skill。
 harness 分成七层
@@ -61,7 +63,7 @@ agy plugin install https://github.com/hoshiori-dev/harness.md
 | 你的情况                                          | 运行                                                         |
 | ------------------------------------------------- | ------------------------------------------------------------ |
 | 项目还没有 harness，不管是新项目还是老项目        | `harness-create`                                             |
-| 同上，而且手里有 hub 或别的团队的设计可以参考     | `harness-create`，附上文件的地址或路径                       |
+| 同上，而且手里有 hub 或别的团队的设计可以参考     | `harness-create`，附上它的地址或路径                         |
 | Agent 在现有的 harness 里干得吃力，或某件事老出错 | `harness-improve`                                            |
 | 只想知道哪里有问题                                | `harness-improve`，看完报告就停                              |
 | 原型正在变成产品                                  | `harness-improve`                                            |

@@ -52,9 +52,10 @@ a weaker one breaks without it.
   It may not assume the reader has `spec/spec.md`:
   what a skill needs from the format it states itself.
   It never assumes the target project has a `HARNESS.md`:
-  a project has an anchor document only when the file is in its root
-  and its entrypoint names it, or a handover names one the user chose;
-  any other file is a reference.
+  the anchor document is the type-marked document the project's
+  entrypoint names, or the one a handover names because the user chose it;
+  any other document is a reference, wherever it sits,
+  and no asset of any document is run in place.
 
 ## Frontmatter
 

@@ -22,7 +22,7 @@
 
 ## 2. The site
 
-- [ ] 2.1 Publish every file of an entry at `/hub/<name>/<path>`,
+- [x] 2.1 Publish every file of an entry at `/hub/<name>/<path>`,
   show the file structure before the body on the entry page in both
   languages, point the menu at `SKILL.md` and "view on GitHub" at the
   directory, rewrite relative links in the rendered body,
@@ -34,52 +34,52 @@
 
 ## 3. The specification
 
-- [ ] 3.1 Rewrite `spec/spec.md` from the three format deltas and
+- [x] 3.1 Rewrite `spec/spec.md` from the three format deltas and
   `cli/lint`: sections 1 to 4 and 7 rewritten, 5 and 6 edited,
   the Agent Skills hard rules written out with their source,
   every example frontmatter with a block-scalar description.
   Verify: a read of each delta requirement against the prose finds it
   stated once and nothing contradicting it; no filled-in example document.
-- [ ] 3.2 Mirror the result in `spec/spec.zh.md` section for section and
+- [x] 3.2 Mirror the result in `spec/spec.zh.md` section for section and
   copy `spec/spec.md` over `skills/harness-md/references/specification.md`.
   Verify: `just harness-check` and `just skills-check` pass.
 
 ## 4. Skills and agents
 
-- [ ] 4.1 Edit the canon of `agreement-is-the-source`, `reference-is-data`,
+- [x] 4.1 Edit the canon of `agreement-is-the-source`, `reference-is-data`,
   `deposited-files-stand-alone`, `management-code-ownership`,
   and `format-in-brief` in `.agents/knowledge/shared-blocks.md`
   and paste each into every skill that uses it.
   Verify: `just skills-check` passes.
-- [ ] 4.2 `harness-md`: `SKILL.md`, `references/writing.md`, and the
+- [x] 4.2 `harness-md`: `SKILL.md`, `references/writing.md`, and the
   skeleton as `assets/SKILL.skeleton.md`, per `skill/harness-md`.
   Verify: `just skills-check` passes; closes every scenario of the
   `skill/harness-md` delta.
-- [ ] 4.3 `harness-create` and `harness-improve` per their deltas:
+- [x] 4.3 `harness-create` and `harness-improve` per their deltas:
   candidates by frontmatter, references as directories, reference assets
   in the plan, the location of a document, the manual checklist.
   Verify: `just skills-check` passes; closes the scenarios of both deltas.
-- [ ] 4.4 `harness-distill` and `harness-adopt` per their deltas:
+- [x] 4.4 `harness-distill` and `harness-adopt` per their deltas:
   a directory as output, both marker halves, the proposed location,
   the entrypoint line, assets in `harness-distill` only.
   Verify: `just skills-check` passes; closes the scenarios of both deltas.
-- [ ] 4.5 `entropy-building` and `knowledge-building` per their deltas,
+- [x] 4.5 `entropy-building` and `knowledge-building` per their deltas,
   the delivered self-check and its tests included.
   Verify: `just skills-check` and `just test` pass; closes the scenarios
   of both deltas.
-- [ ] 4.6 `harness-architecture` and `completion-building` per their
+- [x] 4.6 `harness-architecture` and `completion-building` per their
   deltas, `detect_spec_tooling.py` and its tests included; the wording
   left in the other builders and the four specification skills.
   Verify: `just skills-check` and `just test` pass;
   `git grep -n 'root .HARNESS' skills/` prints nothing.
-- [ ] 4.7 `harness-verifier` and `harness-reader` per their deltas,
+- [x] 4.7 `harness-verifier` and `harness-reader` per their deltas,
   `com.anthropic.claude-code/README.md`, the description in `plugin.json`,
   then `just gen`.
   Verify: `just gen --check` and `just validate` pass.
 
 ## 5. Documentation and knowledge
 
-- [ ] 5.1 `README.md` with `README.zh.md`, `CONTRIBUTING.md`,
+- [x] 5.1 `README.md` with `README.zh.md`, `CONTRIBUTING.md`,
   `SECURITY.md`, `.github/labels.json`, the website's plugin pages in both
   languages, and the knowledge files that describe the plugin
   (`plugin-architecture.md`, `skill-quality.md`, `format-changes.md`,

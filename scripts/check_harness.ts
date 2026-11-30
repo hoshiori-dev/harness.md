@@ -48,13 +48,16 @@ const docs = tracked.filter(
     (p.startsWith("com.") && p.endsWith(".md")),
 );
 // A directory under the knowledge folder whose SKILL.md carries the type
-// marker (`metadata.type: harness-design`) is a HARNESS.md and counts as one
+// marker (both halves) is a HARNESS.md and counts as one
 // unit: the entrypoint names its SKILL.md, and the files inside it are not
 // knowledge files. Its inside belongs to the format validator
 // (`just harness-md-lint`).
 const units = tracked
   .filter((p) => p.startsWith(KNOWLEDGE) && p.endsWith(`/${MAIN_FILE}`))
-  .filter((p) => markers(p).type)
+  .filter((p) => {
+    const found = markers(p);
+    return found.prefix && found.type;
+  })
   .map((p) => `${dirname(p)}/`)
   // A marked SKILL.md directly in the knowledge folder is no unit: it would
   // take every knowledge file out of the checks.

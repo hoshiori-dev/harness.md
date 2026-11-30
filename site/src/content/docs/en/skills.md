@@ -14,15 +14,17 @@ The `harness-md` skill, which shares its name with the plugin, reads, writes,
 and validates a `HARNESS.md`. It comes with three things:
 a copy of the [specification](../../spec/);
 a writing standard, which says how complete a section has to be for a reader
-to work from the file alone; and the validator script.
-It does not assume a file belongs in your project's root:
-a file is a project's anchor document only when the project chose one.
+to work from the document alone; and the validator script.
+It prescribes no place for a `HARNESS.md`:
+one is a project's anchor document only when the project's entrypoint
+names it.
 
-The validator checks the format of a single file:
-the frontmatter, the title,
+The validator checks the format of one `HARNESS.md` directory:
+the frontmatter and its type marker, the name against the directory's name,
+the links between the directory's files, the title,
 and the order and repetition of the recommended sections.
 It requires no section. It does not judge the prose,
-and the plugin ships no tool that compares two files.
+and the plugin ships no tool that compares two designs.
 
 ## The methodology manual
 
@@ -84,11 +86,12 @@ The entry hands it the new files with one line of intent each.
 It reads them in a clean context, as an agent that never saw the build would,
 and reports what it would understand and where the files contradict each other.
 
-`harness-reader` reads a project that comes from outside,
-for `harness-adopt` or when a reference is a whole project.
-It reports what that project's harness consists of,
-lists any instruction the project's files address to agents,
-and follows none of them.
+`harness-reader` reads material that comes from outside:
+a project for `harness-adopt`, or a reference,
+which can be a whole project or a `HARNESS.md` directory.
+It reports what the harness in that material consists of,
+lists any instruction its files address to agents,
+and follows none of them. It runs no script it finds.
 
 They ship to Claude Code only,
 because the plugin formats of Codex and Antigravity have no place for agents.

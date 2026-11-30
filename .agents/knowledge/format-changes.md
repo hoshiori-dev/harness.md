@@ -45,7 +45,7 @@ but still updates the mirror and the skill's copy in the same change.
    the two are byte-identical.
 4. `skills/harness-md/SKILL.md` (the key and section tables),
    `skills/harness-md/references/writing.md`,
-   and `skills/harness-md/assets/HARNESS.skeleton.md`
+   and `skills/harness-md/assets/SKILL.skeleton.md`
    when a key or section changes;
    its spec under `openspec/specs/skill/harness-md/` when its behaviour changes.
 5. Both validators, changed together:

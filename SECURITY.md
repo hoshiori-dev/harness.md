@@ -15,10 +15,13 @@ You can expect an acknowledgement within seven days.
   into a target project.
 - The validator: the Python script shipped in the `harness-md` skill
   and the TypeScript one this repository runs.
-- Hub entries. They are designs that people paste into their own projects
-  and hand to an agent, so an entry that leads an agent
-  to weaken a project's protections,
-  or that carries instructions hidden from a human reader, is a vulnerability.
+  Each reads a directory and resolves the relative links between its files.
+- Hub entries. They are designs that people hand to an agent as a reference.
+  An entry is a directory, and it may carry scripts and other assets
+  that get adapted into other projects.
+  So an entry that leads an agent to weaken a project's protections,
+  that carries instructions hidden from a human reader,
+  or whose script does something its text does not say, is a vulnerability.
 - The repository's workflows, management scripts, and website.
 
 Vulnerabilities in the clients themselves (Claude Code, Codex, Antigravity),

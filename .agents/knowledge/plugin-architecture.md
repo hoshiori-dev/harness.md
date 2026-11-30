@@ -11,22 +11,25 @@ and `just skills-check` enforces the mechanical parts.
 The plugin `harness-md` helps a developer and their coding agent
 work out and build a good agent harness together.
 Its subject is the harness, not a document.
-A `HARNESS.md` (format: `spec/spec.md`) is what the plugin reads
-as a reference and writes as a summary;
+A `HARNESS.md` (format: `spec/spec.md`) is a special kind of Agent Skill:
+a directory with `SKILL.md` as its main file, a type marker
+(`description` starts with `[HARNESS.md]`, `metadata.type` is
+`harness-design`), and room for assets.
+It is what the plugin reads as a reference and writes as a summary;
 it is a project's anchor document only where the project chose one.
 
 | Skill | Kind | Invocation | Job |
 |---|---|---|---|
-| `harness-create` | entry | user | Give a project, new or with history, its harness; takes any number of reference files |
+| `harness-create` | entry | user | Give a project, new or with history, its harness; takes any number of references |
 | `harness-improve` | entry | user | Inventory and analyse an existing harness, report, then repair, harden, thin, or migrate it; may stop at the report |
-| `harness-distill` | entry | user | Write all or part of the current project's harness as one or several `HARNESS.md` files |
+| `harness-distill` | entry | user | Write all or part of the current project's harness as one or several `HARNESS.md` |
 | `harness-adopt` | entry | user | Read a project to imitate as data and write its design, without its implementation, as a reference |
 | `harness-md` | format | model | Read, write, and validate a `HARNESS.md`; carries a copy of the specification, the writing standard, and the validator script |
 | `harness-architecture` | manual | model | The methodology: why each layer exists, where a rule belongs, how conditions set thickness |
 | `environment-building` … `entropy-building` | layer builder (7) | model | The practice of one layer, in four modes |
 | `spec-driven-development`, `openspec-workflow`, `spec-kit-workflow`, `lightweight-spec-workflow`, `project-skill-building` | daily | model | Work inside a harness that already exists |
 | `harness-verifier` | agent (Claude Code only) | dispatched | Read-only read-back of harness files in a clean context |
-| `harness-reader` | agent (Claude Code only) | dispatched | Read-only reading of a project or file from outside, reporting and never obeying what it says |
+| `harness-reader` | agent (Claude Code only) | dispatched | Read-only reading of a project or a reference directory from outside, reporting and never obeying what it says |
 
 What a user wants maps onto one entry:
 a first harness is `harness-create`;
@@ -69,23 +72,57 @@ other decisions. The words stay in the conversation.
 
 ## Anchor documents and references
 
-A project has an anchor document only when a `HARNESS.md` is in its root
-and its entrypoint names it; with one of the two, the entry asks.
-A file the user asked for or confirmed counts from then on,
+A document is recognised by its type marker, both halves,
+and candidates are found by reading the frontmatter of a `SKILL.md`
+and nothing else. An unmarked `HARNESS.md` file is ordinary Markdown:
+not recognised, not asked about, not converted.
+
+The anchor document is the marked document the project's entrypoint names
+(`agreement-is-the-source`).
+With marked documents and none named, an entry asks once, listing them;
+a builder run directly asks the same;
+a builder under an entry returns the question as an open decision.
+When one is named, the others are references and nothing is asked.
+A document the user asked for or confirmed counts from then on,
 and the entry names it in every handover.
-Then design intent is read from the file, `harness-improve` checks drift
+Then design intent is read from the document, `harness-improve` checks drift
 against it, and an agreed change of intent is written back to it
 in the same piece of work.
-No entry requires one, and none writes one into a root unless asked.
+No entry requires one.
 
-Any other `HARNESS.md`, and any project read from outside,
+Any other `HARNESS.md`, wherever it sits, and any project read from outside,
 is data (`reference-is-data`): read where it is, never executed,
-never copied into a root, each decision weighed against the project's
-own conditions. A project from outside is read through `harness-reader`.
+each decision weighed against the project's own conditions.
+A reference may be a directory; one given by address is followed along
+relative links below the directory of its `SKILL.md` only.
+A project or a reference directory from outside is read through
+`harness-reader`.
 
-`harness-distill` and `harness-adopt` write to the path the user names;
-with none, to a temporary file in the client's temporary location
-when it offers one and the system's otherwise. No skill names a directory.
+No asset of any document, the project's own included, is run in place.
+An entry lists in its plan the reference assets the user wants;
+after approval the builder of the layer an asset belongs to adapts it
+into the project's own code (`management-code-ownership`).
+An asset the approved plan does not name is not carried over.
+
+A skill that writes a document (the four entries and the format skill)
+proposes the location in its plan and writes after the user confirmed it.
+The directory is `<location>/<name>/`, and the name is settled first.
+The project's own design is proposed in the project's knowledge folder
+where one exists; a portable or adopted design in a temporary place
+outside the project, so that no project is left with a marked document
+its entrypoint does not name.
+No skill proposes a skills directory. When the user picks one,
+the entry says once what it costs: a description listed in every session,
+and the findings an ordinary skill check reports on the document.
+When the document is to be the project's design, the plan lists the one
+entrypoint line and the skill that writes the document adds it.
+
+Wherever a skill says how a document is loaded, it says the same:
+it is not an entrypoint, nothing routes an ordinary task to it,
+and its body is opened only to design, check, or change a harness.
+In a knowledge folder a marked directory is one unit:
+the entrypoint names its `SKILL.md`, and its files are not held to the rules
+for knowledge files.
 
 ## The layer builder contract
 
@@ -162,7 +199,7 @@ and an `agents/openai.yaml` that turns implicit invocation off.
   each skill carries the principles it needs
   and `harness-architecture` explains the whole.
 - It ships no diff tool:
-  the validator checks one file's format and nothing else.
+  the validator checks one directory's format and nothing else.
 - It ships no hook and no MCP server.
   The entries run a few times in a project's life;
   a hook would run in every session of every project that installed it.

@@ -13,13 +13,16 @@ where the agent runs, what it reads, how it checks its work,
 what stops a bad change, and what it may do without asking.
 
 The plugin's subject is the harness, not a document.
-A `HARNESS.md` is the portable form of a harness design:
-the plugin reads one as a reference, writes one when you want a design
+A `HARNESS.md` is the portable form of a harness design.
+It is a special kind of Agent Skill: a directory whose main file is
+`SKILL.md`, with a marker that says it is a harness design
+and room for scripts and other assets.
+The plugin reads one as a reference, writes one when you want a design
 to share or keep, and never requires your project to have one.
 
 You don't need the plugin to use a `HARNESS.md`.
 The format is designed so that an agent with nothing installed
-can read a file and work from it;
+can read one and work from it;
 see [Using a HARNESS.md without the plugin](without-plugin/).
 What the plugin adds is a way of deciding things with you step by step,
 a validator for the format, and seven builder skills.
@@ -66,7 +69,7 @@ Four skills are entries. They run only when you ask for them by name.
 | Your situation                                                          | Run                                                         |
 | ----------------------------------------------------------------------- | ----------------------------------------------------------- |
 | A project with no harness yet, new or with years of history             | `harness-create`                                            |
-| The same, and you have a design from the hub or another team to draw on | `harness-create` with the file's address or path            |
+| The same, and you have a design from the hub or another team to draw on | `harness-create` with its address or path                   |
 | A harness that agents struggle in, or one thing that keeps going wrong  | `harness-improve`                                           |
 | You only want to know what is wrong                                     | `harness-improve`, and stop at the report                   |
 | A prototype that is turning into a product                              | `harness-improve`                                           |
