@@ -38,7 +38,7 @@ as the entry's behavioural tests.
 1. **Define.** Write down the task the skill covers (one coherent unit of work),
    its kind, its triggers including indirect phrasings,
    what the agent lacks without it,
-   and its invocation mode (user-invoked only for the four entries).
+   and its invocation mode (user-invoked only for the four entries and the tool).
    If a bare agent already does the task well, stop: the skill adds nothing.
    A new layer is a format change first (`.agents/knowledge/format-changes.md`);
    a new builder without a new layer cannot exist,

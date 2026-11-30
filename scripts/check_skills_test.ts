@@ -64,6 +64,11 @@ function fixture(): Record<string, FileSpec> {
       "Builds a harness. Use when the user invokes it.",
       "disable-model-invocation: true\n",
     )}Route to the skill whose description says \`Owns the <Layer> layer\`.\n${SHARED}`,
+    "skills/harness-md-clean/SKILL.md": skill(
+      "harness-md-clean",
+      "Removes HARNESS.md documents. Use when invoked by name.",
+      "disable-model-invocation: true\n",
+    ),
     "skills/project-skill-building/SKILL.md": skill(
       "project-skill-building",
       "Writes project skills. Use when a procedure recurs.",
@@ -108,6 +113,7 @@ test("check_skills passes on a consistent fixture and prints the description bud
   assert.equal(result.code, 0, result.output);
   assert.match(result.output, /gates-building\s+builder\s+\d+ \/ 240/);
   assert.match(result.output, /harness-create\s+workflow\s+\d+ \/ 400/);
+  assert.match(result.output, /harness-md-clean\s+tool\s+\d+ \/ 400/);
   assert.match(result.output, /harness-md\s+other\s+\d+ \/ 700/);
   assert.match(result.output, /total\s+\d+ \/ 8000/);
   assert.equal(result.output.includes("WARN"), false, result.output);
@@ -200,6 +206,38 @@ test("check_skills reports every repository rule", () => {
     "skills/feedback-building/SKILL.md: layer-builder: no skill owns the Feedback layer",
     "skills/gates-building/SKILL.md: layer-builder: no skill owns the Gates layer",
     "skills/entropy-building/SKILL.md: layer-builder: 2 skills own the Entropy layer",
+  ]);
+});
+
+test("check_skills names a tool over its description limit as a tool", () => {
+  const files = fixture();
+  files["skills/harness-md-clean/SKILL.md"] = skill(
+    "harness-md-clean",
+    `Removes HARNESS.md documents. Use when ${"x".repeat(380)}.`,
+    "disable-model-invocation: true\n",
+  );
+  const root = makeTree(files);
+  gitInit(root);
+  const result = runScript("check_skills.ts", [], root);
+  assert.equal(result.code, 1, result.output);
+  assertIncludes(result.output, [
+    "skills/harness-md-clean/SKILL.md: skill-description: description has 420 characters (limit 400 for a tool)",
+  ]);
+  assert.equal(result.output.includes("workflow skill"), false, result.output);
+});
+
+test("check_skills fails on a tool without the invocation switch", () => {
+  const files = fixture();
+  files["skills/harness-md-clean/SKILL.md"] = skill(
+    "harness-md-clean",
+    "Removes HARNESS.md documents. Use when invoked by name.",
+  );
+  const root = makeTree(files);
+  gitInit(root);
+  const result = runScript("check_skills.ts", [], root);
+  assert.equal(result.code, 1, result.output);
+  assertIncludes(result.output, [
+    "skills/harness-md-clean/SKILL.md: workflow-invocation: a tool must be user-invoked only",
   ]);
 });
 

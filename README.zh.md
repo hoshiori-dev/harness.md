@@ -105,8 +105,10 @@ description 以 `[HARNESS.md]` 开头，`metadata.type` 是 `harness-design`。
 | 查出现有配置哪里有问题，需要的话顺手修好 | `harness-improve` |
 | 把自己项目的全部或部分设计写下来，用来分享或留存 | `harness-distill` |
 | 想要一套和另一个项目类似的 harness | 先 `harness-adopt`，再 `harness-create` 或 `harness-improve` |
+| 清掉项目里不再需要的 `HARNESS.md` 文档 | `harness-md-clean` |
 
-这四个 skill 是入口，只在你点名调用时运行：
+前四个 skill 是入口，`harness-md-clean` 是一个工具。
+这五个都只在你点名调用时运行：
 在 Claude Code 里输入 `/harness-md:harness-create`，
 在 Codex 里输入 `$harness-create`。
 
@@ -154,6 +156,7 @@ uv run skills/harness-md/scripts/lint_harness_md.py path/to/<name>
 | [`harness-improve`](skills/harness-improve/SKILL.md) | 用户调用 | 盘点并分析现有的 harness，报告发现的问题，再和你一起修复、加固、减薄或迁移。可以只出报告就停。 |
 | [`harness-distill`](skills/harness-distill/SKILL.md) | 用户调用 | 把你项目的全部或部分 harness 写成一份或多份 `HARNESS.md`，可以如实描述，也可以写成可移植的设计。 |
 | [`harness-adopt`](skills/harness-adopt/SKILL.md) | 用户调用 | 读一个你想模仿的项目，不运行其中任何东西，把它的设计写成参考，交给其他入口使用。 |
+| [`harness-md-clean`](skills/harness-md-clean/SKILL.md) | 用户调用 | 列出项目里的 `HARNESS.md` 目录，删掉你选中的那些以及指向它们的引用；删之前先让你确认会删掉什么。 |
 | [`harness-architecture`](skills/harness-architecture/SKILL.md) | 模型调用 | 方法论：每一层为什么存在，一条规则该放在哪里，项目背景怎样决定每一层做多少。 |
 | [`environment-building`](skills/environment-building/SKILL.md) | 模型调用 | Environment 层：隔离、凭证、工具，以及 Agent 能碰到什么。 |
 | [`knowledge-building`](skills/knowledge-building/SKILL.md) | 模型调用 | Knowledge 层：`AGENTS.md` 入口、知识文件，以及它们之间的指引。 |

@@ -138,3 +138,11 @@ and its accidents with them.
 The entry changes nothing in your own project.
 It ends by naming the entry to run next,
 `harness-create` or `harness-improve`, with the new design as a reference.
+
+## Not an entry: harness-md-clean
+
+One more skill runs only when you invoke it by name.
+`harness-md-clean` designs nothing:
+it lists the `HARNESS.md` directories a project holds
+and removes the ones you choose, after showing you exactly what will go.
+It is described with [the other skills](../skills/).
