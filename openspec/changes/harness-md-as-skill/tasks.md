@@ -93,7 +93,7 @@
 
 - [ ] 6.1 `just gen`, `just skills-check`, `just check`.
   Verify: all pass with no warning.
-- [ ] 6.2 Run the Agent Skills reference validator over the three hub
+- [x] 6.2 Run the Agent Skills reference validator over the three hub
   entries and the repository's document.
   Verify: it reports no error; the result is in the pull request.
 - [ ] 6.3 Behavioural tests of every new or changed skill and agent
