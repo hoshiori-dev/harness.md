@@ -11,7 +11,8 @@ so leave nothing out and summarise nothing:
 Write these five parts in this order, each under its own label.
 A part with nothing in it keeps its label and says "none".
 
-**1. Directories to delete.** One entry per chosen directory:
+**1. Directories to delete.** One entry per chosen directory,
+a directory that holds another before the one it holds:
 
 - its path as in the list, and its `name`;
 - "the project's own design: asked separately" when step 3 found it

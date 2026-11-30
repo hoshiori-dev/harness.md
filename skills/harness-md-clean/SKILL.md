@@ -117,8 +117,8 @@ and what is left out below each root is recorded.
 | One half of the marker | Reported as incompletely marked, with the half that is missing; not offered |
 | Both halves; the directory is a root of the search, the root of the project, or the top level of a repository | Reported as "not a document directory: the `SKILL.md` sits in a root"; not offered |
 | Both halves; the directory's name differs from `name` | Reported with both names; not offered |
-| Both halves; the real path lies outside every root, or inside a directory step 1 leaves out | A row marked "outside the searched scope"; not offered until the user names that place |
-| Both halves, the directory is named after `name`, inside a root | A document: a row the user can choose |
+| Both halves; not a named document, and the real path lies outside every root or inside a directory step 1 leaves out | A row marked "outside the searched scope"; not offered until the user names that place |
+| Both halves, the directory is named after `name`, inside a root or a named document | A document: a row the user can choose |
 
 A row that is not offered stays so whatever the user says about it:
 deleting the directory around a marked `SKILL.md` at a root
@@ -154,11 +154,12 @@ root, or absolute) and for a link that resolves to either.
   the cost of guessing wrong is the project's design.
 - **Not named:** not the project's own design,
   whatever its description or its location claims.
-- **Outside the current project:** record "not checked",
+- **Outside the current project, and neither named nor unclear above:**
+  record "not checked",
   because the entrypoints of that place were not read.
 
 Done when: every entrypoint was read
-and every document is named, unclear, or not named.
+and every document is named, unclear, not named, or not checked.
 
 ### 4. Show the list
 
@@ -269,8 +270,9 @@ A yes to the statement does not answer it:
 this removal changes how every later agent reads the project.
 
 - Yes: it is removed with the rest.
-- No, no answer, or an unclear answer: it stays, with every link and edit that belongs to it
-  and with a chosen directory that holds it; the others are removed.
+- No, no answer, or an unclear answer: it stays, with every link and edit
+  that belongs to it, with a chosen directory that holds it,
+  and with every document inside it; the others are removed.
 
 Done when: every answer was given after the statement,
 and nothing has been deleted yet.
