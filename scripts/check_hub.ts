@@ -8,7 +8,7 @@
 // and leaves the contents of `metadata` alone beyond `type`; the hub does
 // not, because the hub defines what it keeps there (`tags`, `based-on`).
 // Exit codes: 0 clean, 1 findings, 2 bad arguments.
-import { existsSync, readdirSync, statSync } from "node:fs";
+import { existsSync, lstatSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { formatDirectory, MAIN_FILE, readDirectory } from "./lib/harness_md.ts";
 
@@ -146,7 +146,9 @@ export function checkHub(hub: string): string[] {
   const problems: string[] = [];
   for (const entry of readdirSync(hub).sort()) {
     const path = join(hub, entry);
-    if (statSync(path).isDirectory()) problems.push(...checkEntry(hub, entry));
+    if (lstatSync(path).isSymbolicLink()) {
+      problems.push(`${path}: the hub root holds no symbolic link; an entry is its own directory`);
+    } else if (statSync(path).isDirectory()) problems.push(...checkEntry(hub, entry));
     else if (!HUB_FILES.has(entry)) {
       problems.push(
         `${path}: only ${[...HUB_FILES].join(", ")} and entry directories belong in the hub root`,

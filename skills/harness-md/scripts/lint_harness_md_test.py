@@ -869,6 +869,19 @@ def test_file_a_symbolic_link_places_outside_is_never_opened(tmp_path):
     assert [code for code, _ in found(linked)] == ["main-file-missing"]
 
 
+def test_file_reached_under_two_names_is_read_once(tmp_path):
+    directory = build(
+        tmp_path,
+        {
+            "SKILL.md": document(body=sections(*CORE) + "\n[a](a.md)\n"),
+            "a.md": "[1](l1/a.md) [2](l2/a.md)\n",
+        },
+    )
+    (directory / "l1").symlink_to(".", target_is_directory=True)
+    (directory / "l2").symlink_to(".", target_is_directory=True)
+    assert found(directory) == []
+
+
 def test_prose_after_a_bracketed_label_is_no_definition(tmp_path):
     body = sections(*CORE) + "\n[Note]: this is prose, not a link.\n"
     assert found(build(tmp_path, {"SKILL.md": document(body=body)})) == []

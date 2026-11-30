@@ -706,6 +706,7 @@ def lint_directory(directory: Path) -> list[dict]:
 
     others: list[dict] = []
     reached = {MAIN_FILE}
+    opened = {main.resolve()}
     queue: list[tuple[str, list[str]]] = [(MAIN_FILE, prose)]
     while queue:
         file, lines = queue.pop()
@@ -736,6 +737,10 @@ def lint_directory(directory: Path) -> list[dict]:
                 continue  # a dot name is not checked: its links are not read
             if not inside(root, path):
                 continue  # a symbolic link leads out of the directory: never opened
+            real = path.resolve()
+            if real in opened:
+                continue  # a link to a directory above gives one file many names
+            opened.add(real)
             try:
                 linked = path.read_bytes().decode("utf-8")
             except UnicodeDecodeError:

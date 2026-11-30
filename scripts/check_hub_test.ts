@@ -205,6 +205,16 @@ test("an index.html at the top of an entry is named, a deeper one is not", () =>
   assert.deepEqual(deeper, []);
 });
 
+test("a symbolic link in the hub root is named and not followed", () => {
+  const hub = makeTree({
+    "demo/SKILL.md": `---\n${GOOD}---\n\n${BODY}`,
+    alias: { symlink: "demo" },
+  });
+  const found = checkHub(hub);
+  assert.equal(found.length, 1, found.join("\n"));
+  assert.match(found[0] ?? "", /alias: the hub root holds no symbolic link/);
+});
+
 test("a symbolic link and a dot-named file in an entry are named", () => {
   const hub = hubWith("demo", GOOD, `${BODY}See [the notes](notes.md).\n`, {
     "notes.md": { symlink: "SKILL.md" },

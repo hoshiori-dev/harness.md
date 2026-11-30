@@ -614,6 +614,16 @@ test("a file that a symbolic link places outside the directory is never opened",
   );
 });
 
+test("a file reached under two names through links to the directory is read once", () => {
+  const dir = directory({
+    "SKILL.md": skill(FRONT, `${BODY}\n[a](a.md)\n`),
+    "a.md": "[1](l1/a.md) [2](l2/a.md)\n",
+  });
+  symlinkSync(".", join(dir, "l1"));
+  symlinkSync(".", join(dir, "l2"));
+  assert.deepEqual(lintDirectory(dir), []);
+});
+
 test("files and directories whose name starts with a dot are not checked", () => {
   const found = check(skill(), {
     ".gitkeep": "",

@@ -743,6 +743,8 @@ export function readDirectory(dir: string): DirectoryResult {
   // said about the other files, which no body could have reached.
   if (main.hasBody) {
     const reached = new Set<string>([MAIN_FILE]);
+    // Real paths already read: a link to a directory above gives one file many names.
+    const opened = new Set<string>([realpathSync(join(dir, MAIN_FILE))]);
     const read = (file: string, text: string) => {
       const queue: string[] = [];
       for (const { url, line } of linksOf(text)) {
@@ -764,7 +766,11 @@ export function readDirectory(dir: string): DirectoryResult {
           // A name that starts with a dot is not checked, so it is not read either.
           // Nor is a file that a symbolic link places outside the directory.
           if (MARKDOWN_FILE.test(target) && !hidden(target) && inside(root, join(dir, target))) {
-            queue.push(target);
+            const real = realpathSync(join(dir, target));
+            if (!opened.has(real)) {
+              opened.add(real);
+              queue.push(target);
+            }
           }
         }
       }

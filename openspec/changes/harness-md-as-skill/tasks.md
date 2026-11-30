@@ -116,7 +116,9 @@
   two code spans that hold comment markers, an indented code block inside
   a list item, `[^1]: word`, a backtick in a fence's info string,
   an escaped parenthesis in a destination, text after a definition's
-  destination, and a trailing slash after `SKILL.md` in the argument.
+  destination, a definition line that continues a paragraph, a definition
+  title that spans two lines, and a trailing slash after `SKILL.md`
+  in the argument.
 
 - Edit the Purpose of each modified spec under `openspec/specs/`
   when the change is archived.
