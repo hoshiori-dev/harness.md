@@ -147,7 +147,8 @@ root, or absolute) and for a link that resolves to either.
 - **Named:** the document is the project's own design.
   Record the entrypoint file and the line.
 - **Unclear** (an entrypoint gives only the document's name,
-  a parent directory, a pattern, or a path that fits two documents):
+  a parent directory, a pattern, a path that fits two documents,
+  or a file or directory inside it other than its `SKILL.md`):
   record "unclear" with the file and line,
   and treat the document as the project's own design from here on.
   The cost of asking once too often is one question;
@@ -225,6 +226,8 @@ and keep each hit whose path or link resolves to the directory
 or to a file in it, written relative or absolute.
 Hits inside a chosen directory are dropped: they go with it.
 Take from step 2 each link whose real path is a chosen directory.
+An entrypoint line that made a chosen document "unclear" in step 3
+is a reported pointer with the reason it was unclear, never an edit.
 
 Read [references/pointers.md](references/pointers.md) when at least one hit was kept, before sorting the hits.
 It sorts each hit into an edit (a whole list item, table row, or sentence
