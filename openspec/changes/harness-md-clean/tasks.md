@@ -2,7 +2,7 @@
 
 ## 1. Base
 
-- [ ] 1.1 Merge the branch of `harness-md-as-skill` (issue #31)
+- [x] 1.1 Merge the branch of `harness-md-as-skill` (issue #31)
   into this one once its tasks 4 and 5 (skills, agents, documentation)
   are committed there, and again whenever it moves.
   Verify: `git log` shows the base's task commits and `just check`
@@ -10,7 +10,7 @@
 
 ## 2. Catalog and checks
 
-- [ ] 2.1 Add the class "tool" to `scripts/check_skills.ts`
+- [x] 2.1 Add the class "tool" to `scripts/check_skills.ts`
   (a list of tools, the limit of 400, the invocation switch on entries
   and tools, a finding that names a tool as a tool) with test cases,
   and to `.agents/knowledge/plugin-architecture.md`,
@@ -23,25 +23,25 @@
 
 ## 3. The skill
 
-- [ ] 3.1 Write `skills/harness-md-clean/SKILL.md`,
+- [x] 3.1 Write `skills/harness-md-clean/SKILL.md`,
   `agents/openai.yaml` with implicit invocation off,
   and `references/question-tools.md` as the copy the entries carry;
   the description at most 400 characters; no step that names a client's
   tool or key.
   Verify: `just skills-check` and `just validate` pass;
   the total of all descriptions is under 8,000.
-- [ ] 3.2 `just gen`.
+- [x] 3.2 `just gen`.
   Verify: `just gen --check` passes.
 
 ## 4. Documentation
 
-- [ ] 4.1 Add the skill to the skill tables of `README.md`
+- [x] 4.1 Add the skill to the skill tables of `README.md`
   and `README.zh.md` and to the website's skill pages in both languages.
   Verify: `just harness-check` and `just site-build` pass.
 
 ## 5. Verification
 
-- [ ] 5.1 `just gen`, `just skills-check`, `just check`.
+- [x] 5.1 `just gen`, `just skills-check`, `just check`.
   Verify: all pass with no warning.
 - [ ] 5.2 Behavioural tests of every scenario of `skill/harness-md-clean`
   and of the catalog requirement "Tools", through clean-context subagents
