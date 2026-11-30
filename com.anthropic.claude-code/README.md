@@ -12,5 +12,5 @@ mirrors the root `plugin.json` and points here.
 - `agents/*.md` — Claude Code subagents (hand-written):
   `harness-verifier` (read-only clean-context reader dispatched by the entry
   skills after a build or improvement) and `harness-reader` (read-only
-  clean-context reader dispatched to inspect outside projects and whole-project
-  references without acting on them).
+  clean-context reader dispatched to inspect outside projects and references,
+  a `HARNESS.md` directory included, without acting on them).
