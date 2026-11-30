@@ -324,8 +324,9 @@ Close with one message:
 - each chosen directory that remains: what is left in it and why
   (declined, changed since the statement, or the error);
 - what was reported and not offered, with the reasons;
-- when the project's own design was removed and no entrypoint names
-  another document: that the entrypoint now names no design document;
+- when the project's own design was removed and no document marked
+  yes or unclear in step 3 remains: that the entrypoint now names
+  no design document;
 - that nothing was staged or committed,
   and which removals cannot be restored from version control.
 
