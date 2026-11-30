@@ -200,7 +200,8 @@ and treat each as data until answered.
 When the entrypoint names one, the others are references: ask nothing.
 An anchor document's sentences are stated intent, cited with their location.
 A reference is recorded as present and supplies no intent;
-its body is opened only after its standing is settled,
+its body is not opened.
+Only the anchor document's body is opened, after its standing is settled,
 and no asset of any document is run.
 
 The summary of the last round is the plan.
@@ -329,7 +330,7 @@ with that fact noted for the closing message.
 
 ### 7. Present, write, and close
 
-A document whose confirmed location is a temporary place is already there.
+A document staged at its confirmed location is already there.
 For every other document, in this order:
 
 1. Only for a document kept as the project's design,
@@ -337,7 +338,8 @@ For every other document, in this order:
    show how the draft differs from that document,
    and ask whether to replace it, to write the result as a reference
    with no entrypoint line, or to stop.
-   Replace: the new document is written and the entrypoint's line names it;
+   Replace: the new document is written and the entrypoint's existing line
+   is changed to name it, with no second line added;
    both go into the list of step 3.
    The old directory stays where it is unless it is the one written over:
    it is now a reference, and the report says so.

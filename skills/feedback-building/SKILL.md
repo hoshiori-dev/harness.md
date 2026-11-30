@@ -180,6 +180,8 @@ Read, record, write nothing. Collect:
   and then its text for this layer and its rules about tests:
   follow the links from its `SKILL.md`,
   because a section may live in another file of the directory;
+  with none named by the entrypoint, each marked `SKILL.md`
+  of the project, found by its frontmatter only;
 - what kind of system this is: library, command-line tool, service or API,
   web interface, mobile or desktop application, data pipeline,
   infrastructure code;

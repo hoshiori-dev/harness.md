@@ -278,9 +278,8 @@ and name it in the hand back as left out.
    with the confirmed path of the anchor document's `SKILL.md`,
    only when the decisions say the project adopted an anchor document;
    otherwise delete it.
-   While the document does not exist yet, leave the line out
-   and hand it back as a route owed;
-   when it comes back, write this Always line, not a routing row.
+   While the document does not exist yet, leave the line out:
+   whoever writes the document adds it.
 3. `CLAUDE.md` as decided: absent (an existing one is removed
    under the removal rule above, after its rules have landed in
    `AGENTS.md`), or first line `@AGENTS.md` from [assets/claude-md.md](assets/claude-md.md) when the decisions keep one, followed only by the Claude-only content they list.
@@ -324,7 +323,7 @@ Record the output of each check:
 - No row points to a design document's directory or a file inside it.
   With an anchor document, `grep -n -F` for the confirmed path
   of its `SKILL.md` in `AGENTS.md` prints the one Always line,
-  or nothing while that line is a route owed.
+  or nothing while the document does not exist yet.
   Without one, the same search for the path of each marked document
   step 1 found prints nothing, and the build created no `HARNESS.md`.
 - The keep-in-sync marker is present exactly when the handover says

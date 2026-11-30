@@ -323,6 +323,7 @@ Hand each touched layer to its builder in **build** mode asking for
 the plan only, with the goal and non-goals, the conditions,
 every layer's thickness, the layer's agreed decisions,
 its findings with their dispositions,
+the reference assets the user chose for the layer,
 and the anchor document as in step 3;
 for Entropy also, as required paths, the harness files and directories
 the plan creates or keeps across all layers;

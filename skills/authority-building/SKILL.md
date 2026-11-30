@@ -195,6 +195,8 @@ each reference asset the approved plan names for this layer
 and the anchor document's text for the layer when the project adopted one:
 follow the links from its `SKILL.md`,
 because the section may live in another file of the directory.
+Run directly, with no document named by the entrypoint,
+list each marked `SKILL.md` of the project, found by its frontmatter only.
 
 Policy half: the task runner and its recipes; test, lint, build,
 and format commands;

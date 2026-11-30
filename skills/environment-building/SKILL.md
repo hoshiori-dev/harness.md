@@ -197,7 +197,9 @@ Read, record, write nothing. Collect, each with where it was seen:
   and whether the project has an anchor document;
   when it has, its text for this layer:
   follow the links from its `SKILL.md`,
-  because the section may live in another file of the directory.
+  because the section may live in another file of the directory;
+  with none named by the entrypoint, each marked `SKILL.md`
+  of the project, found by its frontmatter only.
 
 Read [references/devcontainer.md](references/devcontainer.md) when a dev container configuration exists or the session runs in a container,
 to read its reach correctly.

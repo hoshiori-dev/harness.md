@@ -211,6 +211,9 @@ and no file has changed.
 ### 3. Read the references
 
 Read [references/references.md](references/references.md) before opening the first reference; with none, skip this step.
+The marked documents step 2 found are references too,
+once the entrypoint or the user's answer settled that they are:
+read a candidate still waiting for that answer only after it.
 Report, per reference: what it decides, layer by layer;
 which of its premises differ from what step 2 observed;
 which of its decisions rest on those premises;
@@ -285,6 +288,7 @@ or is a pending decision.
 Hand each layer that is not omitted to its builder in **build** mode,
 asking for the plan only. The handover carries the goal and non-goals,
 the conditions, every layer's thickness, the layer's agreed decisions,
+the reference assets the user chose for the layer,
 and that anchor document.
 Take back the files it would create, change, or delete,
 each by its exact project-relative path with one line on its shape.

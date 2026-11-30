@@ -195,6 +195,8 @@ Read, record, write nothing. Collect:
   when it did, that document's text about gates:
   follow the links from its `SKILL.md`,
   because the section may live in another file of the directory;
+  with none named by the entrypoint, each marked `SKILL.md`
+  of the project, found by its frontmatter only;
 - languages and package managers; the task runner and its recipes;
 - every tool that runs today and the role it runs in:
   hooks (`.pre-commit-config.yaml`, `.husky/`, `lefthook.yml`, `.git/hooks/`),

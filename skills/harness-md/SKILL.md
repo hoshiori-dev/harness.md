@@ -80,7 +80,8 @@ and the recommended headings are plain English words.
   then propose the location and wait.
   Write `<location>/<name>/SKILL.md` and report the full path.
   For the project's own design, propose the project's knowledge folder
-  where one exists, together with the one line to add to the entrypoint:
+  (where none exists, ask the user for the location and propose none),
+  together with the one line to add to the entrypoint:
   the path of the document's `SKILL.md`,
   and that it is opened only to design, check, or change the harness.
   Add that line in the same confirmed write.

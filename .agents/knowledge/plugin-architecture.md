@@ -108,7 +108,8 @@ A skill that writes a document (the four entries and the format skill)
 proposes the location in its plan and writes after the user confirmed it.
 The directory is `<location>/<name>/`, and the name is settled first.
 The project's own design is proposed in the project's knowledge folder
-where one exists; a portable or adopted design in a temporary place
+where one exists, and with none the user is asked and nothing is proposed;
+a portable or adopted design in a temporary place
 outside the project, so that no project is left with a marked document
 its entrypoint does not name.
 No skill proposes a skills directory. When the user picks one,

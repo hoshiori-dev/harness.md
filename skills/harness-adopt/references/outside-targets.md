@@ -111,7 +111,7 @@ to the file it names, inside the directory only.
 | Gates | `.pre-commit-config.yaml` and other hook managers; CI workflows (`.github/workflows/`, `.gitlab-ci.yml`); formatter, linter, and type-checker configuration; secret-scan configuration; custom check scripts and their failure messages |
 | Authority | client permission files (`.claude/settings.json`, `.codex/config.toml`, `.codex/rules/`); a written policy on what agents may do; `CODEOWNERS`; issue and request templates; label definitions; release configuration; the contribution guide |
 | Completion | a specification directory (`openspec/`, `.specify/`, `specs/`); per-change specification or plan files; a definition of done; approval labels or review rules |
-| Entropy | a self-check of the harness (links, commands, budgets); a "keep in sync" section; a clean-up routine; mirror checks for translated files; a design document: a directory whose `SKILL.md` carries the `HARNESS.md` type marker (a `description` that starts with `[HARNESS.md]`, and `metadata.type: harness-design`), or a file named `HARNESS.md` |
+| Entropy | a self-check of the harness (links, commands, budgets); a "keep in sync" section; a clean-up routine; mirror checks for translated files; a design document: a directory whose `SKILL.md` carries the `HARNESS.md` type marker (a `description` that starts with `[HARNESS.md]`, and `metadata.type: harness-design`) |
 
 Also: the licence file and the licence it declares.
 
