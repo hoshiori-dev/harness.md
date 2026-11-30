@@ -72,15 +72,23 @@ Given a project and a handover, the agent SHALL leave every decision traceable t
 - **THEN** the findings list each contradiction with both sources and the restating template, each with a class, a severity, evidence, the source of truth, and a proposed disposition, and no file changed
 
 ### Requirement: Script: detect_spec_tooling.py
-The bundled script SHALL be a read-only inventory of a checkout: `--root <dir>` (default `.`), `--max-candidates <n>` (default 40), `--full`, and `--help` with an example. Stdout SHALL be one JSON object listing the spec tools found, whether a `HARNESS.md` exists, entrypoint lines pointing at spec artifacts, and requirement-restating documents outside tool directories and skill trees; a summary goes to stderr; exit codes are 0, 1 (partial or failed inspection), and 2 (bad arguments).
+The bundled script SHALL be a read-only inventory of a checkout: `--root <dir>` (default `.`), `--max-candidates <n>` (default 40), `--full`, and `--help` with an example. Stdout SHALL be one JSON object listing the spec tools found, each type-marked `HARNESS.md` found, entrypoint lines pointing at spec artifacts, and requirement-restating documents outside tool directories and skill trees; a summary goes to stderr; exit codes are 0, 1 (partial or failed inspection), and 2 (bad arguments).
 
 #### Scenario: Repository with OpenSpec
 - **WHEN** the script runs with `--root` on a checkout holding `openspec/specs` and `openspec/changes`
 - **THEN** stdout JSON lists a tool entry for OpenSpec with its spec and change counts and owned paths, and the exit code is 0
 
 #### Scenario: Design document present
-- **WHEN** the checkout holds a root `HARNESS.md` full of requirement words
-- **THEN** the JSON reports it as the design document and does not list it among the requirement-restating candidates
+- **WHEN** the checkout holds, in its knowledge folder, a type-marked `HARNESS.md` whose files are full of requirement words
+- **THEN** the JSON reports its directory as a design document, recognised from the frontmatter of its `SKILL.md` alone, and lists no file of that directory among the requirement-restating candidates
+
+#### Scenario: Several marked documents
+- **WHEN** the checkout holds two type-marked directories in different places
+- **THEN** the JSON lists both directories and marks neither as the project's anchor document
+
+#### Scenario: Unmarked file of the old shape
+- **WHEN** the checkout holds a root file named `HARNESS.md` that carries no type marker and is full of requirement words
+- **THEN** the JSON reports no design document for it and treats the file as any other Markdown document when it lists requirement-restating candidates
 
 #### Scenario: Bad root
 - **WHEN** `--root` names a path that is not a directory
