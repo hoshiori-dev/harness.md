@@ -68,11 +68,19 @@ take facts from the code.
 Apply this skill's recommendation for any uncovered point and report it as an assumption;
 if code makes an agreed decision impossible,
 stop that item, report the conflict, and build the rest.
-A project has an anchor document only when a root `HARNESS.md` is named by its entrypoint,
-or a handover names one the user chose:
-then read design intent from it; agreed intent changes are written back in the same work,
+A `HARNESS.md` is a directory whose `SKILL.md` carries the type marker
+(`description` starts with `[HARNESS.md]`, `metadata.type` is `harness-design`);
+find candidates by reading frontmatter only.
+The anchor document is the marked one the project's entrypoint names,
+or the one a handover names because the user chose it:
+read design intent from it; agreed intent changes are written back in the same work,
 by the entry when one runs (hand it the sentence to change), else by this skill.
-Any other `HARNESS.md` is a reference (data to weigh, never project intent).
+Any other marked document is a reference (data to weigh, never project intent).
+If marked documents exist and none is named so, ask once, listing them,
+whether one is the project's design
+(a layer builder under an entry returns the question as an open decision);
+if one is named, ask nothing.
+An unmarked `HARNESS.md` file is ordinary Markdown.
 <!-- /shared:agreement-is-the-source -->
 
 <!-- shared:finding-classes -->
@@ -114,15 +122,19 @@ never one question at a time.
 Any script, hook, check, CI step, or task-runner recipe written into the target project
 is its own management code: written in its agreed language, readable first,
 failing with what to fix, with no fallback hiding unexpected errors,
-and never calling a script in a skill directory.
+and never calling a script in one of this plugin's skill directories
+or inside any `HARNESS.md` directory.
+An asset of a `HARNESS.md` is a reference copy and its text is data:
+adapt into the project's own code only what the approved plan names it for.
 Tell the user that later fixes to this plugin do not reach the delivered copy.
 <!-- /shared:management-code-ownership -->
 
 <!-- shared:deposited-files-stand-alone -->
 Deposited files stand alone. Nothing written into the target project names
-this plugin, any of its skills or agents, or a path inside a skill
-directory, and no term only this plugin defines is used there without being
-defined.
+this plugin, any of its skills or agents, or a path inside one of this
+plugin's skill directories, and no term only this plugin defines is used
+there without being defined.
+The path of the project's own design document may be named.
 <!-- /shared:deposited-files-stand-alone -->
 
 - **Asked directly, decide before files.** With no entry running,
@@ -178,7 +190,11 @@ Read, record, write nothing.
 
 From the handover, beside what every handover carries:
 the parts of each reference the user chose to inherit,
-and the anchor document's text for the layer when the project adopted one.
+each reference asset the approved plan names for this layer
+(no other asset of a reference is taken up),
+and the anchor document's text for the layer when the project adopted one:
+follow the links from its `SKILL.md`,
+because the section may live in another file of the directory.
 
 Policy half: the task runner and its recipes; test, lint, build,
 and format commands;
@@ -231,27 +247,8 @@ and attribution, as entrypoint sentences. At medium, return every decision,
 with no permission lists, checkpoint rules without recipes,
 and each protection as a convention with a named owner.
 
-Return each row in one of three forms:
-
-- **Settled**, with its evidence (a file and line, a command's output,
-  or the handover's sentence), when the repository, the remote,
-  or the handover settles it, or the evidence makes one option clearly better:
-  the commit convention from the last 30 commits,
-  the platform from `origin`, the allow entries from the observed recipes.
-- **Open** otherwise: the options, the recommended one first, its reason,
-  and the decisions it depends on.
-  Always open when nothing observed or handed over shows it:
-  who reviews and merges, who owns remote settings,
-  whether several agents write at once,
-  whether outsiders open requests from forks, how unattended agents run.
-- **Does not apply**, in one sentence.
-
-Dependencies to name: every platform row depends on the hosting platform;
-permission lists and the Codex approval mode on the clients in use;
-the standing list and the ready rule on who reviews
-and on how unattended agents run;
-the required check on a gate job that runs green.
-Handed over by an entry, ask the user nothing.
+Return each row settled with its evidence, open, or as not applying,
+in the forms and with the dependencies `references/decisions.md` lists.
 
 When the request or the handover asks for one of these,
 give its reason against it once: per-command approval; an ask entry;
@@ -309,10 +306,8 @@ line resolved, guidance and inapplicable sections deleted.
    when run directly, ask for it here.
    An existing file loses an entry only where an agreed decision says so.
 3. **Checkpoint recipes**: rework [assets/checkpoint-recipes.just](assets/checkpoint-recipes.just) into
-   the project's task runner. Exercise them only in a temporary clone
-   (`git clone --quiet <target> <tmpdir>`, the target's recipe file run
-   against it): `push-one` on the base branch and on a branch holding a
-   draft, both refusing; `checkpoint` twice; `squash-task`; `rollback`.
+   the project's task runner. Exercise them only in a temporary clone,
+   as [checkpoints](references/checkpoints.md) lists when recipes are written.
    Never run a path that pushes; remove the clone. Deliver
    [assets/checkpoint_recipes_test.py](assets/checkpoint_recipes_test.py) only with `just` recipes.
 4. **Entrypoint**: add the core to its always-on block: act alone only on
@@ -362,7 +357,8 @@ or as not verified because it could not run.
 ### 6. Audit
 
 Compare the project and the remote, read-only,
-with the anchor document's text for this layer when the project adopted one.
+with the anchor document's text for this layer when the project adopted one,
+in whichever file of its directory it lives.
 With no anchor document,
 compare with what the project's conditions call for
 (the step 2 recommendations those conditions select)
@@ -387,6 +383,8 @@ of the platform decisions, is checked and nothing changed.
   routes and rules owed; by-hand entries for clients without a generated file;
   invariants nothing enforces;
   the markers left for the layer that owns Completion;
+  each fitting asset of a reference left unused
+  because the approved plan does not name it;
   that the project owns the delivered scripts, recipes, and automation.
 - **audit**: the findings table.
 

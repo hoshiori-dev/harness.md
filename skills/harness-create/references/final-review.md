@@ -13,10 +13,12 @@ and step 8 runs the project's checks before that commit.
 ## Self-containment
 
 - [ ] No built file names this plugin, one of its skills or agents,
-      or a path inside a skill directory.
+      or a path inside one of this plugin's skill directories.
       Search the built files for those names and for the phrase `Owns the`.
 - [ ] No check, hook, CI step, or task-runner recipe calls a script
-      inside a skill directory. Where one does, the project gets its own copy
+      inside one of this plugin's skill directories
+      or inside any `HARNESS.md` directory.
+      Where one does, the project gets its own copy
       and the user is told that later plugin fixes do not reach it.
 - [ ] No built file uses "omitted", "light", "medium", or "thick"
       as the name of a setting without defining it there.
@@ -24,10 +26,14 @@ and step 8 runs the project's checks before that commit.
       (for example a list of decisions waiting for the user)
       is defined in a project file.
 - [ ] No placeholder (`{{NAME}}`) or fill instruction is left in any file.
-- [ ] A root `HARNESS.md` created in this work was explicitly requested
-      as an anchor document and the entrypoint names it.
-      No reference was copied into the project,
+- [ ] A `HARNESS.md` written in this work was explicitly requested
+      as an anchor document, sits at the location the user confirmed,
+      and the entrypoint names its `SKILL.md` in one line.
+      No built file routes an ordinary task to it.
+- [ ] No reference was copied into the project,
       and no built file routes tasks to a reference.
+      Every file written from a reference's asset is a row of the approved
+      plan, and none calls, imports, or points to the reference's copy.
 
 ## The agreement is realised
 

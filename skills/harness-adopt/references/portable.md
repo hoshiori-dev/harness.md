@@ -102,9 +102,11 @@ Context holds no decision.
 - **Secrets and private details.** Values of credentials, internal
   addresses, people's names, email addresses.
   Name a role instead ("the release manager", "the default branch").
-- **The source project's text.** The result is your description of a structure.
+- **The source project's text and files.** The result is your description of a structure.
   Quote at most one sentence, and only where the wording is the point.
-  Never reproduce an entrypoint, a skill, a script, or a configuration file.
+  Never reproduce an entrypoint, a skill, a script, a configuration file,
+  or the source project's own `HARNESS.md`,
+  and put no asset beside the result's `SKILL.md`.
 - **Words of this session's tooling.** No plugin, skill, or agent name,
   and no term a reader would have to look up.
 
@@ -113,10 +115,24 @@ Context holds no decision.
 - `name`: lowercase letters, digits, and single hyphens,
   at most 64 characters; a name for the design
   (for example the source project's name with `-design` after it),
-  not `harness`.
-- `description`: at most 1024 characters. It says that this is the design
-  of the named project's harness, abstracted from its implementation
-  by reading the project from outside, and which aspects the file covers.
+  not `harness`. It is settled with the user before the location,
+  and the document's directory has exactly this name.
+- `description`: a block scalar (`description: >-`),
+  at most 1024 characters. It starts with `[HARNESS.md]`,
+  then says what the design is (the design of the named project's harness,
+  abstracted from its implementation by reading the project from outside,
+  and which aspects the document covers), whom it suits
+  (the kind of project the conditions in Context describe),
+  and when it is worth opening.
+  Without the block scalar or quotes, YAML does not read
+  a value that starts with `[` as text.
+- `metadata.type: harness-design`, always:
+  with the start of the description it marks the document's type,
+  and a document missing either half does not validate.
+- `metadata.version`: only when the user wants a version,
+  written as a quoted string (`"1.0"`),
+  because every `metadata` value is a string.
+  Set no other `metadata` entry unless the user asks.
 - `license`: left out. The design is derived from someone else's project:
   tell the user the source project's licence, or that none was found,
   and set the field only to what the user then decides.
@@ -125,13 +141,14 @@ Context holds no decision.
   otherwise the directory's name only, and no commit when there is none.
   Never write a path from the user's machine into the file.
 
-## Several files
+## Several documents
 
-One file per aspect or group the user chose. Each stands alone:
+One document, in its own directory, per aspect or group the user chose.
+Each stands alone:
 its own `name` and `description`, an introduction that says which part
 of the harness it covers and that the rest was not written here,
 a Context with the conditions its own decisions rest on,
-and the source. Do not make one file refer to another for a premise.
+and the source. Do not make one document refer to another for a premise.
 
 ## Checks before the review
 

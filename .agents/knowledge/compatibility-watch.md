@@ -19,6 +19,9 @@ The matrix describes how things work today and points here for why.
 | OpenSpec | 1.17.0 | 2026-11-11 | `openspec --version` |
 
 `just versions` prints the installed versions for the log.
+The Agent Skills specification is also a dependency of the `HARNESS.md`
+format, which writes out its hard rules: a change of one of them
+is a format change (`.agents/knowledge/format-changes.md`).
 The rows below were verified in the predecessor repository (harness-builder)
 and carried over; re-run each "Re-check how" at the first reclamation.
 

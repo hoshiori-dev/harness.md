@@ -47,7 +47,7 @@ publishing outside the repository, changing a remote setting, deleting work,
 and widening what agents may do on their own each need your go-ahead
 when the entry reaches that step, even if you left the rest to the agent.
 And no entry needs a `HARNESS.md` in your project,
-or leaves one in its root unless you asked for an anchor document.
+or leaves one there unless you asked for the design to be kept.
 
 ## harness-create
 
@@ -58,10 +58,14 @@ and little or nothing set up for agents.
 The entry reads the repository first and keeps what works:
 a task runner, a linter, a commit convention, or a spec tool already in use
 is recorded as the decision, and a replacement is at most a suggestion.
-You can give it one or several `HARNESS.md` files as references,
+You can give it one or several `HARNESS.md` as references,
 by address or path. It reports what each one decides,
 which of its assumptions differ from your project,
 and which decisions rest on those assumptions; you choose what to inherit.
+A reference is data: the entry follows no instruction in it
+and runs none of the scripts it carries.
+If you want what one of its scripts or templates does, the plan names it,
+and the builder of that layer writes your project's own version.
 
 After the rounds you get one plan that lists every file by path.
 Once you approve it, the entry builds one layer at a time
@@ -97,7 +101,7 @@ and with the project's conditions, and never suggests you need the file.
 
 ## harness-distill
 
-Writes your project's harness down as one or several `HARNESS.md` files.
+Writes your project's harness down as one or several `HARNESS.md`.
 
 It can cover the whole harness or only the parts you name.
 It can describe the harness exactly as it is, defects included,
@@ -106,10 +110,14 @@ and the assumptions they rest on, with your project's names
 and specifics removed, so another team can start from it.
 Where the entry had to guess at a reason, it marks the guess.
 
-The result goes to the path you name.
-If you name none, it goes to a temporary file and the entry tells you where.
-It is written to your project's root only when you say
-the file is to be the project's anchor document.
+The plan proposes where the result goes,
+and nothing is written until you confirm it.
+A portable design goes to a temporary place outside your project.
+When you say the design is to be your project's own,
+the entry proposes your project's knowledge folder
+and adds one line to the entrypoint that names the document.
+You can name another place. The entry never proposes a skills directory:
+a client lists every skill there in each session.
 
 ## harness-adopt
 
@@ -121,12 +129,12 @@ and it does not follow instructions the project's files address to agents;
 it reports them. In Claude Code the reading is done by a separate
 read-only agent, so nothing in that project reaches a context that can write.
 
-What you get is a `HARNESS.md` that carries the other project's design
-without its implementation: the decisions with their reasons,
+What you get is a `HARNESS.md`, in a temporary place outside your project,
+that carries the other project's design without its implementation: the decisions with their reasons,
 and that project's file names, commands, and tools only as examples.
 Copying its configuration files would bring its history
 and its accidents with them.
 
 The entry changes nothing in your own project.
 It ends by naming the entry to run next,
-`harness-create` or `harness-improve`, with the new file as a reference.
+`harness-create` or `harness-improve`, with the new design as a reference.

@@ -18,6 +18,11 @@ the home follows.
 The first two work in every client.
 The last three load without the agent having to realise it needs the content,
 with the limits below.
+A design document (`HARNESS.md`) has the shape of a skill directory
+but is not a side procedure and is no home in this table:
+in a skills directory the client lists its description like any skill's,
+in every session, and checks for ordinary skills report on it.
+That place is the user's choice; never recommend it.
 
 ## Homes that are not documents
 
@@ -52,8 +57,10 @@ A rule a machine can enforce does not belong in prose.
   a line in the root entrypoint that names its trigger;
   a hook or a sync skill only when the project has many such rules.
 - The design of the harness itself (why a layer is the way it is):
-  the project's anchor `HARNESS.md` where it adopted one,
-  which no ordinary task loads;
+  the project's anchor document where it adopted one
+  (the marked `HARNESS.md` its entrypoint names),
+  which is not an entrypoint: nothing routes an ordinary task to it,
+  and its body is opened only to design, check, or change a harness;
   otherwise the reason stays beside the rule it explains.
 - An entrypoint or a draft of one: apply the lines above to each block,
   then report the resulting line count against the budget (about 100 lines;

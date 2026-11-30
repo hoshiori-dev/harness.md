@@ -1,7 +1,7 @@
 # Knowledge Files and Layout
 
 Read when the project already has agent docs anywhere in the repository,
-when deciding what a knowledge file may hold,
+when deciding what a knowledge file may hold, when building the shared skills folder,
 or when the user asks why the folders are laid out as they are.
 
 ## Why the layout
@@ -10,12 +10,24 @@ A client-neutral folder keeps one real copy of each skill:
 Codex reads `.agents/skills/`, Claude Code reads `.claude/skills/`,
 and the relative link makes them the same directory.
 
+Building the shared layout: `mkdir -p .agents/skills .claude`,
+an empty tracked `.agents/skills/.gitkeep` when the folder holds no skill,
+then `ln -s ../.agents/skills .claude/skills`.
+A real `.claude/skills` moves with `git mv` only where the decisions say so;
+when both folders hold skills,
+stop and add the merge to the pending decisions list.
+
 Keep knowledge in the repository. Bridge an outside source (a wiki, a tracker,
 vendor documentation) only when the maintained truth already lives there;
 the routing row then says it is the source of truth and what agents
 may read or write. Never invent an outside source or assume access to one.
 
 ## Writing a knowledge file
+
+These rules bind knowledge files only.
+A directory in the knowledge folder whose `SKILL.md` carries
+the type marker of a `HARNESS.md` is one unit, not knowledge files:
+write none of these rules into it, and apply none to a file inside it.
 
 - **First line**: "Read this when …",
   naming the situation exactly as its routing row does.
@@ -52,6 +64,8 @@ Content earns a file when all three hold:
 
 1. **Inventory** every agent-facing doc:
    path, topic, first line, which entrypoint line reaches it.
+   A marked directory is one item: its path,
+   and whether the entrypoint names its `SKILL.md`; open nothing inside it.
 2. **Classify** each: current, invisible, duplicated, contradicting the code,
    stale, restating the code.
 3. **Decide per file**, each as a decision returned in decide mode:

@@ -14,9 +14,75 @@ saying so when its absence could be read as an omission.
 
 `name` identifies the design, not the project's repository:
 a reusable design is named for what it is (`solo-library`),
-a project's own file may use the project name.
-`description` says what the design is and what kind of project it suits,
-in words a search would match; it does not summarise the layers.
+a project's own document may use the project name.
+It is also the name of the directory, so the two change together.
+
+`description` starts with `[HARNESS.md]` and then says what the design is,
+whom it suits (the kind of project, team, and risk it assumes),
+and when it is worth opening.
+A document that covers only part of a harness says which part.
+Write it for someone who reads nothing else and decides from it
+whether to open the body. It is not a trigger:
+no "use when" list of phrases and no keywords stacked for matching,
+because nothing is meant to load the document for an ordinary task.
+It does not summarise the layers.
+Write it as a block scalar (`description: >-`),
+with the prefix first on the next line.
+
+`metadata.type` is always `harness-design`.
+`metadata.version` is the author's own version of the design, as a quoted
+string in whatever form they use; leave it out when the author gave none.
+Any other `metadata` key is written only when the user asks for it,
+as one string; several items go in one comma-separated string.
+
+No validator checks the wording of a description:
+a weak one is a finding of a review, never a validator finding.
+
+## Files beside SKILL.md
+
+One `SKILL.md` is the default.
+Move a section into its own file only when the user asks for it:
+
+- Keep the section's heading in `SKILL.md` with a sentence that says what
+  the linked file holds, or name the file in the introduction;
+  the first form keeps the section findable by its heading.
+- Link with a relative path that stays inside the directory
+  (`references/gates.md`, never `../` out of it or an absolute path):
+  the directory is handed on as a whole and its links must still resolve.
+- Every file is linked from `SKILL.md` or from a Markdown file reached
+  from it. A file nothing links is invisible to a reader
+  and draws a warning.
+- Recommended directory names, none required: `references/` for further
+  prose, `scripts/` for scripts, `assets/` for templates and configuration.
+- The linked file needs no frontmatter.
+  Its headings are free: the rules on the title and on the order
+  and repetition of recommended sections read `SKILL.md` only.
+
+## Assets
+
+An asset is a script, template, or configuration file carried beside
+the prose. Include one only when the user supplies it; never invent one.
+The design stays in the prose: a reader who ignores every asset
+must still be able to build what the section describes.
+Write a supplied asset into the directory, link it from the section
+of `SKILL.md` it belongs to with a sentence on what it is for,
+and hold it to this guidance, which no validator checks:
+
+- **About the topic.** It implements or illustrates a mechanism
+  the document describes.
+- **Independent of one project's content.** No repository paths, names,
+  addresses, or credentials of the project it came from.
+  Name such parts to the user,
+  and generalise them when the user agrees.
+- **Stable.** It does not depend on something that will have changed
+  when the next reader opens it (a date, a temporary address,
+  a pinned commit of a private repository).
+- **Where project information cannot be avoided,**
+  `SKILL.md` says what to replace and how: which value, in which file,
+  and what the replacement must be.
+
+An asset is a reference copy. The prose never tells a reader to run it
+from the document's directory; it says what a project's own copy would do.
 
 ## Title and introduction
 

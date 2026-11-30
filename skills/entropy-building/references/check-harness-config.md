@@ -16,7 +16,7 @@ and the agreed decisions say.
 |---|---|
 | `ENTRYPOINT` | the entrypoint file (`AGENTS.md`) |
 | `KNOWLEDGE_DIRS` | each knowledge directory (`.agents/knowledge`) |
-| `EXTRA_DOCS` | other harness documents (`CLAUDE.md`, `ARCHITECTURE.md`); never `HARNESS.md` |
+| `EXTRA_DOCS` | other harness documents (`CLAUDE.md`, `ARCHITECTURE.md`); never a file of a `HARNESS.md` |
 | `TASK_RUNNER`, `RUNNER_FILE` | `"just"` + `justfile`, `"make"` + `Makefile`, `"npm"` + `package.json`; `None` without a runner |
 | `MIRROR_PAIRS` | each confirmed pair, source side first (the finding tells the agent to correct the second file), with the heading lines of the sections that must match in each file; `[]` compares the whole files |
 | `IGNORE_PATHS` | only mentions the user confirms are deliberately not repository paths (gitignored, generated) |
@@ -29,6 +29,15 @@ and extra documents; backticked task-runner mentions (`` `just test` ``)
 against the runner's recipe list;
 that every knowledge file is referenced from the entrypoint; the mirror pairs;
 the required paths; and the design document.
+A directory inside a knowledge directory whose `SKILL.md` carries
+the type marker of a `HARNESS.md` is one unit to the check:
+the entrypoint has to name its `SKILL.md`,
+and no file inside it is held to a link, path, recipe, or reachability rule;
+a unit the entrypoint does not name is one `knowledge-reachable` finding.
+The check reads the marker from frontmatter lines, without a YAML library:
+a `description` that starts with `[HARNESS.md]` (quoted or a block scalar)
+and a `type: harness-design` line under `metadata`.
+A port keeps both, and runs no file inside such a directory.
 Tier 2 checks project skill frontmatter (name equals directory,
 description present and at most 1024 characters)
 and the entrypoint's line budget; while it is off, stderr says so.
@@ -67,10 +76,14 @@ introduce uv as a project dependency only when the agreed decisions name it.
    so the required gate fails when the self-check fails.
    Otherwise wire it as advisory, below.
 
+Blocking wiring holds when the aggregate recipe runs the self-check
+and the gate depends on the job.
+
 ### Advisory wiring
 
 Where the gate does not depend on the self-check,
 a failing self-check must stay visible and block no merge:
+it fails neither the gate nor a job or hook a merge requires.
 
 - Keep the job out of the gate's dependencies,
   and never name it among the checks the platform requires.

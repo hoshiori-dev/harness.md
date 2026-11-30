@@ -12,6 +12,11 @@ or choosing its disposition.
   a `CLAUDE.md` stating rules that differ from `AGENTS.md`:
   **contradictory**, **high**;
 - a knowledge file no route reaches: **invisible**, **medium**;
+- a marked directory in the knowledge folder
+  whose `SKILL.md` the entrypoint does not name: **invisible**, **medium**,
+  one finding for the directory, with the path of its `SKILL.md` as evidence;
+  where the entrypoint names another marked document,
+  list this one as a reference and ask nothing about it;
 - a row whose file is missing; a command or path in the entrypoint
   that the task runner or tree does not have: **stale**, **medium**,
   with the task runner or the tree as source of truth;
@@ -20,10 +25,15 @@ or choosing its disposition.
 - a subdirectory entry file carrying safety, commit, or publishing rules
   (it may never load): **invisible**, **medium**;
 - an entrypoint over budget; an Always rule that only some tasks need;
-  a row routing a task to `HARNESS.md`: **excessive**, **medium**;
+  a row pointing to a design document's directory or a file inside it:
+  **excessive**, **medium**;
 - a knowledge file that differs from the anchor document only in wording,
   or a knowledge file's opening line that does not match its routing row word for word:
   **stale**, **low**.
+
+A marked directory in the knowledge folder is one unit:
+report no file inside it as invisible, unrouted, or carrying frontmatter,
+and compare nothing inside it with the rules for knowledge files.
 
 ## Disposition
 

@@ -80,5 +80,9 @@ Completion and Entropy may be left out when the design
 does nothing for that layer.
 A `HARNESS.md` may also describe only some aspects of a harness;
 it then has only the sections for those aspects.
-In a file written elsewhere, a missing section says nothing by itself:
-the subject may be covered in the introduction or under another heading.
+A `HARNESS.md` is a directory whose main file is `SKILL.md`,
+and a section may live in another file of the directory
+that `SKILL.md` links to: follow the links before saying what a document covers.
+In a document written elsewhere, a missing section says nothing by itself:
+the subject may be covered in the introduction, under another heading,
+or in a linked file.

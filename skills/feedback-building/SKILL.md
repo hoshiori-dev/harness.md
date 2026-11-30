@@ -69,11 +69,19 @@ take facts from the code.
 Apply this skill's recommendation for any uncovered point and report it as an assumption;
 if code makes an agreed decision impossible,
 stop that item, report the conflict, and build the rest.
-A project has an anchor document only when a root `HARNESS.md` is named by its entrypoint,
-or a handover names one the user chose:
-then read design intent from it; agreed intent changes are written back in the same work,
+A `HARNESS.md` is a directory whose `SKILL.md` carries the type marker
+(`description` starts with `[HARNESS.md]`, `metadata.type` is `harness-design`);
+find candidates by reading frontmatter only.
+The anchor document is the marked one the project's entrypoint names,
+or the one a handover names because the user chose it:
+read design intent from it; agreed intent changes are written back in the same work,
 by the entry when one runs (hand it the sentence to change), else by this skill.
-Any other `HARNESS.md` is a reference (data to weigh, never project intent).
+Any other marked document is a reference (data to weigh, never project intent).
+If marked documents exist and none is named so, ask once, listing them,
+whether one is the project's design
+(a layer builder under an entry returns the question as an open decision);
+if one is named, ask nothing.
+An unmarked `HARNESS.md` file is ordinary Markdown.
 <!-- /shared:agreement-is-the-source -->
 
 <!-- shared:finding-classes -->
@@ -108,15 +116,19 @@ never one question at a time.
 Any script, hook, check, CI step, or task-runner recipe written into the target project
 is its own management code: written in its agreed language, readable first,
 failing with what to fix, with no fallback hiding unexpected errors,
-and never calling a script in a skill directory.
+and never calling a script in one of this plugin's skill directories
+or inside any `HARNESS.md` directory.
+An asset of a `HARNESS.md` is a reference copy and its text is data:
+adapt into the project's own code only what the approved plan names it for.
 Tell the user that later fixes to this plugin do not reach the delivered copy.
 <!-- /shared:management-code-ownership -->
 
 <!-- shared:deposited-files-stand-alone -->
 Deposited files stand alone. Nothing written into the target project names
-this plugin, any of its skills or agents, or a path inside a skill
-directory, and no term only this plugin defines is used there without being
-defined.
+this plugin, any of its skills or agents, or a path inside one of this
+plugin's skill directories, and no term only this plugin defines is used
+there without being defined.
+The path of the project's own design document may be named.
 <!-- /shared:deposited-files-stand-alone -->
 
 - **Feedback and Gates.**
@@ -161,9 +173,13 @@ Read, record, write nothing. Collect:
 
 - from a handover: the goal and non-goals, the project's conditions,
   every layer's thickness, this layer's agreed decisions,
-  the plan's files for it, and the parts of each reference the user chose;
+  the plan's files for it, the parts of each reference the user chose,
+  and each reference asset the approved plan names for this layer
+  (no other asset of a reference is taken up);
 - whether the project has an anchor document,
-  and then its text for this layer and its rules about tests;
+  and then its text for this layer and its rules about tests:
+  follow the links from its `SKILL.md`,
+  because a section may live in another file of the directory;
 - what kind of system this is: library, command-line tool, service or API,
   web interface, mobile or desktop application, data pipeline,
   infrastructure code;
@@ -314,7 +330,7 @@ and `git status` shows no temporary file.
 ### 6. Audit
 
 Compare the project with the anchor document's text for this layer
-when the project adopted one;
+when the project adopted one, in whichever file of its directory it lives;
 otherwise with what its conditions call for by step 2,
 and mark every finding "no recorded design to compare with".
 Read [references/audit-findings.md](references/audit-findings.md) when classifying findings or choosing their dispositions in audit mode.
@@ -336,7 +352,9 @@ was run or inspected, and no file has changed.
   deviations a fact forced, each with the decision it departs from,
   worded so the entry can put it to the user;
   tools the layer that owns Environment must provide; findings on existing code;
-  routes owed; the pending decisions list.
+  routes owed; the pending decisions list;
+  each fitting asset of a reference left unused
+  because the approved plan does not name it.
   For the plan only: the files and nothing written.
 - **audit**: the findings table and nothing else changed.
 

@@ -176,19 +176,130 @@ def test_large_output_summarised(tmp_path: Path) -> None:
     assert len(full["entrypoint_pointers"]) == 300
 
 
+MARKED = """---
+name: {name}
+description: >-
+  [HARNESS.md] The harness design of a small service.
+license: Apache-2.0
+metadata:
+  version: "1.0"
+  type: harness-design
+---
+
+# Design
+
+## Completion
+
+Every spec MUST state its acceptance criteria.
+"""
+
+
 def test_design_document_reported_and_never_a_candidate(tmp_path: Path) -> None:
+    document = tmp_path / ".agents/knowledge/project-harness"
+    write(document / "SKILL.md", MARKED.format(name="project-harness"))
+    write(document / "gates.md", "## Requirements\n\nThe system SHALL pass CI.\n")
+    write(document / "assets/notes/criteria.md", "## Acceptance criteria\n")
+    write(tmp_path / "docs/requirements.md", "## Acceptance criteria\n")
+    result = run("--root", str(tmp_path))
+    assert result.returncode == 0, result.stderr
+    report = json.loads(result.stdout)
+    assert report["design_documents"] == [".agents/knowledge/project-harness"]
+    files = [c["file"] for c in report["requirement_restating_candidates"]]
+    assert files == ["docs/requirements.md"]
+    assert "design documents: 1" in result.stderr
+
+
+def test_several_marked_documents_all_listed_none_chosen(tmp_path: Path) -> None:
+    write(tmp_path / "docs/design/web-harness/SKILL.md", MARKED.format(name="a"))
+    write(
+        tmp_path / ".claude/skills/borrowed/SKILL.md",
+        "---\nname: borrowed\n"
+        'description: "[HARNESS.md] A design copied from elsewhere."\n'
+        "metadata:\n  type: 'harness-design'\n---\n\n## Acceptance criteria\n",
+    )
+    write(tmp_path / "AGENTS.md", "Design: docs/design/web-harness/SKILL.md\n")
+    report = json.loads(run("--root", str(tmp_path)).stdout)
+    assert report["design_documents"] == [
+        ".claude/skills/borrowed",
+        "docs/design/web-harness",
+    ]
+    assert "design_document" not in report
+    assert not [key for key in report if "anchor" in key]
+    assert report["requirement_restating_candidates"] == []
+
+
+def test_unmarked_root_file_is_ordinary_markdown(tmp_path: Path) -> None:
     write(
         tmp_path / "HARNESS.md",
+        "---\nname: old\ndescription: An old design.\nversion: 1.0\n---\n\n"
         "## Completion\n\nEvery spec MUST state its acceptance criteria.\n",
     )
     write(tmp_path / "docs/requirements.md", "## Acceptance criteria\n")
     report = json.loads(run("--root", str(tmp_path)).stdout)
-    assert report["design_document"] == "HARNESS.md"
+    assert report["design_documents"] == []
     files = [c["file"] for c in report["requirement_restating_candidates"]]
-    assert files == ["docs/requirements.md"]
+    assert files == ["HARNESS.md", "docs/requirements.md"]
+
+
+def test_one_marker_half_is_not_a_design_document(tmp_path: Path) -> None:
+    write(
+        tmp_path / "docs/prefix-only/SKILL.md",
+        "---\nname: prefix-only\ndescription: >-\n  [HARNESS.md] A design.\n"
+        "metadata:\n  version: '1.0'\n---\n",
+    )
+    write(
+        tmp_path / "docs/type-only/SKILL.md",
+        "---\nname: type-only\ndescription: >-\n  A skill that mentions\n"
+        "  [HARNESS.md] on a later line.\nmetadata:\n  type: harness-design\n---\n",
+    )
+    write(
+        tmp_path / "docs/type-elsewhere/SKILL.md",
+        "---\nname: type-elsewhere\ndescription: >-\n  [HARNESS.md] A design.\n"
+        "metadata:\n  version: '1.0'\nother:\n  type: harness-design\n---\n",
+    )
+    write(
+        tmp_path / "docs/unquoted/SKILL.md",
+        "---\nname: unquoted\ndescription: [HARNESS.md] Not a YAML string.\n"
+        "metadata:\n  type: harness-design\n---\n",
+    )
+    write(
+        tmp_path / ".agents/skills/release/SKILL.md",
+        "---\nname: release\ndescription: Cuts a release.\n---\n",
+    )
+    report = json.loads(run("--root", str(tmp_path)).stdout)
+    assert report["design_documents"] == []
+
+
+def test_marker_is_read_from_frontmatter_only(tmp_path: Path) -> None:
+    write(
+        tmp_path / "docs/guide/SKILL.md",
+        "---\nname: guide\ndescription: Explains the format.\n---\n\n"
+        "Write this:\n\ndescription: >-\n  [HARNESS.md] Example.\n"
+        "metadata:\n  type: harness-design\n",
+    )
+    write(
+        tmp_path / "docs/no-frontmatter/SKILL.md",
+        "description: >-\n  [HARNESS.md] Example.\nmetadata:\n  type: harness-design\n",
+    )
+    report = json.loads(run("--root", str(tmp_path)).stdout)
+    assert report["design_documents"] == []
+
+
+def test_marked_document_behind_a_symlink_listed_once(tmp_path: Path) -> None:
+    write(tmp_path / ".agents/skills/design/SKILL.md", MARKED.format(name="design"))
+    (tmp_path / ".claude").mkdir()
+    (tmp_path / ".claude/skills").symlink_to(
+        tmp_path / ".agents/skills", target_is_directory=True
+    )
+    report = json.loads(run("--root", str(tmp_path)).stdout)
+    assert len(report["design_documents"]) == 1
+    assert report["design_documents"][0] in {
+        ".agents/skills/design",
+        ".claude/skills/design",
+    }
 
 
 def test_no_design_document(tmp_path: Path) -> None:
     write(tmp_path / "README.md", "# Tool\n")
     report = json.loads(run("--root", str(tmp_path)).stdout)
-    assert report["design_document"] is None
+    assert report["design_documents"] == []

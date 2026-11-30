@@ -76,12 +76,12 @@ In build mode the agent SHALL fill the entrypoint's one keep-in-sync section, SH
 - **THEN** the self-check is left out of the aggregate recipe, verification does not report that as a failure, and the hand back reports it as a deviation with the fact behind it
 
 #### Scenario: Anchor document written after the layer
-- **WHEN** the handover lists a new anchor `HARNESS.md` among the required paths and says the entry writes it after this layer
-- **THEN** the self-check's design document settings name that path, the first self-check output is handed back verbatim with the missing anchor named as expected, and no setting is changed to hide it
+- **WHEN** the handover lists the directory of a new anchor `HARNESS.md` among the required paths and says the entry writes it after this layer
+- **THEN** the self-check's design document settings name that directory, the first self-check output is handed back verbatim with the missing anchor named as expected, and no setting is changed to hide it
 
 #### Scenario: Existing root file named as the anchor
-- **WHEN** a `HARNESS.md` is in the root, no entrypoint names it yet, and the handover names it as the anchor document whose route the entry writes after this layer
-- **THEN** the layer is configured for that path as for an adopted anchor document, and the file is not treated as a reference
+- **WHEN** a type-marked `HARNESS.md` has its directory in the repository root, no entrypoint names it yet, and the handover names it as the anchor document whose entrypoint line the entry writes after this layer
+- **THEN** the layer is configured for that directory as for an adopted anchor document, and the document is not treated as a reference
 
 #### Scenario: Project scripts in another language
 - **WHEN** the agreed decisions name TypeScript as the project's management language
@@ -90,6 +90,18 @@ In build mode the agent SHALL fill the entrypoint's one keep-in-sync section, SH
 #### Scenario: Drift label needed
 - **WHEN** the agreed decisions name a drift label that does not exist on the remote
 - **THEN** the label appears in the hand back as a remote item and the agent creates nothing on the remote
+
+#### Scenario: Reference asset named in the plan
+- **WHEN** the handover names a check script carried by a reference `HARNESS.md` as an asset the approved plan lists for the layer
+- **THEN** the agent adapts it into the project's own management scripts with the project's settings, and no recipe, hook, or CI job it deposits calls the file where the reference keeps it
+
+#### Scenario: Reference asset the plan does not name
+- **WHEN** a reference the handover carries holds a check script that the approved plan does not name
+- **THEN** the agent takes nothing from that script, builds the self-check from the agreed decisions, and runs the script nowhere
+
+#### Scenario: Script inside the project's own design document
+- **WHEN** the directory of the project's anchor document holds a self-check script and the approved plan names it as an asset to adopt
+- **THEN** the deposited recipe and CI job run an adapted copy among the project's management scripts, never the file inside the document's directory
 
 ### Requirement: Behavior: Reclamation thins and never self-edits
 A reclamation routine the agent installs SHALL carry the hunt list with the thinning signal "what this constraint blocks no longer occurs", an anchor event, a cadence, and an absolute `Last run:` date set by a first sweep. Thinning SHALL need the user's approval, and repeated agent failures SHALL yield a reported pattern and recommendation, never an automatic edit.
@@ -114,7 +126,7 @@ Given a project and a handover, the agent SHALL leave every decision traceable t
 
 #### Scenario: Build with a sync table and a self-check
 - **WHEN** build mode runs with agreed decisions naming a sync table, the three drift dispositions, a Python self-check under `scripts/` run by `just harness-check`, and an adopted anchor `HARNESS.md` kept in step, with the list of required paths
-- **THEN** the entrypoint holds one keep-in-sync section with the dispositions, the ruling rule, and complete rows; the script exists with every setting filled, including the required paths and the design document; the recipe is part of the aggregate check and a CI job runs it; the first output is in the hand back; nothing deposited calls a file inside a skill directory; and no file the plan does not list was written
+- **THEN** the entrypoint holds one keep-in-sync section with the dispositions, the ruling rule, and complete rows; the script exists with every setting filled, including the required paths and the design document's directory; the recipe is part of the aggregate check and a CI job runs it; the first output is in the hand back; nothing deposited calls a file inside one of the plugin's skill directories or inside a design document's directory; and no file the plan does not list was written
 
 #### Scenario: Design for a long-lived project
 - **WHEN** decide mode runs, handed over by an entry, for a project maintained for years with a monthly release and no `HARNESS.md`
@@ -228,7 +240,7 @@ In describe mode the agent SHALL describe what the project has today as plain pr
 - **THEN** the description states what the check covers and where it runs, and marks the reason as inferred
 
 ### Requirement: Behavior: An adopted anchor document is held in step with the harness
-In build mode the agent SHALL configure the self-check to require every path the agreed decisions list as required, taking paths only from that list and never by parsing prose. Where the project adopted an anchor document and the agreed decisions keep it in step, it SHALL also require the file and add re-reading it against the harness to the reclamation routine. Without an anchor document it SHALL configure nothing about a design document and, in audit mode, SHALL check nothing about one.
+In build mode the agent SHALL configure the self-check to require every path the agreed decisions list as required, taking paths only from that list and never by parsing prose. Where the project adopted an anchor document and the agreed decisions keep it in step, it SHALL also require the document and add re-reading it against the harness to the reclamation routine. Without an anchor document it SHALL configure nothing about a design document and, in audit mode, SHALL check nothing about one.
 
 #### Scenario: Required path removed later
 - **WHEN** a directory the handed-over list requires is deleted after the build
@@ -249,6 +261,10 @@ In build mode the agent SHALL configure the self-check to require every path the
 #### Scenario: Validator inside a skill directory
 - **WHEN** the only format validator available lies inside an installed skill's directory
 - **THEN** the agent leaves format validation unconfigured and reports that the format is not checked mechanically, instead of pointing the project's check at that script
+
+#### Scenario: Anchor document inside the knowledge folder
+- **WHEN** build mode runs with agreed decisions that keep in step an anchor document whose directory lies inside the project's knowledge folder
+- **THEN** the deposited check has that directory configured as the design document, its first output reports no file inside the directory as unreachable knowledge, and nothing deposited runs a file inside the directory
 
 ### Requirement: Behavior: Build realises the agreed decisions and nothing else
 In build mode the agent SHALL work from the layer's agreed decisions, SHALL write only the files the plan lists for the layer, and SHALL report every departure a fact forced as a deviation for the entry to put to the user. Asked for the plan only, it SHALL return the files it would create, change, or delete and write nothing.
@@ -271,3 +287,26 @@ In audit mode the agent SHALL compare what keeps the harness in step with the an
 #### Scenario: Nothing recorded to compare with
 - **WHEN** the handover asks for an audit of a project that has adopted no anchor document
 - **THEN** the agent compares the project with what its conditions call for and marks each finding as having no recorded design to compare with
+
+### Requirement: Script: check_harness.py takes the design document as a directory
+The delivered self-check SHALL take the design document as a directory path in its settings and hand that directory to the configured validator. It SHALL treat a type-marked directory under a configured knowledge directory as one unit, reached when the entrypoint names its `SKILL.md`, and SHALL hold no file inside it to a rule for knowledge files. It SHALL recognise the markers from frontmatter alone and SHALL NOT run a file inside such a directory.
+
+#### Scenario: Design document given as a directory
+- **WHEN** the design document setting names a directory holding a type-marked `SKILL.md` and a validator is configured
+- **THEN** the validator runs once with that directory as its argument, and its exit code 0 yields no `design-format` finding
+
+#### Scenario: Configured design document missing
+- **WHEN** the design document setting names a directory that does not exist or holds no `SKILL.md`
+- **THEN** a `design-doc` finding names the configured path, and the exit code is 1
+
+#### Scenario: Design document inside the knowledge directory
+- **WHEN** a configured knowledge directory holds the design document's directory with a `SKILL.md`, a second Markdown file, and a script, and the entrypoint names only the `SKILL.md`
+- **THEN** no `knowledge-reachable` finding names a file of that directory
+
+#### Scenario: Marked directory the entrypoint does not name
+- **WHEN** a configured knowledge directory holds a type-marked directory and the entrypoint does not name its `SKILL.md`
+- **THEN** one `knowledge-reachable` finding names that `SKILL.md`, and none names another file of the directory
+
+#### Scenario: Validator inside the design document
+- **WHEN** the configured validator command names a file that lies inside the configured design document's directory
+- **THEN** the script prints nothing on stdout, explains on stderr that the project must hold its own copy, and exits 2

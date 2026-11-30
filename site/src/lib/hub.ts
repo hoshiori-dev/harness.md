@@ -1,30 +1,88 @@
 import { getCollection } from "astro:content";
+import { readdirSync } from "node:fs";
 import { readFile } from "node:fs/promises";
+import { dirname, join, resolve } from "node:path";
 import type { MarkdownHeading } from "astro";
 import { prepare } from "./markdown";
+import { hubFile } from "./paths";
 
 export interface HubEntry {
   /** Directory name under `hub/`; the URL segment. */
   id: string;
   name: string;
+  /** The description as the site shows it: without the type marker. */
   description: string;
+  /** `metadata.version`. */
   version?: string;
   license?: string;
   tags: string[];
   basedOn: string[];
-  /** The file exactly as it is in the repository. */
+  /** `SKILL.md` exactly as it is in the repository. */
   raw: string;
+  /** Absolute path of the entry's directory on disk. */
+  dir: string;
+  /**
+   * Every published file of the entry, as a path inside its directory with
+   * `/` separators: `SKILL.md` first, then the rest by path.
+   */
+  files: string[];
   html: string;
   headings: MarkdownHeading[];
 }
 
-function stringList(value: unknown): string[] {
-  if (typeof value === "string") return [value];
-  if (!Array.isArray(value)) return [];
-  return value.filter((item): item is string => typeof item === "string");
+/** The type marker every `HARNESS.md` opens its description with. */
+const MARKER = /^\[HARNESS\.md\]\s*/;
+
+/**
+ * The description without its `[HARNESS.md]` marker, on one line. Everything
+ * in the hub is a `HARNESS.md`, so on a card, a page, or in `llms.txt` the
+ * marker would only repeat itself; the raw file keeps it.
+ */
+function displayDescription(description: string): string {
+  return description.trim().replace(MARKER, "").replace(/\s+/g, " ");
 }
 
-/** Every `hub/<name>/HARNESS.md`, sorted by name. An empty hub is not an error. */
+/** A comma-separated metadata value (`tags`, `based-on`): split at commas, each item trimmed. */
+function commaList(value: unknown): string[] {
+  if (typeof value !== "string") return [];
+  return value
+    .split(",")
+    .map((item) => item.trim())
+    .filter((item) => item !== "");
+}
+
+/** The main file of an entry. */
+const MAIN_FILE = "SKILL.md";
+
+/**
+ * Every file below `dir` whose name, and whose directories' names, do not
+ * start with a dot: the files the format validator counts as the document's
+ * (`filesOf()` in `scripts/lib/harness_md.ts`). A symbolic link is left
+ * out: publishing its target would publish a file from outside the entry.
+ */
+function filesOf(dir: string, prefix = ""): string[] {
+  const out: string[] = [];
+  for (const item of readdirSync(join(dir, prefix), { withFileTypes: true })) {
+    if (item.name.startsWith(".")) continue;
+    const path = prefix === "" ? item.name : `${prefix}/${item.name}`;
+    if (item.isDirectory()) out.push(...filesOf(dir, path));
+    else if (item.isFile()) out.push(path);
+  }
+  return out;
+}
+
+/** The published files of the entry at `dir`: the main file, then the rest by path. */
+function entryFiles(id: string, dir: string): string[] {
+  const files = filesOf(dir).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  // The entry's page is built at `/hub/<name>/index.html`; a file of that
+  // name could not be published at its own address.
+  if (files.includes("index.html")) {
+    throw new Error(`hub entry "${id}" holds index.html, the address of its own page on the site`);
+  }
+  return [...files.filter((file) => file === MAIN_FILE), ...files.filter((file) => file !== MAIN_FILE)];
+}
+
+/** Every `hub/<name>/`, read from its `SKILL.md` and sorted by name. An empty hub is not an error. */
 export async function hubEntries(): Promise<HubEntry[]> {
   const entries = await getCollection("hub");
   const loaded = await Promise.all(
@@ -32,16 +90,23 @@ export async function hubEntries(): Promise<HubEntry[]> {
       if (!entry.filePath) throw new Error(`hub entry "${entry.id}" has no file path`);
       const raw = await readFile(entry.filePath, "utf8");
       const metadata = entry.data.metadata ?? {};
+      const dir = resolve(dirname(entry.filePath));
+      const files = entryFiles(entry.id, dir);
+      // A relative link in the body to a file of the entry leads to the
+      // published file, the same address on the page of every language.
+      const published = Object.fromEntries(files.map((file) => [file, hubFile(entry.id, file)]));
       return {
         id: entry.id,
         name: entry.data.name,
-        description: entry.data.description,
-        version: entry.data.version,
+        description: displayDescription(entry.data.description),
+        version: typeof metadata.version === "string" ? metadata.version : undefined,
         license: entry.data.license,
-        tags: stringList(metadata.tags),
-        basedOn: stringList(metadata["based-on"]),
+        tags: commaList(metadata.tags),
+        basedOn: commaList(metadata["based-on"]),
         raw,
-        html: prepare(entry.rendered?.html ?? "", `hub/${entry.id}`),
+        dir,
+        files,
+        html: prepare(entry.rendered?.html ?? "", `hub/${entry.id}`, published),
         headings: (entry.rendered?.metadata?.headings ?? []) as MarkdownHeading[],
       };
     }),

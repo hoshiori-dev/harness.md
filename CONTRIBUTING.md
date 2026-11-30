@@ -23,11 +23,12 @@ Antigravity) are only needed for `just clients-validate`.
 
 ## Which kind of change is it?
 
-**A hub entry.** Add `hub/<name>/HARNESS.md` and open a pull request.
+**A hub entry.** Add a directory `hub/<name>/` with a `SKILL.md`
+and open a pull request.
 No proposal is needed. `hub/README.md` has the entry rules,
 and `just hub-check` verifies the mechanical ones.
 The review is about substance:
-could an agent with nothing but your file build the harness it describes?
+could an agent with nothing but your entry build the harness it describes?
 
 **A fix or an improvement that does not change what users get.**
 This covers scripts, CI, documentation, the website's styling or copy,
@@ -56,8 +57,7 @@ If you are unsure which kind you have, open an issue and ask.
    it runs everything CI runs.
    `just check-fast` is the quick subset to run while you work.
 4. When a check fails, fix the cause.
-   Please do not relax a check, a hook,
-   or a fixture expectation to get a change through;
+   Please do not relax a check or a hook to get a change through;
    if a check is wrong, say so in the pull request
    and we will change it separately.
 5. Mark the pull request ready. A maintainer reviews and squash-merges.
@@ -86,8 +86,10 @@ A few changes carry extra steps:
   with a lowercase subject, for example `feat(hub): add data-pipeline entry`.
   Do not add AI or tool attribution.
 - Management scripts under `scripts/` are TypeScript run directly by Node.
-  Scripts that ship inside skills are Python with PEP 723 metadata
-  and a `_test.py` beside each.
+  Scripts that ship inside the skills under `skills/` are Python
+  with PEP 723 metadata and a `_test.py` beside each.
+  The rule binds `skills/` only: a script that a hub entry carries
+  is not held to it.
 - Never commit secrets. betterleaks runs on every commit locally,
   and CI scans every pushed commit. Issues and pull requests are public too.
 

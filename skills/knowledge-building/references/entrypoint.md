@@ -68,6 +68,11 @@ and an Always rule has no condition.
 The budget exists to force the inline-or-route choice for every other paragraph
 (question 4 of the four questions).
 
+Over budget through routable content:
+move the longest one-situation block behind a row the decisions allow,
+or report the overrun as a deviation.
+Over budget through Always rules alone: keep every rule and report it.
+
 ## Readability
 
 People review the entrypoint to confirm what agents will do.

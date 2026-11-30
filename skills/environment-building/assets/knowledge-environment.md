@@ -5,7 +5,7 @@ and when asked what this environment can reach.
 
 # Agent Environment
 
-The design behind these rules is the Environment section of `HARNESS.md`; change that first, never this file alone. <!-- # CONFIGURE: keep this sentence only when the project adopted `HARNESS.md` as its anchor document and the file exists; otherwise delete it. -->
+The design behind these rules is the Environment section of the design document at `{{DESIGN_DOCUMENT}}`; change that first, never this file alone. <!-- # CONFIGURE: {{DESIGN_DOCUMENT}}: the confirmed path of the file that holds the Environment section of the project's anchor document (its `SKILL.md`, or the file of its directory that `SKILL.md` links to for this section); delete the sentence when the project adopted no anchor document. -->
 
 ## Where you run
 

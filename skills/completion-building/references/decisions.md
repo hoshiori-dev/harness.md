@@ -80,3 +80,18 @@ Read [approval-gates.md](approval-gates.md) when stating decisions 3 and 4 or wh
   Read [spec-drift.md](spec-drift.md) when returning one.
 - Handed over by an entry, ask the user nothing:
   everything unsettled goes back as open.
+
+## When the returned decisions are finished
+
+What is returned is finished when a reader
+who has never seen this skill could set the project up from it alone.
+Across the decisions it states, in plain sentences
+with the reason beside each choice:
+the tool by name and where its files live; how long a spec lives;
+who approves the spec and who approves the finished work,
+where each approval is recorded, when the task list may be written,
+and who freezes the record; which changes need no spec;
+the four answers and four rules every spec carries;
+the two check commands by name; where handoff notes go;
+and what was deliberately left out (for example "no job archives a spec;
+a person does").

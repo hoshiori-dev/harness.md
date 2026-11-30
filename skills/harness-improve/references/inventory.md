@@ -32,7 +32,10 @@ The inventory reads and records; nothing changes.
   per-change `SPEC.md` and `PLAN.md`, a written definition of done.
 - Entropy: a harness self-check, a "keep in sync" section,
   a sync or clean-up skill, mirror checks.
-- A `HARNESS.md`, in the root or anywhere else.
+- A `HARNESS.md`: a directory whose `SKILL.md` carries both halves
+  of the type marker, wherever it sits. Read the frontmatter of every
+  `SKILL.md` to find them, and nothing else of a candidate
+  until its standing is settled.
 - History: the last 30 commit titles,
   to tell the convention in use from an abandoned one,
   and the dates a check last failed when thinning is in question.
@@ -52,6 +55,20 @@ One row per artifact; write `none` where a fact is missing.
 Client settings, hooks, and subdirectory entrypoints load by location:
 "found by: location" is a fact, not `none`.
 
+A marked directory is one row, a `HARNESS.md` and never a project skill,
+also inside a skills directory. The anchor document is found by
+the entrypoint line that names its `SKILL.md`.
+Its other files need no route, no load condition, and may carry
+frontmatter: report none of them as unrouted or as a knowledge file
+out of form. What is inside the directory is checked by validating it.
+A marked document that is not the anchor document is a reference:
+its row says so, and no finding is raised on it
+beyond the one the Knowledge audit gives a directory in the knowledge
+folder that the entrypoint does not name.
+A file named `HARNESS.md` without the marker is ordinary Markdown,
+inventoried like any other file: ask nothing about it
+and offer no conversion.
+
 ## The self-check
 
 A harness self-check is a script or task-runner recipe of the project
@@ -64,7 +81,8 @@ is the Entropy layer's verdict in the fitness reference.
 
 ## Always checked
 
-- A check, hook, or recipe that calls a script inside a skill directory.
+- A check, hook, or recipe that calls a script inside one of this
+  plugin's skill directories or inside a `HARNESS.md` directory.
   The binding is the finding; the fix gives the project its own copy.
 - The entrypoint's length against the budget the project states,
   else about 100 lines and at most 120.
@@ -81,7 +99,8 @@ is the Entropy layer's verdict in the fitness reference.
   (a force push, a publish, a deletion on the remote): severity high.
 - A custom check whose failure message does not say
   how to fix what it found.
-- A built file that tells agents to read a `HARNESS.md` on ordinary tasks.
+- A built file that tells agents to read a marked `HARNESS.md`
+  on ordinary tasks.
 - One stale fact found once: search the whole repository
   for every other copy and list every location in the same finding.
 

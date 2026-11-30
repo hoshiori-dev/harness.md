@@ -16,7 +16,7 @@ an absence is a finding for the layer it belongs to.
 | Gates | `.pre-commit-config.yaml` and other hook managers; CI workflows (`.github/workflows/`, `.gitlab-ci.yml`); formatter, linter, and type-checker configuration; secret-scan configuration; custom check scripts and their failure messages |
 | Authority | client permission files (`.claude/settings.json`, `.codex/config.toml`, `.codex/rules/`); a written policy on what agents may do; `CODEOWNERS`; issue and request templates; label definitions; release configuration; the branch and commit conventions in `git log` and in CONTRIBUTING |
 | Completion | a spec directory (`openspec/`, `.specify/`, `specs/`), per-change `SPEC.md` or `PLAN.md`, a definition of done in the entrypoint or a knowledge file, approval labels or review rules |
-| Entropy | a harness self-check (a script or recipe that checks links, commands, budgets), a "keep in sync" section, a sync or clean-up skill, mirror checks for translated files, a `HARNESS.md` in the root and whether an entrypoint names it |
+| Entropy | a harness self-check (a script or recipe that checks links, commands, budgets), a "keep in sync" section, a sync or clean-up skill, mirror checks for translated files, a design document (a directory whose `SKILL.md` carries the `HARNESS.md` type marker: a `description` that starts with `[HARNESS.md]` and `metadata.type: harness-design`; read its frontmatter only until its standing is settled) and whether an entrypoint names it |
 
 A permission or settings file may hold a credential.
 Record that one is present and in which file; never record its value.

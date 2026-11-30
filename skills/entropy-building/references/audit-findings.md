@@ -21,13 +21,25 @@ Report a finding when:
   and nothing keeps the copies in step (duplicated);
 - the reclamation's `Last run:` is older than its cadence, or "never"
   (stale; the disposition is to run the sweep);
-- a CI step or script calls a file inside a skill directory
+- a CI step, recipe, hook, or script calls a file inside a skill directory
+  or inside a `HARNESS.md` directory, the project's own document included
   (missing: the project's own copy; that copy is the disposition);
 - a deposited mechanism is reachable from no entrypoint route (invisible);
 - with an anchor document only: a path its File Structure section requires
   is missing (missing), or the self-check's required paths
   and that section disagree (contradictory).
   Without one, check nothing about a design document.
+
+A type-marked directory inside the knowledge folder is one unit:
+report no file inside it as unreachable, unrouted, or stale,
+and leave what is inside to the format's validator.
+
+Where the agreed thickness or the anchor document omits the layer
+(no Entropy section, and the subject covered nowhere else in the document)
+and the observation shows the project nevertheless runs a harness check
+or a sync rule, report that one finding: class contradictory,
+the mechanism as evidence,
+the agreement or the anchor document as the source of truth.
 
 The source of truth is the code or the task runner for a fact,
 and the anchor document, or failing one the conditions, for intent.

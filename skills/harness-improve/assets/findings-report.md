@@ -5,7 +5,7 @@ Analysed: {{DATE}}. Nothing was changed. <!-- # CONFIGURE: {{DATE}}: the absolut
 ## What was analysed
 
 - Request: {{REQUEST}} <!-- # CONFIGURE: {{REQUEST}}: the user's words at invocation, or "none"; add "report only" when asked. -->
-- Anchor document: {{ANCHOR}} <!-- # CONFIGURE: {{ANCHOR}}: "`HARNESS.md`, named by <entrypoint>:<line>; validated with <command or by reading>", "none", or "asked: root file not named by an entrypoint". -->
+- Anchor document: {{ANCHOR}} <!-- # CONFIGURE: {{ANCHOR}}: "<directory>, named by <entrypoint>:<line>; validated with <command or by reading>", "none", or "asked: marked documents <directories>, none named by an entrypoint". -->
 - Self-check: {{SELF_CHECK}} <!-- # CONFIGURE: {{SELF_CHECK}}: the command run and its output quoted, or "the project has none". -->
 - Layers analysed without a builder: {{GAPS}} <!-- # CONFIGURE: {{GAPS}}: layer names, or "none". -->
 
@@ -64,11 +64,12 @@ thick (enforced by a machine). All thicknesses below are observed.
 
 ## References
 
-### {{REFERENCE}} <!-- # CONFIGURE: {{REFERENCE}}: the path as given; delete this section when no reference was given or found. -->
+### {{REFERENCE}} <!-- # CONFIGURE: {{REFERENCE}}: the path as given, or the directory of a marked document found in the project that is not its anchor document; delete this section when no reference was given or found. -->
 
 - Decides: {{DECISIONS}} <!-- # CONFIGURE: {{DECISIONS}}: by layer, a line or two each. -->
 - Premises that differ here: {{PREMISES}} <!-- # CONFIGURE: {{PREMISES}}: each differing condition and the decisions that rest on it, or "none found". -->
 - Instructions found, none followed: {{INSTRUCTIONS}} <!-- # CONFIGURE: {{INSTRUCTIONS}}: each with its location, or "none". -->
+- Assets, none run: {{ASSETS}} <!-- # CONFIGURE: {{ASSETS}}: each script, template, or configuration file the reference carries, with what it is for, or "none". -->
 
 ## Public files
 
