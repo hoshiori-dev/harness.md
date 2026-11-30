@@ -411,7 +411,12 @@ def design_units(root: Path, s: Settings) -> list[str]:
     found: set[Path] = set()
     for base in bases:
         for main_file in base.rglob(MAIN_FILE):
-            if main_file.parent != base and design_marked(main_file):
+            if (
+                main_file.parent != base
+                and Path(os.path.realpath(main_file)).is_relative_to(root)
+                and main_file.is_file()
+                and design_marked(main_file)
+            ):
                 found.add(main_file.parent)
     if s.design_doc is not None:
         doc = root / os.path.normpath(s.design_doc)
@@ -428,6 +433,7 @@ def knowledge_files(root: Path, s: Settings, units: list[str]) -> list[str]:
         files.update(
             p.relative_to(root).as_posix()
             for p in (root / os.path.normpath(rel)).rglob("*.md")
+            if p.is_file()
         )
     return sorted(
         f for f in files if not any(f.startswith(f"{unit}/") for unit in units)

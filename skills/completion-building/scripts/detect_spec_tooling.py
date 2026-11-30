@@ -360,7 +360,7 @@ def design_documents(inv: Inventory) -> list[str]:
     one. A marked directory is not searched further.
     """
     found: list[str] = []
-    seen: set[str] = set()
+    seen: set[Path] = set()
 
     def onerror(err: OSError) -> None:
         inv.error(err.filename, err)
@@ -369,18 +369,27 @@ def design_documents(inv: Inventory) -> list[str]:
         inv.root, onerror=onerror, followlinks=True
     ):
         current = Path(dirpath)
-        real = os.path.realpath(current)
+        real = Path(os.path.realpath(current))
         if real in seen:
             dirnames[:] = []
             continue
         seen.add(real)
-        if MAIN_FILE in filenames and is_type_marked(
-            frontmatter_lines(inv, current / MAIN_FILE)
+        main = Path(os.path.realpath(current / MAIN_FILE))
+        if (
+            MAIN_FILE in filenames
+            and main.is_relative_to(inv.root)
+            and main.is_file()
+            and is_type_marked(frontmatter_lines(inv, current / MAIN_FILE))
         ):
             found.append(inv.rel(current))
             dirnames[:] = []
             continue
-        dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
+        dirnames[:] = sorted(
+            d
+            for d in dirnames
+            if d not in SKIP_DIRS
+            and Path(os.path.realpath(current / d)).is_relative_to(inv.root)
+        )
     return sorted(found)
 
 
