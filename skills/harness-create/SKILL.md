@@ -288,14 +288,12 @@ Hand each layer that is not omitted to its builder in **build** mode,
 asking for the plan only. The handover carries the goal and non-goals,
 the conditions, every layer's thickness, the layer's agreed decisions
 with the reference assets chosen for it, and that anchor document.
-Take back the files it would create, change, or delete,
-each by its exact project-relative path with one line on its shape.
-The plan copies those paths and lists any skeleton files this entry creates.
-Each reference asset the user chose is one row: the asset, its layer,
-and the project file it becomes; no other file of a reference enters the plan.
-Read [references/anchor.md](references/anchor.md) when the user explicitly asked for an anchor document,
-and settle its name, location, and entrypoint line as it states.
-For an existing anchor, list only the agreed intent changes.
+Plan each builder's file and each skeleton file by its project-relative
+path and one line on its shape.
+List each chosen reference asset with its layer and destination.
+No other reference file enters the plan.
+Read [references/anchor.md](references/anchor.md) when the user requests an anchor or confirms one the entrypoint does not name.
+For an existing anchor, list the agreed intent changes.
 
 Rework [assets/harness-plan.md](assets/harness-plan.md) line by line when writing the plan;
 remove every `# CONFIGURE:` comment, placeholder, and empty section.
@@ -315,10 +313,11 @@ or the work ended with no file changed.
 ### 6. Build layer by layer
 
 When the plan says so, run `git init` first.
-Create the planned skeleton files and commit them as their own checkpoint.
+Read [references/anchor.md](references/anchor.md) before the skeleton checkpoint when the plan changes an anchor or its entrypoint line.
+Create the planned skeleton files and checkpoint them.
 Then build in this order, skipping omitted layers:
 Environment, Knowledge, Feedback, Gates, Authority, Completion, Entropy.
-Read [references/anchor.md](references/anchor.md) when the plan writes or updates an anchor document, before building the first layer.
+Read [references/references.md](references/references.md) when a kept reference blocks a checkpoint.
 
 For each layer:
 
@@ -382,7 +381,8 @@ or the degraded pass found no gap and is recorded.
 Read [references/final-review.md](references/final-review.md) before closing,
 and walk it over the files on disk, fixing as you go.
 Read every fixed file back as in step 7, run the project's checks,
-and commit these and step 7's fixes when no check newly fails.
+and commit these and step 7's fixes when no check newly fails
+and no checkpoint has stopped further commits.
 
 Then report, in this order:
 
@@ -401,7 +401,7 @@ Done when: the report has all six parts
 and names no builder or other skill the user does not invoke,
 every review item is passed, not applicable with its reason, or pending,
 a `HARNESS.md` was written only on explicit request,
-and `git status` shows nothing uncommitted from this build.
+and any uncommitted changes from this build belong to pending checkpoints.
 
 ## Gotchas
 

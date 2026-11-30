@@ -1,8 +1,9 @@
 # Writing the Anchor Document
 
 Read in step 5 when the user explicitly asked for an anchor document,
-and again before building the first layer
-when the plan writes or updates one.
+or confirmed an existing document the entrypoint does not name,
+and again before the skeleton checkpoint
+when the plan changes the anchor or its entrypoint line.
 
 A `HARNESS.md` is a directory named after the document's `name`,
 with `SKILL.md` as its main file.
@@ -11,7 +12,12 @@ and its body is opened only to design, check, or change a harness.
 
 ## In the plan
 
-Settle these in order, before the plan is shown:
+For a confirmed existing anchor the entrypoint does not name, keep its
+location and plan the entrypoint line from item 4. Check the entrypoint's
+budget before adding it. If it does not fit, leave the line and its
+dependent verification pending.
+
+For a new anchor, settle these in order before the plan is shown:
 
 1. **The name.** Propose one (lowercase letters, digits, single hyphens)
    and ask. The directory takes this name, so it comes first.
@@ -46,6 +52,15 @@ recording only realised, authorised decisions.
 Write to `<location>/<name>/SKILL.md` as planned,
 then add the planned line to the entrypoint yourself;
 checkpoint the two together.
+
+## When an existing anchor needs its first entrypoint line
+
+The Knowledge builder adds the planned line when it builds the
+entrypoint. If Knowledge will leave the entrypoint alone, add the line
+before the skeleton checkpoint and checkpoint it with the skeleton.
+If an existing check needs the line before Knowledge runs, add it to
+the existing entrypoint at that same checkpoint and tell Knowledge
+to keep it.
 
 ## When the Entropy self-check requires a new anchor
 
