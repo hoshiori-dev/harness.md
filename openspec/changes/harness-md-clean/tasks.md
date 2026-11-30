@@ -43,7 +43,7 @@
 
 - [x] 5.1 `just gen`, `just skills-check`, `just check`.
   Verify: all pass with no warning.
-- [ ] 5.2 Behavioural tests of every scenario of `skill/harness-md-clean`
+- [x] 5.2 Behavioural tests of every scenario of `skill/harness-md-clean`
   and of the catalog requirement "Tools", through clean-context subagents
   on the least capable tier, each in a throwaway project built for it,
   the destructive scenarios in a temporary directory outside any checkout.
