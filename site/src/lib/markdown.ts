@@ -22,7 +22,14 @@ export function rewriteLinks(html: string, sourceDir: string, known: Record<stri
   return html.replace(/(<a\b[^>]*?\shref=")([^"]+)(")/g, (match, before, target, after) => {
     if (/^([a-z][a-z0-9+.-]*:|#|\/)/i.test(target)) return match;
     const [path = "", hash] = target.split("#");
-    const mapped = known[path] ?? known[normalize(path)];
+    // The renderer escapes ampersands in href attributes before this lookup.
+    const lookup = path.replaceAll("&amp;", "&");
+    const normalized = normalize(lookup);
+    const mapped = Object.hasOwn(known, lookup)
+      ? known[lookup]
+      : Object.hasOwn(known, normalized)
+        ? known[normalized]
+        : undefined;
     const url = mapped ?? `${REPO_URL}/blob/main/${sourceDir}/${path}`;
     return `${before}${url}${hash ? `#${hash}` : ""}${after}`;
   });
