@@ -11,7 +11,8 @@ an edit shown in the statement, or a pointer reported and left alone.
 All of these must hold. If one fails, the hit is reported only.
 
 1. The file is Markdown (`.md`, `.markdown`, `.mdx`).
-2. The file is in the current project, not in another place the user named.
+2. The file is regular and its real path is in the searched part of the
+   current project. A path reached through a link outside it is report only.
 3. The file lies outside every marked directory, chosen or not.
 4. The hit is in the prose of the body: not in frontmatter,
    not in a fenced or indented code block, not in an HTML comment.

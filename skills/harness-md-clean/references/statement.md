@@ -25,7 +25,15 @@ a directory that holds another before the one it holds:
   repository; "nothing, every file is in the last commit" otherwise;
 - "holds:" with the path of each other marked directory inside it.
 
+Keep a read-only record for step 9. For each directory, list its descendants
+without following links and record each entry's type, identity, size and
+modification and change times. Refresh the recoverability check in step 4
+from the same inventory. Leave file contents unopened.
+If the inventory finds a submodule, worktree, or nested repository,
+leave the enclosing document out of the statement and report the reason.
+
 **2. Links to remove.** Each link's own path and the directory it leads to.
+For step 9 record its identity, literal target and its parent's real path.
 
 **3. Edits.** One entry per edit: the file and line,
 the text before, the text after (or "removed"),

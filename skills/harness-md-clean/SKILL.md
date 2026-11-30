@@ -101,11 +101,14 @@ and what is left out below each root is recorded.
    without following links and without entering what is left out.
    Use a listing that shows hidden and ignored files.
 2. List every symbolic link below each root and resolve its real path.
+   For a target outside the searched scope or in a place left out,
+   report the link and its target without opening or listing the target.
    When the target is a directory, look for `SKILL.md` in the target
    and in the directories directly below it;
    when the target is a `SKILL.md`, take that file.
-   Record each link with the real path it leads to.
-3. Read the frontmatter of each `SKILL.md` found, once per real path.
+   Record each link with the real path it leads to and its literal target.
+3. Read the frontmatter of each regular `SKILL.md` found, once per real path,
+   after checking that the real file is inside the searched scope.
    Take `name`, `description`, and `metadata.type` as YAML gives them:
    a description written as a block scalar or in quotes
    starts with its first word, not with `>-` or a quotation mark.
@@ -117,7 +120,8 @@ and what is left out below each root is recorded.
 | One half of the marker | Reported as incompletely marked, with the half that is missing; not offered |
 | Both halves; the directory is a root of the search, the root of the project, or the top level of a repository | Reported as "not a document directory: the `SKILL.md` sits in a root"; not offered |
 | Both halves; the directory's name differs from `name` | Reported with both names; not offered |
-| Both halves; not a named document, and the real path lies outside every root or inside a directory step 1 leaves out | A row marked "outside the searched scope"; not offered until the user names that place |
+| Both halves; the real path is in a directory step 1 leaves out, or outside every root and the user did not name the document | A row marked "outside the searched scope"; not offered |
+| Both halves; the directory contains a submodule, worktree, or nested repository | Report the enclosed repository path; do not offer the enclosing directory |
 | Both halves, the directory is named after `name`, inside a root or a named document | A document: a row the user can choose |
 
 A row that is not offered stays so whatever the user says about it:
@@ -136,10 +140,13 @@ and no body was opened.
 
 ### 3. Mark the project's own design
 
-Read every entrypoint of the current project, in its root and in every
-subdirectory that is searched and lies outside every marked directory:
+Find the entrypoints of the current project in its root and searched
+subdirectories:
 `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`,
-and each file one of them imports.
+and the files they import. Read only regular files whose real paths
+are in the searched part of the current project and outside every
+marked directory. If a skipped or unreadable entrypoint or import
+leaves a document's role uncertain, mark the document "unclear".
 For each document, look for its directory's path or the path of its
 `SKILL.md` (written from the entrypoint's directory, from the project
 root, or absolute) and for a link that resolves to either.
@@ -183,7 +190,7 @@ for the files it tracks inside the directory
 (`git -C <top level> ls-files -- <directory>`)
 and for the untracked files, the ignored files,
 and the files with uncommitted changes there
-(`git -C <top level> status --porcelain --ignored --untracked-files=all -- <directory>`
+(`git --no-optional-locks -C <top level> status --porcelain --ignored --untracked-files=all -- <directory>`
 shows all three, file by file).
 Run from anywhere else, or with a path the repository does not hold,
 both commands print nothing, and nothing is not a "yes".
@@ -215,13 +222,16 @@ ask in the conversation with the rows numbered; leave no row out.
 
 - Nothing chosen, or no answer: end. No file has changed; say so.
 - A row that is not offered cannot be chosen; repeat its reason.
+  If no eligible row was explicitly selected, end without a removal.
 - Choosing a directory that holds another document chooses both;
   say so when it happens.
 
 ### 6. Search for pointers
 
 For each chosen directory, search every root (same left-out directories)
-for the directory's name as plain text, in every kind of file,
+for the directory's name and the names of its recorded links as plain text,
+in regular files whose real paths
+stay in the searched scope,
 and keep each hit whose path or link resolves to the directory
 or to a file in it, written relative or absolute.
 Hits inside a chosen directory are dropped: they go with it.
@@ -282,11 +292,21 @@ and nothing has been deleted yet.
 
 ### 9. Remove
 
+Before any removal, save each affected repository's status as in step 4,
+without limiting it to one directory. Recheck step 3 for the confirmed
+directories against the roles and entrypoint lines shown to the user.
+If the user did not separately confirm a protected role or pointer
+that the recheck found new or changed, keep the document and any chosen
+directory that holds it, with their links and edits.
+Report them as needing a new statement and both confirmations.
+
 For each confirmed directory, in the statement's order:
 
-1. Check again: the path is a real directory and not a link,
+1. Check again: the real path still matches the statement,
+   the path is a directory with no linked component,
+   it contains no submodule, worktree, or nested repository,
    its `SKILL.md` still carries both halves of the marker,
-   and it holds exactly the files the statement listed.
+   and its entries and their recorded metadata still match the statement.
    On any difference skip the directory and report what differs,
    because the user confirmed something else.
 2. Delete the directory with every file in it.
@@ -296,7 +316,9 @@ For each confirmed directory, in the statement's order:
    option. Record what remains in it and the error.
    Its links and edits are not made.
 4. When the directory is gone, remove each of its links from the statement:
-   the link itself, never anything behind it.
+   the link itself, never anything behind it. First check that its parent
+   still has the recorded real path and the link still has its recorded
+   identity and literal target. Report and keep a path that changed.
 
 A document held by a directory that was just deleted went with it:
 do not check it again, and report it as removed.
@@ -305,7 +327,11 @@ Delete nothing the statement did not show.
 ### 10. Edit the pointers
 
 Make an edit only when every directory it belongs to is gone.
-Read the file again and look for the exact text the statement showed.
+Check that the path still names the same regular Markdown file by its real
+path. Reapply the pointer reference's edit rules to the recorded occurrence
+and match the exact unit the statement showed.
+For several edits in one file, check them against one read and apply
+the confirmed removals from the end of the file toward the start.
 
 - Present: remove that unit and change nothing else in the file.
 - Absent or changed: skip the edit and record it.
@@ -324,14 +350,13 @@ Close with one message:
 - each chosen directory that remains: what is left in it and why
   (declined, changed since the statement, or the error);
 - what was reported and not offered, with the reasons;
-- when the project's own design was removed and no document marked
-  yes or unclear in step 3 remains: that the entrypoint now names
-  no design document;
+- when the project's own design was removed, any entrypoint pointers
+  that remain and whether the project still has a named design;
 - that nothing was staged or committed,
   and which removals cannot be restored from version control.
 
 Done when: in a repository, the status of version control shows
-no change that was not there before step 9
+no change that was not in the status saved before removal
 except the confirmed deletions and edits.
 Restore, stash, and reset nothing to get there.
 
