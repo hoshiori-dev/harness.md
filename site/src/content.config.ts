@@ -1,4 +1,7 @@
 import { defineCollection } from "astro:content";
+import { lstatSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
@@ -14,12 +17,28 @@ const spec = defineCollection({
   }),
 });
 
+const hubGlob = glob({
+  base: "../hub",
+  pattern: "*/SKILL.md",
+  generateId: ({ entry }) => entry.split("/")[0] ?? entry,
+});
+
 const hub = defineCollection({
-  loader: glob({
-    base: "../hub",
-    pattern: "*/SKILL.md",
-    generateId: ({ entry }) => entry.split("/")[0] ?? entry,
-  }),
+  loader: {
+    ...hubGlob,
+    async load(context) {
+      // The glob loader follows links before the file tree can filter them.
+      const root = fileURLToPath(new URL("../hub", context.config.root));
+      if (!lstatSync(root).isDirectory()) throw new Error("hub must be a directory");
+      for (const entry of readdirSync(root, { withFileTypes: true })) {
+        if (entry.isSymbolicLink()) throw new Error(`hub/${entry.name} must not be a symbolic link`);
+        if (!entry.isDirectory()) continue;
+        const main = lstatSync(join(root, entry.name, "SKILL.md"), { throwIfNoEntry: false });
+        if (main && !main.isFile()) throw new Error(`hub/${entry.name}/SKILL.md must be a regular file`);
+      }
+      await hubGlob.load(context);
+    },
+  },
   schema: z.object({
     name: z.string(),
     description: z.string(),
