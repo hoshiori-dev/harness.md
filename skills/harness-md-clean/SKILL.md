@@ -38,6 +38,8 @@ The unit of removal is such a directory, never a single file.
   (the lines between the first `---` and the next `---`) and nothing else.
   Open no body and no other file of a marked directory,
   and run no file found in one; its files are only listed by name.
+  The one exception is the pointer search of step 6,
+  which reads the lines that name a chosen directory, wherever they are.
 - **Established from the project.** Whether a document is the project's
   own design, sits in a skills directory, or can be restored
   is found in the project and never taken from what a document
@@ -71,8 +73,10 @@ The unit of removal is such a directory, never a single file.
   (a personal skills directory, for example), or the path of one document.
   Search no other place, the home directory and user-level
   skills directories included, because nothing there was asked about.
-  A named path that holds a `SKILL.md` directly is a named document:
-  it is held to the rules of step 2 like any other candidate.
+  A named path that holds a `SKILL.md` directly is a named document.
+  Its directory is not a root and nothing else is searched there;
+  the document counts as inside the searched scope
+  and is held to the rules of step 2 like any other candidate.
 - **Searched:** every directory below a root,
   the ones whose name starts with a dot included,
   because clients keep skills there
@@ -113,7 +117,7 @@ and what is left out below each root is recorded.
 | One half of the marker | Reported as incompletely marked, with the half that is missing; not offered |
 | Both halves; the directory is a root of the search, the root of the project, or the top level of a repository | Reported as "not a document directory: the `SKILL.md` sits in a root"; not offered |
 | Both halves; the directory's name differs from `name` | Reported with both names; not offered |
-| Both halves; the real path lies outside every root | A row marked "outside the searched scope"; not offered until the user names that place |
+| Both halves; the real path lies outside every root, or inside a directory step 1 leaves out | A row marked "outside the searched scope"; not offered until the user names that place |
 | Both halves, the directory is named after `name`, inside a root | A document: a row the user can choose |
 
 A row that is not offered stays so whatever the user says about it:
@@ -124,6 +128,8 @@ carries no marker gets one sentence, "not a marked document",
 and is not deleted.
 When a document's directory contains another marked directory,
 record on the outer one that it holds the inner one.
+From here on, "marked directory" means a directory with a result
+other than the first and the third row: a root is never one.
 
 Done when: every `SKILL.md` and every link below the roots has one result,
 and no body was opened.
@@ -148,6 +154,8 @@ root, or absolute) and for a link that resolves to either.
   the cost of guessing wrong is the project's design.
 - **Not named:** not the project's own design,
   whatever its description or its location claims.
+- **Outside the current project:** record "not checked",
+  because the entrypoints of that place were not read.
 
 Done when: every entrypoint was read
 and every document is named, unclear, or not named.
@@ -161,24 +169,32 @@ Show one row per document and per document outside the searched scope:
 | Path | The real path: relative to the project root inside the project, absolute elsewhere |
 | Name | `name` from the frontmatter |
 | Description | The whole `description`, in quotation marks |
-| Project's own design | "yes" with the entrypoint file and line; "unclear" with the file and line; or "no" |
+| Project's own design | "yes" with the entrypoint file and line; "unclear" with the file and line; "no"; or "not checked: outside the current project" |
 | In a skills directory | "yes" with the directory when its parent is a directory from which a client loads skills, or a link in one leads to it; else "no" |
 | Can be undone | See below |
 
 **Can be undone.** With no repository around the directory: "no".
-In a repository, ask version control for the untracked files,
-the ignored files, and the files with uncommitted changes
-inside the directory
-(`git status --porcelain --ignored --untracked-files=all -- <directory>`
+In a repository, ask the repository that holds the directory,
+from its own top level
+(`git -C <directory> rev-parse --show-toplevel` gives it),
+for the files it tracks inside the directory
+(`git -C <top level> ls-files -- <directory>`)
+and for the untracked files, the ignored files,
+and the files with uncommitted changes there
+(`git -C <top level> status --porcelain --ignored --untracked-files=all -- <directory>`
 shows all three, file by file).
-Any of them: "no", naming each such file, because it exists nowhere else.
-None: "yes, from the last commit".
+Run from anywhere else, or with a path the repository does not hold,
+both commands print nothing, and nothing is not a "yes".
+No tracked file: "no".
+Any untracked, ignored, or changed file: "no", naming each such file,
+because it exists nowhere else.
+Tracked files and none of the others: "yes, from the last commit".
 
 Below the table give: everything reported and not offered,
 each with its path and reason; the roots searched; what was left out.
 When the scope holds no marked `SKILL.md` at all,
 say that no marked document was found, name the scope searched, and end.
-When there are rows but none can be chosen, say so and end.
+When no row can be chosen, say so and end.
 
 Done when: the user has seen the list and no file has changed.
 
@@ -190,6 +206,10 @@ through the client's question tool where there is one,
 with "none" as an answer.
 Where the invocation already chose, show that selection
 against the list in place of the question.
+Neither this question nor the ones of step 8 has a recommended answer:
+mark none as recommended, whatever the reference says about recommending.
+With more rows than the tool takes as options,
+ask in the conversation with the rows numbered; leave no row out.
 
 - Nothing chosen, or no answer: end. No file has changed; say so.
 - A row that is not offered cannot be chosen; repeat its reason.
@@ -249,7 +269,7 @@ A yes to the statement does not answer it:
 this removal changes how every later agent reads the project.
 
 - Yes: it is removed with the rest.
-- No or no answer: it stays, with every link and edit that belongs to it
+- No, no answer, or an unclear answer: it stays, with every link and edit that belongs to it
   and with a chosen directory that holds it; the others are removed.
 
 Done when: every answer was given after the statement,
@@ -273,6 +293,8 @@ For each confirmed directory, in the statement's order:
 4. When the directory is gone, remove each of its links from the statement:
    the link itself, never anything behind it.
 
+A document held by a directory that was just deleted went with it:
+do not check it again, and report it as removed.
 Delete nothing the statement did not show.
 
 ### 10. Edit the pointers
@@ -303,7 +325,9 @@ Close with one message:
   and which removals cannot be restored from version control.
 
 Done when: in a repository, the status of version control shows
-the confirmed deletions and edits as uncommitted changes and nothing else.
+no change that was not there before step 9
+except the confirmed deletions and edits.
+Restore, stash, and reset nothing to get there.
 
 ## Gotchas
 
