@@ -211,8 +211,8 @@ and no file has changed.
 ### 3. Read the references
 
 Read [references/references.md](references/references.md) before opening the first reference; with none, skip this step.
-A marked document step 2 found is a reference too,
-read only once the entrypoint or the user's answer settled that it is one.
+Step 2's marked documents count once the entrypoint
+or the answer in step 4 makes them references.
 Report, per reference: what it decides, layer by layer;
 which of its premises differ from what step 2 observed;
 which of its decisions rest on those premises;
@@ -286,9 +286,8 @@ or is a pending decision.
 
 Hand each layer that is not omitted to its builder in **build** mode,
 asking for the plan only. The handover carries the goal and non-goals,
-the conditions, every layer's thickness, the layer's agreed decisions,
-the reference assets the user chose for the layer,
-and that anchor document.
+the conditions, every layer's thickness, the layer's agreed decisions
+with the reference assets chosen for it, and that anchor document.
 Take back the files it would create, change, or delete,
 each by its exact project-relative path with one line on its shape.
 The plan copies those paths and lists any skeleton files this entry creates.
@@ -371,10 +370,11 @@ Give it nothing else, not this skill, the plan, or the conversation:
 a reader who knows the intent fills the gaps the next agent will fall into.
 Fix every gap it reports, then run it again on the fixed file
 and every file the fix touched; continue only on `PASS`.
+A reference kept in the knowledge folder is pending, not a gap.
 
 Read [references/read-back.md](references/read-back.md) when the client cannot dispatch that agent.
 
-Done when: the latest read-back of every file is `PASS`,
+Done when: the latest read-back is `PASS` or leaves only that gap,
 or the degraded pass found no gap and is recorded.
 
 ### 8. Review and close
