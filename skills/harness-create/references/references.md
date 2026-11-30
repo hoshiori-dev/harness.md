@@ -62,6 +62,8 @@ some will be right here and some will not.
   report its directory because the entrypoint does not name it.
   Never answer that with an entrypoint line, which would make it
   the project's design: put moving it out on the pending decisions list.
+  That one finding holds back neither the Entropy checkpoint in step 6
+  nor the commit in step 8.
 
 ## What to take out of each reference
 
