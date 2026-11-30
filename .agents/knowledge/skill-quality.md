@@ -22,9 +22,12 @@ a weaker one breaks without it.
   Too narrow and it collides with its neighbours;
   too broad and it triggers unreliably.
 - **Entry skills** (`harness-create`, `harness-improve`, `harness-distill`,
-  `harness-adopt`) are user-invoked: `disable-model-invocation: true`,
-  self-contained procedures.
+  `harness-adopt`) and the **tool** (`harness-md-clean`) are user-invoked:
+  `disable-model-invocation: true`, self-contained procedures.
   Every other skill is model-invoked and reached by its description.
+  A tool settles no decision about a harness:
+  it runs no decision rounds and writes no plan,
+  and states in its own steps what the user confirms before a file changes.
 - A **layer builder** states `Owns the <Layer> layer` once in its description,
   with a name from `scripts/lib/layers.ts`.
   Entries route by that phrase and name no builder.
@@ -65,7 +68,7 @@ a weaker one breaks without it.
   gives most of its length to triggers ("Use when …"),
   names the neighbours it is not for ("Not for …") when confusion is likely,
   restates nothing from the body. Limits:
-  a layer builder 240 characters, an entry 400, any other 700;
+  a layer builder 240 characters, an entry 400, a tool 400, any other 700;
   all descriptions together 8,000.
 - `license: Apache-2.0`. `compatibility` only when the skill ships scripts.
 

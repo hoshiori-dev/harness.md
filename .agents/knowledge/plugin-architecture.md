@@ -24,6 +24,7 @@ it is a project's anchor document only where the project chose one.
 | `harness-improve` | entry | user | Inventory and analyse an existing harness, report, then repair, harden, thin, or migrate it; may stop at the report |
 | `harness-distill` | entry | user | Write all or part of the current project's harness as one or several `HARNESS.md` |
 | `harness-adopt` | entry | user | Read a project to imitate as data and write its design, without its implementation, as a reference |
+| `harness-md-clean` | tool | user | List the type-marked `HARNESS.md` directories of a project and remove the ones the user chose and confirmed, with the pointers to them |
 | `harness-md` | format | model | Read, write, and validate a `HARNESS.md`; carries a copy of the specification, the writing standard, and the validator script |
 | `harness-architecture` | manual | model | The methodology: why each layer exists, where a rule belongs, how conditions set thickness |
 | `environment-building` … `entropy-building` | layer builder (7) | model | The practice of one layer, in four modes |
@@ -41,6 +42,15 @@ then `harness-create` or `harness-improve` with its result as a reference.
 A user-invoked skill cannot load another,
 which is why `harness-adopt` ends by naming the entry to run next.
 
+A tool is user-invoked like an entry, but it settles no decision
+about a harness, has no layers and no thickness,
+and hands nothing to a builder.
+The rules for entries below (rounds, thickness, the approved plan)
+do not bind it; its own spec states what it shows
+and what the user confirms before it changes a file.
+Asked for a harness decision, a tool says that the question belongs
+to an entry and goes on with its own job.
+
 ## Deciding with the user
 
 The four entries carry the shared block `decision-rounds`.
@@ -52,6 +62,9 @@ and shows the decision with its evidence; the rest is asked,
 through the client's question tool where there is one
 (`references/question-tools.md` in each entry, the same file in all four,
 naming no client).
+The tool carries a fifth copy of that file.
+No check compares the five: change one and copy it to the others
+in the same change.
 After each round the user changes a decision, continues,
 or leaves the rest to the agent.
 Nothing is written before the user approved a plan that names every file,
@@ -190,9 +203,11 @@ Gates is what blocks a defect whether or not the agent looked.
 Codex lists every skill description in at most 8,000 characters
 or 2% of context, so descriptions are a shared budget:
 all shipped descriptions together stay under 8,000 characters;
-a builder's is at most 240, an entry's at most 400, any other at most 700.
-The four entries carry `disable-model-invocation: true`
-and an `agents/openai.yaml` that turns implicit invocation off.
+a builder's is at most 240, an entry's at most 400, a tool's at most 400,
+any other at most 700.
+The four entries and the tool carry `disable-model-invocation: true`
+and an `agents/openai.yaml` that turns implicit invocation off;
+no other skill carries either.
 
 ## What the plugin never does
 

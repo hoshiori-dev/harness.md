@@ -4,7 +4,7 @@
 // the quality bar .agents/knowledge/skill-quality.md documents: description
 // budgets by kind, body size, structure, links, reachability, script hygiene,
 // and the repository's own invariants (layer ownership, the builders' fixed
-// steps, shared blocks, workflow invocation, the specification copy,
+// steps, shared blocks, user-only invocation, the specification copy,
 // delivered-asset tests and placeholders). Errors are findings; advice is a
 // warning on stderr that never changes the exit code.
 import { dirname, join, normalize, relative } from "node:path";
@@ -30,6 +30,8 @@ const CANON_PATH = ".agents/knowledge/shared-blocks.md";
 const SPEC_PATH = "spec/spec.md";
 const SPEC_COPY = "skills/harness-md/references/specification.md";
 const WORKFLOW_SKILLS = ["harness-create", "harness-improve", "harness-distill", "harness-adopt"];
+/** A tool is user-invoked like a workflow, but settles no decision about a harness. */
+const TOOL_SKILLS = ["harness-md-clean"];
 /** A layer builder is `<layer>-building`; this one builds project skills, not a layer. */
 const NOT_A_LAYER_BUILDER = "project-skill-building";
 const BUILDER_STEPS = [
@@ -56,7 +58,7 @@ const PLACEHOLDER_RE = /\{\{[A-Z_]+\}\}/;
 /** Interpreter and tool caches a test run leaves behind; never part of a skill. */
 const CACHE_RE = /(^|\/)(__pycache__|\.pytest_cache|\.ruff_cache)\/|\.py[co]$/;
 /** Codex lists every description within 8,000 characters, so they share one budget. */
-const DESCRIPTION_LIMITS = { builder: 240, workflow: 400, other: 700 } as const;
+const DESCRIPTION_LIMITS = { builder: 240, workflow: 400, tool: 400, other: 700 } as const;
 const DESCRIPTION_TOTAL_LIMIT = 8000;
 const COMPATIBILITY_LIMIT = 500;
 const BODY_LINE_WARN = 500;
@@ -88,6 +90,7 @@ process.exit(findings.report("check_skills"));
 
 function kindOf(name: string): Kind {
   if (WORKFLOW_SKILLS.includes(name)) return "workflow";
+  if (TOOL_SKILLS.includes(name)) return "tool";
   if (name.endsWith("-building") && name !== NOT_A_LAYER_BUILDER) return "builder";
   return "other";
 }
@@ -125,7 +128,7 @@ function checkSkill(name: string) {
   checkLinksAndReachability(name, dir, file, text);
   checkScripts(name);
   checkBodyRules(name, file, text);
-  checkWorkflowInvocation(name, file, attrs);
+  checkUserInvocation(name, file, attrs);
   if (kindOf(name) === "builder") checkBuilderSteps(file, text);
 }
 
@@ -205,11 +208,16 @@ function checkFrontmatter(name: string, file: string, attrs: Record<string, unkn
 }
 
 function article(kind: Kind): string {
-  return kind === "builder"
-    ? "a layer builder"
-    : kind === "workflow"
-      ? "a workflow skill"
-      : "a skill that is neither a layer builder nor a workflow";
+  switch (kind) {
+    case "builder":
+      return "a layer builder";
+    case "workflow":
+      return "a workflow skill";
+    case "tool":
+      return "a tool";
+    default:
+      return "a skill that is neither a layer builder, a workflow, nor a tool";
+  }
 }
 
 /** Every description's length against its limit, and the shared total. */
@@ -443,21 +451,23 @@ function checkBodyRules(name: string, file: string, text: string) {
   }
 }
 
-function checkWorkflowInvocation(name: string, file: string, attrs: Record<string, unknown>) {
-  const isWorkflow = WORKFLOW_SKILLS.includes(name);
+/** The workflows and the tools run only when the user invokes them; every other skill loads by description. */
+function checkUserInvocation(name: string, file: string, attrs: Record<string, unknown>) {
+  const kind = kindOf(name);
+  const userInvoked = kind === "workflow" || kind === "tool";
   const flag = attrs["disable-model-invocation"];
-  if (isWorkflow && flag !== true) {
+  if (userInvoked && flag !== true) {
     findings.add({
       file,
       rule: "workflow-invocation",
-      problem: "a workflow skill must be user-invoked only.",
+      problem: `${article(kind)} must be user-invoked only.`,
       fix: "add `disable-model-invocation: true` to the frontmatter.",
     });
-  } else if (!isWorkflow && flag !== undefined) {
+  } else if (!userInvoked && flag !== undefined) {
     findings.add({
       file,
       rule: "workflow-invocation",
-      problem: `only the workflow skills (${WORKFLOW_SKILLS.join(", ")}) may disable model invocation.`,
+      problem: `only the workflow skills (${WORKFLOW_SKILLS.join(", ")}) and the tools (${TOOL_SKILLS.join(", ")}) may disable model invocation.`,
       fix: "remove `disable-model-invocation`; every other skill is reached by its description.",
     });
   }
