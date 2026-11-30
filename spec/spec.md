@@ -1282,6 +1282,7 @@ a validator follows these bounds:
   A Markdown file is one whose name ends in `.md` or `.markdown`,
   in any letter case.
   A file whose name starts with a dot is not read for links.
+  A file that a symbolic link places outside the directory is not opened.
 
 * **Link constructs**:
   inline links,

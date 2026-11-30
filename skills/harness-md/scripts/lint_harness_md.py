@@ -115,7 +115,9 @@ INLINE_TAIL = re.compile(
 )
 # `[label]: destination`: a link reference definition (not a `[^note]:` footnote).
 DEFINITION = re.compile(
-    r"^ {0,3}\[(?!\^)(?:[^\]\\\n]|\\.)+\]:[ \t]*\n?[ \t]*(?:<([^<>\n]*)>|(\S+))",
+    r"^ {0,3}\[(?!\^)(?:[^\]\\\n]|\\.)+\]:[ \t]*\n?[ \t]*(?:<([^<>\n]*)>|(\S+))"
+    # Only a title may follow on the line: `[Note]: this is prose` defines nothing.
+    r"(?:[ \t]+(?:\"[^\"\n]*\"|'[^'\n]*'|\([^()\n]*\)))?[ \t]*$",
     re.MULTILINE,
 )
 SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
@@ -361,7 +363,7 @@ def check_frontmatter(
                     line,
                 )
             )
-        if not NAME_FORMAT.match(name):
+        if not NAME_FORMAT.fullmatch(name):
             findings.append(
                 finding(
                     "name-format",
@@ -664,11 +666,21 @@ def listed_files(directory: Path) -> list[str]:
     return sorted(path for path in found if path != MAIN_FILE)
 
 
+def inside(root: Path, path: Path) -> bool:
+    """True when the real path of `path` lies inside `root`, a real path.
+    A file that a symbolic link places outside the directory is never opened."""
+    try:
+        return path.resolve().is_relative_to(root) and path.resolve() != root
+    except OSError:
+        return False
+
+
 def lint_directory(directory: Path) -> list[dict]:
     """Return every finding for one HARNESS.md directory: those of `SKILL.md`
     first, then those of the other files in path order, each by line."""
     main = directory / MAIN_FILE
-    if not main.is_file():
+    root = directory.resolve()
+    if not main.is_file() or not inside(root, main):
         return [
             finding(
                 "main-file-missing",
@@ -687,7 +699,7 @@ def lint_directory(directory: Path) -> list[dict]:
                 1,
             )
         ]
-    findings, prose = lint_main_file(text, directory.resolve().name)
+    findings, prose = lint_main_file(text, root.name)
     if prose is None:
         # Without a body no link can be read, so reachability is unknown.
         return findings
@@ -722,6 +734,8 @@ def lint_directory(directory: Path) -> list[dict]:
                 continue
             if any(part.startswith(".") for part in target.split("/")):
                 continue  # a dot name is not checked: its links are not read
+            if not inside(root, path):
+                continue  # a symbolic link leads out of the directory: never opened
             try:
                 linked = path.read_bytes().decode("utf-8")
             except UnicodeDecodeError:

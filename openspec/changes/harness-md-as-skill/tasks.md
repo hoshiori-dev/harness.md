@@ -111,8 +111,12 @@
   `cli/lint`: YAML 1.1 scalars that the two YAML libraries resolve
   differently (`y`, `n`, `1e3`, `=`, `<<`), an alias to a string, the
   line of `frontmatter-invalid` for unparseable YAML, a link definition
-  inside a block quote, a link inside an HTML block, and `--` as an
-  argument.
+  inside a block quote, a link inside an HTML block, `--` as an
+  argument, a code span that runs across two list items, a link between
+  two code spans that hold comment markers, an indented code block inside
+  a list item, `[^1]: word`, a backtick in a fence's info string,
+  an escaped parenthesis in a destination, text after a definition's
+  destination, and a trailing slash after `SKILL.md` in the argument.
 
 - Edit the Purpose of each modified spec under `openspec/specs/`
   when the change is archived.

@@ -35,6 +35,26 @@ both.
 - **WHEN** an entry carries a configuration file that holds one project's paths and the entry's `SKILL.md` does not say what to replace
 - **THEN** review sends it back, and `just hub-check` reports nothing about it
 
+### Requirement: Files an entry does not hold
+An entry SHALL NOT hold a file named `index.html` directly in its directory,
+because the site serves the entry's own page at that address.
+It SHALL NOT hold a symbolic link, nor a file or directory whose name starts
+with a dot: the format validator and the entry's page leave both out,
+while a copy of the entry carries them along.
+`just hub-check` SHALL fail naming each such file.
+
+#### Scenario: Entry that holds index.html
+- **WHEN** `hub/solo-library/index.html` exists and a link in the entry reaches it
+- **THEN** `just hub-check` fails naming the file and saying that the address belongs to the entry's page
+
+#### Scenario: Symbolic link in an entry
+- **WHEN** `hub/solo-library/notes.md` is a symbolic link and a link in the entry reaches it
+- **THEN** `just hub-check` fails naming the link
+
+#### Scenario: Dot-named file in an entry
+- **WHEN** `hub/solo-library/.mcp.json` exists
+- **THEN** `just hub-check` fails naming the file
+
 ## MODIFIED Requirements
 
 ### Requirement: Entry layout
@@ -43,8 +63,6 @@ its main file is `SKILL.md`, and it MAY hold other files beside it.
 The format owns the rule that `<name>` equals the frontmatter `name`;
 the hub adds none of its own. The hub root SHALL contain only
 entry directories, `README.md`, and `README.zh.md`.
-An entry SHALL NOT hold a file named `index.html` directly in its directory,
-because the site serves the entry's own page at that address.
 
 #### Scenario: Directory and name differ
 - **WHEN** `hub/solo-library/SKILL.md` declares `name: solo-lib`
@@ -57,10 +75,6 @@ because the site serves the entry's own page at that address.
 #### Scenario: Stray file in the hub root
 - **WHEN** `hub/notes.md` exists beside the entry directories and the two README files
 - **THEN** `just hub-check` fails naming the file
-
-#### Scenario: Entry that holds index.html
-- **WHEN** `hub/solo-library/index.html` exists and a link in the entry reaches it
-- **THEN** `just hub-check` fails naming the file and saying that the address belongs to the entry's page
 
 ### Requirement: Entry is clean under the format
 An entry SHALL produce no error or warning from the format validator

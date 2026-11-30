@@ -35,6 +35,30 @@ export function items(value: string): string[] {
   return value.split(",").map((item) => item.trim());
 }
 
+/**
+ * Symbolic links and dot-named files or directories below `dir`. The format
+ * validator and the site's file tree leave both out, so neither would be seen
+ * by a reviewer of the page, while a copy of the entry carries them along.
+ */
+function strays(dir: string, prefix = ""): string[] {
+  const out: string[] = [];
+  for (const item of readdirSync(join(dir, prefix), { withFileTypes: true })) {
+    const path = join(dir, prefix, item.name);
+    if (item.isSymbolicLink()) {
+      out.push(
+        `${path}: an entry holds no symbolic link, because a copy of the entry or the site would carry whatever it points to; replace it with the file itself`,
+      );
+    } else if (item.name.startsWith(".")) {
+      out.push(
+        `${path}: an entry holds no file or directory whose name starts with a dot: no check and no page shows it, and such names configure tools where the entry is copied; remove it`,
+      );
+    } else if (item.isDirectory()) {
+      out.push(...strays(dir, join(prefix, item.name)));
+    }
+  }
+  return out;
+}
+
 /** Findings for one entry directory, as printable lines. */
 export function checkEntry(hub: string, entry: string): string[] {
   const dir = join(hub, entry);
@@ -48,6 +72,7 @@ export function checkEntry(hub: string, entry: string): string[] {
       `${join(dir, link.file)}:${link.line}: the link to \`${link.url}\` leaves the entry directory; an entry is used from its own files alone, so link to a file inside \`${dir}\` or give a full URL`,
     );
   }
+  problems.push(...strays(dir));
   // The site serves the entry's own page at `/hub/<name>/index.html`.
   if (existsSync(join(dir, PAGE_FILE))) {
     problems.push(

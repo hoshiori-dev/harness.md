@@ -139,7 +139,8 @@ A Markdown file is one whose name ends in `.md` or `.markdown`,
 in any letter case. No link is read from an indented code block
 or an HTML comment, and an address written as raw HTML is not a link.
 A dot-named file is not read for links,
-and a link to a directory is not followed into it.
+a link to a directory is not followed into it,
+and a file that a symbolic link places outside the directory is not opened.
 A non-string `allowed-tools` is `key-type` alone,
 and a frontmatter that is never closed is the only finding of its directory.
 YAML reads `version: 1.0` under `metadata` as a number,

@@ -49,6 +49,7 @@ block or an HTML comment, and SHALL NOT take an address written as raw HTML
 for a link. A file whose name starts with a dot SHALL NOT be read for links,
 and a link to a directory inside the document SHALL NOT be followed
 into that directory.
+A file that a symbolic link places outside the directory SHALL NOT be opened.
 
 #### Scenario: Link inside an indented code block
 - **WHEN** the only mention of `missing.md` in the directory is a link on a line indented by four spaces after a blank line
@@ -65,6 +66,14 @@ into that directory.
 #### Scenario: Markdown file with another ending
 - **WHEN** `SKILL.md` links to `NOTES.MD` and to `guide.markdown`, and each links to one further file
 - **THEN** both further files count as reached
+
+#### Scenario: Symbolic link that leaves the directory
+- **WHEN** `SKILL.md` links to `ref.md`, a symbolic link to a Markdown file outside the directory whose only link targets `missing.md`
+- **THEN** the validator reports nothing about `missing.md`, and `ref.md` counts as reached
+
+#### Scenario: Main file that is a link out of the directory
+- **WHEN** the directory's `SKILL.md` is a symbolic link to a file outside the directory
+- **THEN** the validator reports `main-file-missing` and opens no file
 
 #### Scenario: Linked file whose name starts with a dot
 - **WHEN** `SKILL.md` links to `.hidden.md`, whose only link targets `missing.md`

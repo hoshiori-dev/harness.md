@@ -374,7 +374,7 @@ def design_marked(main_file: Path) -> bool:
     try:
         # Bytes, decoded line by line: nothing after the frontmatter is read.
         with main_file.open("rb") as handle:
-            if handle.readline().decode("utf-8").strip() != "---":
+            if handle.readline().decode("utf-8-sig").strip() != "---":
                 return False
             for raw in handle:
                 line = raw.decode("utf-8").rstrip("\r\n")

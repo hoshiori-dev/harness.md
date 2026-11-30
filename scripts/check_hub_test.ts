@@ -205,6 +205,22 @@ test("an index.html at the top of an entry is named, a deeper one is not", () =>
   assert.deepEqual(deeper, []);
 });
 
+test("a symbolic link and a dot-named file in an entry are named", () => {
+  const hub = hubWith("demo", GOOD, `${BODY}See [the notes](notes.md).\n`, {
+    "notes.md": { symlink: "SKILL.md" },
+    ".mcp.json": "{}\n",
+    "scripts/.env": "A=1\n",
+  });
+  const found = checkEntry(hub, "demo");
+  assert.equal(found.length, 3, found.join("\n"));
+  assert.match(found.join("\n"), /notes\.md: an entry holds no symbolic link/);
+  assert.match(
+    found.join("\n"),
+    /\.mcp\.json: an entry holds no file or directory whose name starts with a dot/,
+  );
+  assert.match(found.join("\n"), /scripts[/\\]\.env: /);
+});
+
 test("a file no link reaches and a link to a missing file fail an entry", () => {
   const unreached = checkEntry(
     hubWith("demo", GOOD, BODY, { "scripts/check.sh": "#!/bin/sh\n" }),

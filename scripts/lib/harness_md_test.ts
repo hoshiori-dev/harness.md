@@ -2,7 +2,7 @@
 // directory; the last test fails when a finding code of
 // openspec/specs/cli/lint has no case in this file.
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, test } from "node:test";
@@ -593,6 +593,25 @@ test("a link to a directory resolves and reaches no file", () => {
     ["scripts/check.py", 1, "file-unreachable"],
     ["scripts/lib/util.py", 1, "file-unreachable"],
   ]);
+});
+
+test("a file that a symbolic link places outside the directory is never opened", () => {
+  const dir = directory({ "SKILL.md": skill(FRONT, `${BODY}\n[a](ref.md) [b](sub/secret.md)\n`) });
+  const outside = join(dirname(dir), "outside");
+  mkdirSync(outside);
+  writeFileSync(join(outside, "secret.md"), "[x](SECRET.md)\n");
+  symlinkSync(join(outside, "secret.md"), join(dir, "ref.md"));
+  symlinkSync(outside, join(dir, "sub"));
+  // Opened, each file would give `link-missing` for `SECRET.md`.
+  assert.deepEqual(lintDirectory(dir), []);
+
+  const linked = directory({});
+  writeFileSync(join(dirname(linked), "main.md"), skill());
+  symlinkSync(join(dirname(linked), "main.md"), join(linked, "SKILL.md"));
+  assert.deepEqual(
+    lintDirectory(linked).map((found) => found.code),
+    ["main-file-missing"],
+  );
 });
 
 test("files and directories whose name starts with a dot are not checked", () => {

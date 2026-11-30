@@ -7,7 +7,7 @@
 // each implements the same specification and proves every finding code in its
 // own unit tests.
 import { readdirSync, readFileSync, realpathSync, statSync } from "node:fs";
-import { basename, join, normalize, posix, resolve } from "node:path";
+import { basename, join, normalize, posix, resolve, sep } from "node:path";
 import { fromMarkdown } from "mdast-util-from-markdown";
 import { isMap, isScalar, LineCounter, parseDocument } from "yaml";
 
@@ -402,7 +402,13 @@ function parseFrontmatter(
   const metadata = present.get("metadata");
   checkMetadata(metadata?.node, metadata?.line, lineOf, findings);
 
-  const data = doc.toJS() as Record<string, unknown>;
+  let data: Record<string, unknown> = {};
+  try {
+    data = doc.toJS() as Record<string, unknown>;
+  } catch {
+    // The YAML library refuses to expand some values, deeply nested aliases
+    // among them. The keys were read from the nodes above; `data` stays empty.
+  }
   return {
     frontmatter: { keys, strings, data, lines: keyLines },
     bodyStart: end + 1,
@@ -647,9 +653,23 @@ function filesOf(dir: string, prefix = ""): string[] {
 function kindOf(path: string): "file" | "directory" | undefined {
   try {
     const stat = statSync(path);
-    return stat.isDirectory() ? "directory" : "file";
+    // A device, a pipe, or a socket is neither: it is never opened.
+    return stat.isDirectory() ? "directory" : stat.isFile() ? "file" : undefined;
   } catch {
     return undefined;
+  }
+}
+
+/**
+ * True when the real path of `path` lies inside `root` (itself a real path).
+ * A file that a symbolic link places outside the directory is never opened:
+ * the validator reads its argument and nothing else.
+ */
+function inside(root: string, path: string): boolean {
+  try {
+    return realpathSync(path).startsWith(root + sep);
+  } catch {
+    return false;
   }
 }
 
@@ -674,8 +694,9 @@ export interface DirectoryResult {
  * every file in the directory. `dir` must be an existing directory.
  */
 export function readDirectory(dir: string): DirectoryResult {
+  const root = realpathSync(resolve(dir));
   const mainKind = kindOf(join(dir, MAIN_FILE));
-  if (mainKind !== "file") {
+  if (mainKind !== "file" || !inside(root, join(dir, MAIN_FILE))) {
     return {
       findings: [
         {
@@ -704,7 +725,7 @@ export function readDirectory(dir: string): DirectoryResult {
   const main = parse(mainText);
   const findings: DirectoryFinding[] = main.findings.map((f) => ({ ...f, file: MAIN_FILE }));
   const name = main.frontmatter?.strings.name;
-  const directoryName = basename(realpathSync(resolve(dir)));
+  const directoryName = basename(root);
   if (name !== undefined && name !== directoryName) {
     findings.push({
       ...finding(
@@ -741,7 +762,10 @@ export function readDirectory(dir: string): DirectoryResult {
         } else if (targetKind === "file" && !reached.has(target)) {
           reached.add(target);
           // A name that starts with a dot is not checked, so it is not read either.
-          if (MARKDOWN_FILE.test(target) && !hidden(target)) queue.push(target);
+          // Nor is a file that a symbolic link places outside the directory.
+          if (MARKDOWN_FILE.test(target) && !hidden(target) && inside(root, join(dir, target))) {
+            queue.push(target);
+          }
         }
       }
       for (const next of queue) {

@@ -846,6 +846,40 @@ def test_several_problems_are_reported_in_one_run_ordered_by_line(tmp_path):
     assert [item["line"] for item in items] == sorted(item["line"] for item in items)
 
 
+def test_file_a_symbolic_link_places_outside_is_never_opened(tmp_path):
+    directory = build(
+        tmp_path,
+        {
+            "SKILL.md": document(
+                body=sections(*CORE) + "\n[a](ref.md) [b](sub/secret.md)\n"
+            )
+        },
+    )
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (outside / "secret.md").write_text("[x](SECRET.md)\n", encoding="utf-8")
+    (directory / "ref.md").symlink_to(outside / "secret.md")
+    (directory / "sub").symlink_to(outside, target_is_directory=True)
+    # Opened, each file would give `link-missing` for `SECRET.md`.
+    assert found(directory) == []
+
+    linked = build(tmp_path, {}, name="linked")
+    (tmp_path / "main.md").write_text(document(), encoding="utf-8")
+    (linked / "SKILL.md").symlink_to(tmp_path / "main.md")
+    assert [code for code, _ in found(linked)] == ["main-file-missing"]
+
+
+def test_prose_after_a_bracketed_label_is_no_definition(tmp_path):
+    body = sections(*CORE) + "\n[Note]: this is prose, not a link.\n"
+    assert found(build(tmp_path, {"SKILL.md": document(body=body)})) == []
+
+
+def test_name_that_ends_in_a_newline_is_not_a_valid_name(tmp_path):
+    text = document(front(name="|\n  demo"))
+    codes = [code for code, _ in found(build(tmp_path, {"SKILL.md": text}))]
+    assert "name-format" in codes
+
+
 def test_link_line_is_the_line_where_the_link_starts(tmp_path):
     body = TITLE + "Text.\n[a link over\ntwo lines](gone.md)\n\n[g]: also-gone.md\n"
     directory = build(tmp_path, {MAIN: document(body=body)})

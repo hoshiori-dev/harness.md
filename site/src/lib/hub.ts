@@ -1,5 +1,5 @@
 import { getCollection } from "astro:content";
-import { readdirSync, statSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import type { MarkdownHeading } from "astro";
@@ -57,8 +57,8 @@ const MAIN_FILE = "SKILL.md";
 /**
  * Every file below `dir` whose name, and whose directories' names, do not
  * start with a dot: the files the format validator counts as the document's
- * (`filesOf()` in `scripts/lib/harness_md.ts`). A link to a file is read
- * through; a link to a directory, or to nothing, is left out.
+ * (`filesOf()` in `scripts/lib/harness_md.ts`). A symbolic link is left
+ * out: publishing its target would publish a file from outside the entry.
  */
 function filesOf(dir: string, prefix = ""): string[] {
   const out: string[] = [];
@@ -66,7 +66,7 @@ function filesOf(dir: string, prefix = ""): string[] {
     if (item.name.startsWith(".")) continue;
     const path = prefix === "" ? item.name : `${prefix}/${item.name}`;
     if (item.isDirectory()) out.push(...filesOf(dir, path));
-    else if (statSync(join(dir, path), { throwIfNoEntry: false })?.isFile()) out.push(path);
+    else if (item.isFile()) out.push(path);
   }
   return out;
 }
