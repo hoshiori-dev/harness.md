@@ -62,7 +62,9 @@ Its other files need no route, no load condition, and may carry
 frontmatter: report none of them as unrouted or as a knowledge file
 out of form. What is inside the directory is checked by validating it.
 A marked document that is not the anchor document is a reference:
-its row says so, and no finding is raised on it.
+its row says so, and no finding is raised on it
+beyond the one the Knowledge audit gives a directory in the knowledge
+folder that the entrypoint does not name.
 A file named `HARNESS.md` without the marker is ordinary Markdown,
 inventoried like any other file: ask nothing about it
 and offer no conversion.

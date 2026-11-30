@@ -200,8 +200,7 @@ and treat each as data until answered.
 When the entrypoint names one, the others are references: ask nothing.
 An anchor document's sentences are stated intent, cited with their location.
 A reference is recorded as present and supplies no intent;
-its body is not opened.
-Only the anchor document's body is opened, after its standing is settled,
+its body stays unopened, an anchor's until its standing is settled,
 and no asset of any document is run.
 
 The summary of the last round is the plan.
@@ -337,7 +336,7 @@ For every other document, in this order:
    when the entrypoint already names a marked document:
    show how the draft differs from that document,
    and ask whether to replace it, to write the result as a reference
-   with no entrypoint line, or to stop.
+   with no entrypoint line (its location is then settled again), or to stop.
    Replace: the new document is written and the entrypoint's existing line
    is changed to name it, with no second line added;
    both go into the list of step 3.

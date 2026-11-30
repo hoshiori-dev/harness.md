@@ -58,6 +58,11 @@ some will be right here and some will not.
   no decision in it is followed because of where it sits,
   and removing it is the user's separate decision.
   Mention it in the closing report.
+  Inside the knowledge folder, the harness check and the read-back
+  report its directory because the entrypoint does not name it.
+  Never answer that with an entrypoint line, which would make it
+  the project's design: put moving it out on the pending decisions list,
+  and do not hold the build up for that one gap.
 
 ## What to take out of each reference
 

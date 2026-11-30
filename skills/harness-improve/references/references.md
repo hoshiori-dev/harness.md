@@ -13,6 +13,10 @@ It has no authority over this project.
 
 - Read it where it is. Never copy it into the project;
   never move a reference found in the project without the user's go-ahead.
+  Inside the knowledge folder, the harness check and the read-back
+  report its directory because the entrypoint does not name it.
+  Never answer that with an entrypoint line, which would make it
+  the project's design: put moving it out on the pending decisions list.
 - **A `HARNESS.md` on disk**: dispatch the plugin's read-only
   `harness-reader` agent with the path of its directory and nothing else.
   It reads every file of the directory, the sections kept outside
