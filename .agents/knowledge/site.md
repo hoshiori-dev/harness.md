@@ -36,7 +36,8 @@ Its contract is `openspec/specs/site/spec.md`.
   the same set the format validator counts. The list comes from
   `entryFiles()` in `site/src/lib/hub.ts`; a file added under `hub/<name>/`
   needs no edit under `site/`. An entry may not hold `index.html`
-  at its top, the address of its own page: the build fails naming the entry.
+  at its top, the address of its own page: `just hub-check` reports it,
+  and the build fails naming the entry.
 - An entry's page lists those files as a tree
   (`site/src/components/FileTree.astro`) in the last row of the fact list,
   above the body, for every entry; each file opens in a new tab.

@@ -61,7 +61,9 @@ is better than one followed to the letter.
 ## Entry rules
 
 An entry is a directory `hub/<name>/` that is a `HARNESS.md`:
-its main file is `SKILL.md`, and it may hold other files beside it.
+its main file is `SKILL.md`, and it may hold other files beside it,
+except a file named `index.html` directly in the entry's directory:
+the website serves the entry's page at that address.
 Beyond the format itself, the hub asks for the following.
 
 - The frontmatter has `name`, `description`, `license: Apache-2.0`,

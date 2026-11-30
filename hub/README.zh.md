@@ -50,7 +50,9 @@ Agent 按你同意的计划把它改写进你的项目，不会原地运行它�
 ## 条目规则
 
 条目是一个目录 `hub/<name>/`，它本身就是一份 `HARNESS.md`：
-主文件是 `SKILL.md`，旁边可以有其他文件。
+主文件是 `SKILL.md`，旁边可以有其他文件，
+但条目目录下不能直接放名为 `index.html` 的文件：
+网站在这个地址上提供条目自己的页面。
 除格式本身之外，hub 还有以下要求。
 
 - frontmatter 包含 `name`、`description`、`license: Apache-2.0`，

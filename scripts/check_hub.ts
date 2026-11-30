@@ -16,6 +16,8 @@ const TAG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 /** Files that may sit in hub/ beside the entry directories. */
 const HUB_FILES = new Set(["README.md", "README.zh.md"]);
+/** The file name an entry may not hold at its top: the address of its page on the site. */
+const PAGE_FILE = "index.html";
 /** Keys under `metadata`: the two the format reads, the two the hub defines. */
 const METADATA_KEYS = new Set(["type", "version", "tags", "based-on"]);
 
@@ -44,6 +46,12 @@ export function checkEntry(hub: string, entry: string): string[] {
     if (link.kind !== "outside") continue;
     problems.push(
       `${join(dir, link.file)}:${link.line}: the link to \`${link.url}\` leaves the entry directory; an entry is used from its own files alone, so link to a file inside \`${dir}\` or give a full URL`,
+    );
+  }
+  // The site serves the entry's own page at `/hub/<name>/index.html`.
+  if (existsSync(join(dir, PAGE_FILE))) {
+    problems.push(
+      `${join(dir, PAGE_FILE)}: an entry holds no \`${PAGE_FILE}\` directly in its directory, because the site serves the entry's own page at that address; rename the file or move it into a subdirectory`,
     );
   }
   const frontmatter = result.main?.frontmatter;

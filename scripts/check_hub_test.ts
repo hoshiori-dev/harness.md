@@ -189,6 +189,22 @@ test("a directory without SKILL.md gets the format validator's finding", () => {
   assert.match(problems[0] ?? "", /error\[main-file-missing\]/);
 });
 
+test("an index.html at the top of an entry is named, a deeper one is not", () => {
+  const top = checkEntry(
+    hubWith("demo", GOOD, `${BODY}See [the page](index.html).\n`, { "index.html": "<p>x</p>\n" }),
+    "demo",
+  );
+  assert.equal(top.length, 1, top.join("\n"));
+  assert.match(top[0] ?? "", /demo[/\\]index\.html: .*the entry's own page/);
+  const deeper = checkEntry(
+    hubWith("demo", GOOD, `${BODY}See [the page](assets/index.html).\n`, {
+      "assets/index.html": "<p>x</p>\n",
+    }),
+    "demo",
+  );
+  assert.deepEqual(deeper, []);
+});
+
 test("a file no link reaches and a link to a missing file fail an entry", () => {
   const unreached = checkEntry(
     hubWith("demo", GOOD, BODY, { "scripts/check.sh": "#!/bin/sh\n" }),

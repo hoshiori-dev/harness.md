@@ -43,6 +43,8 @@ its main file is `SKILL.md`, and it MAY hold other files beside it.
 The format owns the rule that `<name>` equals the frontmatter `name`;
 the hub adds none of its own. The hub root SHALL contain only
 entry directories, `README.md`, and `README.zh.md`.
+An entry SHALL NOT hold a file named `index.html` directly in its directory,
+because the site serves the entry's own page at that address.
 
 #### Scenario: Directory and name differ
 - **WHEN** `hub/solo-library/SKILL.md` declares `name: solo-lib`
@@ -55,6 +57,10 @@ entry directories, `README.md`, and `README.zh.md`.
 #### Scenario: Stray file in the hub root
 - **WHEN** `hub/notes.md` exists beside the entry directories and the two README files
 - **THEN** `just hub-check` fails naming the file
+
+#### Scenario: Entry that holds index.html
+- **WHEN** `hub/solo-library/index.html` exists and a link in the entry reaches it
+- **THEN** `just hub-check` fails naming the file and saying that the address belongs to the entry's page
 
 ### Requirement: Entry is clean under the format
 An entry SHALL produce no error or warning from the format validator
