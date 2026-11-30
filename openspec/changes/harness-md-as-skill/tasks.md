@@ -99,7 +99,7 @@
 - [x] 6.3 Behavioural tests of every new or changed skill and agent
   scenario, through clean-context subagents on the least capable tier.
   Verify: the results are recorded in the pull request.
-- [ ] 6.4 `just clients-validate`, and one listing of the plugin's skills
+- [x] 6.4 `just clients-validate`, and one listing of the plugin's skills
   per client to see whether `hub/<name>/SKILL.md` or the repository's
   document is offered as a skill.
   Verify: the result is in `.agents/knowledge/client-matrix.md`;
