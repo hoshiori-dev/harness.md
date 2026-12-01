@@ -9,6 +9,7 @@ Walk the entrypoint, every knowledge file, every project skill, and the open
    link; do not trust them.
 2. Rules the code now contradicts.
 3. The same rule stated in two places; keep one owner, point the others.
+   The premises the entrypoint states stay where they are repeated.
 4. Content no pointer from the entrypoint reaches.
 5. Triggers that can no longer fire: a skill or row whose subject moved or
    vanished.

@@ -42,6 +42,8 @@ comes from the handover and is read first:
    with keeping the tool and leaving the layer out as the options.
 2. It is roughly known (the direction is clear, details settle on the way)
    and no specification tool is in use: light.
+   When agents work with no one in the conversation, name that
+   beside the recommendation: the agreement then waits for a person.
 3. Thrown away within about a quarter, one person in the conversation
    for every task, and a wrong change cheap: omitted.
 4. Several committers, outside contributors,

@@ -24,6 +24,9 @@ before work starts is always asked, whatever the repository suggests.
 Ask it in the first round, with the goal or its restatement,
 so that it is answered before the user can leave the rest to you;
 it is never judged in the user's place.
+When the user left everything to you before answering it,
+ask this one question all the same; while it is unanswered
+it is a pending decision and the Completion layer's thickness stays open.
 
 Record every condition for the plan with how it was settled:
 observed (with the evidence), inferred and not corrected, or answered.
@@ -184,7 +187,9 @@ where it gets an entrypoint. Hand the Knowledge layer's builder:
 The builder writes the ones likely to change and the layers left out
 into the entrypoint, and the rest into a knowledge file
 where the project has knowledge files.
-Show that wording among the premises of the overview.
+Show those lines among the premises of the overview, in the user's language:
+their content is what the user approves,
+and the builder words them for the entrypoint.
 A layer built thin is not listed.
 With no entrypoint agreed nothing is recorded:
 say so in the closing report.

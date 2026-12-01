@@ -241,11 +241,11 @@ naming the document the user confirmed as one.
 Take back its findings and complete any that lacks
 one of a finding's five parts.
 
-With the builders' findings in, give each layer a verdict
+Then give each layer a verdict
 as fitness.md states: fits, too little, or too much.
 
 Read [references/symptoms.md](references/symptoms.md) when step 1 recorded a complaint,
-and trace each complaint as it states.
+and trace each as it states.
 
 Two statements of intent that cannot both hold are one contradictory
 finding that asks the user which is the source of truth,
@@ -282,7 +282,7 @@ until the levels above it are settled.
 3. **Repair or rebuild.** Recommend repair,
    because a rebuild discards conventions people rely on,
    unless no entrypoint survives the findings and most findings are stale
-   or contradictory; then recommend rebuild.
+   or contradictory; then recommend rebuild. Wait for the choice.
    A rebuild touches every layer and still keeps what works.
 4. **The kinds of work**, each with what it changes and what it preserves:
    - hardening: read [references/hardening.md](references/hardening.md) when a prototype becomes long-lived or a condition moved toward more risk;
@@ -312,6 +312,7 @@ until the levels above it are settled.
    the settled ones shown with their evidence, the marked ones
    on their own with who decided each, the open ones asked.
    When the user confirmed another thickness than the builder recommended,
+   or one returned open,
    hand the layer over again with it first.
    A layer confirmed as omitted has no further decision.
 
@@ -392,7 +393,7 @@ layers no installed skill claimed; that no premises are recorded,
 where there is no entrypoint; actions left for the user
 on the platform; recommended tool replacements;
 and one pending decisions list,
-or the explicit statement that nothing is pending.
+or the statement that nothing is pending.
 
 Done when: the read-back result is quoted or recorded as degraded,
 every final-review item is marked,

@@ -63,7 +63,9 @@ compare each recorded premise and each left-out part with today:
   and how long the project is maintained.
   A layer that is absent and that the work does not touch is listed
   as left out only after the user said that it was left out on purpose,
-  why, and when to decide again. Ask that in the round that confirms
+  why, and when to decide again
+  (recorded in general words: no person's name, no employer or client,
+  nothing the user gave as private). Ask that in the round that confirms
   thicknesses: it is the one question asked about an untouched layer.
   Invent no reason and no event:
   without that answer the record lists no such layer

@@ -15,7 +15,12 @@ and can say so when a condition has moved.
   Asked for the plan only, return the entrypoint and, where the shape
   has knowledge files, the conditions file by its path.
   When the handover carries the record's lines as the user approved them,
-  write those lines; a line that has to differ is a deviation to report.
+  their content is settled: word them as this file states,
+  in the entrypoint's language, with the instructions below,
+  and report a line whose meaning has to differ as a deviation.
+  A left-out layer handed over without its reason or its event
+  gets no invented one: write what was given
+  and report the missing part as a pending decision.
 - No conditions were settled (the skill runs directly to split
   or tidy an entrypoint): invent none.
   Say in the hand back that no record was written and why.
@@ -125,6 +130,10 @@ and an overrun that remains is reported as a deviation.
   source of truth and its evidence. The disposition is to decide
   the affected layers again with the user, never to edit the record
   until they have.
+- The record's lines repeated in the conditions file and in the questions
+  of a periodic review are meant to be repeated: no **duplicated** finding,
+  and no proposal to merge them or to move them behind a routing row.
+  Copies that disagree are one **contradictory** finding.
 - An entrypoint that states no premises gets one finding,
   **missing**, **low**, proposing the record the next time the conditions
   are settled. No other finding depends on it.

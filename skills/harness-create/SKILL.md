@@ -344,7 +344,7 @@ For each layer:
 3. Only what the overview names or a placeholder covers is written.
    A file beyond both, a named file under another name,
    or a shape that departs from what was shown
-   is a plan amendment, approved before it is written.
+   is a plan amendment the user approves before it is written.
 4. No committed file names a command or file that does not exist yet.
    A builder that could not add its own route to the entrypoint
    hands back a **route owed** (the situation and the file to read);
@@ -394,7 +394,7 @@ Then report, in this order:
 3. every remote or platform action left to a person,
    each with the exact setting to apply;
 4. every public file that contradicts the harness, with a suggested edit;
-   none of them was changed;
+   none was changed;
 5. assumptions; layers built without a builder; a degraded read-back;
    deviations a fact forced; the suggestions for separate changes;
    that no premises were recorded, when no entrypoint was built;

@@ -21,6 +21,7 @@ Walk the entrypoint, every knowledge file, every project skill, and the open
    report what fails.
 2. Find rules the code now contradicts.
 3. Find the same rule stated in two places; keep one owner.
+   The premises the entrypoint states stay where they are repeated.
 4. Find content no pointer from the entrypoint reaches.
 5. Find triggers whose subject moved or vanished.
 6. Find over-thick constraints: what the constraint blocks no longer occurs.

@@ -25,8 +25,10 @@ A part with nothing to say stays as one line that says so.
 1. **Premises.** The goal and non-goals,
    and the conditions the design rests on, a phrase each,
    saying of each one the agent inferred or judged that it was not told.
-   Then the premises record as the entrypoint will word it,
-   when the project gets one.
+   Then, when the project gets a premises record, the lines it will carry
+   (the conditions likely to change; each layer left out, with its reason
+   and the event that reopens it), and that they are committed
+   with the entrypoint, for whoever can read the repository.
 2. **How work goes from now on.** Each decision shown on its own
    (next section) that brings a workflow or a tool: one line or two on
    what the user or an agent does differently, who decided it, and why.
@@ -36,11 +38,11 @@ A part with nothing to say stays as one line that says so.
    the reason, who decided it, and when to decide again.
    A part left out of a layer that is built belongs to the decision tables.
 4. **What the repository gains.** The grouped tree below.
-5. **What you handle separately.** Each command that installs
-   or downloads, exact, with where its package comes from
-   (the build runs these once the overview is approved,
-   so approving it approves them);
-   each step that is asked again when the build reaches it (a publication,
+5. **What you handle separately.** First, under a line of their own
+   that tells the user the build runs them once this overview is approved,
+   each command that installs or downloads, exact,
+   with where its package comes from.
+   Then each step that is asked again when the build reaches it (a publication,
    a remote setting, a deletion, a wider permission for agents);
    each setting only a person applies, with its exact value.
 6. **Detailed material.** The complete path of the decision tables
@@ -134,6 +136,7 @@ before the overview is shown; the content may wait for the build.
 - A file that grants or limits permission, a policy file included:
   any file that tells agents what they may do without asking.
 - The entrypoint, and any other file every session loads at its start.
+- A project skill.
 - An existing file that is changed or deleted.
 - A command that installs or downloads.
 - The file of a decision shown on its own

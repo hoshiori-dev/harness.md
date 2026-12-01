@@ -55,7 +55,9 @@ the row says so and gives the options; it shows none as chosen.
 
 - A layer that keeps what the project has says what exists
   and that it stays, with no mark.
-- A row that leaves a layer out is marked as leaving it out.
+- A row that leaves a layer out is marked as leaving it out
+  and names the event that reopens the decision: the builder's,
+  or one you propose, which the user confirms with the row.
 - A row that brings a workflow or a tool the project does not have
   is marked as a new workflow, a new tool, or both.
   The builder's marks on the decisions it returned say which rows these are;
