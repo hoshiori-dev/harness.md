@@ -143,6 +143,8 @@ Then, with the checks on the pushed branch green,
 run "Review before ready" in `.agents/knowledge/review.md`:
 independent reviewers, in rounds, five at most.
 `gh pr ready` only when that review has passed.
+Fixes made after the maintainer's review are not reviewed this way again
+unless the maintainer asks; when they ask, run the rounds again from the first.
 
 ## Handoff
 

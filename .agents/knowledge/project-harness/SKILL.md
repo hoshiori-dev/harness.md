@@ -540,6 +540,8 @@ which goes to the maintainer alone;
 and only a passed review makes the pull request ready,
 so a change that will not settle reaches the maintainer as a draft
 with its history, not as a claim of readiness.
+Fixes made after the maintainer's review are reviewed this way again
+only when the maintainer asks.
 The procedure is in `.agents/knowledge/review.md`.
 
 An agent that cannot finish says what is done, what is not, and why,

@@ -92,6 +92,7 @@ in the body and pass the form's labels:
    push the fixes, reply to each point,
    `gh pr ready <n>` if it went back to draft,
    and comment that it is ready for another look.
+   Run step 4 again only when the maintainer asks for it.
    Then archive the OpenSpec change on the branch (`openspec-archive-change`)
    and push; a spec-less change carries `spec:skipped` and needs nothing.
    Until the archive is pushed the required archive check
