@@ -69,7 +69,8 @@ Each round:
    and the order to report to you alone:
    no file changed, nothing pushed, nothing posted.
    It never carries your opinion of the change.
-2. Confirm each finding yourself: open the passages it names
+2. Start again any reviewer that did not report, and wait for it.
+   Confirm each finding yourself: open the passages it names
    and fill its form in the row's scenario.
    One that cannot be filled is outside the model.
 3. Judge each confirmed finding by "Acting on findings":
@@ -78,8 +79,7 @@ Each round:
 4. `just check`, and the behavioural tests again
    when a fix changed what a skill does;
    commit the fixes, push, and wait until the checks are green as above.
-5. Start again any reviewer that did not report.
-   Then decide the next step, taking the first line that applies:
+5. Decide the next step, taking the first line that applies:
    - a finding worth fixing stays open,
      because its fix is the maintainer's decision:
      the review has not passed;
