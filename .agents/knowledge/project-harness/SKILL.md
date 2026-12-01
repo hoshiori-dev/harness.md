@@ -512,8 +512,8 @@ Assets a skill deposits are held to the strict standard,
 because the project they land in is unknown.
 Without this basis a reviewing agent widens the model by itself,
 and each fix makes the text longer and the next round no shorter.
-The reader a review assumes (the maintainer's decision of 2026-12-01)
-is a developer with common sense who follows the text in good faith:
+The reader a review assumes is a developer with common sense
+who follows the text in good faith:
 possibly less capable, never an adversary hunting for a loophole.
 A finding that needs a perverse or hyper-literal reading,
 or that argues the limit case of a rule, is not one,
