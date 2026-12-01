@@ -99,7 +99,7 @@ person's own login. Never store a credential in the repository.
 
 Issue → `gh issue develop` branch → draft pull request (with its OpenSpec change,
 if any) → maintainer adds `spec:approved` → task commits with `just check` green →
-behavioural tests for a skill change → self-review, ready → maintainer reviews →
+behavioural tests for a skill change → independent review, ready → maintainer reviews →
 archive on the branch → maintainer squash-merges → version bump, `v*` tag release.
 
 ## Keep In Sync
