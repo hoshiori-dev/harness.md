@@ -11,11 +11,11 @@ license: Apache-2.0
 # Knowledge Building
 
 The entrypoint is the one file every agent session reads,
-so it is the discovery root: a knowledge file nothing routes to is invisible,
+so a knowledge file nothing routes to is invisible,
 and a line only some tasks need is paid for by every task.
 This skill returns the decisions on where each piece of project knowledge lives,
 and builds the entrypoint, the knowledge files, and the routes between them
-from the decisions the user agreed to.
+from the agreed decisions.
 
 ## Rules on every step
 
@@ -93,11 +93,11 @@ Severities: **high** (safety boundary or always-on rule missing or contradicted)
 <!-- shared:nothing-lands-before-agreement -->
 Nothing lands before agreement. Create or change no file in the target
 project until the user approved the plan that names it or covers it
-by a placeholder; an inspection step only reads and reports.
+by an entry's placeholder; an inspection step only reads and reports.
 <!-- /shared:nothing-lands-before-agreement -->
 
 <!-- shared:plan-is-not-approval -->
-An approved plan authorises only the files it names or a placeholder covers.
+An approved plan authorises only the files it names or an entry's placeholder covers.
 Publishing outside the repository, changing a remote setting, deleting work,
 and widening agent autonomy each need the user's decision when reached,
 even if the rest was left to you.
@@ -236,7 +236,7 @@ contributors run) makes its decision open.
 State the decisions so the layer can be built from them alone,
 with every item the reference lists under "What the decisions state".
 
-Done when: the recommended thickness has its reasons,
+Done when: the thickness is recommended with its reasons or returned open,
 every candidate from step 1 and the handover has one carrier,
 every decision is settled with evidence or open with options,
 and nothing was written to the project.
@@ -270,7 +270,7 @@ A template or script a `HARNESS.md` carries is used only when the plan
 names it, and then adapted; otherwise take nothing from it
 and name it in the hand back as left out.
 
-1. `AGENTS.md`, reworked line by line from [assets/agents-md.md](assets/agents-md.md) when the entrypoint is created or restructured, in this order: purpose, Always (ending with the directory map when the decisions keep one), When To Read What, Validation. Validation rows name recipes read from the task runner, never raw commands. Only when the handover says the Entropy layer's thickness is not omitted, end with `## Keep In Sync` holding only the marker `<!-- harness: keep-in-sync -->`; the layer that owns Entropy fills it. Otherwise write no such section and no marker; a sync section the project already has is left as it is.
+1. `AGENTS.md`, reworked line by line from [assets/agents-md.md](assets/agents-md.md) when the entrypoint is created or restructured, in this order: purpose, Always (ending with the directory map when the decisions keep one), Premises, When To Read What, Validation. Validation rows name recipes read from the task runner, never raw commands. Only when the handover says the Entropy layer's thickness is not omitted, end with `## Keep In Sync` holding only the marker `<!-- harness: keep-in-sync -->`; the layer that owns Entropy fills it. Otherwise write no such section and no marker; a sync section the project already has is left as it is.
 2. The design document line of the Always block,
    with the confirmed path of the anchor document's `SKILL.md`,
    only when the decisions say the project adopted an anchor document;

@@ -25,11 +25,12 @@ Walk the entrypoint, every knowledge file, every project skill, and the open
    project's situation changed (team size, how unattended agents are, the
    hosting platform), then reconsider every section that leaned on the old
    one.
-8. The premises: answer each question below from what the repository and the team show today. <!-- # CONFIGURE: keep item 8 only when the entrypoint records the premises the harness was designed for; one question per recorded premise and per part left out on purpose, in the entrypoint's words; delete the whole item otherwise. -->
+8. The premises: answer each question below from what the repository and the team show today. <!-- # CONFIGURE: keep item 8 only when the entrypoint records the premises the harness was designed for; one question per recorded premise and per part left out on purpose, in the entrypoint's words; delete the whole item otherwise; renumber the items when one was deleted. -->
    - Does "{{PREMISE}}" still hold? <!-- # CONFIGURE: one line per recorded premise and per left-out part. -->
 
    One that no longer holds is reported to the user with the proposal to decide
    that part of the harness again; the sweep redesigns nothing itself.
+   This item ends in that report and takes none of the dispositions below.
 
 Give every finding one disposition:
 update, reconnect, merge, thin, or delete, with its evidence.

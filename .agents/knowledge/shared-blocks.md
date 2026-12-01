@@ -153,13 +153,13 @@ these rules by reading.
 <!-- shared:nothing-lands-before-agreement -->
 Nothing lands before agreement. Create or change no file in the target
 project until the user approved the plan that names it or covers it
-by a placeholder; an inspection step only reads and reports.
+by an entry's placeholder; an inspection step only reads and reports.
 <!-- /shared:nothing-lands-before-agreement -->
 
 ## plan-is-not-approval
 
 <!-- shared:plan-is-not-approval -->
-An approved plan authorises only the files it names or a placeholder covers.
+An approved plan authorises only the files it names or an entry's placeholder covers.
 Publishing outside the repository, changing a remote setting, deleting work,
 and widening agent autonomy each need the user's decision when reached,
 even if the rest was left to you.

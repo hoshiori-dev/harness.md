@@ -11,8 +11,7 @@ compatibility: Scripts need Python 3.10+; uv optional.
 
 # Gates Building
 
-This skill decides, describes, builds,
-or audits the Gates layer of a project's agent harness:
+This skill handles the Gates layer of a project's agent harness:
 the formatter, secret scan, lint, typecheck, tests,
 and structure checks that run in a seconds-fast commit hook and in CI on GitHub
 or GitLab, the single summary gate a pull request depends on,
@@ -100,11 +99,11 @@ Severities: **high** (safety boundary or always-on rule missing or contradicted)
 <!-- shared:nothing-lands-before-agreement -->
 Nothing lands before agreement. Create or change no file in the target
 project until the user approved the plan that names it or covers it
-by a placeholder; an inspection step only reads and reports.
+by an entry's placeholder; an inspection step only reads and reports.
 <!-- /shared:nothing-lands-before-agreement -->
 
 <!-- shared:plan-is-not-approval -->
-An approved plan authorises only the files it names or a placeholder covers.
+An approved plan authorises only the files it names or an entry's placeholder covers.
 Publishing outside the repository, changing a remote setting, deleting work,
 and widening agent autonomy each need the user's decision when reached,
 even if the rest was left to you.
@@ -240,7 +239,7 @@ or nothing deterministic can
 (return it in the hand back for the layers that own Knowledge or Feedback).
 Never drop one silently.
 
-Done when: the thickness has one recommendation with its conditions,
+Done when: the thickness is recommended with its conditions or returned open,
 every row of the table is settled with evidence
 or open with a recommendation first,
 every assigned rule is sorted, and no file has changed.

@@ -92,11 +92,11 @@ Severities: **high** (safety boundary or always-on rule missing or contradicted)
 <!-- shared:nothing-lands-before-agreement -->
 Nothing lands before agreement. Create or change no file in the target
 project until the user approved the plan that names it or covers it
-by a placeholder; an inspection step only reads and reports.
+by an entry's placeholder; an inspection step only reads and reports.
 <!-- /shared:nothing-lands-before-agreement -->
 
 <!-- shared:plan-is-not-approval -->
-An approved plan authorises only the files it names or a placeholder covers.
+An approved plan authorises only the files it names or an entry's placeholder covers.
 Publishing outside the repository, changing a remote setting, deleting work,
 and widening agent autonomy each need the user's decision when reached,
 even if the rest was left to you.
@@ -220,7 +220,7 @@ Return each decision in one of two states:
 State beside each choice what was deliberately left out and why
 ("no canary tasks: the harness is small enough to re-read").
 
-Done when: a thickness is recommended with its conditions;
+Done when: a thickness is recommended with its conditions, or returned open;
 every decision that applies is settled with evidence or open with options;
 and no decision concerns a design document
 unless the project adopted an anchor document.

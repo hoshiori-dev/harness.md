@@ -16,8 +16,7 @@ disable-model-invocation: true
 This entry inventories what a project already has,
 reports every defect and every excess with evidence,
 settles the work with the user in rounds,
-and executes one approved plan layer by layer
-through the installed skills that own the layers.
+and executes one approved plan layer by layer.
 
 ## Rules on every step
 
@@ -100,11 +99,11 @@ An unmarked `HARNESS.md` file is ordinary Markdown.
 <!-- shared:nothing-lands-before-agreement -->
 Nothing lands before agreement. Create or change no file in the target
 project until the user approved the plan that names it or covers it
-by a placeholder; an inspection step only reads and reports.
+by an entry's placeholder; an inspection step only reads and reports.
 <!-- /shared:nothing-lands-before-agreement -->
 
 <!-- shared:plan-is-not-approval -->
-An approved plan authorises only the files it names or a placeholder covers.
+An approved plan authorises only the files it names or an entry's placeholder covers.
 Publishing outside the repository, changing a remote setting, deleting work,
 and widening agent autonomy each need the user's decision when reached,
 even if the rest was left to you.
@@ -326,7 +325,8 @@ every layer's thickness, the layer's agreed decisions,
 its findings with their dispositions,
 the reference assets the user chose for the layer,
 and the anchor document as in step 3;
-for Knowledge also the conditions, which are likely to change,
+for Knowledge, touched whenever the premises record changes or is added,
+also which conditions are likely to change
 and each layer left out with its reason and when to decide again;
 for Entropy also, as required paths, the harness files and directories
 the plan creates or keeps across all layers;

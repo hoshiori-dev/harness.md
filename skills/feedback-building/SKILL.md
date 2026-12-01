@@ -101,7 +101,7 @@ Severities: **high** (safety boundary or always-on rule missing or contradicted)
 <!-- shared:nothing-lands-before-agreement -->
 Nothing lands before agreement. Create or change no file in the target
 project until the user approved the plan that names it or covers it
-by a placeholder; an inspection step only reads and reports.
+by an entry's placeholder; an inspection step only reads and reports.
 <!-- /shared:nothing-lands-before-agreement -->
 
 <!-- shared:pending-decisions -->
@@ -239,7 +239,7 @@ and what is left to a human, with the reason.
 A missing tool or runtime is a question for the layer
 that owns Environment, never a decision here.
 
-Done when: a thickness is recommended or taken from the handover,
+Done when: a thickness is recommended, returned open, or taken from the handover,
 every row of the list is settled with evidence or open with its options,
 and no file has changed.
 

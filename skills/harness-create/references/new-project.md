@@ -32,7 +32,7 @@ and the conditions.
   scripting practice; plan no script before the answer.
 - **Start thin.** A first harness is a root entrypoint,
   the always-on rules, and the few checks the conditions call for.
-  A layer no condition demands stays omitted or light;
+  A layer whose conditions select more than one row starts at the thinner;
   say that it can be raised later when agents hit friction.
 - **Specifications start with the first change.**
   The Completion layer decides how the next change is agreed,

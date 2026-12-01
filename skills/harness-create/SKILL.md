@@ -64,11 +64,11 @@ the user chose or, where left to you, what the conditions support.
 <!-- shared:nothing-lands-before-agreement -->
 Nothing lands before agreement. Create or change no file in the target
 project until the user approved the plan that names it or covers it
-by a placeholder; an inspection step only reads and reports.
+by an entry's placeholder; an inspection step only reads and reports.
 <!-- /shared:nothing-lands-before-agreement -->
 
 <!-- shared:plan-is-not-approval -->
-An approved plan authorises only the files it names or a placeholder covers.
+An approved plan authorises only the files it names or an entry's placeholder covers.
 Publishing outside the repository, changing a remote setting, deleting work,
 and widening agent autonomy each need the user's decision when reached,
 even if the rest was left to you.
@@ -289,7 +289,9 @@ or is a pending decision.
 Hand each layer that is not omitted to its builder in **build** mode,
 asking for the plan only. The handover carries the goal and non-goals,
 the conditions, every layer's thickness, the layer's agreed decisions
-with the reference assets chosen for it, and that anchor document.
+with the reference assets chosen for it, and that anchor document;
+for Knowledge also which conditions are likely to change
+and each layer left out with its reason and when to decide again.
 Plan each builder's file and each skeleton file by its project-relative
 path and one line on its shape; where a name is known only during
 the build, plan its directory, kind of file, and decision.
@@ -331,9 +333,7 @@ For each layer:
 2. Hand it to its builder in **build** mode
    with step 5's handover, the plan's files and asset rows for the layer,
    and each go-ahead given for its deletions, wider permissions,
-   and remote changes; for Knowledge also the conditions,
-   which of them are likely to change, and each layer left out
-   with its reason and when to decide again; for Entropy also, as required paths,
+   and remote changes; for Entropy also, as required paths,
    the harness files and directories built or kept
    across all layers, none left pending; for Completion also the Feedback, Gates,
    and Authority decisions on check commands and who merges.

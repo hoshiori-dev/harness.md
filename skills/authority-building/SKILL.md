@@ -15,8 +15,7 @@ compatibility: >-
 
 The environment decides what an agent *can* do;
 Authority decides what it *may* do alone.
-How it works with the repository and the hosting platform is the same question,
-so the layer has a **policy half** (action classes, permission lists, refusals,
+The layer has a **policy half** (action classes, permission lists, refusals,
 checkpoints, commits), decided for every project,
 and a **platform half** (branches, merging, releases, labels, forms,
 remote settings), decided only when the project's conditions
@@ -100,11 +99,11 @@ Severities: **high** (safety boundary or always-on rule missing or contradicted)
 <!-- shared:nothing-lands-before-agreement -->
 Nothing lands before agreement. Create or change no file in the target
 project until the user approved the plan that names it or covers it
-by a placeholder; an inspection step only reads and reports.
+by an entry's placeholder; an inspection step only reads and reports.
 <!-- /shared:nothing-lands-before-agreement -->
 
 <!-- shared:plan-is-not-approval -->
-An approved plan authorises only the files it names or a placeholder covers.
+An approved plan authorises only the files it names or an entry's placeholder covers.
 Publishing outside the repository, changing a remote setting, deleting work,
 and widening agent autonomy each need the user's decision when reached,
 even if the rest was left to you.
@@ -260,7 +259,7 @@ the recommendation first and the reason beside it, for the entry to put once.
 A choice the user kept after that is a decision with the user's reason.
 Decline, and do not record, "let the agent fix the rule that blocked it".
 
-Done when: one thickness is recommended with its reasons;
+Done when: one thickness is recommended with its reasons, or returned open;
 every row is settled with evidence, open with options,
 or does not apply; no file changed.
 

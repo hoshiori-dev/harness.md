@@ -59,8 +59,8 @@ that the work exists to find out what is feasible:
 When the user says the result worked and will be built out and maintained,
 say that the premise has changed, recommend a level for the work
 from here on as the Levels section states,
-and bring the existing code in without backfilling specifications for it
-(the reference on adopting existing code has the steps).
+and bring the existing code in without backfilling specifications for it.
+Read [adopting-existing-code.md](adopting-existing-code.md) when bringing that code in.
 Where the project's entrypoint records the old premise,
 say that the record should change; changing it is the user's decision.
 

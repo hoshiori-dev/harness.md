@@ -34,9 +34,9 @@ Write none of the four words into a file of the project.
 3. State what exists now. A layer the project already realises
    at some thickness starts there: the plan builds only the difference,
    and thinning what works is a suggestion for a separate change.
-4. Start thin where the conditions leave a choice.
-   A layer does more when the friction agents actually hit calls for it;
-   a layer no condition demands stays omitted or light.
+4. Start thin where the conditions select more than one row.
+   A layer does more when the friction agents actually hit calls for it.
+   This never fills in a layer no row selects: that one is asked.
 5. Where a non-goal constrains a layer ("no changes to CI"),
    the row names the non-goal as the reason.
 
@@ -46,6 +46,8 @@ Each row of the table shown to the user holds: the layer; what exists now;
 the proposed thickness; what that thickness concretely is in this project,
 naming the files and tools (a contract file and a specification tool,
 not "a dedicated file"); a reason of one sentence; and a mark.
+Where the decision behind a name is still open (which specification tool),
+the row says so and gives the options; it shows none as chosen.
 
 - A layer that keeps what the project has says what exists
   and that it stays, with no mark.
@@ -129,11 +131,13 @@ How a change is agreed before work and how done is decided.
 | medium | a specification contract in the knowledge base and a specification tool or per-change `SPEC.md`/`PLAN.md` with checkable scenarios, both approvals given in conversation and kept by convention | maintained past one release; a costly wrong change; a specification tool already in use |
 | thick | the same contract, with approval recorded on the pull or merge request (a label a person adds), machine validation of the carrier, and a check blocking the merge until the record is frozen | several committers; outside contributors; agents working with no one in the conversation |
 
-Whether the goal can be stated is read first: "no" proposes omitted
-and "roughly" proposes light, whatever the horizon,
-and the user confirms either.
-A specification tool in use with a goal that cannot be stated
-is asked, with keeping the tool and leaving the layer out as the options.
+Whether the goal can be stated is read first: "no" proposes omitted,
+and "roughly" proposes light where no specification tool is in use,
+whatever the horizon; the user confirms either.
+A specification tool with active changes and a goal that cannot be stated
+is asked, with keeping the tool and leaving the layer out as the options:
+the question is whether the layer is built, never whether a tool in use
+is replaced.
 Otherwise the first row that matches is proposed, in this order:
 omitted, thick, light, medium. When none matches, ask;
 medium is never a fallback.

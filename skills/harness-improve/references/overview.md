@@ -66,11 +66,15 @@ Keeping what the project already uses is none of the three:
 it belongs to the one sentence on what is kept.
 
 Each such decision says who decided it:
-**you** (the user asked for it, answered it, or changed it)
-or **the agent** (every other case), with one sentence of reason
+**you** (the user asked for it, or chose it among options they were asked)
+or **the agent** (it proposed or decided it, also when the user then
+confirmed the proposal), with one sentence of reason
 that names the fact, the practice, or the judgement it rests on.
 It never appears only in the decision tables,
-and it is never shortened to make the overview fit.
+and it is never dropped to make the overview fit.
+Decisions of one kind may share a line, each still named
+(the formatter, the linter, and the test runner as one line of new tools;
+the commit hook and what it runs as one new workflow).
 
 ## The tree
 
@@ -108,6 +112,10 @@ and never behind a placeholder. Settle a name that is still open
 before the overview is shown; the content may wait for the build.
 
 - A file that executes: a script, a hook, a CI step, a task-runner recipe.
+- A file that makes something run or install without being one of those:
+  a package manifest with dependencies or lifecycle scripts,
+  a container definition, a file a shell or a tool loads at start,
+  the registration of a tool or a server.
 - A file that grants or limits permission.
 - An existing file that is changed or deleted.
 - A command that installs or downloads.
@@ -118,9 +126,10 @@ before the overview is shown; the content may wait for the build.
 ## Placeholders
 
 Where a detail is known only during the build,
-the tree stops at a directory or carries a placeholder entry in brackets.
+the tree carries a placeholder entry in brackets under its directory.
 A placeholder names three things: the directory, the kind of file,
 and the agreed decision the files serve.
+A directory shown with nothing under it authorises nothing.
 Write no invented file name to make the tree look complete.
 
 Approving the overview authorises what a placeholder describes.
@@ -130,8 +139,10 @@ During the build:
 - when a layer's checkpoint is made, list in the conversation
   what each of its placeholders became, path by path, with that checkpoint;
 - when the user says a file should not exist or should differ,
-  revert or amend that checkpoint as they say,
-  and build the later layers from the corrected state;
+  remove or change that file in a new commit, as they say,
+  and build the later layers from the corrected state.
+  Never reset or rewrite history for it, and leave alone every file
+  they did not name and every change that is not this build's;
 - a file outside a placeholder's directory, kind of file, or decision,
   and any file of the kinds named exactly that the overview does not name,
   is a plan amendment: ask for approval before it is written.
@@ -142,21 +153,23 @@ Count the lines of the overview before showing it.
 Aim at 80 or fewer; up to 100 is fine.
 To get there, in this order:
 
-1. collapse the tree to upper directories with placeholders;
+1. collapse the tree to upper directories with placeholders,
+   keeping every entry that is always named exactly;
 2. replace the decisions the repository settled by one sentence
    that points at the decision tables.
 
-Never shorten or drop a decision shown on its own.
+Never drop a decision shown on its own.
 When the overview is still over 100 lines
 (a repository whose parts are decided separately),
 end it with one sentence that says why.
 
 ## Decision tables and drafts
 
-Write these to one temporary directory outside the project:
-the client's own temporary location when it offers one,
-the system's otherwise.
-Give each in the overview by its complete path.
+Write these to one new temporary directory of this run, outside the project:
+in the client's own temporary location when it offers one,
+in the system's otherwise.
+Give each in the overview by its complete path,
+and say that the directory may be cleaned up afterwards.
 
 - **The decision tables.** Rework the tables asset line by line:
   remove every `# CONFIGURE:` comment, placeholder, and empty section,
@@ -175,8 +188,9 @@ and a bracketed placeholder for the rest (the routing rows).
 Write no other draft unasked: list the other files
 as available on request, and write the one the user names.
 
-When nothing can be written before approval
-(the client allows no write in its current mode),
+When nothing can be written there before approval
+(the client allows no write in its current mode,
+or none outside the project), ask for no wider permission:
 say in the overview that the decision tables and the drafts
 are available on request, list them,
 and show in the conversation the one the user names.

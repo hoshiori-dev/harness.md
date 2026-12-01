@@ -136,7 +136,7 @@ Keeping what the project already uses carries no mark.
 |---|---|
 | leaves the layer out | a recommended thickness of omitted |
 | new workflow | a project skill or an Always rule for a procedure the project does not follow today (decision 5) |
-| new tool | a script or recipe that does not exist yet (5) |
+| new tool | a program a new script or recipe needs installed (5); a script or a recipe alone is none |
 
 A decision this table does not list is marked all the same
 when the user would take part in, wait for, or have to keep running

@@ -12,7 +12,7 @@ compatibility: The inventory script needs Python 3.10+; run it with uv or plain 
 
 This skill handles how a project agrees a goal
 before work starts and decides a task is done:
-it returns the decisions that settle it, describes what a project already does,
+it returns the decisions that settle it, describes what a project does,
 turns the agreed decisions into a specification contract
 in the project's words, or reports where it has drifted.
 Running the specification tool itself belongs to the skill for that tool.
@@ -93,7 +93,7 @@ Severities: **high** (safety boundary or always-on rule missing or contradicted)
 <!-- shared:nothing-lands-before-agreement -->
 Nothing lands before agreement. Create or change no file in the target
 project until the user approved the plan that names it or covers it
-by a placeholder; an inspection step only reads and reports.
+by an entry's placeholder; an inspection step only reads and reports.
 <!-- /shared:nothing-lands-before-agreement -->
 
 <!-- shared:pending-decisions -->
@@ -224,7 +224,7 @@ that file also lists what the returned decisions must state to be finished.
 A goal that cannot be stated first is a reason to recommend leaving
 the layer out; no thickness is a fallback.
 
-Done when: one thickness is recommended with its conditions;
+Done when: one thickness is recommended with its conditions, or returned open;
 every decision that thickness leaves is either settled with evidence
 or open with options, a recommendation, a reason, and its dependencies;
 and no file changed.

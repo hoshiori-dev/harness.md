@@ -21,6 +21,8 @@ Seven of them set how much each layer does; none of them is a project type.
 
 One condition is the exception: whether the goal of a change can be stated
 before work starts is always asked, whatever the repository suggests.
+Only when the user already left the rest to you is it not asked:
+judge it then, and record it as decided by the agent with the reason.
 
 Record every condition for the plan with how it was settled:
 observed (with the evidence), inferred and not corrected, or answered.
@@ -163,7 +165,9 @@ the user corrects it when the round is shown.
 The conditions are premises of the design, and the project records them
 where it gets an entrypoint. Hand the Knowledge layer's builder:
 
-- every settled condition with how it was settled;
+- every settled condition with how it was settled, in general words:
+  no person's name, no employer or client, nothing the user gave
+  as private ("one maintainer", never who);
 - which of them are likely to change. As a rule these four:
   who relies on the conventions, how unattended agents are,
   whether the goal of a change can be stated first,

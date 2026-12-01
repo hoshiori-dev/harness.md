@@ -10,8 +10,8 @@ are each asked separately when the build reaches them.
 "Decided by" is one of: **user** (asked for, answered, or changed in a round),
 **evidence** (a fact in the repository, the user's words,
 or established practice settles it; the evidence is given),
-**agent** (decided on its own judgement after the user left the rest;
-the reason is given).
+**agent** (decided on its own judgement after the user left the rest,
+or proposed by it and confirmed by the user; the reason is given).
 A decision that leaves a layer out or brings a workflow or a tool
 the project does not have is the user's or the agent's, never "evidence",
 and is also shown on its own in the overview.

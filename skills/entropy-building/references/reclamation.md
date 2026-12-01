@@ -26,7 +26,9 @@ install nothing until the user agreed to it.
   One that no longer holds is reported to the user with the proposal
   to decide that part of the harness again; the routine redesigns nothing.
   With no such record in the entrypoint, the routine carries no such item,
-  and with no routine agreed nothing is added for the record anywhere.
+  and with no routine agreed no question is added anywhere.
+  The file of the project's conditions stays a required path
+  of a self-check that exists.
 - **The thinning signal**: "what this constraint blocks no longer occurs".
   A lint rule for a bug fixed long ago that has blocked nothing since
   is reported with the disposition "thin" and the evidence (rule, history,

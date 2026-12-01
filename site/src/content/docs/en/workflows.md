@@ -106,7 +106,7 @@ Once you approve it, the entry builds one layer at a time
 (Environment, Knowledge, Feedback, Gates, Authority, Completion, Entropy),
 commits each layer when its checks pass, and pushes nothing.
 After each layer it lists what the placeholders became,
-and reverts the layer if you say a file should not be there.
+and removes a file in a new commit if you say it should not be there.
 The new files are then read back in a clean context,
 by an agent that never saw the conversation.
 

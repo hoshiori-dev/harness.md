@@ -51,10 +51,12 @@ compare each recorded premise and each left-out part with today:
   and raise no finding on the record;
 - when the work changes a premise or a layer left out,
   the plan brings the record up to date in the same work,
-  through the Knowledge layer's builder;
-- an entrypoint with no such record is no finding of this step:
+  through the Knowledge layer's builder: the Knowledge layer then counts
+  as touched, whatever else the work does to it;
+- an entrypoint with no such record gets the one low finding the
+  Knowledge layer's builder returns for it and no second one here:
   settle the conditions as usual, and have the plan propose the record
-  among its changes.
+  among its changes, again through that builder.
 
 Where the record and an anchor document's context disagree,
 that is one contradictory finding; the anchor document stays
