@@ -29,6 +29,27 @@ Never guess a condition and never take a label
 | Hosting platform | the remote | the remote changed |
 | Clients and the weakest model | client configuration files | configuration for a client nothing else names |
 
+Where the entrypoint records the premises the harness was designed for
+(a short block of conditions and of parts left out on purpose,
+often with a conditions file behind a route),
+compare each recorded premise and each left-out part with today:
+
+- one that no longer holds is a **stale** finding, severity medium,
+  high when it moved toward more risk; name the layers whose decisions
+  rested on it, and decide those layers again in the rounds;
+- when every one still holds, say so in one line of the report
+  and raise no finding on the record;
+- when the work changes a premise or a layer left out,
+  the plan brings the record up to date in the same work,
+  through the Knowledge layer's builder;
+- an entrypoint with no such record is no finding of this step:
+  settle the conditions as usual, and have the plan propose the record
+  among its changes.
+
+Where the record and an anchor document's context disagree,
+that is one contradictory finding; the anchor document stays
+the source of design intent.
+
 With an anchor document, compare each condition with what its context says:
 a condition that moved is a finding against the document,
 severity medium, high when it moved toward more risk

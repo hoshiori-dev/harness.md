@@ -36,6 +36,14 @@ and is also shown on its own in the overview.
 
 Assumed: one agent writes to the repository at a time. <!-- # CONFIGURE: replace when the user said several agents write at once. -->
 
+## Premises record
+
+Written into the entrypoint by the Knowledge layer; delete the section when no entrypoint is built. <!-- # CONFIGURE: delete this line together with the section in that case, and say in the closing report that nothing was recorded. -->
+
+- Premises likely to change: {{PREMISES}} <!-- # CONFIGURE: {{PREMISES}}: each such condition as the entrypoint will word it, in plain words. -->
+- Left out on purpose: {{LEFT_OUT}} <!-- # CONFIGURE: {{LEFT_OUT}}: per layer left out, what is absent, the reason, and the event that reopens the decision; "nothing" when every layer is built. -->
+- Remaining conditions: {{CONDITIONS_FILE}} <!-- # CONFIGURE: {{CONDITIONS_FILE}}: the path of the knowledge file that holds them, or "not recorded: single-file harness". -->
+
 ## What exists
 
 - Classification: {{CLASSIFICATION}} <!-- # CONFIGURE: {{CLASSIFICATION}}: "new, nothing to preserve" or "existing", with the evidence. -->

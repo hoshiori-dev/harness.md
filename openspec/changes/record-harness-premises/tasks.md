@@ -2,7 +2,7 @@
 
 ## 1. Knowledge layer
 
-- [ ] 1.1 `knowledge-building`: a reference on the premises record,
+- [x] 1.1 `knowledge-building`: a reference on the premises record,
   the entrypoint block and the conditions file as assets,
   the build step that writes them, the check in Verify,
   and the audit that reads them.
@@ -11,24 +11,24 @@
 
 ## 2. Entries
 
-- [ ] 2.1 `harness-create`: hand the conditions, the ones likely to change,
+- [x] 2.1 `harness-create`: hand the conditions, the ones likely to change,
   and the layers left out to the Knowledge builder;
   show the record's wording in the overview; say in the closing report
   when nothing was recorded.
   Verify: `just skills-check` passes.
-- [ ] 2.2 `harness-improve`: compare the record with today in the fitness
+- [x] 2.2 `harness-improve`: compare the record with today in the fitness
   reference, bring it up to date in the plan, propose it where it is missing.
   Verify: `just skills-check` passes.
 
 ## 3. Entropy layer
 
-- [ ] 3.1 `entropy-building`: the routine asks the record's questions,
+- [x] 3.1 `entropy-building`: the routine asks the record's questions,
   and the conditions file is a required path of the self-check.
   Verify: `just skills-check` and `just test` pass.
 
 ## 4. Knowledge
 
-- [ ] 4.1 Add the convention to `.agents/knowledge/plugin-architecture.md`.
+- [x] 4.1 Add the convention to `.agents/knowledge/plugin-architecture.md`.
   Verify: `just harness-check` passes.
 
 ## 5. Acceptance

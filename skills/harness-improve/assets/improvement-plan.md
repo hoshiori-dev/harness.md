@@ -65,6 +65,12 @@ New anchor document, only when the user asked for one:
 | --- | --- | --- | --- |
 | {{ANCHOR_NAME}} | {{ANCHOR_DIR}} | {{ANCHOR_FILES}} | {{ANCHOR_LINE}} | <!-- # CONFIGURE: {{ANCHOR_NAME}}: the name the user settled; {{ANCHOR_DIR}}: the confirmed location followed by the name; {{ANCHOR_FILES}}: `SKILL.md` and any other file of the directory; {{ANCHOR_LINE}}: the entrypoint file and the one line, word for word; delete this table and the sentence above it when the user asked for none. -->
 
+## Premises record
+
+| Line in the entrypoint | Old text | New text | Cause |
+| --- | --- | --- | --- |
+| {{RECORD_LINE}} | {{OLD}} | {{NEW}} | {{CAUSE}} | <!-- # CONFIGURE: one row per premise or left-out part the work changes, and one row that adds the record when the entrypoint has none ("-" as old text); {{CAUSE}}: the finding or the decision; write "unchanged" in one row when the record stays as it is; delete the section when the project has no entrypoint. -->
+
 ## Kept by the user
 
 | Finding | Kept | Reason given |

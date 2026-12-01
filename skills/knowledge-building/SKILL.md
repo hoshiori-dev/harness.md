@@ -13,9 +13,6 @@ license: Apache-2.0
 The entrypoint is the one file every agent session reads,
 so it is the discovery root: a knowledge file nothing routes to is invisible,
 and a line only some tasks need is paid for by every task.
-Context files that restate what the code shows do not raise task success and add
-about a fifth to its cost; only non-standard,
-project-specific practice earns its lines.
 This skill returns the decisions on where each piece of project knowledge lives,
 and builds the entrypoint, the knowledge files, and the routes between them
 from the decisions the user agreed to.
@@ -137,7 +134,6 @@ The path of the project's own design document may be named.
 - **Without a handover**, run steps 1 and 2 for the part the request touches
   before writing a file, and name each move
   when showing what the evidence settled.
-  Create no `HARNESS.md`.
 - **The four questions.** Every file other than the entrypoint has to answer:
   (1) when, and through what mechanism,
   does an agent realise it needs this file (a routing row naming a situation,
@@ -294,8 +290,12 @@ and name it in the hand back as left out.
    Add its routing row only once its name is known; until then record the
    row as a follow-up.
 8. Scripts and recipes the decisions name, under `references/scripts.md`.
+9. The premises record, when the handover carries the project's conditions
+   and the layers left out; without conditions, invent none.
+   Read [references/premises.md](references/premises.md) before writing, verifying, or auditing it.
 
-Budget: count with `wc -l`; never drop a rule for budget.
+Budget: count with `wc -l` (blank lines, table rows, and code fences count);
+never drop a rule for budget.
 Read [references/entrypoint.md](references/entrypoint.md) when the count is over the budget.
 
 A departure a fact forced (a recipe that does not exist,
@@ -345,6 +345,7 @@ Otherwise compare with what the recommendations of step 2
 call for under the project's conditions,
 and mark each finding "no recorded design to compare with".
 Read [references/audit-findings.md](references/audit-findings.md) when classifying findings or choosing their dispositions.
+Audit the premises record as `references/premises.md` states.
 
 Done when: every agent-facing file, and every sentence of the anchor
 document's text for this layer when there is one,
@@ -368,6 +369,7 @@ is matched to evidence or to a finding, and no file has changed.
   when the project has an anchor document, the sentence to reconcile there;
   skill handoffs made, by role;
   the sync position left for the layer that owns Entropy;
+  the premises record, or why none was written;
   the pending decisions list; the ownership notice for delivered scripts;
   without a handover, the files that await a read-back in a clean context.
 - **audit**: one row per finding: class, severity, evidence as `path:line`,
@@ -384,8 +386,6 @@ Done when: every item for the mode is in the hand back and it names no skill.
   a Windows checkout without `core.symlinks` gets a text file instead.
   Return the folders decision as open
   when the repository shows Windows contributors.
-- Count lines with `wc -l` on the written file:
-  blank lines, table rows, and code fences count toward the budget.
 - A marked document is the anchor document
   only when the entrypoint or the handover names it, wherever it sits.
   Any other one is a reference: never route to it, name it, or build from it.

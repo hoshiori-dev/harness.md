@@ -29,6 +29,11 @@ Walk the entrypoint, every knowledge file, every project skill, and the open
    design document is changed first; a sentence of the design document the
    code shows to be false as a fact is corrected; its Context section is
    rewritten when the project's situation changed.
+8. The premises: answer each question below from what the repository and the team show today. <!-- # CONFIGURE: keep item 8 only when the entrypoint records the premises the harness was designed for; one question per recorded premise and per part left out on purpose, in the entrypoint's words; delete the whole item otherwise. -->
+   - Does "{{PREMISE}}" still hold? <!-- # CONFIGURE: one line per recorded premise and per left-out part. -->
+
+   One that no longer holds is reported to the user with the proposal to decide
+   that part of the harness again; the sweep redesigns nothing itself.
 
 ## Dispositions
 

@@ -9,6 +9,9 @@ is wrong in some part of it.
 ## The four words
 
 - **omitted**: nothing is built for the layer.
+  The entrypoint, where there is one, says in plain words what was
+  left out, why, and when to decide again; that line belongs
+  to the Knowledge layer, and the layer left out still builds nothing.
 - **light**: one sentence or one entry.
 - **medium**: a dedicated file or configuration, kept by convention.
 - **thick**: enforced by a machine.

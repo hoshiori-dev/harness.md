@@ -215,6 +215,21 @@ Conventions every builder and entry shares:
   the Entropy layer's thickness is not omitted, and Entropy fills it.
 - **Deletions.** A go-ahead for a deletion is obtained by the entry;
   a builder run directly asks for it itself.
+- **Premises record.** A harness records what it was designed for.
+  The entry hands the Knowledge builder the conditions, which of them are
+  likely to change, and each layer left out with its reason and the event
+  that reopens it. Knowledge writes the ones likely to change and the
+  layers left out into the entrypoint, in plain words with no thickness
+  word, and the rest into a knowledge file where the shape has knowledge
+  files; a single-file harness gets no extra file,
+  and a project with no entrypoint records nothing.
+  The block tells an agent on an ordinary task to say so once when a
+  premise moved and to change no harness file for it; after the user's
+  answer the record is brought up to date.
+  Knowledge audits the record, `harness-improve` compares it with today,
+  and an Entropy routine asks its questions where one was agreed.
+  "Omitted" therefore means nothing is built by the layer left out;
+  the line that says so is the Knowledge layer's.
 
 Run directly by a user without an entry,
 a builder infers the mode from the request, shows what the evidence settles,

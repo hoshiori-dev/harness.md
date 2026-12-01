@@ -334,8 +334,8 @@ is on the pending decisions list, and nothing outside the list changed.
 - Every deposited mechanism is reachable from the entrypoint,
   or its route is handed back as owed.
 - The reclamation routine carries the hunt list, the thinning signal,
-  the anchor event, the cadence, and `Last run:`
-  with the date of the first sweep.
+  the anchor event, the cadence, a question per premise the entrypoint
+  records, and `Last run:` with the date of the first sweep.
 - Without an anchor document: no deposited file mentions a design document,
   and the script's design document settings are `None`.
   With one: every such mention gives the confirmed path of its `SKILL.md`.

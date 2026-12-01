@@ -20,6 +20,13 @@ install nothing until the user agreed to it.
   the drift issues or drift file the correction-report rule fills, and,
   where the project adopted an anchor document,
   that document read against the harness.
+- **The premises**, where the entrypoint records what the harness was
+  designed for: one question per recorded premise and per part left out
+  on purpose, "does this still hold?", answered on every run.
+  One that no longer holds is reported to the user with the proposal
+  to decide that part of the harness again; the routine redesigns nothing.
+  With no such record in the entrypoint, the routine carries no such item,
+  and with no routine agreed nothing is added for the record anywhere.
 - **The thinning signal**: "what this constraint blocks no longer occurs".
   A lint rule for a bug fixed long ago that has blocked nothing since
   is reported with the disposition "thin" and the evidence (rule, history,
