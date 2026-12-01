@@ -23,7 +23,8 @@ Organise by what changes for the user, never by layer, in this order.
 A part with nothing to say stays as one line that says so.
 
 1. **Premises.** The goal and non-goals,
-   and the conditions the design rests on, a phrase each.
+   and the conditions the design rests on, a phrase each,
+   saying of each one the agent inferred or judged that it was not told.
    Then the premises record as the entrypoint will word it,
    when the project gets one.
 2. **How work goes from now on.** Each decision shown on its own
@@ -36,7 +37,9 @@ A part with nothing to say stays as one line that says so.
    A part left out of a layer that is built belongs to the decision tables.
 4. **What the repository gains.** The grouped tree below.
 5. **What you handle separately.** Each command that installs
-   or downloads, exact, with where its package comes from;
+   or downloads, exact, with where its package comes from
+   (the build runs these once the overview is approved,
+   so approving it approves them);
    each step that is asked again when the build reaches it (a publication,
    a remote setting, a deletion, a wider permission for agents);
    each setting only a person applies, with its exact value.
@@ -77,11 +80,12 @@ and it is never dropped to make the overview fit.
 A risk kept for the user is not one of the three,
 and it gets a short heading of its own in the overview all the same:
 an exposure the user was not shown that stays,
-or a guard the conditions call for that is not built.
+a guard the conditions call for that is not built,
+or an action that leaves the machine or cannot be undone
+and that agents may from now on take without asking
+(a standing go-ahead to push a task branch), each such action named.
 After the user left the rest to the agent this holds for every such
 decision the agent took; none stays only in the tables.
-An allow entry or a pre-authorisation the Authority decisions list
-is not one: the file that grants it is named exactly below.
 
 Decisions of one kind may share a line, each still named
 (the formatter, the linter, and the test runner as one line of new tools;
@@ -129,6 +133,7 @@ before the overview is shown; the content may wait for the build.
   the registration of a tool or a server.
 - A file that grants or limits permission, a policy file included:
   any file that tells agents what they may do without asking.
+- The entrypoint, and any other file every session loads at its start.
 - An existing file that is changed or deleted.
 - A command that installs or downloads.
 - The file of a decision shown on its own
@@ -195,10 +200,12 @@ created private to the user (no access for other accounts):
 in the client's own temporary location when it offers one,
 in the system's otherwise.
 Give each in the overview by its complete path, and say that the user
-may delete the directory afterwards; delete nothing there yourself.
+may delete the directory once the work has closed
+(the build and the final review read the tables from it);
+delete nothing there yourself.
 
 - **The decision tables.** Rework the tables asset line by line:
-  remove every `# CONFIGURE:` comment, placeholder, and empty section,
+  remove every `# CONFIGURE:` comment, `{{NAME}}` marker, and empty section,
   and keep every section that applies, with every decision
   and who decided it. An item of them that is unusual or important
   may also be mentioned in the overview.

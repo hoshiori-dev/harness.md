@@ -182,10 +182,10 @@ project skills, client settings and hooks, pre-commit configuration,
 agent-facing checks, CI, a spec directory.
 
 - None: report that there is nothing to analyse,
-  name `harness-create` as the entry that builds a harness, and stop.
+  name `harness-create` as the entry to run, and stop.
 - Only generic CI or pre-commit configuration,
   or a stray entrypoint with a few rules: say that `harness-create`
-  fits better because there is little to analyse,
+  fits better,
   and ask which entry to run. Continue only when the user chooses this one.
 
 Find design documents by reading the frontmatter of each `SKILL.md`
@@ -307,7 +307,7 @@ until the levels above it are settled.
    Read [references/overview.md](references/overview.md) before showing these rows.
    An open thickness is asked. The user confirms each row.
    A layer no agreed work touches is listed as unchanged
-   with its observed thickness and is not asked about.
+   with its observed thickness.
 7. **Each touched layer's decisions**, as its builder returned them:
    the settled ones shown with their evidence, the marked ones
    on their own with who decided each, the open ones asked.
@@ -335,14 +335,14 @@ the plan creates or keeps across all layers;
 for Completion also the Feedback, Gates, and Authority decisions
 on check commands and who merges.
 Take back the files it would create, change, or delete.
-As overview.md states, show the overview, which is what the user approves,
+As overview.md states, show the overview the user approves,
 and write the drafts and the decision tables outside the project.
 Rework [assets/improvement-plan.md](assets/improvement-plan.md) into those tables:
 every change with the finding it resolves, drift items first,
 and every decision with who settled it.
 
 When the user rejects it, change nothing
-and summarise the decisions so far so the work can resume.
+and summarise the decisions so far.
 
 Done when: the user approved the overview and no file has changed.
 
@@ -357,8 +357,10 @@ Show the exact value or a dry run. Put unapproved actions and dependent
 edits on the pending decisions list and leave them out of the handover.
 
 Hand over to the builder in **build** mode: the handover of step 6,
-the plan's files and asset rows for the layer, and each go-ahead given
-for its deletions, wider permissions, and remote changes.
+the plan's files, placeholders with their bounds, and asset rows
+for the layer, for Knowledge the premises lines as approved,
+and each go-ahead given for its deletions, wider permissions,
+and remote changes.
 A file the overview does not name and no placeholder covers
 is a plan amendment the user approves first.
 Read [references/overview.md](references/overview.md) again when a layer is committed: list what its placeholders became.
@@ -385,8 +387,9 @@ under a layer's rule.
 
 Close with one report: each change and the finding it resolves;
 the thickness before and after for each touched layer;
-every verification command with its result, also when nothing is pending;
-layers no installed skill claimed; actions left for the user
+every verification command with its result;
+layers no installed skill claimed; that no premises are recorded,
+where there is no entrypoint; actions left for the user
 on the platform; recommended tool replacements;
 and one pending decisions list,
 or the explicit statement that nothing is pending.

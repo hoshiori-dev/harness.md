@@ -30,9 +30,9 @@ when the agent never read the policy;
 **light** for a throwaway project;
 **omitted** only when no agent can write to the repository or its remote.
 When the conditions select none of these, or a condition that decides
-is not shown, return the thickness as open: the options, what each costs
-and buys, and which you would offer first and why. Settle none,
-and return the decisions each option would leave only as a preview:
+is not shown, return the thickness as open: the options,
+what each costs and buys, and which you would offer first and why.
+Settle none, and return the decisions each option would leave only as a preview:
 the layer comes back in decide mode once its thickness is confirmed.
 
 ## The eleven policy decisions
@@ -91,3 +91,7 @@ when the user would take part in, wait for, or have to keep running
 something they do not today, or when it needs a program installed,
 configured, or learned. A step an agent takes by itself inside a task
 carries no mark.
+
+Return each standing pre-authorisation of an action that leaves the machine
+or cannot be undone as its own decision, action by action:
+the entry shows these to the user under a heading of their own.

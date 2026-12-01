@@ -14,6 +14,8 @@ and can say so when a condition has moved.
   with the layers left out when there are any.
   Asked for the plan only, return the entrypoint and, where the shape
   has knowledge files, the conditions file by its path.
+  When the handover carries the record's lines as the user approved them,
+  write those lines; a line that has to differ is a deviation to report.
 - No conditions were settled (the skill runs directly to split
   or tidy an entrypoint): invent none.
   Say in the hand back that no record was written and why.
@@ -78,7 +80,8 @@ The block says, in the project's words, all of this:
    do not redesign inside the task.
 3. When the user keeps the design, or puts the review off,
    propose an edit to this block that states the new fact,
-   what they decided, and today's date; make it after they agree,
+   what they decided, and today's date, and that names no person,
+   employer, or client; make it after they agree,
    and make the same edit wherever the project repeats these lines
    (its file of conditions, the questions of a periodic harness review).
    The record is then true again and the point is not raised a second time.
@@ -101,7 +104,7 @@ and an overrun that remains is reported as a deviation.
 - The block carries all three instructions of the section above
   (say so once and change nothing; a redesign is its own piece of work;
   when the design is kept or the review put off, propose the dated edit,
-  here and in the copies, and make it on agreement),
+  here and in the copies, naming no one, and make it on agreement),
   and the sentence that only the person in the session answers or agrees.
 - Every layer the handover lists as left out has its line,
   with a reason and an event.

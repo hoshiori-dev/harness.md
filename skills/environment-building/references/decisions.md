@@ -27,9 +27,9 @@ or mistakes are costly to undo, or a container is already in use;
 light for a short-lived project with nothing sensitive in reach;
 omitted only when, in addition, step 1 found no exposure.
 When the conditions select none of these, or a condition that decides
-is not shown, return the thickness as open: the options, what each costs
-and buys, and which you would offer first and why. Settle none,
-and return the decisions each option would leave only as a preview:
+is not shown, return the thickness as open: the options,
+what each costs and buys, and which you would offer first and why.
+Settle none, and return the decisions each option would leave only as a preview:
 the layer comes back in decide mode once its thickness is confirmed.
 
 ## The ten decisions

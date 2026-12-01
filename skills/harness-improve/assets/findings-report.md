@@ -21,6 +21,7 @@ Analysed: {{DATE}}. Nothing was changed. <!-- # CONFIGURE: {{DATE}}: the absolut
 | How long the project is maintained | {{HORIZON}} | {{HORIZON_EVIDENCE}} | <!-- # CONFIGURE: as above. -->
 | Who relies on its conventions | {{PEOPLE}} | {{PEOPLE_EVIDENCE}} | <!-- # CONFIGURE: as above. -->
 | How unattended agents are | {{AUTONOMY}} | {{AUTONOMY_EVIDENCE}} | <!-- # CONFIGURE: as above. -->
+| Whether the goal of a change can be stated first | {{GOAL_KNOWN}} | {{GOAL_KNOWN_EVIDENCE}} | <!-- # CONFIGURE: Observed: what the premises record says, else "asked in the first round"; evidence: the record's line, or the user's answer. -->
 | Hosting platform | {{PLATFORM}} | {{PLATFORM_EVIDENCE}} | <!-- # CONFIGURE: as above. -->
 | Clients and the weakest model | {{CLIENTS}} | {{CLIENTS_EVIDENCE}} | <!-- # CONFIGURE: as above. -->
 

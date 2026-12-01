@@ -46,10 +46,13 @@ and step 8 runs the project's checks before that commit.
       "What is always named exactly" was named in the overview
       by its exact path; none was written under a placeholder.
 - [ ] Every risk kept for the user (an exposure that stays,
-      a guard the conditions call for that was not built)
+      a guard the conditions call for that was not built,
+      an outward or irreversible action agents may take without asking)
       was in the overview under a heading of its own.
 - [ ] Nothing was written into the project before the overview was approved;
-      the decision tables and the drafts sit outside it.
+      the decision tables and the drafts sit outside it,
+      in a directory no other account can read,
+      or were shown only in the conversation.
 - [ ] Nothing was built that no agreed decision covers,
       except what the report lists as an assumption.
 - [ ] Every working habit recorded as kept is unchanged:

@@ -222,12 +222,13 @@ Conventions every builder and entry shares:
 - **Deletions.** A go-ahead for a deletion is obtained by the entry;
   a builder run directly asks for it itself.
 - **Premises record.** A harness records what it was designed for.
-  The entry hands the Knowledge builder the conditions, which of them are
-  likely to change, and each layer left out with its reason and the event
-  that reopens it. Knowledge writes the ones likely to change and the
-  layers left out into the entrypoint, in plain words with no thickness
-  word, and the rest into a knowledge file where the shape has knowledge
-  files; a single-file harness gets no extra file,
+  The entry hands the Knowledge builder the conditions,
+  which of them are likely to change,
+  and each layer left out with its reason and the event that reopens it.
+  Knowledge writes the ones likely to change and the layers left out
+  into the entrypoint, in plain words with no thickness word,
+  and the rest into a knowledge file where the shape has knowledge files;
+  a single-file harness gets no extra file,
   and a project with no entrypoint records nothing.
   The block tells an agent on an ordinary task to say so once when a
   premise moved and to change no harness file for it; after the user's

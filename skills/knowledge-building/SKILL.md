@@ -265,7 +265,7 @@ each by path with one line on its shape; write nothing.
 Otherwise write only those files; resolve every `# CONFIGURE:`
 line of an asset and remove its comment.
 A file step 1 found that neither the decisions nor the plan mention
-(an unrouted agent doc) stays in place and is reported as a deviation.
+stays in place and is reported as a deviation.
 A template or script a `HARNESS.md` carries is used only when the plan
 names it, and then adapted; otherwise take nothing from it
 and name it in the hand back as left out.
@@ -300,7 +300,7 @@ Read [references/entrypoint.md](references/entrypoint.md) when the count is over
 
 A departure a fact forced (a recipe that does not exist,
 a folder already in use) is reported as a deviation
-with the decision it departs from, for the user to decide.
+with the decision it departs from.
 
 Done when: every file the plan lists exists
 or is on the pending decisions list,
@@ -329,9 +329,9 @@ Record the output of each check:
   step 1 found prints nothing, and the build created no `HARNESS.md`.
 - The keep-in-sync marker is present exactly when the handover says
   the Entropy layer is not omitted.
+- A premises record passes the Verify list of premises.md.
 
-Reading the files back as an agent that never saw this build
-is the entry's job, in a clean context.
+Reading the files back in a clean context is the entry's job.
 Without a handover, say that the layer still awaits
 that read-back and list the files; never re-read them here as a substitute.
 
@@ -345,7 +345,7 @@ Otherwise compare with what the recommendations of step 2
 call for under the project's conditions,
 and mark each finding "no recorded design to compare with".
 Read [references/audit-findings.md](references/audit-findings.md) when classifying findings or choosing their dispositions.
-Audit the premises record as `references/premises.md` states.
+Read [references/premises.md](references/premises.md) when auditing the premises record.
 
 Done when: every agent-facing file, and every sentence of the anchor
 document's text for this layer when there is one,

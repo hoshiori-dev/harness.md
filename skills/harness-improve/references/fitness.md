@@ -64,9 +64,13 @@ compare each recorded premise and each left-out part with today:
   A layer that is absent and that the work does not touch is listed
   as left out only after the user said that it was left out on purpose,
   why, and when to decide again. Ask that in the round that confirms
-  thicknesses: it is the one question asked about an untouched layer. Invent no reason and no event:
+  thicknesses: it is the one question asked about an untouched layer.
+  Invent no reason and no event:
   without that answer the record lists no such layer
   and the report says which absent layers it does not explain.
+  A layer the work itself leaves out needs its event too:
+  where its builder returned none, propose one with the layer's row
+  in that round, and the user confirms it with the row.
 
 A project with no entrypoint records nothing:
 say so in the closing report.

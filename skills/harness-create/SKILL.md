@@ -140,7 +140,8 @@ An unmarked `HARNESS.md` file is ordinary Markdown.
   A layer goes to the installed skill
   whose description contains `Owns the <Layer> layer` with that layer's name.
   When no installed skill claims a layer,
-  derive its decisions and files with the methodology manual skill
+  derive its decisions and files with the methodology manual skill,
+  mark them as a builder would,
   and record the gap for the plan; when two claim it, ask which to use.
 - **Public files are read, never written.**
   A contradiction between README, CONTRIBUTING, or SECURITY and the harness
@@ -233,7 +234,6 @@ Levels whose parents are already settled share a round.
    what always stays with a human,
    and which changes to the project it will not make.
    A part of the goal that reaches beyond the harness
-   (splitting a monolith, changing a framework)
    is named as a non-goal of the harness; record the user's answer.
    Read [references/conditions.md](references/conditions.md) before this round: one condition is asked in it.
 2. **The project's conditions.**
@@ -331,18 +331,20 @@ For each layer:
    Record any other item without one as pending,
    and leave it and dependent edits out of the handover.
 2. Hand it to its builder in **build** mode
-   with step 5's handover, the plan's files and asset rows for the layer,
+   with step 5's handover, the plan's files, placeholders with their bounds,
+   and asset rows for the layer,
    and each go-ahead given for its deletions, wider permissions,
    and remote changes; for Entropy also, as required paths,
    the harness files and directories built or kept
-   across all layers, none left pending; for Completion also the Feedback, Gates,
+   across all layers, none left pending;
+   for Knowledge also the premises lines as approved; for Completion also the Feedback, Gates,
    and Authority decisions on check commands and who merges.
    Take back the files written, the result of verifying them,
-   and any deviation a fact in the code forced.
+   and any deviation a fact forced.
 3. Only what the overview names or a placeholder covers is written.
    A file beyond both, a named file under another name,
    or a shape that departs from what was shown
-   is a plan amendment: ask for its approval before the file is written.
+   is a plan amendment, approved before it is written.
 4. No committed file names a command or file that does not exist yet.
    A builder that could not add its own route to the entrypoint
    hands back a **route owed** (the situation and the file to read);
@@ -397,7 +399,7 @@ Then report, in this order:
    deviations a fact forced; the suggestions for separate changes;
    that no premises were recorded, when no entrypoint was built;
 6. one line: `harness-distill` writes the design agreed here down
-   as a `HARNESS.md` on request, to keep or to share.
+   as a `HARNESS.md` on request.
 
 Done when: the report has all six parts
 and names no builder or other skill the user does not invoke,

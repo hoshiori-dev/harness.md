@@ -60,7 +60,8 @@ comes from the handover and is read first:
 Every recommendation is the user's to confirm: neither an answer about
 the goal nor a person watching every turn settles the thickness.
 When the handover does not say whether the goal can be stated,
-return the thickness open and say that this condition decides it.
+read the rows from row 3 on, and say beside the result
+that this condition was not given and which answer would change it.
 
 When the handover carries a settled thickness, return the decisions that
 thickness leaves and do not re-decide it;

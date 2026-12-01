@@ -26,7 +26,8 @@ or established practice point clearly one way, it decides,
 and shows you the decision with the evidence behind it.
 The rest it asks you, each question with a recommended answer
 and the reason for it. It does not fill a gap with a default:
-when nothing selects an option, you get a question. In a client that has a tool for asking questions,
+when nothing selects an option, you get a question.
+In a client that has a tool for asking questions,
 the questions arrive through that tool and you pick an option;
 elsewhere they arrive as one numbered message.
 
@@ -61,7 +62,8 @@ tells you when to decide again, and leaves the choice to you.
 
 Three rules hold in every entry.
 No file in your project is created or changed until you have approved a plan
-that names it or covers it. Approving a plan authorises those files and nothing else:
+that names it or covers it.
+Approving a plan authorises those files and nothing else:
 publishing outside the repository, changing a remote setting, deleting work,
 and widening what agents may do on their own each need your go-ahead
 when the entry reaches that step, even if you left the rest to the agent.
@@ -90,7 +92,8 @@ After the rounds you get an overview to approve, in the language you write in.
 It aims at eighty lines and may reach a hundred, so that you can read all of it.
 It says what the design assumes, how your work goes from now on,
 what is not built and when to decide that again,
-what you will have to do yourself, and what the repository gains.
+what is installed, asked again during the build, or left to you,
+and what the repository gains.
 The files appear as a tree, grouped by when each takes effect:
 read at every start, read on demand, run automatically, and so on.
 Where the names of files are only known during the build
