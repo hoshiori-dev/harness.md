@@ -163,8 +163,7 @@ posted through the publishing gate.
   (a review the maintainer asked for again) stays ready.
   What to do with it is a pending decision.
 
-A security or pipeline finding left unfixed,
-or fixed here while `main` still carries the flaw, never enters a comment:
+A security or pipeline finding left unfixed never enters a comment:
 `SECURITY.md` asks for private reports,
 and a comment cannot be fully deleted.
 The record gives the number of such findings;
