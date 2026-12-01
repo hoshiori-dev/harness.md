@@ -130,7 +130,8 @@ In a client without such a list the same rules hold by this policy alone.
 ## Review before ready
 
 Ready means the pull request is worth a human reviewer's time
-(the maintainer's decision of 2026-12-01: independent reviewers decide it).
+(the maintainer's decision of 2026-12-01:
+independent reviewers look before a person does).
 With `just check` green and the checklist ticked,
 read the whole diff once against the issue and the spec, and ask:
 does it do all of what was asked and nothing else;
@@ -152,10 +153,16 @@ posted through the publishing gate.
   naming what changed, the review's record (per round: the reviewers run,
   the findings fixed, the findings left and why), where to start reading,
   and the behavioural test results when a skill changed.
-- **Not passed after five rounds:** a comment headed `Review not passed`
+- **Not passed:** a comment headed `Review not passed`
   with the same record and the findings still open.
   The pull request stays a draft,
   and what to do with it is a pending decision.
+
+A security or pipeline finding that is inside the model and left unfixed
+never enters a comment: `SECURITY.md` asks for private reports,
+and a comment cannot be fully deleted.
+The record gives the number of such findings;
+their detail goes to the maintainer in the session, as a pending decision.
 
 Report the same in the session.
 State what was not verified (how the site looks,

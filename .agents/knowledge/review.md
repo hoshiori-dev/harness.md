@@ -47,34 +47,42 @@ Each round:
 1. Start the reviewers as subagents with clean context, in parallel,
    one job each:
    - **Implementation:** the implementation question of every row touched,
-     and the quality rules of what the change touches
-     (the files `AGENTS.md` routes that kind of change to).
+     the quality rules of what the change touches
+     (the files `AGENTS.md` routes that kind of change to),
+     and whether the change does what its issue or spec asks.
    - **Security:** the security question of every row touched.
    - **Pipeline**, only when the change touches `.github/workflows/`,
-     or a script or recipe a workflow runs:
+     `.github/actions/`, or a script, a recipe,
+     or a hook configuration that a workflow runs:
      each changed job from its trigger to its result.
      Which events start it, whose code it then runs,
      what its token may write, which secrets it holds,
-     and whether a required check or a label state
-     can now be gained or skipped.
+     and whether a required check or a label state can now be gained
+     or skipped. Its findings take either form below.
 
    Each brief carries what "Before reviewing" lists,
-   the base and head of the diff,
-   and the order to report findings and change nothing.
+   the issue or spec, the base and head of the diff,
+   and the order to report to you alone:
+   no file changed, nothing pushed, nothing posted.
    It never carries your opinion of the change.
 2. Confirm each finding yourself: open the passages it names
    and fill its form in the row's scenario.
    One that cannot be filled is outside the model.
-3. Judge each confirmed finding by "Acting on findings".
-   Fix the ones whose harm someone in the row's scenario would meet;
-   record every other with the reason it stays.
-4. Commit the fixes, `just check`, push, and wait for green checks.
-5. Decide the next step by what this round's fixes changed:
-   - nothing, or only wording, typos, and layout: the review has passed;
-   - logic (a script, a workflow, a check, the meaning of a rule,
-     the steps of a procedure) or anything beyond the passage a finding
-     named: another round, on the whole change;
-   - another round is needed after the fifth: the review has not passed.
+3. Judge each confirmed finding by "Acting on findings":
+   fix it only when the fix costs less than the harm,
+   and record every other with the reason it stays.
+4. `just check`, commit the fixes, push, and wait for green checks.
+5. Decide the next step, taking the first line that applies:
+   - a finding worth fixing stays open
+     because its fix is the maintainer's decision:
+     the review has not passed;
+   - a fix of this round changed logic (a script, a workflow, a check,
+     the meaning of a rule, the steps of a procedure),
+     or reached beyond the passage its finding named:
+     another round, on the whole change;
+     after the fifth round, the review has not passed instead;
+   - otherwise (nothing fixed, or only wording, typos, and layout):
+     the review has passed.
 
 Keep a record as you go: per round, the reviewers run,
 the findings fixed, and the findings left with their reasons.
@@ -84,6 +92,8 @@ and only a passed review marks the pull request ready.
 
 When the client offers no subagent,
 run each reviewer in a fresh session instead and say so in the record.
+When that is not possible either, the review has not run:
+leave the draft and queue a pending decision.
 
 ## What a finding states
 
@@ -105,6 +115,8 @@ list it under that heading with one line, and do not fix it.
   for the maintainer, never the reviewer's choice.
 - A finding in a file the change does not touch is reported for its own
   pull request, not fixed in this one.
-- Stop reviewing when a round returns only findings outside the model,
+- Any other review loop (an audit, someone else's pull request)
+  stops when a round returns only findings outside the model,
   or only low findings caused by the previous round's fixes.
   Report that round and what was left unfixed, with the reason.
+  Your own pull request follows "Review before ready".

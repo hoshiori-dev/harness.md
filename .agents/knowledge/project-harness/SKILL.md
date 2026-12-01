@@ -394,7 +394,7 @@ it has the change reviewed by independent agents (Completion).
 When that review passes,
 it marks the pull request ready and posts the ready-for-review comment
 with the review's record;
-when five rounds have not passed, it posts the record and leaves the draft.
+when it does not pass, it posts the record and leaves the draft.
 A spec-less change takes the same path without the wait.
 After the maintainer's review,
 the agent answers it on its own pull request
@@ -514,9 +514,9 @@ Without this basis a reviewing agent widens the model by itself,
 and each fix makes the text longer and the next round no shorter.
 
 The review that admits a pull request
-(the maintainer's decision of 2026-12-01) is done by subagents
-with clean context, because the agent that wrote a change reads
-it under the assumptions it was written with.
+(the maintainer's decision of 2026-12-01) is done by subagents with clean context,
+because the agent that wrote a change reads it
+under the assumptions it was written with.
 It starts only when the checks on the pushed branch are green:
 a red check is a defect to fix, not a subject of review.
 An implementation review and a security review run in separate subagents;
@@ -532,8 +532,11 @@ Fixes that changed logic or reach widely are reviewed in another round;
 fixes of wording alone end the review.
 The review passes when a round leaves nothing worth fixing
 but small flaws, and those are fixed before it ends.
-Five rounds without passing end it too:
-the record is posted either way,
+Five rounds without passing end it too,
+and so does a finding whose fix is the maintainer's to decide.
+The record is posted either way,
+without the detail of any security finding left unfixed,
+which goes to the maintainer alone;
 and only a passed review makes the pull request ready,
 so a change that will not settle reaches the maintainer as a draft
 with its history, not as a claim of readiness.

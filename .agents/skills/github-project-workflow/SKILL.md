@@ -80,9 +80,10 @@ in the body and pass the form's labels:
    one comment headed `Ready for review` (what changed,
    the review's record, where to start,
    the behavioural test results when a skill changed).
-   Not passed after five rounds:
-   one comment headed `Review not passed` with the record
+   Review not passed:
+   one comment headed `Review not passed`, with the record
    and the open findings; leave the draft and queue a pending decision.
+   An unfixed security finding is counted in a comment, never described.
    Either way, the same report in the session,
    with the checks run and what was not verified.
 6. After the maintainer's review, answer it on the pull request:
