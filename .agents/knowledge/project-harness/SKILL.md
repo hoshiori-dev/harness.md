@@ -537,14 +537,18 @@ and so does a finding whose fix is the maintainer's to decide.
 The record is posted either way,
 without the detail of any security or pipeline finding left unfixed,
 which goes to the maintainer alone;
-a security or pipeline flaw that `main` already carries
+a security or pipeline flaw that `main` already carries,
+and that the change does not make worse,
 is not fixed on the branch either,
 because the pushed fix would disclose it;
 and only a passed review makes the pull request ready,
 so a change that will not settle reaches the maintainer as a draft
 with its history, not as a claim of readiness.
 Fixes made after the maintainer's review are reviewed this way again
-only when the maintainer asks.
+only when the maintainer asks:
+from that review on a person is in the loop,
+who may decide and adjust a set of changes one by one,
+so the moment of the next independent review is theirs to choose.
 The procedure is in `.agents/knowledge/review.md`.
 
 An agent that cannot finish says what is done, what is not, and why,

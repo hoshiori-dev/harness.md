@@ -73,7 +73,7 @@ in the body and pass the form's labels:
    fix only what changes correctness, scope, or reviewability;
    no style or refactoring pass. Push.
 3. Wait until, on the head commit, `checks / gate`, `checks / pr`,
-   and `secrets / scan` report success and no check is red
+   and `secrets / scan` report success and no check is red or pending
    (`gh pr checks <n> --watch`, then read the list:
    the watch can end before a late check appears).
    A red check is fixed first (Checks below); never review past one.

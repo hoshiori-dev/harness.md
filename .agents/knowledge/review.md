@@ -39,7 +39,8 @@ The review that admits your own pull request.
 Start it when the work is complete and pushed,
 you have read the whole diff once (`.agents/knowledge/agent-authority.md`),
 and the checks are green: on the head commit, `checks / gate`,
-`checks / pr`, and `secrets / scan` report success and no check is red
+`checks / pr`, and `secrets / scan` report success,
+and no check is red or pending
 (`gh pr checks <n>`; a check that has not appeared yet has not passed).
 A red check is a defect, not a subject of review:
 fix it at the source (`.agents/knowledge/github/checks.md`) and push again.
@@ -69,7 +70,8 @@ Each round:
    and the order to report to you alone:
    no file changed, nothing pushed, nothing posted.
    It never carries your opinion of the change.
-2. Start again any reviewer that did not report, and wait for it.
+2. Start again, once, any reviewer that did not report, and wait for it;
+   when it fails again, the review has not run (see the end of this section).
    Confirm each finding yourself: open the passages it names
    and fill its form in the row's scenario.
    One that cannot be filled is outside the model.
@@ -99,9 +101,10 @@ and only a passed review marks the pull request ready.
 
 When the client offers no subagent,
 run each reviewer in a fresh session instead and say so in the record.
-When that is not possible either, the review has not run:
-leave the draft, and queue a pending decision that asks the maintainer
-whether your own review may stand in for it this once.
+When that is not possible either, or a reviewer failed twice,
+the review has not run: leave the pull request in the state it is in,
+and queue a pending decision that asks the maintainer
+whether your own review may stand in for what is missing this once.
 Never make that substitution yourself.
 
 ## What a finding states
@@ -124,10 +127,12 @@ list it under that heading with one line, and do not fix it.
   for the maintainer, never the reviewer's choice.
 - A flaw the change did not cause, in a file it does not touch,
   is reported for its own pull request, not fixed in this one.
-- A security or pipeline flaw that `main` already carries
+- A security or pipeline flaw that `main` already carries,
+  and that the change does not make worse,
   is never fixed on this branch, whichever file holds it:
   the pushed fix would disclose it.
   It goes to the maintainer in the session (`SECURITY.md`).
+  What the change adds to such a flaw is the change's own finding.
 - Neither of these two keeps the review from passing.
 - Any other review loop (an audit, someone else's pull request)
   stops when a round returns only findings outside the model,
