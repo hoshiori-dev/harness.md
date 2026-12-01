@@ -14,7 +14,8 @@ What this layer is at each thickness:
 | medium | A specification contract in the knowledge base and a specification tool or per-change documents, with both approvals given in the conversation and kept by convention. |
 | thick | The same contract, with approval recorded on the pull or merge request: a label a person adds and a check that blocks the merge until the record is frozen. |
 
-Conditions that push it thinner: the project will be thrown away
+Conditions that push it thinner: the goal of a change cannot be stated
+before work starts, or is only roughly known; the project will be thrown away
 within about a quarter; one person is in the conversation for every task;
 a wrong change is cheap; no change outlasts one session.
 Conditions that push it thicker: the project is maintained past one release;
@@ -22,15 +23,36 @@ several committers or outside contributors; agents work with no one
 in the conversation; a wrong change is costly;
 a specification tool is already in use (never below medium while it stays).
 
-Recommend exactly one, first match wins, and give the conditions as the reason:
+Recommend one only when a row below selects it, first match wins,
+and give the conditions as the reason.
+Whether the goal of a change can be stated before work starts
+comes from the handover and is read first:
 
-1. Thrown away within about a quarter, one person in the conversation
+1. It cannot be stated (feasibility is being explored): omitted.
+   Give the unstated goal as the reason, name the two events that reopen
+   the decision (the result is kept; the goal can be stated),
+   and mark the recommendation as leaving the layer out.
+   When a specification tool with active changes is in use,
+   recommend nothing: return the thickness open,
+   with keeping the tool and leaving the layer out as the options.
+2. It is roughly known (the direction is clear, details settle on the way)
+   and no specification tool is in use: light.
+3. Thrown away within about a quarter, one person in the conversation
    for every task, and a wrong change cheap: omitted.
-2. Several committers, outside contributors,
+4. Several committers, outside contributors,
    or agents working with no one in the conversation: thick.
-3. One person in the conversation for every task, no specification tool in use,
+5. One person in the conversation for every task, no specification tool in use,
    and no change that outlasts one session: light.
-4. Anything else: medium.
+6. Maintained past one release, a costly wrong change,
+   or a specification tool already in use: medium.
+7. No row matches: recommend nothing. Return the thickness open,
+   with light and medium as the options and what each costs and buys.
+   Never fall back to a contract and a tool because nothing else matched.
+
+Every recommendation is the user's to confirm: neither an answer about
+the goal nor a person watching every turn settles the thickness.
+When the handover does not say whether the goal can be stated,
+return the thickness open and say that this condition decides it.
 
 When the handover carries a settled thickness, return the decisions that
 thickness leaves and do not re-decide it;
@@ -46,7 +68,7 @@ the reason follows "because" or is the condition itself.
 | # | Decision | Recommendation, and the condition that selects it |
 |---|---|---|
 | 1 | How long a spec lives | Maintained past one release: specs stay the living description of the system and every change updates them, because the next change starts from them. Otherwise a spec builds one change and is archived with it. |
-| 2 | The specification tool | First match wins. A tool already in use: keep it. One maintainer and a small repository: a `SPEC.md`/`PLAN.md` committed with each change, plan mode for a one-file change. Existing code: OpenSpec. An application built from zero feature by feature: Spec-Kit. Anything else: OpenSpec. |
+| 2 | The specification tool | First match wins. A tool already in use: keep it. One maintainer and a small repository: a `SPEC.md`/`PLAN.md` committed with each change, plan mode for a one-file change. Existing code: OpenSpec. An application built from zero feature by feature: Spec-Kit. No match: open, with the three as options. |
 | 3 | The two approvals | Always two, never one per step: the spec (and its design when one is warranted) before any task list is written; the finished work before the record is frozen. Each has a named owner, a role or a person. |
 | 4 | How approval is recorded | In the conversation when one committer or a pair reviews there and agents never work alone. On the pull or merge request (a label a person adds, removed when the spec changes, and a check that blocks the merge until the record is frozen) when there are several committers, outside contributors, or agents working with no one in the conversation. |
 | 5 | Changes that carry no spec | Changes to the project's own harness, tooling, checks, workflows, and documents. |

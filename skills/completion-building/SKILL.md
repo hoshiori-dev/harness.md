@@ -221,6 +221,8 @@ Return a recommended thickness (or use the handover's settled thickness,
 noting once if conditions select another), then each decision that thickness leaves,
 settled or open, as `references/decisions.md` details;
 that file also lists what the returned decisions must state to be finished.
+A goal that cannot be stated first is a reason to recommend leaving
+the layer out; no thickness is a fallback.
 
 Done when: one thickness is recommended with its conditions;
 every decision that thickness leaves is either settled with evidence

@@ -16,6 +16,7 @@ the user confirms the thickness, and may choose another.
 | Maintenance horizon | discarded within a quarter; a year or two; maintained for years | Entropy, Knowledge |
 | Who relies on the conventions | one person; a small team; many people or outside contributors | Gates, Knowledge, Authority |
 | How unattended agents are | watched in every session; checked between tasks; unattended for hours; triggered by content anyone can write | Authority, Completion, Feedback, Environment |
+| Whether the goal of a change can be stated before work starts | yes; roughly, the direction is clear; no, feasibility is being explored | Completion |
 | Hosting platform | GitHub, GitLab, another host, none | Authority (the platform half), Gates (CI) |
 | Clients and weakest model | one client or several; the least capable model that will work here | Knowledge, Authority (permission files) |
 
@@ -50,13 +51,17 @@ this table is for explaining and comparing.
 | Feedback | Discarded within weeks | Kept beyond weeks, a wrong change cheap to undo, and agents attended | Kept beyond weeks, and a wrong change costs real work to undo or agents run unattended | Nothing can be run; then say what a human verifies |
 | Gates | Thrown away, a cheap wrong change, one person | A wrong change costs real work to undo, more than one person relies on it, or the project outlives a release cycle | A wrong change reaches production, customers, or money; unattended agents; a protected default branch; more than one person merges | No agent commits. While one does, the secret scan stays |
 | Authority | A throwaway project | A kept repository where nothing can enforce the rules: no client in use has a permission file, and the platform plan cannot enforce branch rules | A repository that is kept and that agents commit to | No agent can write to the repository or its remote |
-| Completion | One person in the conversation for every task, no specification tool in use, and no change outlasts one session | Everything else, such as a project maintained past one release or a specification tool already in use | Several committers, outside contributors, or agents working with no one in the conversation | Thrown away within about a quarter, one person in the conversation for every task, and a wrong change is cheap |
+| Completion | The goal of a change is roughly known and no specification tool is in use; or one person in the conversation for every task, no specification tool in use, and no change outlasts one session | Maintained past one release, a costly wrong change, or a specification tool already in use | Several committers, outside contributors, or agents working with no one in the conversation | The goal of a change cannot be stated before work starts; or thrown away within about a quarter, one person in the conversation for every task, and a wrong change is cheap |
 | Entropy | One person, no release in sight, kept longer than a quarter | Maintained past one release, or anyone besides the author relies on its conventions, while a wrong change is cheap to undo | Maintained for years or a heavy harness; a wrong change is costly, or agents work unattended | Thrown away within about a quarter, and nobody but its author relies on its conventions |
 
 Environment, Knowledge, Feedback, Gates, and Authority always get a decision;
 "omitted, because …" is a legitimate one for any layer.
 When two conditions point to different thicknesses for one layer,
 recommend the thicker and name both conditions.
+For Completion, whether the goal can be stated is read first:
+"no" recommends leaving the layer out and "roughly" its light form,
+whatever the horizon, and neither answer settles it without the user.
+The condition is asked of the user and never inferred from the repository.
 When the conditions select no cell of a layer's row, recommend none:
 say which options remain and what each costs and buys, and ask.
 No thickness is a fallback.

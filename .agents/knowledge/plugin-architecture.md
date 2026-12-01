@@ -100,7 +100,10 @@ no check compares the two: change one and copy it to the other.
 The upper levels of the tree are fixed by the entries:
 goal and non-goals; the project's conditions
 (cost of a wrong change, maintenance horizon, who relies on the conventions,
-how unattended agents are, hosting platform, clients and weakest model);
+how unattended agents are, whether the goal of a change can be stated
+before work starts, hosting platform, clients and weakest model);
+the goal condition is always asked, and the repository only sets
+the answer offered first;
 what to inherit from each reference; each layer's thickness;
 then each layer's own decisions, which its builder returns.
 

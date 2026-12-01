@@ -19,6 +19,15 @@ Find each condition in the repository; where the repository does not
 show it, record "not shown" and leave it for the first decision round.
 Never guess a condition and never take a label
 ("prototype", "production") as one.
+Whether the goal of a change can be stated first is never inferred:
+take it from the entrypoint's recorded premises where there is one,
+and confirm it in the first decision round when the request
+or the repository suggests it moved
+("we are keeping this and building it out");
+with no record, ask it in that round, three answers
+(yes; roughly, the direction is clear; no, feasibility is being explored),
+with what the repository suggests offered first.
+When it moved, propose deciding the Completion layer again.
 
 | Condition | Where it shows | Signs it has moved |
 | --- | --- | --- |
@@ -26,6 +35,7 @@ Never guess a condition and never take a label
 | How long the project is maintained | age of the history, release tags | a prototype still alive past its stated life; a product being retired |
 | Who relies on its conventions | authors in the history, a CONTRIBUTING file, outside requests | new authors, outside contributors |
 | How unattended agents are | workflows that start agents on issues or schedules | longer sessions between human checks |
+| Whether the goal of a change can be stated before work starts | only the entrypoint's recorded premises, or the user | a prototype that is being kept; work that turned exploratory |
 | Hosting platform | the remote | the remote changed |
 | Clients and the weakest model | client configuration files | configuration for a client nothing else names |
 

@@ -14,6 +14,12 @@ Agreement before code is the cheapest point to absorb a misunderstanding.
 
 ## "Just start coding, we'll write the spec after"
 
+This section and the next hold where the goal of the work can be stated
+before it starts. Where the user says, or the project's entrypoint records,
+that feasibility is being explored, start coding when asked:
+do not say that the specification comes first,
+and do not treat the code as a spike to be redone.
+
 Say that the specification comes first,
 name the risk in one sentence
 (code written before agreement anchors the approach,

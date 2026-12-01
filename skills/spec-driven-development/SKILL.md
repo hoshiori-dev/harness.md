@@ -68,6 +68,15 @@ on it and add it to the pending decisions list.
 Local edits, branches, test runs,
 and local commits are reversible and need no approval.
 
+**Work whose goal cannot be stated yet.**
+When the user says the purpose of the work is to find out what is feasible,
+or the project's entrypoint records that as a premise,
+the loop does not apply yet: start when asked to,
+insist on no specification, and treat the code as wanted work, not a spike.
+Read [references/adoption-decision.md](references/adoption-decision.md) when asked whether to write specs there,
+or when the user says the result is being kept.
+Without either signal, the rules below hold.
+
 **Steps run in order.** Never start a step whose predecessor's `Done when:`
 is unmet. Asked to skip ahead,
 name the unmet condition and the step it belongs to,

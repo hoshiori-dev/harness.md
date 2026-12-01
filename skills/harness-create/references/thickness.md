@@ -124,10 +124,19 @@ How a change is agreed before work and how done is decided.
 
 | Thickness | What it means here | Conditions that select it |
 | --- | --- | --- |
-| omitted | nothing; plan mode aligns the goal and the Feedback and Gates checks define done | watched sessions, cheap wrong changes, and discarded within a quarter |
-| light | one entrypoint entry: behaviour-changing work is agreed in plan mode with the four answers stated in the conversation, and the full check ends every task; no contract file or tool | one maintainer present in every conversation, no change outlasts one session, and no specification tool in use |
-| medium | a specification contract in the knowledge base and a specification tool or per-change `SPEC.md`/`PLAN.md` with checkable scenarios, both approvals given in conversation and kept by convention | everything else: maintained past one release; a costly wrong change; a specification tool already in use |
+| omitted | nothing; plan mode aligns the goal and the Feedback and Gates checks define done | the goal of a change cannot be stated before work starts; or watched sessions, cheap wrong changes, and discarded within a quarter |
+| light | one entrypoint entry: behaviour-changing work is agreed in plan mode with the four answers stated in the conversation, and the full check ends every task; no contract file or tool | the goal is roughly known and no specification tool is in use; or one maintainer present in every conversation, no change outlasts one session, and no specification tool in use |
+| medium | a specification contract in the knowledge base and a specification tool or per-change `SPEC.md`/`PLAN.md` with checkable scenarios, both approvals given in conversation and kept by convention | maintained past one release; a costly wrong change; a specification tool already in use |
 | thick | the same contract, with approval recorded on the pull or merge request (a label a person adds), machine validation of the carrier, and a check blocking the merge until the record is frozen | several committers; outside contributors; agents working with no one in the conversation |
+
+Whether the goal can be stated is read first: "no" proposes omitted
+and "roughly" proposes light, whatever the horizon,
+and the user confirms either.
+A specification tool in use with a goal that cannot be stated
+is asked, with keeping the tool and leaving the layer out as the options.
+Otherwise the first row that matches is proposed, in this order:
+omitted, thick, light, medium. When none matches, ask;
+medium is never a fallback.
 
 ### Entropy
 

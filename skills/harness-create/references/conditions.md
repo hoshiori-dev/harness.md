@@ -3,7 +3,7 @@
 Read before settling the conditions in step 4,
 or when the user asks why a question is being asked.
 The conditions are what the harness cannot change and has to fit.
-Six of them set how much each layer does; none of them is a project type.
+Seven of them set how much each layer does; none of them is a project type.
 
 ## How to settle each one
 
@@ -18,6 +18,9 @@ Six of them set how much each layer does; none of them is a project type.
 3. Ask everything that remains in the same round.
    Each question carries its typical answers, the recommended one first,
    and which layers each answer makes thicker or thinner.
+
+One condition is the exception: whether the goal of a change can be stated
+before work starts is always asked, whatever the repository suggests.
 
 Record every condition for the plan with how it was settled:
 observed (with the evidence), inferred and not corrected, or answered.
@@ -87,6 +90,30 @@ How long an agent works with nobody watching, and what starts it.
   Content anyone can write, read by an agent that holds credentials,
   is the case that needs an enforced isolated environment.
   A watched session lets Authority and Completion stay light.
+
+### Whether the goal of a change can be stated first
+
+Whether, before work on a change starts,
+anyone can say what the change has to achieve.
+
+- Always asked, never recorded as observed or inferred.
+  What the repository suggests only sets which answer is offered first:
+  a README that calls the project a prototype, a demo, or an experiment,
+  or a repository with no tests, puts "no" first; otherwise "yes".
+  A README describes the code; this condition is about how the user works.
+- The three answers: "yes"; "roughly: the direction is clear
+  and the details settle on the way";
+  "no: we are finding out what is feasible".
+- Pushes: Completion, and nothing else here.
+  "No" makes the proposal for Completion to build nothing,
+  shown on its own with that reason and with when to decide again
+  (the result is kept, or the goal can be stated); the user confirms
+  or changes it. "Roughly" makes the proposal its lightest form.
+  Neither answer settles the layer, and neither does a person
+  watching every session.
+- A long horizon does not undo a "no": an exploration that runs for a year
+  still gets no specification workflow for its horizon.
+  The layers the horizon drives (Entropy, Knowledge) follow the horizon.
 
 ### Hosting platform
 
