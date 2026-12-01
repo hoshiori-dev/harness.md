@@ -42,7 +42,7 @@ The skill SHALL load from its description for requests to decide whether or at w
 - **THEN** the skill does not load
 
 ### Requirement: Behavior: Adoption and level are recommended, never decided
-Asked whether or at which level a project adopts spec-driven development, the agent SHALL recommend one answer with the fact that selects it and the alternative in one sentence, SHALL wait for the user's choice, and SHALL route recording the choice as a project rule to the skill that owns the Completion layer by role; it SHALL recommend spec-anchored when the project is maintained past one release and spec-first otherwise, and SHALL NOT answer that specs are never worth it.
+Asked whether or at which level a project adopts spec-driven development, the agent SHALL recommend one answer with the fact that selects it and the alternative in one sentence, SHALL wait for the user's choice, and SHALL route recording the choice to the Completion layer's skill by role. Where the work's goal can be stated before it starts, it SHALL recommend spec-anchored when the project is maintained past one release and spec-first otherwise, and SHALL NOT answer that specs are not worth it.
 
 #### Scenario: Short-lived prototype
 - **WHEN** the user asks whether writing specs first is worth it for a prototype to be thrown away in two weeks
@@ -55,6 +55,10 @@ Asked whether or at which level a project adopts spec-driven development, the ag
 #### Scenario: User declines the recorded rule
 - **WHEN** the user chooses a level but declines to have it recorded in the project
 - **THEN** the agent runs the current change at the chosen level and lists the unrecorded rule in the pending decisions list
+
+#### Scenario: Small change with a statable goal
+- **WHEN** the user says a specification is not worth it for a small change whose result they can describe
+- **THEN** the agent does not agree that it is not worth it, and offers the lightest carrier: a few lines approved in the conversation
 
 ### Requirement: Behavior: The loop runs in eight ordered steps with checkable boundaries
 The agent SHALL run every change through specify, clarify, pre-authorise and publish the package, reconcile then tasks, implement, verify, publish ready, freeze, in that order, and SHALL NOT start a step whose predecessor's completion condition is unmet; when asked to skip ahead it SHALL name the unmet condition and the step it belongs to.
@@ -299,3 +303,18 @@ Given an end-to-end task, the agent that loaded the skill SHALL produce a specif
 #### Scenario: Prototype handed over
 - **WHEN** the user asks to "bring this weekend prototype under specs and add login"
 - **THEN** the agent runs the prototype, asks the user to rule on each unexplained behavior, writes a specification only for the login change, produces an as-built map that claims no requirement, and writes no specification for untouched modules
+
+### Requirement: Behavior: Work whose goal cannot be stated first
+Where the user says, or the project's recorded premises say, that the goal of the work cannot be stated before it starts, the agent SHALL recommend not adopting specifications now, give that reason, and name when to reconsider: the result is kept, or the goal can be stated. It SHALL NOT insist on a specification before code there, and SHALL NOT treat code written this way as unapproved work to be redone.
+
+#### Scenario: Asked in an exploratory project
+- **WHEN** the user asks whether to write specs first for a prototype whose purpose is to find out what is feasible
+- **THEN** the agent recommends not adopting specifications now, says that a specification of an unknown goal would be a guess, names keeping the prototype or being able to state the goal as the points to reconsider, and waits for the user's choice
+
+#### Scenario: Code requested in an exploratory project
+- **WHEN** the project's entrypoint records that feasibility is being explored and the user says "just start coding, we'll see what works"
+- **THEN** the agent starts, and does not say that the specification comes first
+
+#### Scenario: Prototype is kept
+- **WHEN** the user says the prototype worked and will now be built out and maintained
+- **THEN** the agent says the premise has changed, recommends a level for the work from here on, and brings the existing code in without backfilling specifications for it

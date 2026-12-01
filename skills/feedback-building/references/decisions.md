@@ -23,7 +23,13 @@ Recommend the first that applies:
 omitted when nothing can be run (a documentation repository with no checks);
 light when the project is discarded within weeks;
 thick when a wrong change costs real work to undo or agents run unattended;
-medium otherwise.
+medium when the project is kept beyond weeks, a wrong change is cheap
+to undo, and agents are attended.
+When the conditions select none of these, or a condition that decides
+is not shown, return the thickness as open: the options,
+what each costs and buys, and which you would offer first and why.
+Settle none, and return the decisions each option would leave only as a preview:
+the layer comes back in decide mode once its thickness is confirmed.
 
 ## The eleven decisions
 
@@ -43,3 +49,21 @@ A row the thickness removes is settled as "not built at this thickness".
 | Review pass | None for a throwaway project, said with the reason: a second look costs more than the project's mistakes. A read-only reviewer in a fresh context before a pull or merge request when a wrong change is costly or agents run unattended and the client supports subagents. Read [review-pass.md](review-pass.md) when the decisions include a review pass or a check no tool can decide. | thickness, evidence |
 | Session-start check | Off. When agents run unattended across sessions, the fast check and the smoke test run before new work starts, so a broken baseline is found first. | command surface, running the system |
 | Human verification | Always stated, at every thickness: what an agent cannot verify here (visual judgement, real devices, production behaviour, paid third-party calls), with the manual steps, and that it reports each as unverified. | driving and observing |
+
+## Decisions shown on their own
+
+Mark each returned decision, settled or open, that does one of these;
+the entry shows a marked decision to the user on its own.
+Keeping what the project already uses carries no mark.
+
+| Mark | In this layer |
+|---|---|
+| leaves the layer out | a recommended thickness of omitted |
+| new workflow | a review pass, a session-start check, evidence written into the pull or merge request, or a test-first rule for bug fixes, where the project has none |
+| new tool | a task runner where there is none (command surface); a browser- or device-driving tool (driving and observing) |
+
+A decision this table does not list is marked all the same
+when the user would take part in, wait for, or have to keep running
+something they do not today, or when it needs a program installed,
+configured, or learned. A step an agent takes by itself inside a task
+carries no mark.

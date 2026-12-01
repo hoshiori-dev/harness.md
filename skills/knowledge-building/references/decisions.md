@@ -25,6 +25,11 @@ Omitted only when nothing passes that rule and every other layer is omitted:
 any other layer's always-on rules and routes need an entrypoint to be seen.
 Thick depends on the Entropy and Gates layers not being omitted.
 Return one recommended thickness with the conditions that selected it.
+When the conditions select none of these, or a condition that decides
+is not shown, return the thickness as open: the options,
+what each costs and buys, and which you would offer first and why.
+Settle none, and return the decisions each option would leave only as a preview:
+the layer comes back in decide mode once its thickness is confirmed.
 When the handover carries a settled thickness, use it
 and return only the decisions that exist at that thickness.
 
@@ -122,3 +127,21 @@ or when a `CLAUDE.md` or a subdirectory entry file is involved.
 
 Read [knowledge-files.md](knowledge-files.md) when the project already has agent docs anywhere,
 or when deciding what a knowledge file may hold.
+
+## Decisions shown on their own
+
+Mark each returned decision, settled or open, that does one of these;
+the entry shows a marked decision to the user on its own.
+Keeping what the project already uses carries no mark.
+
+| Mark | In this layer |
+|---|---|
+| leaves the layer out | a recommended thickness of omitted |
+| new workflow | a project skill or an Always rule for a procedure the project does not follow today (decision 5) |
+| new tool | a program a new script or recipe needs installed (5); a script or a recipe alone is none |
+
+A decision this table does not list is marked all the same
+when the user would take part in, wait for, or have to keep running
+something they do not today, or when it needs a program installed,
+configured, or learned. A step an agent takes by itself inside a task
+carries no mark.

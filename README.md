@@ -130,8 +130,16 @@ those decisions, and asks you the rest, a round at a time:
 first the goal and the project's conditions, then how much each layer
 should do, then the decisions inside each layer.
 After every round you can change a decision, go on,
-or leave the rest to the agent. Nothing is written
-until you have approved a plan that names every file.
+or leave the rest to the agent.
+A decision that changes how you work (a layer left out,
+a workflow or a tool your project does not have) is always shown on its own,
+with who decided it and why.
+Where an entry builds or changes a harness
+(`harness-create`, `harness-improve`),
+nothing is written until you have approved an overview
+short enough to read in full, about eighty lines:
+what changes for you, what is not built, and the files as a tree.
+The full decision tables and drafts of the key files are linked from it.
 
 No entry needs a `HARNESS.md` in your project.
 When an entry writes one, its plan proposes the place,

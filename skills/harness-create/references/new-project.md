@@ -22,8 +22,8 @@ and the conditions.
   each decision comes from its builder's recommendation
   for the settled conditions.
   A recommendation is decided without asking
-  only where the goal or the conditions make it clearly better
-  ("published to npm" settles the package registry);
+  only where the goal, the user's words, or established practice
+  point clearly one way ("published to npm" settles the package registry);
   the rest is asked, recommended option first.
 - **The language of management code is asked.**
   Scripts, hooks, and checks written into the project
@@ -32,8 +32,8 @@ and the conditions.
   scripting practice; plan no script before the answer.
 - **Start thin.** A first harness is a root entrypoint,
   the always-on rules, and the few checks the conditions call for.
-  A layer no condition demands stays omitted or light;
-  say that it can be raised later when agents hit friction.
+  It builds what the conditions select and nothing more;
+  say that a layer can be raised later when agents hit friction.
 - **Specifications start with the first change.**
   The Completion layer decides how the next change is agreed,
   never a back-fill of documents for code that does not exist.

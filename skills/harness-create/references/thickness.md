@@ -9,6 +9,9 @@ is wrong in some part of it.
 ## The four words
 
 - **omitted**: nothing is built for the layer.
+  The entrypoint, where there is one, says in plain words what was
+  left out, why, and when to decide again; that line belongs
+  to the Knowledge layer, and the layer left out still builds nothing.
 - **light**: one sentence or one entry.
 - **medium**: a dedicated file or configuration, kept by convention.
 - **thick**: enforced by a machine.
@@ -22,14 +25,49 @@ Write none of the four words into a file of the project.
 2. Check it against the layer's table below and the settled conditions.
    Where the two disagree, show both and the condition that decides,
    and recommend the one the conditions select.
+   Where the conditions select no row, or the builder returned
+   the thickness open, ask which thickness the layer gets,
+   with a recommended option and its reason;
+   show no thickness as decided there.
+   After the user left the rest to you, judge it yourself
+   and give the reason; no row is a fallback.
+   A layer whose thickness came back open is handed to its builder again
+   in decide mode once the thickness is confirmed;
+   what the builder returned before was a preview.
 3. State what exists now. A layer the project already realises
    at some thickness starts there: the plan builds only the difference,
    and thinning what works is a suggestion for a separate change.
-4. Start thin where the conditions leave a choice.
-   A layer does more when the friction agents actually hit calls for it;
-   a layer no condition demands stays omitted or light.
+4. Where two rows match and neither the builder's rules nor the
+   layer's table give an order, recommend the thicker and name both
+   conditions. A stated order (Completion's, below) comes first.
+   A layer no row selects is asked, never filled in.
 5. Where a non-goal constrains a layer ("no changes to CI"),
    the row names the non-goal as the reason.
+
+## What a row says
+
+Each row of the table shown to the user holds: the layer; what exists now;
+the proposed thickness; what that thickness concretely is in this project,
+naming the files and tools (a contract file and a specification tool,
+not "a dedicated file"); a reason of one sentence; and a mark.
+Where the decision behind a name is still open (which specification tool),
+the row says so and gives the options; it shows none as chosen.
+
+- A layer that keeps what the project has says what exists
+  and that it stays, with no mark.
+- A row that leaves a layer out is marked as leaving it out
+  and names the event that reopens the decision: the builder's,
+  or one you propose, which the user confirms with the row.
+- A row that brings a workflow or a tool the project does not have
+  is marked as a new workflow, a new tool, or both.
+  The builder's marks on the decisions it returned say which rows these are;
+  a thickness whose table row names a hook, a routine, a required step,
+  or a program the project lacks is marked whatever the builder returned.
+- A marked row says who decided it: the user, when they asked for it
+  or chose it among options they were asked;
+  otherwise the agent, and the user confirms or changes the row.
+- A row repeats what its builder says is given up
+  (no agreement before work that nobody watches starts).
 
 ## The layers
 
@@ -63,7 +101,7 @@ What an agent can run and observe to verify its own work.
 | --- | --- | --- |
 | omitted | nothing built; the closing report says nothing can be run and lists what a human verifies | a repository with nothing executable |
 | light | the fast and full checks as two task-runner entries over existing commands, named in the entrypoint, with one sentence on what a human verifies; no knowledge file | discarded within weeks |
-| medium | the fast and full checks, a scoped test returning in seconds, recipes that start, check, stop, and smoke-test the system, and a verification knowledge file routed from the entrypoint | everything else: kept beyond weeks, a wrong change cheap to undo, and agents attended |
+| medium | the fast and full checks, a scoped test returning in seconds, recipes that start, check, stop, and smoke-test the system, and a verification knowledge file routed from the entrypoint | kept beyond weeks, a wrong change cheap to undo, and agents attended |
 | thick | medium, plus a browser- or device-driving tool with screenshots for an interface (or queryable logs and smoke requests for a service), a read-only clean-context reviewer whose tools the client restricts, a session-start check where agents run unattended, and evidence in the pull or merge request text; still nothing that blocks | kept beyond weeks, and agents unattended or a wrong change costs real work to undo |
 
 ### Gates
@@ -97,10 +135,21 @@ How a change is agreed before work and how done is decided.
 
 | Thickness | What it means here | Conditions that select it |
 | --- | --- | --- |
-| omitted | nothing; plan mode aligns the goal and the Feedback and Gates checks define done | watched sessions, cheap wrong changes, and discarded within a quarter |
-| light | one entrypoint entry: behaviour-changing work is agreed in plan mode with the four answers stated in the conversation, and the full check ends every task; no contract file or tool | one maintainer present in every conversation, no change outlasts one session, and no specification tool in use |
-| medium | a specification contract in the knowledge base and a specification tool or per-change `SPEC.md`/`PLAN.md` with checkable scenarios, both approvals given in conversation and kept by convention | everything else: maintained past one release; a costly wrong change; a specification tool already in use |
+| omitted | nothing; plan mode aligns the goal and the Feedback and Gates checks define done | the goal of a change cannot be stated before work starts; or watched sessions, cheap wrong changes, and discarded within a quarter |
+| light | one entrypoint entry: behaviour-changing work is agreed in plan mode with the four answers stated in the conversation, and the full check ends every task; no contract file or tool | the goal is roughly known and no specification tool is in use; or one maintainer present in every conversation, no change outlasts one session, and no specification tool in use |
+| medium | a specification contract in the knowledge base and a specification tool or per-change `SPEC.md`/`PLAN.md` with checkable scenarios, both approvals given in conversation and kept by convention | maintained past one release; a costly wrong change; a specification tool already in use |
 | thick | the same contract, with approval recorded on the pull or merge request (a label a person adds), machine validation of the carrier, and a check blocking the merge until the record is frozen | several committers; outside contributors; agents working with no one in the conversation |
+
+Whether the goal can be stated is read first: "no" proposes omitted,
+and "roughly" proposes light where no specification tool is in use,
+whatever the horizon; the user confirms either.
+A specification tool in use and a goal that cannot be stated
+is asked, with keeping the tool and leaving the layer out as the options:
+the question is whether the layer is built, never whether a tool in use
+is replaced.
+Otherwise the first row that matches is proposed, in this order:
+omitted, thick, light, medium. When none matches, ask;
+medium is never a fallback.
 
 ### Entropy
 

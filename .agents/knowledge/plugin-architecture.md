@@ -57,8 +57,10 @@ The four entries carry the shared block `decision-rounds`.
 Open decisions form a tree; each round takes the decisions
 whose prerequisites are settled.
 A fact is found, never asked.
-Where the evidence makes one option clearly better the agent decides
+Where facts in the repository, what the user said, or established practice
+point clearly one way the agent decides
 and shows the decision with its evidence; the rest is asked,
+and no default stands in for a question,
 through the client's question tool where there is one
 (`references/question-tools.md` in each entry, the same file in all four,
 naming no client).
@@ -66,22 +68,55 @@ The tool carries a fifth copy of that file.
 No check compares the five: change one and copy it to the others
 in the same change.
 After each round the user changes a decision, continues,
-or leaves the rest to the agent.
-Nothing is written before the user approved a plan that names every file,
+or leaves the rest to the agent, which then asks nothing more
+and decides on its own judgement.
+Nothing is written before the user approved a plan that names each file
+or covers it by a placeholder,
 and publishing, remote settings, deletions, and wider agent permissions
 are decided when reached, whatever was left to the agent
 (`plan-is-not-approval`).
 
+A decision that leaves a layer out, or brings a workflow or a tool
+the project does not have, is shown on its own wherever decisions
+are confirmed or approved, with who decided it and a short reason.
+The class is defined twice: by that criterion,
+and by the marks table that ends each builder's `references/decisions.md`.
+Keeping what the project uses is outside it.
+A risk kept for the user (an exposure that stays, a guard the conditions
+call for that is not built) is not of the class and carries no mark;
+the overview gives it a heading of its own.
+
+`harness-create` and `harness-improve` get approval on an overview,
+not on the full plan: organised by effect on the user,
+80 lines aimed at and 100 allowed, the files as a tree grouped
+by when each takes effect, the decision tables and drafts of key files
+in a temporary place outside the project.
+A placeholder (directory, kind of file, decision served) stands for files
+whose names are known only during the build; approval covers it,
+and each layer reports what its placeholders became with its checkpoint.
+Files that execute or grant permission, existing files that change,
+install commands, and the files of a decision shown on its own
+are always named exactly.
+The rules live in `references/overview.md`, the same file in both entries;
+no check compares the two: change one and copy it to the other.
+
 The upper levels of the tree are fixed by the entries:
 goal and non-goals; the project's conditions
 (cost of a wrong change, maintenance horizon, who relies on the conventions,
-how unattended agents are, hosting platform, clients and weakest model);
+how unattended agents are, whether the goal of a change can be stated
+before work starts, hosting platform, clients and weakest model);
+the goal condition is always asked, and the repository only sets
+the answer offered first;
 what to inherit from each reference; each layer's thickness;
 then each layer's own decisions, which its builder returns.
 
 Thickness (`layer-thickness`) is omitted, light, medium, or thick,
 one per layer, confirmed by the user, settled before the layer's
 other decisions. The words stay in the conversation.
+A builder recommends a thickness only when the conditions select one;
+otherwise it returns the thickness open and the entry asks.
+The round that confirms thicknesses says what each one concretely is
+in the project, with a short reason and the marks.
 
 ## Anchor documents and references
 
@@ -151,9 +186,9 @@ A builder works in four modes (shared block `layer-modes`):
 
 | Mode | Input | Output | Writes files |
 |---|---|---|---|
-| decide | goal and non-goals, conditions, what was observed, every layer's thickness when settled, the parts of each reference the user chose to inherit, the anchor document's text for the layer when there is one | a recommended thickness with its reasons, then the layer's decisions: each settled with its evidence, or open with options (recommended first), the reason, and the decisions it depends on | no |
+| decide | goal and non-goals, conditions, what was observed, every layer's thickness when settled, the parts of each reference the user chose to inherit, the anchor document's text for the layer when there is one | a recommended thickness with its reasons, or an open one when no condition selects it, then the layer's decisions: each settled with its evidence, or open with options (recommended first), the reason, and the decisions it depends on; each marked when it leaves the layer out or brings a workflow or a tool the project lacks | no |
 | describe | the project, or an inventory of it | what the layer is today as prose fit for a `HARNESS.md`, inferred intent marked | no |
-| build | the layer's agreed decisions and the files the plan lists for it; "plan only" returns the files it would create, change, or delete | files, their verification, deviations a fact forced | yes |
+| build | the layer's agreed decisions and the files the plan lists for it, by path or by placeholder with its three bounds; "plan only" returns the files it would create, change, or delete, by path, and the entry turns into placeholders the ones whose number or names depend on the build | files, their verification, deviations a fact forced | yes |
 | audit | the project, the conditions when known, the anchor document's text for the layer when there is one | findings: class, severity, evidence, source of truth, proposed disposition | no |
 
 Every builder's `SKILL.md` has the same workflow steps so the entries
@@ -186,6 +221,22 @@ Conventions every builder and entry shares:
   the Entropy layer's thickness is not omitted, and Entropy fills it.
 - **Deletions.** A go-ahead for a deletion is obtained by the entry;
   a builder run directly asks for it itself.
+- **Premises record.** A harness records what it was designed for.
+  The entry hands the Knowledge builder the conditions,
+  which of them are likely to change,
+  and each layer left out with its reason and the event that reopens it.
+  Knowledge writes the ones likely to change and the layers left out
+  into the entrypoint, in plain words with no thickness word,
+  and the rest into a knowledge file where the shape has knowledge files;
+  a single-file harness gets no extra file,
+  and a project with no entrypoint records nothing.
+  The block tells an agent on an ordinary task to say so once when a
+  premise moved and to change no harness file for it; after the user's
+  answer the record is brought up to date.
+  Knowledge audits the record, `harness-improve` compares it with today,
+  and an Entropy routine asks its questions where one was agreed.
+  "Omitted" therefore means nothing is built by the layer left out;
+  the line that says so is the Knowledge layer's.
 
 Run directly by a user without an entry,
 a builder infers the mode from the request, shows what the evidence settles,

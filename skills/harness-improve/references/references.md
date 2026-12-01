@@ -58,7 +58,8 @@ In the findings report, one block per reference:
 1. **What it decides**, by layer, in a line or two each.
 2. **Its premises**: the conditions it assumes
    (cost of a wrong change, how long it is maintained, who relies
-   on its conventions, how unattended agents are, platform, clients),
+   on its conventions, how unattended agents are,
+   whether the goal of a change can be stated first, platform, clients),
    taken from its Context section in whichever file of the directory
    holds it.
 3. **Where the premises differ** from this project's conditions,

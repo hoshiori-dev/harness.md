@@ -26,6 +26,11 @@ medium when a person reviews each result but the agent holds credentials
 or mistakes are costly to undo, or a container is already in use;
 light for a short-lived project with nothing sensitive in reach;
 omitted only when, in addition, step 1 found no exposure.
+When the conditions select none of these, or a condition that decides
+is not shown, return the thickness as open: the options,
+what each costs and buys, and which you would offer first and why.
+Settle none, and return the decisions each option would leave only as a preview:
+the layer comes back in decide mode once its thickness is confirmed.
 
 ## The ten decisions
 
@@ -106,3 +111,21 @@ except an exposure step 1 observed, which is always returned.
 Read [sandbox-exposures.md](sandbox-exposures.md) when step 1 found a credential,
 a privileged interface, host networking, or log collection,
 or when deciding whether an exposure is cut or kept.
+
+## Decisions shown on their own
+
+Mark each returned decision, settled or open, that does one of these;
+the entry shows a marked decision to the user on its own.
+Keeping what the project already uses carries no mark.
+
+| Mark | In this layer |
+|---|---|
+| leaves the layer out | a recommended thickness of omitted |
+| new workflow | work that moves into a container, a VM, or a separate restricted instance the project does not use (decisions 1, 2); a deny-by-default network (5); hard read-only files enforced by mounts, whose changes then go through a person (8) |
+| new tool | a container or VM runtime the project does not use (1); a task runner where there is none, a platform CLI, or any registered tool not yet installed (7) |
+
+A decision this table does not list is marked all the same
+when the user would take part in, wait for, or have to keep running
+something they do not today, or when it needs a program installed,
+configured, or learned. A step an agent takes by itself inside a task
+carries no mark.

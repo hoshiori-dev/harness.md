@@ -21,6 +21,7 @@ Walk the entrypoint, every knowledge file, every project skill, and the open
    report what fails.
 2. Find rules the code now contradicts.
 3. Find the same rule stated in two places; keep one owner.
+   The premises the entrypoint states stay where they are repeated.
 4. Find content no pointer from the entrypoint reaches.
 5. Find triggers whose subject moved or vanished.
 6. Find over-thick constraints: what the constraint blocks no longer occurs.
@@ -29,6 +30,12 @@ Walk the entrypoint, every knowledge file, every project skill, and the open
    design document is changed first; a sentence of the design document the
    code shows to be false as a fact is corrected; its Context section is
    rewritten when the project's situation changed.
+8. The premises: answer each question below from what the repository and the team show today. <!-- # CONFIGURE: keep item 8 only when the entrypoint records the premises the harness was designed for; one question per recorded premise and per part left out on purpose, in the entrypoint's words; delete the whole item otherwise; renumber the items when one was deleted. -->
+   - Does "{{PREMISE}}" still hold? <!-- # CONFIGURE: one line per recorded premise and per left-out part. -->
+
+   One that no longer holds is reported to the user with the proposal to decide
+   that part of the harness again; the sweep redesigns nothing itself.
+   This item ends in that report and takes none of the dispositions below.
 
 ## Dispositions
 

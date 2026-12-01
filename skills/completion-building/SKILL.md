@@ -10,11 +10,9 @@ compatibility: The inventory script needs Python 3.10+; run it with uv or plain 
 
 # Completion Building
 
-An agent without an agreed goal anchors on the first code it writes,
-and an agent without a checkable finish either stops at "the tests ran"
-or never stops. This skill handles how a project agrees a goal
+This skill handles how a project agrees a goal
 before work starts and decides a task is done:
-it returns the decisions that settle it, describes what a project already does,
+it returns the decisions, describes what a project does,
 turns the agreed decisions into a specification contract
 in the project's words, or reports where it has drifted.
 Running the specification tool itself belongs to the skill for that tool.
@@ -22,21 +20,22 @@ Running the specification tool itself belongs to the skill for that tool.
 ## Rules on every step
 
 <!-- shared:layer-modes -->
-Four modes, named by the entry or inferred from the request.
-**decide**: return a recommended thickness with reasons and this layer's decisions,
-settled (with evidence) or open (options, recommended first, reason, dependencies);
+Four modes, named by the entry or inferred.
+**decide**: return a recommended thickness with reasons (open when
+no condition selects one) and this layer's decisions,
+settled (with evidence) or open (options, recommended first, reason, dependencies),
+marking any that omits the layer or adds a workflow or tool the project lacks;
 write nothing, and ask nothing under an entry.
 **describe**: return present state as prose for `HARNESS.md`,
 inferred intent marked; write nothing.
 **build**: realise agreed decisions in the plan's files for this layer;
 "plan only" stops after step 1 returning files to create, change, or delete.
 **audit**: report findings; write nothing.
-Never re-ask what a handover carries
-(goal, non-goals, conditions, all thicknesses, agreed decisions, planned files,
-go-aheads given for this layer's deletions, wider permissions, remote changes).
-Run directly, show what evidence settles,
-ask the rest through the client's question tool when it has one,
-and write only after user acceptance.
+Never re-ask what a handover carries (goal, non-goals, conditions,
+thicknesses, agreed decisions, planned files, go-aheads for
+this layer's deletions, wider permissions, remote changes).
+Run directly, show what evidence settles, ask the rest
+(by the client's question tool if any), and write only after user acceptance.
 <!-- /shared:layer-modes -->
 
 | Mode | Steps |
@@ -93,8 +92,8 @@ Severities: **high** (safety boundary or always-on rule missing or contradicted)
 
 <!-- shared:nothing-lands-before-agreement -->
 Nothing lands before agreement. Create or change no file in the target
-project until the user has approved the plan that names it; an inspection
-step reads and reports, it never writes.
+project until the user approved the plan that names it or covers it
+by an entry's placeholder; an inspection step only reads and reports.
 <!-- /shared:nothing-lands-before-agreement -->
 
 <!-- shared:pending-decisions -->
@@ -222,8 +221,10 @@ Return a recommended thickness (or use the handover's settled thickness,
 noting once if conditions select another), then each decision that thickness leaves,
 settled or open, as `references/decisions.md` details;
 that file also lists what the returned decisions must state to be finished.
+An unstatable goal is a reason to recommend leaving the layer out;
+no thickness is a fallback.
 
-Done when: one thickness is recommended with its conditions;
+Done when: one thickness is recommended with its conditions, or returned open;
 every decision that thickness leaves is either settled with evidence
 or open with options, a recommendation, a reason, and its dependencies;
 and no file changed.

@@ -11,9 +11,7 @@ compatibility: The self-check asset needs Python 3.10+; run it with uv or plain 
 
 # Entropy Building
 
-A stale harness is worse than none:
-an agent without one reads the code, while an agent with a wrong one trusts it,
-fails, or loops. This skill handles the Entropy layer of a project's harness:
+This skill handles the Entropy layer of a project's harness:
 it returns the layer's decisions, describes what a project already does,
 builds the mechanisms that keep the harness true to the code, or reports
 where they have slipped.
@@ -21,21 +19,22 @@ where they have slipped.
 ## Rules on every step
 
 <!-- shared:layer-modes -->
-Four modes, named by the entry or inferred from the request.
-**decide**: return a recommended thickness with reasons and this layer's decisions,
-settled (with evidence) or open (options, recommended first, reason, dependencies);
+Four modes, named by the entry or inferred.
+**decide**: return a recommended thickness with reasons (open when
+no condition selects one) and this layer's decisions,
+settled (with evidence) or open (options, recommended first, reason, dependencies),
+marking any that omits the layer or adds a workflow or tool the project lacks;
 write nothing, and ask nothing under an entry.
 **describe**: return present state as prose for `HARNESS.md`,
 inferred intent marked; write nothing.
 **build**: realise agreed decisions in the plan's files for this layer;
 "plan only" stops after step 1 returning files to create, change, or delete.
 **audit**: report findings; write nothing.
-Never re-ask what a handover carries
-(goal, non-goals, conditions, all thicknesses, agreed decisions, planned files,
-go-aheads given for this layer's deletions, wider permissions, remote changes).
-Run directly, show what evidence settles,
-ask the rest through the client's question tool when it has one,
-and write only after user acceptance.
+Never re-ask what a handover carries (goal, non-goals, conditions,
+thicknesses, agreed decisions, planned files, go-aheads for
+this layer's deletions, wider permissions, remote changes).
+Run directly, show what evidence settles, ask the rest
+(by the client's question tool if any), and write only after user acceptance.
 <!-- /shared:layer-modes -->
 
 | Mode | Steps |
@@ -92,15 +91,15 @@ Severities: **high** (safety boundary or always-on rule missing or contradicted)
 
 <!-- shared:nothing-lands-before-agreement -->
 Nothing lands before agreement. Create or change no file in the target
-project until the user has approved the plan that names it; an inspection
-step reads and reports, it never writes.
+project until the user approved the plan that names it or covers it
+by an entry's placeholder; an inspection step only reads and reports.
 <!-- /shared:nothing-lands-before-agreement -->
 
 <!-- shared:plan-is-not-approval -->
-An approved plan authorises only the files it names.
+An approved plan authorises only the files it names or an entry's placeholder covers.
 Publishing outside the repository, changing a remote setting, deleting work,
-and widening agent autonomy each require an explicit user decision when reached,
-even if remaining decisions were left to you.
+and widening agent autonomy each need the user's decision when reached,
+even if the rest was left to you.
 <!-- /shared:plan-is-not-approval -->
 
 <!-- shared:pending-decisions -->
@@ -214,15 +213,14 @@ With the thickness omitted, return no decisions.
 Return each decision in one of two states:
 
 - **settled**, with its evidence, when the repository or the handover
-  settles it or the evidence makes one option clearly better
-  ("self-check on: two maintainers, second release tagged");
+  settles it or established practice points clearly one way;
 - **open** otherwise, with its options (the recommendation first),
   the reason, and the decisions it depends on.
 
 State beside each choice what was deliberately left out and why
 ("no canary tasks: the harness is small enough to re-read").
 
-Done when: a thickness is recommended with its conditions;
+Done when: a thickness is recommended with its conditions, or returned open;
 every decision that applies is settled with evidence or open with options;
 and no decision concerns a design document
 unless the project adopted an anchor document.
@@ -336,8 +334,8 @@ is on the pending decisions list, and nothing outside the list changed.
 - Every deposited mechanism is reachable from the entrypoint,
   or its route is handed back as owed.
 - The reclamation routine carries the hunt list, the thinning signal,
-  the anchor event, the cadence, and `Last run:`
-  with the date of the first sweep.
+  the anchor event, the cadence, a question per premise the entrypoint
+  records, and `Last run:` with the date of the first sweep.
 - Without an anchor document: no deposited file mentions a design document,
   and the script's design document settings are `None`.
   With one: every such mention gives the confirmed path of its `SKILL.md`.

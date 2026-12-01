@@ -23,21 +23,22 @@ and the settings that keep every command non-interactive.
 ## Rules on every step
 
 <!-- shared:layer-modes -->
-Four modes, named by the entry or inferred from the request.
-**decide**: return a recommended thickness with reasons and this layer's decisions,
-settled (with evidence) or open (options, recommended first, reason, dependencies);
+Four modes, named by the entry or inferred.
+**decide**: return a recommended thickness with reasons (open when
+no condition selects one) and this layer's decisions,
+settled (with evidence) or open (options, recommended first, reason, dependencies),
+marking any that omits the layer or adds a workflow or tool the project lacks;
 write nothing, and ask nothing under an entry.
 **describe**: return present state as prose for `HARNESS.md`,
 inferred intent marked; write nothing.
 **build**: realise agreed decisions in the plan's files for this layer;
 "plan only" stops after step 1 returning files to create, change, or delete.
 **audit**: report findings; write nothing.
-Never re-ask what a handover carries
-(goal, non-goals, conditions, all thicknesses, agreed decisions, planned files,
-go-aheads given for this layer's deletions, wider permissions, remote changes).
-Run directly, show what evidence settles,
-ask the rest through the client's question tool when it has one,
-and write only after user acceptance.
+Never re-ask what a handover carries (goal, non-goals, conditions,
+thicknesses, agreed decisions, planned files, go-aheads for
+this layer's deletions, wider permissions, remote changes).
+Run directly, show what evidence settles, ask the rest
+(by the client's question tool if any), and write only after user acceptance.
 <!-- /shared:layer-modes -->
 
 | Mode | Steps |
@@ -94,15 +95,15 @@ Severities: **high** (safety boundary or always-on rule missing or contradicted)
 
 <!-- shared:nothing-lands-before-agreement -->
 Nothing lands before agreement. Create or change no file in the target
-project until the user has approved the plan that names it; an inspection
-step reads and reports, it never writes.
+project until the user approved the plan that names it or covers it
+by an entry's placeholder; an inspection step only reads and reports.
 <!-- /shared:nothing-lands-before-agreement -->
 
 <!-- shared:plan-is-not-approval -->
-An approved plan authorises only the files it names.
+An approved plan authorises only the files it names or an entry's placeholder covers.
 Publishing outside the repository, changing a remote setting, deleting work,
-and widening agent autonomy each require an explicit user decision when reached,
-even if remaining decisions were left to you.
+and widening agent autonomy each need the user's decision when reached,
+even if the rest was left to you.
 <!-- /shared:plan-is-not-approval -->
 
 <!-- shared:pending-decisions -->
@@ -227,7 +228,7 @@ Each decision is returned in one of two states:
 
 - **settled**, with its evidence, when the handover settles it,
   the repository shows it (an environment already in use, a file, a scope),
-  or the conditions make the recommendation clearly better
+  or established practice points clearly one way
   and it changes nothing that exists;
 - **open**, with its options (the recommendation first),
   the reason, and the decisions it depends on, in every other case:
@@ -248,10 +249,8 @@ every hard and soft read-only file by path with how each is enforced;
 the variables and where they are set;
 and each thing deliberately not done, with its reason.
 Every exposure that remains is stated as kept, with the owner's reason.
-Accepting the decisions is the owner's risk decision,
-which is why an unseen exposure cannot be settled for them.
 
-Done when: a thickness is recommended with its reasons,
+Done when: a thickness is recommended with its reasons or returned open,
 each of the ten decisions is settled with evidence or open with options,
 and nothing was written to the project.
 

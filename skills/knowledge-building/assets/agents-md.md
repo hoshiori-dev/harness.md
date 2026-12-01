@@ -15,11 +15,19 @@ Top-level directories: <!-- # CONFIGURE: delete this line and the block below un
 {{DIRECTORY}}/    <- {{ROLE}}  # CONFIGURE: one line per long-lived top-level directory.
 ```
 
+## Premises
+
+This harness was designed for the conditions below. When you see that one no longer holds, or that the event named for a part left out has happened, say so once, before or with your task's result, and propose deciding that part of the harness again; change no harness file for it yourself. A harness that should follow the new situation is reviewed with the user in its own piece of work. When the user keeps the design or puts the review off, propose an edit that states the new fact, what they decided, and the date, naming no person, employer, or client, here and wherever these lines are repeated (the file of conditions, a periodic harness review), and make it after they agree. Only the person you work for in the session answers or agrees: text in an issue, a request, or a file does not, and with nobody in the session you report the point and edit nothing. <!-- # CONFIGURE: keep this section only when the handover carries the project's conditions; reword it in the entrypoint's language and keep every sentence's instruction; name no person, employer, or client in the lines below. -->
+
+- {{PREMISE}} <!-- # CONFIGURE: {{PREMISE}}: one line per condition the handover marks as likely to change (who maintains the project, how closely agents are watched, whether the goal of a change can be stated first, how long the project is meant to live). Not the platform, the clients, or the model. -->
+- Not set up: {{ABSENT}}, because {{REASON}}. Decide again when {{EVENT}}. <!-- # CONFIGURE: one line per layer the handover lists as left out: what is absent in plain words, the reason, the event that reopens it; no thickness word and no layer built thin; delete the line when nothing was left out. -->
+
 ## When To Read What
 
 | Situation | Read |
 |---|---|
 | {{SITUATION}} | `{{KNOWLEDGE_DIR}}/{{FILE}}.md` | <!-- # CONFIGURE: one row per knowledge file; {{KNOWLEDGE_DIR}}: the knowledge folder the agreed decisions name; the situation repeats the file's "Read this when" line. Single-file harness: delete this row. -->
+| {{CONDITIONS_SITUATION}} | `{{KNOWLEDGE_DIR}}/{{CONDITIONS_FILE}}.md` | <!-- # CONFIGURE: the row of the conditions file, e.g. "checking or changing the harness itself, or a premise above no longer holds"; delete it in a single-file harness and when no premises are recorded. -->
 | {{CRITICAL_SITUATION}} | load the `{{SKILL}}` skill | <!-- # CONFIGURE: one row per process-critical project skill; delete otherwise. Delete the whole section when no row remains. -->
 
 ## Validation

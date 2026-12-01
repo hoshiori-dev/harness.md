@@ -89,9 +89,13 @@ a weaker one breaks without it.
   branches reach. Co-locate a concept's definition, rules, and caveats.
 - Give one recommendation per decision, with the condition that selects it
   and the reason. A skill that leaves two equal options makes agents choose
-  inconsistently. A recommendation is decided without asking only where the
-  evidence makes it clearly better; otherwise the user is asked, through the
+  inconsistently. A recommendation is decided without asking only where
+  facts in the repository, what the user said, or established practice
+  point clearly one way; otherwise the user is asked, through the
   client's question tool where there is one, and every decision is shown.
+  No default stands in for a question: a thickness no condition selects
+  is returned open. A decision that leaves a layer out or brings a workflow
+  or a tool the project lacks carries a mark in the builder's decision list.
 - Assets are raw starting shapes the agent reworks line by line; the
   how-to-use text belongs in `SKILL.md` or a reference, not in the asset.
   Placeholders `{{NAME}}` are allowed only on lines marked `# CONFIGURE:`.

@@ -15,10 +15,12 @@ or when the user asks why a line is or is not in the entrypoint.
    added is too detailed; leave the map out when the names explain
    themselves or an architecture document carries it, and route to that
    document instead.
-3. **When To Read What**: one row per situation, naming the file (and the
+3. **Premises**, when the handover carries the project's conditions:
+   the block `premises.md` describes. It is never moved behind a row.
+4. **When To Read What**: one row per situation, naming the file (and the
    section, when only part applies) or the skill to load.
-4. **Validation**: one row per check, naming the recipe.
-5. **Keep In Sync**: only when the handover says the Entropy layer's
+5. **Validation**: one row per check, naming the recipe.
+6. **Keep In Sync**: only when the handover says the Entropy layer's
    thickness is not omitted; then the heading
    and the marker `<!-- harness: keep-in-sync -->`, nothing else.
    The layer that owns Entropy fills it.
