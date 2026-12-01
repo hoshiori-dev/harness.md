@@ -31,7 +31,7 @@
 
 ## 4. Knowledge and documentation
 
-- [ ] 4.1 Update `.agents/knowledge/plugin-architecture.md`
+- [x] 4.1 Update `.agents/knowledge/plugin-architecture.md`
   and `.agents/knowledge/skill-quality.md`, the workflow paragraphs
   of `README.md` and `README.zh.md`, and the site's workflow pages
   in both languages.
@@ -39,7 +39,7 @@
 
 ## 5. Acceptance
 
-- [ ] 5.1 `just gen --check` and `just check`.
+- [x] 5.1 `just gen --check` and `just check`.
   Verify: both exit 0.
 - [ ] 5.2 Run the behavioural tests of every new or changed scenario
   through clean-context subagents on the least capable tier available.

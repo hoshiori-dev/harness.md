@@ -24,7 +24,7 @@
 
 ## 4. Acceptance
 
-- [ ] 4.1 `just check`.
+- [x] 4.1 `just check`.
   Verify: exits 0.
 - [ ] 4.2 Run the behavioural tests of every new or changed scenario,
   "Feasibility being explored" and "Asked in an exploratory project"

@@ -21,10 +21,12 @@ opens the ones that depend on it, and works through the tree in rounds.
 In each round the agent looks at the decisions it can settle now.
 Facts it finds itself: it reads the repository and never asks you
 what a file could tell it.
-Where the evidence makes one option clearly better, it decides,
+Where facts in the repository, what you said, or established practice
+point clearly one way, it decides,
 and shows you the decision with the evidence behind it.
 The rest it asks you, each question with a recommended answer
-and the reason for it. In a client that has a tool for asking questions,
+and the reason for it. It does not fill a gap with a default:
+when nothing selects an option, you get a question. In a client that has a tool for asking questions,
 the questions arrive through that tool and you pick an option;
 elsewhere they arrive as one numbered message.
 
@@ -32,17 +34,34 @@ After your answers the agent shows the round:
 what it decided, what you answered, and which decisions that opened or closed.
 Then it asks whether you want to change something, go on to the next round,
 or leave the remaining decisions to it.
-Whatever you leave to the agent still appears in the plan, marked as its own.
+Once you leave the rest to it, the agent asks nothing more
+and decides on its own judgement;
+those decisions still reach you before anything is written, marked as its own.
+
+Some decisions change how you work: leaving a layer out,
+or bringing in a workflow or a tool your project does not have.
+These are always shown on their own, with who decided them and a short reason,
+when the layers' thicknesses are confirmed and again before you approve.
+They are never left in a table for you to find.
 
 The rounds run in a fixed order: the goal and what the harness will not do;
 the project's conditions (what a wrong change costs, how long the project
 will be maintained, who relies on its conventions, how unattended the agents
-are); how much each layer should do; and then the decisions inside each layer.
+are, and whether the goal of a change can be stated before work starts);
+how much each layer should do; and then the decisions inside each layer.
 "How much" is one of four words per layer: omitted, light, medium, or thick.
+When the entry proposes one, it says what that means in your project,
+by file and tool, and why.
+
+The last of those conditions is always asked, whatever the repository suggests.
+Some projects exist to find out what is feasible,
+and a specification written before such work is a guess.
+If that is your case, the entry proposes to set up no specification workflow,
+tells you when to decide again, and leaves the choice to you.
 
 Three rules hold in every entry.
 No file in your project is created or changed until you have approved a plan
-that names it. Approving a plan authorises those files and nothing else:
+that names it or covers it. Approving a plan authorises those files and nothing else:
 publishing outside the repository, changing a remote setting, deleting work,
 and widening what agents may do on their own each need your go-ahead
 when the entry reaches that step, even if you left the rest to the agent.
@@ -67,12 +86,35 @@ and runs none of the scripts it carries.
 If you want what one of its scripts or templates does, the plan names it,
 and the builder of that layer writes your project's own version.
 
-After the rounds you get one plan that lists every file by path.
+After the rounds you get an overview to approve, in the language you write in.
+It aims at eighty lines and may reach a hundred, so that you can read all of it.
+It says what the design assumes, how your work goes from now on,
+what is not built and when to decide that again,
+what you will have to do yourself, and what the repository gains.
+The files appear as a tree, grouped by when each takes effect:
+read at every start, read on demand, run automatically, and so on.
+Where the names of files are only known during the build
+(how many knowledge files, for example), the tree shows a placeholder
+that states the directory, the kind of file, and the decision they serve.
+Anything that runs or grants permission, every existing file that changes,
+and every install command is named exactly.
+The full decision tables, a draft of the entrypoint,
+and a draft of the instructions for each new workflow
+are written to a temporary folder outside your project and linked.
+
 Once you approve it, the entry builds one layer at a time
 (Environment, Knowledge, Feedback, Gates, Authority, Completion, Entropy),
 commits each layer when its checks pass, and pushes nothing.
+After each layer it lists what the placeholders became,
+and reverts the layer if you say a file should not be there.
 The new files are then read back in a clean context,
 by an agent that never saw the conversation.
+
+The entrypoint it writes records what the harness was designed for:
+the few conditions likely to change, and anything left out on purpose,
+with the reason and when to decide again.
+An agent that later sees one of these no longer holds says so once
+and proposes deciding again; it does not redesign the harness by itself.
 
 ## harness-improve
 
@@ -92,6 +134,12 @@ Contradictions are fixed before anything is built on top of them.
 A prototype that is becoming a product is the usual case
 for making layers thicker; a check that has not caught anything in a long time
 is the usual case for making one thinner.
+Before it changes anything you approve the same kind of overview
+as in `harness-create`; every existing file it will change or delete
+is named there by its path.
+Where the entrypoint records what the harness was designed for,
+the entry compares that record with the project today,
+reports a premise that no longer holds, and brings the record up to date.
 
 When your project keeps an anchor document,
 the entry reads the design intent from it, reports where the harness
