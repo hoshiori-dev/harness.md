@@ -157,13 +157,14 @@ layers SHALL be listed as unchanged and not asked about.
 - **THEN** the agent recommends a rebuild, still keeps the task runner, lint configuration, and conventions in use, and waits for the choice
 
 ### Requirement: One approved plan, executed layer by layer
-The agent SHALL present one plan listing every file to add, change, or
-delete with the finding it resolves, drift items first, and the steps
-that need their own decision. After approval it SHALL execute through
-the layers' builders, commit each verified layer without pushing, have
-the changed files read back in a clean context, and close with each
-change and its finding, the thickness before and after, the verification
-commands and results, and one pending decisions list.
+The agent SHALL present one overview under the catalog's overview
+requirements; its linked tables list each change with the finding it
+resolves, drift items first, and steps needing their own decision.
+Once approved it SHALL execute through the layers' builders, commit each
+verified layer without pushing, have changed files read back in a
+clean context, and close with each change and its finding, the thickness
+before and after, verification commands and results, and one pending
+decisions list.
 
 #### Scenario: A check already failed before the work
 - **WHEN** the project's lint fails before the first change, the plan repairs it in the Gates layer, and the Knowledge layer comes first
@@ -182,20 +183,28 @@ commands and results, and one pending decisions list.
 - **THEN** the required paths handed to the Entropy builder leave that file out, and the self-check does not report it missing
 
 #### Scenario: Deletion in the plan
-- **WHEN** the approved plan deletes an old client-specific entrypoint
+- **WHEN** the approved overview names an old client-specific entrypoint as deleted
 - **THEN** the deletion still asks for its own go-ahead when reached, or is queued as a pending decision while the rest proceeds
 
 #### Scenario: Reference asset the user chose
 - **WHEN** the user chose to inherit a check script that a reference carries
-- **THEN** the plan lists the asset, the layer it belongs to, and the project file it becomes; after approval that layer's builder writes it adapted as the project's own code; the reference's copy is never run, and no project file calls it or points to it
+- **THEN** the overview names the project file the asset becomes by exact path, with the asset and its layer in the linked tables; after approval that layer's builder writes it adapted as the project's own code; the reference's copy is never run, and no project file calls it or points to it
 
 #### Scenario: Reference decision without a planned asset
-- **WHEN** the user inherits a reference's decision and the approved plan names none of the reference's assets
+- **WHEN** the user inherits a reference's decision and the approved overview names none of the reference's assets
 - **THEN** the builder realises the decision with the project's own tools and names, and no file, file name, or passage of the reference appears in the project
 
 #### Scenario: Nothing pending
 - **WHEN** every item is done
 - **THEN** the report says explicitly that nothing is pending and still lists the verification commands
+
+#### Scenario: Overview of an improvement
+- **WHEN** the work removes a stale rule, adds a commit hook the project does not have, and thins one layer to nothing
+- **THEN** the overview shows the new hook and the layer left out each on its own with who decided it, names the hook's configuration file by exact path, and links the tables that trace every change to its finding
+
+#### Scenario: Changed file under a placeholder
+- **WHEN** the approved overview covers the knowledge files to be reworded with a placeholder
+- **THEN** each existing file the work changes is still named by exact path, and only files to be created are left to the placeholder
 
 ### Requirement: Outcomes
 Given a project and an invocation, the agent SHALL leave a result a
@@ -239,3 +248,38 @@ or the user answered what it is.
 #### Scenario: Unmarked file of the old shape
 - **WHEN** the repository root holds a `HARNESS.md` file without the markers, whether or not the entrypoint names it
 - **THEN** the file is inventoried like any other Markdown file the repository holds, no question asks whether it is the anchor document, and no conversion is offered
+
+### Requirement: Recorded premises are compared with today
+Where the project records its harness's premises, the agent SHALL compare
+each with the conditions as the repository shows them today and report
+one that no longer holds as a finding, with the layers whose decisions
+rested on it. When the work changes a premise or a layer left out, the
+plan SHALL bring the record up to date; when the project has an
+entrypoint and no record, the plan SHALL propose adding one.
+
+#### Scenario: Prototype that was kept
+- **WHEN** the record says the project is exploring feasibility and one layer was left out for that reason, and the user invokes the skill saying the prototype is now the product
+- **THEN** the report names the premise as no longer holding, the rounds decide that layer again, and the approved plan rewrites the record
+
+#### Scenario: Record agrees with the repository
+- **WHEN** every recorded premise still holds
+- **THEN** the report says so in one line and no finding is raised on the record
+
+#### Scenario: Harness without a record
+- **WHEN** the entrypoint states no premises
+- **THEN** the conditions are settled as before, and the plan proposes the record among its changes
+
+### Requirement: Whether the goal can be stated is a condition
+Among the project's conditions the agent SHALL hold whether the goal of
+a change can be stated before work starts. It SHALL take the value from
+the project's recorded premises where there is one and confirm it when
+the invocation or the repository suggests it moved; otherwise it SHALL
+ask it in the first decision round and SHALL NOT infer it.
+
+#### Scenario: Recorded as exploratory, now a product
+- **WHEN** the record says feasibility is being explored and the user invokes the skill with "we are keeping this and building it out"
+- **THEN** the agent confirms that the goal of a change can now be stated, and proposes deciding the Completion layer again
+
+#### Scenario: No record
+- **WHEN** the project records no premises
+- **THEN** the first round asks the condition, with what the repository suggests as the default answer
