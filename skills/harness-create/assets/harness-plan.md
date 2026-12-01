@@ -31,7 +31,7 @@ and is also shown on its own in the overview.
 | How long the project is maintained | {{HORIZON}} | {{HORIZON_SOURCE}} | <!-- # CONFIGURE: as above. -->
 | Who relies on its conventions | {{PEOPLE}} | {{PEOPLE_SOURCE}} | <!-- # CONFIGURE: as above. -->
 | How unattended agents are | {{UNATTENDED}} | {{UNATTENDED_SOURCE}} | <!-- # CONFIGURE: as above. -->
-| Whether the goal of a change can be stated first | {{GOAL_STATABLE}} | answered | <!-- # CONFIGURE: {{GOAL_STATABLE}}: "yes", "roughly", or "no, feasibility is being explored"; always "answered", or "decided by the agent" with its reason after the user left the rest. -->
+| Whether the goal of a change can be stated first | {{GOAL_STATABLE}} | answered | <!-- # CONFIGURE: {{GOAL_STATABLE}}: "yes", "roughly", or "no, feasibility is being explored"; always "answered": it is asked in the first round and never judged in the user's place. -->
 | Hosting platform | {{PLATFORM}} | {{PLATFORM_SOURCE}} | <!-- # CONFIGURE: as above; "no remote" is a value. -->
 | Clients and weakest model | {{CLIENTS}} | {{CLIENTS_SOURCE}} | <!-- # CONFIGURE: as above. -->
 

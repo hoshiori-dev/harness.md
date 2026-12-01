@@ -15,6 +15,8 @@ and step 8 runs the project's checks before that commit.
       by its exact path; every added file is named there,
       or covered by one of its placeholders and listed in the conversation
       with its layer's checkpoint; or it is in an amendment the user approved.
+- [ ] Every added file that executes or grants permission
+      was named in the overview by its exact path.
 - [ ] Nothing was written into the project before the overview was approved;
       the decision tables and the drafts sit outside it.
 - [ ] Every change traces to a finding with an agreed disposition.

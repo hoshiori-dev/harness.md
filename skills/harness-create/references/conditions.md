@@ -21,8 +21,9 @@ Seven of them set how much each layer does; none of them is a project type.
 
 One condition is the exception: whether the goal of a change can be stated
 before work starts is always asked, whatever the repository suggests.
-Only when the user already left the rest to you is it not asked:
-judge it then, and record it as decided by the agent with the reason.
+Ask it in the first round, with the goal or its restatement,
+so that it is answered before the user can leave the rest to you;
+it is never judged in the user's place.
 
 Record every condition for the plan with how it was settled:
 observed (with the evidence), inferred and not corrected, or answered.
@@ -176,7 +177,9 @@ where it gets an entrypoint. Hand the Knowledge layer's builder:
   add one of them only when the user said it is about to change;
 - each layer the user agreed to leave out, with the reason
   and the event that reopens the decision
-  (taken from the builder's recommendation or the user's words).
+  (taken from the builder's recommendation or the user's words;
+  where neither gives the event, propose one in the thickness round
+  for the user to confirm with the row).
 
 The builder writes the ones likely to change and the layers left out
 into the entrypoint, and the rest into a knowledge file

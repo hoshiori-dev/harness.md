@@ -13,8 +13,8 @@ disable-model-invocation: true
 
 # Harness Improve
 
-This entry inventories what a project already has,
-reports every defect and every excess with evidence,
+This entry inventories a project's harness,
+reports every defect and excess with evidence,
 settles the work with the user in rounds,
 and executes one approved plan layer by layer.
 
@@ -302,8 +302,10 @@ until the levels above it are settled.
    the inherited parts of each reference, and the anchor document's text
    for the layer, as in step 3. Show observed and recommended thickness,
    what the new one concretely is here, and a short reason; mark a row
-   that leaves a layer out or brings a workflow or tool the project lacks.
-   A thickness returned open is asked. The user confirms each row.
+   that leaves a layer out or brings a workflow or tool the project lacks,
+   with who decided it.
+   Read [references/overview.md](references/overview.md) before showing these rows.
+   An open thickness is asked. The user confirms each row.
    A layer no agreed work touches is listed as unchanged
    with its observed thickness and is not asked about.
 7. **Each touched layer's decisions**, as its builder returned them:
@@ -333,8 +335,7 @@ the plan creates or keeps across all layers;
 for Completion also the Feedback, Gates, and Authority decisions
 on check commands and who merges.
 Take back the files it would create, change, or delete.
-Read [references/overview.md](references/overview.md) before writing anything for approval.
-As it states, show the overview, which is what the user approves,
+As overview.md states, show the overview, which is what the user approves,
 and write the drafts and the decision tables outside the project.
 Rework [assets/improvement-plan.md](assets/improvement-plan.md) into those tables:
 every change with the finding it resolves, drift items first,
@@ -360,7 +361,7 @@ the plan's files and asset rows for the layer, and each go-ahead given
 for its deletions, wider permissions, and remote changes.
 A file the overview does not name and no placeholder covers
 is a plan amendment the user approves first.
-After a layer's checkpoint, list what each of its placeholders became.
+After a layer's checkpoint, list what its placeholders became.
 
 With an anchor document, write realised changes of intent back to it
 as anchor-document.md states.

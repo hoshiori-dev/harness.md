@@ -64,6 +64,9 @@ where no specification tool is in use, whatever the horizon;
 neither answer settles it without the user.
 A specification tool with active changes and a goal that cannot be stated
 is asked, not recommended.
+After the goal condition, Completion's cells are tried in a fixed order
+(omitted, thick, light, medium) and the first that matches is recommended;
+"recommend the thicker" does not apply to it.
 The condition is asked of the user and never inferred from the repository.
 When the conditions select no cell of a layer's row, recommend none:
 say which options remain and what each costs and buys, and ask.

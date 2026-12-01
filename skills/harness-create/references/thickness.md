@@ -31,12 +31,17 @@ Write none of the four words into a file of the project.
    show no thickness as decided there.
    After the user left the rest to you, judge it yourself
    and give the reason; no row is a fallback.
+   A layer whose thickness came back open is handed to its builder again
+   in decide mode once the thickness is confirmed;
+   what the builder returned before was a preview.
 3. State what exists now. A layer the project already realises
    at some thickness starts there: the plan builds only the difference,
    and thinning what works is a suggestion for a separate change.
-4. Start thin where the conditions select more than one row.
-   A layer does more when the friction agents actually hit calls for it.
-   This never fills in a layer no row selects: that one is asked.
+4. Where the builder's rules and the layer's table give no order
+   between two rows the conditions select, start at the thinner:
+   a layer does more when the friction agents actually hit calls for it.
+   A stated order (Completion's, below) comes first,
+   and this never fills in a layer no row selects: that one is asked.
 5. Where a non-goal constrains a layer ("no changes to CI"),
    the row names the non-goal as the reason.
 

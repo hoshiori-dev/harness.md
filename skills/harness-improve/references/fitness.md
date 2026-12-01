@@ -57,6 +57,16 @@ compare each recorded premise and each left-out part with today:
   Knowledge layer's builder returns for it and no second one here:
   settle the conditions as usual, and have the plan propose the record
   among its changes, again through that builder.
+  For that new record, the conditions likely to change are, as a rule,
+  who relies on the conventions, how unattended agents are,
+  whether the goal of a change can be stated first,
+  and how long the project is maintained.
+  A layer that is absent and that the work does not touch is listed
+  as left out only after the user said, in the round that confirms
+  thicknesses, that it was left out on purpose, why,
+  and when to decide again. Invent no reason and no event:
+  without that answer the record lists no such layer
+  and the report says which absent layers it does not explain.
 
 Where the record and an anchor document's context disagree,
 that is one contradictory finding; the anchor document stays

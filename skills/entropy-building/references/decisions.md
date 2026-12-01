@@ -23,8 +23,10 @@ a harness small enough to re-read in one sitting.
 The thickness is the starting picture;
 each decision below is still selected by its own condition.
 When the conditions select none of these, or a condition that decides
-is not shown, return the thickness as open,
-with the options and what each costs and buys; never fall back to one.
+is not shown, return the thickness as open: the options, what each costs
+and buys, and which you would offer first and why. Settle none,
+and return the decisions each option would leave only as a preview:
+the layer comes back in decide mode once its thickness is confirmed.
 
 ## The eight decisions
 

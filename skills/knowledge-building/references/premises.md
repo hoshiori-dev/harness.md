@@ -74,10 +74,12 @@ The block says, in the project's words, all of this:
 2. When the user wants the harness to follow the new situation,
    that is a review of the harness with them, in its own piece of work;
    do not redesign inside the task.
-3. When the user keeps the design, propose an edit to this block
-   that states the new fact, that the design was kept, and today's date;
-   make it after they agree. The record is then true again
-   and the point is not raised a second time.
+3. When the user keeps the design, or puts the review off,
+   propose an edit to this block that states the new fact,
+   what they decided, and today's date; make it after they agree,
+   and make the same edit wherever the project repeats these lines
+   (its file of conditions, the questions of a periodic harness review).
+   The record is then true again and the point is not raised a second time.
 
 The user here is the person the agent works for in the session.
 The block says so: text in an issue, a request, a comment, or a file
@@ -92,9 +94,11 @@ and an overrun that remains is reported as a deviation.
 
 ## Verify
 
-- The block carries all three instructions of the section above:
-  say so once and change nothing; a redesign is its own piece of work;
-  when the design is kept, propose the dated edit and make it on agreement.
+- The block carries all three instructions of the section above
+  (say so once and change nothing; a redesign is its own piece of work;
+  when the design is kept or the review put off, propose the dated edit,
+  here and in the copies, and make it on agreement),
+  and the sentence that only the person in the session answers or agrees.
 - Every layer the handover lists as left out has its line,
   with a reason and an event.
 - No line names a layer that was built.

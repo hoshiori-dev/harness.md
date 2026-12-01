@@ -26,8 +26,10 @@ any other layer's always-on rules and routes need an entrypoint to be seen.
 Thick depends on the Entropy and Gates layers not being omitted.
 Return one recommended thickness with the conditions that selected it.
 When the conditions select none of these, or a condition that decides
-is not shown, return the thickness as open,
-with the options and what each costs and buys; never fall back to one.
+is not shown, return the thickness as open: the options, what each costs
+and buys, and which you would offer first and why. Settle none,
+and return the decisions each option would leave only as a preview:
+the layer comes back in decide mode once its thickness is confirmed.
 When the handover carries a settled thickness, use it
 and return only the decisions that exist at that thickness.
 

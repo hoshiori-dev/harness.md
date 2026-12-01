@@ -185,7 +185,7 @@ A builder works in four modes (shared block `layer-modes`):
 |---|---|---|---|
 | decide | goal and non-goals, conditions, what was observed, every layer's thickness when settled, the parts of each reference the user chose to inherit, the anchor document's text for the layer when there is one | a recommended thickness with its reasons, or an open one when no condition selects it, then the layer's decisions: each settled with its evidence, or open with options (recommended first), the reason, and the decisions it depends on; each marked when it leaves the layer out or brings a workflow or a tool the project lacks | no |
 | describe | the project, or an inventory of it | what the layer is today as prose fit for a `HARNESS.md`, inferred intent marked | no |
-| build | the layer's agreed decisions and the files the plan lists for it, by path or by placeholder; "plan only" returns the files it would create, change, or delete, with a directory and a kind of file where a name is known only during the build | files, their verification, deviations a fact forced | yes |
+| build | the layer's agreed decisions and the files the plan lists for it, by path or by placeholder with its three bounds; "plan only" returns the files it would create, change, or delete, by path, and the entry turns into placeholders the ones whose number or names depend on the build | files, their verification, deviations a fact forced | yes |
 | audit | the project, the conditions when known, the anchor document's text for the layer when there is one | findings: class, severity, evidence, source of truth, proposed disposition | no |
 
 Every builder's `SKILL.md` has the same workflow steps so the entries

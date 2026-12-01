@@ -72,6 +72,13 @@ confirmed the proposal), with one sentence of reason
 that names the fact, the practice, or the judgement it rests on.
 It never appears only in the decision tables,
 and it is never dropped to make the overview fit.
+A fourth kind is shown the same way, whoever returned it and whether
+or not it carries a mark: a decision that **accepts a risk** for the user.
+An exposure that is kept, a guard that is deliberately not built or is
+relaxed, something agents may now do without asking.
+After the user left the rest to the agent, every such decision
+the agent took is in the overview, never only in the tables.
+
 Decisions of one kind may share a line, each still named
 (the formatter, the linter, and the test runner as one line of new tools;
 the commit hook and what it runs as one new workflow).
@@ -122,6 +129,8 @@ before the overview is shown; the content may wait for the build.
 - The file of a decision shown on its own
   (the instruction file of a new workflow, the configuration of a new tool).
 - The project file a chosen reference asset becomes.
+- The files of an anchor document, and the one line added to the
+  entrypoint for it, word for word.
 
 ## Placeholders
 
@@ -132,9 +141,16 @@ and the agreed decision the files serve.
 A directory shown with nothing under it authorises nothing.
 Write no invented file name to make the tree look complete.
 
+A builder asked for its plan returns files by path.
+Turn into a placeholder only files to be created whose number or names
+depend on what the build finds, and none of the kinds named exactly.
+
 Approving the overview authorises what a placeholder describes.
 During the build:
 
+- hand the layer's builder each of its placeholders with the three bounds,
+  and say that a file that runs, installs, grants permission,
+  or exists already is never written under one;
 - a file inside all three bounds is written without a question;
 - when a layer's checkpoint is made, list in the conversation
   what each of its placeholders became, path by path, with that checkpoint;
@@ -165,7 +181,8 @@ end it with one sentence that says why.
 
 ## Decision tables and drafts
 
-Write these to one new temporary directory of this run, outside the project:
+Write these to one new temporary directory of this run, outside the project
+and readable by the user alone where the system allows:
 in the client's own temporary location when it offers one,
 in the system's otherwise.
 Give each in the overview by its complete path,

@@ -46,9 +46,12 @@ comes from the handover and is read first:
    and no change that outlasts one session: light.
 6. Maintained past one release, a costly wrong change,
    or a specification tool already in use: medium.
-7. No row matches: recommend nothing. Return the thickness open,
-   with light and medium as the options and what each costs and buys.
+7. No row matches: settle nothing. Return the thickness open,
+   with light and medium as the options, what each costs and buys,
+   and which you would offer first and why.
    Never fall back to a contract and a tool because nothing else matched.
+   The decisions each option would leave are a preview:
+   the layer comes back in decide mode once its thickness is confirmed.
 
 Every recommendation is the user's to confirm: neither an answer about
 the goal nor a person watching every turn settles the thickness.

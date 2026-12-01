@@ -24,8 +24,10 @@ Recommend one thickness, with the conditions that selected it:
   more than one person merges.
 
 When the conditions select none of these, or a condition that decides
-is not shown, return the thickness as open,
-with the options and what each costs and buys; never fall back to one.
+is not shown, return the thickness as open: the options, what each costs
+and buys, and which you would offer first and why. Settle none,
+and return the decisions each option would leave only as a preview:
+the layer comes back in decide mode once its thickness is confirmed.
 
 ## The thirteen decisions
 

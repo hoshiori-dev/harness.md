@@ -165,7 +165,7 @@ Record the text given with the invocation:
   kept in the user's words and never asked again.
 - Each file path, URL, or directory is a **reference**, read in step 3.
 
-Done when: the goal is recorded or marked as not given,
+Done when: the goal is recorded or marked not given,
 and every reference is listed.
 
 ### 2. Observe
@@ -235,6 +235,8 @@ Levels whose parents are already settled share a round.
    A part of the goal that reaches beyond the harness
    (splitting a monolith, changing a framework)
    is named as a non-goal of the harness; record the user's answer.
+   Ask here too whether a change's goal can be stated before work
+   starts (conditions.md).
 2. **The project's conditions.**
    Read [references/conditions.md](references/conditions.md) before settling the conditions,
    and settle each one as it states: observed, inferred, or asked.
@@ -407,5 +409,5 @@ and any uncommitted changes from this build belong to pending checkpoints.
 
 ## Gotchas
 
-- A decision the user changes can open or close others, in any layer.
-  Reopen every decision that depended on the old value before going on.
+- A changed decision can open or close others in any layer:
+  reopen every decision that depended on the old value.

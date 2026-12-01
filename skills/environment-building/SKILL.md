@@ -35,7 +35,7 @@ inferred intent marked; write nothing.
 "plan only" stops after step 1 returning files to create, change, or delete.
 **audit**: report findings; write nothing.
 Never re-ask what a handover carries (goal, non-goals, conditions,
-thicknesses, agreed decisions, planned files, go-aheads given).
+thicknesses, agreed decisions, planned files, this layer's go-aheads).
 Run directly, show what evidence settles,
 ask the rest through the client's question tool when it has one,
 and write only after user acceptance.
