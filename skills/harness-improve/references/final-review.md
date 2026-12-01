@@ -11,8 +11,12 @@ and step 8 runs the project's checks before that commit.
 
 ## Traceability
 
-- [ ] Every changed, added, or deleted file is in the approved plan
-      or in an amendment the user approved.
+- [ ] Every changed or deleted file was named in the approved overview
+      by its exact path; every added file is named there,
+      or covered by one of its placeholders and listed in the conversation
+      with its layer's checkpoint; or it is in an amendment the user approved.
+- [ ] Nothing was written into the project before the overview was approved;
+      the decision tables and the drafts sit outside it.
 - [ ] Every change traces to a finding with an agreed disposition.
 - [ ] Nothing the user kept was removed, weakened, or narrowed.
 - [ ] Every drift item is resolved, or is in the pending decisions list
@@ -32,8 +36,8 @@ and step 8 runs the project's checks before that commit.
       or inside any `HARNESS.md` directory.
       Where one did, the project has its own copy
       and the user was told that later fixes do not reach it.
-- [ ] Every file written from a reference's asset is a row of the approved
-      plan, and none calls, imports, or points to the reference's copy.
+- [ ] Every file written from a reference's asset is named in the approved
+      overview, and none calls, imports, or points to the reference's copy.
       No other file, file name, or passage of a reference is in the project.
 - [ ] Every term a changed file uses as if the reader knew it
       (a list of decisions waiting for the user, a thickness word)

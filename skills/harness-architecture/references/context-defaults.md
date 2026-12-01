@@ -47,7 +47,7 @@ this table is for explaining and comparing.
 | --- | --- | --- | --- | --- |
 | Environment | A short-lived project with nothing sensitive in reach | A person reviews each result while the agent holds credentials or mistakes are costly to undo; or a container is already in use | No person reviews each result, or a wrong change reaches production, customer data, or money | A short-lived project with nothing sensitive in reach where, in addition, no exposure was observed |
 | Knowledge | One person maintains it for a short time, a person watches the agents, and little practice is beyond what an agent infers from the code | Maintained for long, several people or agents rely on its conventions, or many non-standard practices or procedures | Maintained for years, many people rely on its conventions, agents work unattended, or a wrong change is costly; only while Entropy and Gates are not omitted | Nothing needs stating that an agent cannot infer, and every other layer is omitted |
-| Feedback | Discarded within weeks | Everything else | Kept beyond weeks, and a wrong change costs real work to undo or agents run unattended | Nothing can be run; then say what a human verifies |
+| Feedback | Discarded within weeks | Kept beyond weeks, a wrong change cheap to undo, and agents attended | Kept beyond weeks, and a wrong change costs real work to undo or agents run unattended | Nothing can be run; then say what a human verifies |
 | Gates | Thrown away, a cheap wrong change, one person | A wrong change costs real work to undo, more than one person relies on it, or the project outlives a release cycle | A wrong change reaches production, customers, or money; unattended agents; a protected default branch; more than one person merges | No agent commits. While one does, the secret scan stays |
 | Authority | A throwaway project | A kept repository where nothing can enforce the rules: no client in use has a permission file, and the platform plan cannot enforce branch rules | A repository that is kept and that agents commit to | No agent can write to the repository or its remote |
 | Completion | One person in the conversation for every task, no specification tool in use, and no change outlasts one session | Everything else, such as a project maintained past one release or a specification tool already in use | Several committers, outside contributors, or agents working with no one in the conversation | Thrown away within about a quarter, one person in the conversation for every task, and a wrong change is cheap |
@@ -57,6 +57,9 @@ Environment, Knowledge, Feedback, Gates, and Authority always get a decision;
 "omitted, because …" is a legitimate one for any layer.
 When two conditions point to different thicknesses for one layer,
 recommend the thicker and name both conditions.
+When the conditions select no cell of a layer's row, recommend none:
+say which options remain and what each costs and buys, and ask.
+No thickness is a fallback.
 
 ## Two common combinations
 

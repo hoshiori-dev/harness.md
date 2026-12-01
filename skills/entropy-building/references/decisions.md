@@ -22,6 +22,9 @@ Thinner: a short life, a sole author, changes cheap to undo,
 a harness small enough to re-read in one sitting.
 The thickness is the starting picture;
 each decision below is still selected by its own condition.
+When the conditions select none of these, or a condition that decides
+is not shown, return the thickness as open,
+with the options and what each costs and buys; never fall back to one.
 
 ## The eight decisions
 
@@ -41,3 +44,20 @@ rituals, the gate when the cost of a wrong change is unclear.
 | 6 | The anchor document kept in step (only with an adopted anchor document; depends on 4 and 7) | Kept in step: the self-check requires the document's directory and its `SKILL.md` to exist and validates its format when the project holds its own validator, the sync section rules intent against fact, and reclamation re-reads it against the harness. |
 | 7 | Periodic reclamation | On when the project is maintained for years or its harness is heavy: a dated routine anchored to a team event (a release, a retro), monthly for a fast-moving project and quarterly otherwise. Off for anything shorter-lived; the hand back then names what would add it. Read [reclamation.md](reclamation.md) when deciding it. |
 | 8 | Session logs and canary tasks | No decision unless the user asks. Read [observation.md](observation.md) when they do. |
+
+## Decisions shown on their own
+
+Mark each returned decision, settled or open, that does one of these;
+the entry shows a marked decision to the user on its own.
+Keeping what the project already uses carries no mark.
+
+| Mark | In this layer |
+|---|---|
+| leaves the layer out | a recommended thickness of omitted |
+| new workflow | the three dispositions with a drift label or drift file (decision 2); a sync skill (3); the self-check as a recipe and a CI job, and the gate that depends on it (4); periodic reclamation (7); session logs or canary tasks (8) |
+| new tool | a task runner or a CI platform the self-check would need and the project lacks (4) |
+
+A decision this table does not list is marked all the same
+when it makes a person or an agent take a step they do not take today,
+makes a check run by itself, or needs a program installed, configured,
+or learned.

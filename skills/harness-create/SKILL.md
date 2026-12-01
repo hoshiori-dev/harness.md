@@ -16,22 +16,22 @@ disable-model-invocation: true
 Give a project, new or with years of habits, its agent harness,
 from the first read of the repository to a reviewed, committed result.
 The harness works without a `HARNESS.md` in the project.
-This skill holds the procedure and the decisions taken with the user;
-the practice of each layer lives in the installed skill that claims the layer.
 
 ## Rules on every step
 
 <!-- shared:decision-rounds -->
-Decide in rounds over an open decision tree.
-Each round takes the frontier (decisions whose parents are settled):
+Decide in rounds over an open decision tree,
+each taking the frontier (decisions with settled parents):
 find facts by reading or a read-only command, never ask;
-decide and record evidence where it makes one option clearly better;
-ask the rest together (recommended option first with its reason)
-through the client's question tool when it has one, else in one message.
-After answers, show what you decided with evidence, what the user answered,
+decide with evidence where repository facts, the user's words,
+or established practice point clearly one way;
+ask the rest together (recommended first, with its reason)
+through the client's question tool, else in one message;
+no default replaces a question.
+After answers, show your decisions with evidence, the user's answers,
 and what opened or closed, then offer: change a decision, go on,
-or leave the rest to you (decided on evidence and shown in the plan).
-A user change binds later steps; challenge it once when evidence contradicts it.
+or leave the rest to you (ask no more; judge it yourself).
+A user change binds; challenge it once if evidence contradicts it.
 <!-- /shared:decision-rounds -->
 
 Read [references/question-tools.md](references/question-tools.md) before asking the first round's questions.
@@ -63,15 +63,15 @@ the user chose or, where left to you, what the conditions support.
 
 <!-- shared:nothing-lands-before-agreement -->
 Nothing lands before agreement. Create or change no file in the target
-project until the user has approved the plan that names it; an inspection
-step reads and reports, it never writes.
+project until the user approved the plan that names it or covers it
+by a placeholder; an inspection step only reads and reports.
 <!-- /shared:nothing-lands-before-agreement -->
 
 <!-- shared:plan-is-not-approval -->
-An approved plan authorises only the files it names.
+An approved plan authorises only the files it names or a placeholder covers.
 Publishing outside the repository, changing a remote setting, deleting work,
-and widening agent autonomy each require an explicit user decision when reached,
-even if remaining decisions were left to you.
+and widening agent autonomy each need the user's decision when reached,
+even if the rest was left to you.
 <!-- /shared:plan-is-not-approval -->
 
 <!-- shared:pending-decisions -->
@@ -226,9 +226,7 @@ or the work stopped for `harness-adopt`. Nothing from a reference ran or was cop
 ### 4. Settle the design in rounds
 
 Settle the levels below in order of dependence.
-Levels whose parents are already settled share a round:
-when the goal came with the invocation,
-the non-goals and the conditions are asked together.
+Levels whose parents are already settled share a round.
 
 1. **Goal and non-goals.** Restate a goal given in step 1; otherwise ask it.
    Propose the non-goals: what the harness will not police,
@@ -257,8 +255,11 @@ the non-goals and the conditions are asked together.
    and any anchor document the user asked for or confirmed.
    Take back the recommended thickness with its reasons
    and the layer's decisions, and hold the decisions for the next level.
-   Show one table of the seven layers:
-   what exists now, the proposed thickness, the conditions behind it.
+   Show one table of the seven layers: what exists now,
+   the proposed thickness, what it concretely is in this project
+   (files and tools by name), and a short reason.
+   Mark each row that leaves a layer out or brings a workflow or a tool
+   the project lacks. A thickness returned open is asked, never filled in.
    State the definition of the four words above the table.
    The user confirms or changes each row.
 5. **Each layer's decisions.** A layer confirmed as omitted has none.
@@ -268,46 +269,44 @@ the non-goals and the conditions are asked together.
    otherwise hand the layer over again in decide mode
    with every confirmed thickness.
    Merge what comes back into the tree:
-   a settled decision is shown with its evidence;
+   a settled decision is shown with its evidence,
+   a marked one on its own with who decided it and why;
    an open decision is asked when the decisions it depends on are settled,
    and waits for a later round otherwise.
    Repeat until no layer has an open decision.
 
 When the user leaves the rest to you, ask no further design question:
-decide every remaining level on the evidence
-and record each such decision as decided by the agent, with its evidence.
+decide every remaining level, open thicknesses included, on your own judgement
+and record each such decision as decided by the agent, with its reason.
 
 Done when: every layer has a thickness,
 and every decision of every layer that is not omitted is recorded
 with who decided it (the user, the evidence, the agent)
 or is a pending decision.
 
-### 5. Plan and get approval
+### 5. Overview and approval
 
 Hand each layer that is not omitted to its builder in **build** mode,
 asking for the plan only. The handover carries the goal and non-goals,
 the conditions, every layer's thickness, the layer's agreed decisions
 with the reference assets chosen for it, and that anchor document.
 Plan each builder's file and each skeleton file by its project-relative
-path and one line on its shape.
+path and one line on its shape; where a name is known only during
+the build, plan its directory, kind of file, and decision.
 List each chosen reference asset with its layer and destination.
 No other reference file enters the plan.
 Read [references/anchor.md](references/anchor.md) when the user requests an anchor or confirms one the entrypoint does not name.
 For an existing anchor, list the agreed intent changes.
 
-Rework [assets/harness-plan.md](assets/harness-plan.md) line by line when writing the plan;
-remove every `# CONFIGURE:` comment, placeholder, and empty section.
-Keep every section that applies: every decision with who decided it,
-every file by path, every command that installs or downloads,
-and each step that needs its own decision.
-
-Show the plan, and any draft file the user asks to see before approving,
-in the conversation; neither is written into the project.
-When the user rejects the plan or stops, change no file
+Read [references/overview.md](references/overview.md) before writing anything for approval.
+As it states, rework [assets/harness-plan.md](assets/harness-plan.md) into the decision tables,
+write them and the drafts outside the project,
+and show the overview: it is what the user approves.
+When the user rejects it or stops, change no file
 and summarise the observation and the decisions so far
 so the work can resume.
 
-Done when: the user approved the plan as shown,
+Done when: the user approved the overview as shown,
 or the work ended with no file changed.
 
 ### 6. Build layer by layer
@@ -332,15 +331,17 @@ For each layer:
 2. Hand it to its builder in **build** mode
    with step 5's handover, the plan's files and asset rows for the layer,
    and each go-ahead given for its deletions, wider permissions,
-   and remote changes; for Entropy also, as required paths,
+   and remote changes; for Knowledge also the conditions,
+   which of them are likely to change, and each layer left out
+   with its reason and when to decide again; for Entropy also, as required paths,
    the harness files and directories built or kept
    across all layers, none left pending; for Completion also the Feedback, Gates,
    and Authority decisions on check commands and who merges.
    Take back the files written, the result of verifying them,
    and any deviation a fact in the code forced.
-3. Only planned files are written, at the planned paths.
-   A file beyond the plan, a planned file under another name,
-   or a shape that departs from what the plan showed
+3. Only what the overview names or a placeholder covers is written.
+   A file beyond both, a named file under another name,
+   or a shape that departs from what was shown
    is a plan amendment: ask for its approval before the file is written.
 4. No committed file names a command or file that does not exist yet.
    A builder that could not add its own route to the entrypoint
@@ -352,6 +353,7 @@ For each layer:
    with no AI or tool attribution.
    When a hook rejects the commit, fix what it flags and commit again;
    never bypass a hook. Push nothing.
+   List what each placeholder of the layer became, as overview.md states.
 
 After the last layer, hand routes owed to the Knowledge builder
 and checkpoint what it writes.
@@ -365,8 +367,7 @@ Dispatch the plugin's read-only `harness-verifier` agent
 with every file the build created or changed:
 the project-relative paths, each with one intent line
 that quotes the agreed decision the file realises.
-Give it nothing else, not this skill, the plan, or the conversation:
-a reader who knows the intent fills the gaps the next agent will fall into.
+Give it nothing else, not this skill, the plan, or the conversation.
 Fix every gap it reports, then run it again on the fixed file
 and every file the fix touched; continue only on `PASS`.
 A reference kept in the knowledge folder is pending, not a gap.
@@ -394,6 +395,7 @@ Then report, in this order:
    none of them was changed;
 5. assumptions; layers built without a builder; a degraded read-back;
    deviations a fact forced; the suggestions for separate changes;
+   that no premises were recorded, when no entrypoint was built;
 6. one line: `harness-distill` writes the design agreed here down
    as a `HARNESS.md` on request, to keep or to share.
 
@@ -405,9 +407,5 @@ and any uncommitted changes from this build belong to pending checkpoints.
 
 ## Gotchas
 
-- "It's a research repo, keep everything light" is a label.
-  Propose a thickness per layer from the conditions, and ask
-  what a wrong change to the data costs
-  before accepting light for the layers that guard it.
 - A decision the user changes can open or close others, in any layer.
   Reopen every decision that depended on the old value before going on.

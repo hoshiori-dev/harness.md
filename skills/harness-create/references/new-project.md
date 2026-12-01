@@ -22,8 +22,8 @@ and the conditions.
   each decision comes from its builder's recommendation
   for the settled conditions.
   A recommendation is decided without asking
-  only where the goal or the conditions make it clearly better
-  ("published to npm" settles the package registry);
+  only where the goal, the user's words, or established practice
+  point clearly one way ("published to npm" settles the package registry);
   the rest is asked, recommended option first.
 - **The language of management code is asked.**
   Scripts, hooks, and checks written into the project

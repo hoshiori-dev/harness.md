@@ -22,6 +22,12 @@ Write none of the four words into a file of the project.
 2. Check it against the layer's table below and the settled conditions.
    Where the two disagree, show both and the condition that decides,
    and recommend the one the conditions select.
+   Where the conditions select no row, or the builder returned
+   the thickness open, ask which thickness the layer gets,
+   with a recommended option and its reason;
+   show no thickness as decided there.
+   After the user left the rest to you, judge it yourself
+   and give the reason; no row is a fallback.
 3. State what exists now. A layer the project already realises
    at some thickness starts there: the plan builds only the difference,
    and thinning what works is a suggestion for a separate change.
@@ -30,6 +36,24 @@ Write none of the four words into a file of the project.
    a layer no condition demands stays omitted or light.
 5. Where a non-goal constrains a layer ("no changes to CI"),
    the row names the non-goal as the reason.
+
+## What a row says
+
+Each row of the table shown to the user holds: the layer; what exists now;
+the proposed thickness; what that thickness concretely is in this project,
+naming the files and tools (a contract file and a specification tool,
+not "a dedicated file"); a reason of one sentence; and a mark.
+
+- A layer that keeps what the project has says what exists
+  and that it stays, with no mark.
+- A row that leaves a layer out is marked as leaving it out.
+- A row that brings a workflow or a tool the project does not have
+  is marked as a new workflow, a new tool, or both.
+  The builder's marks on the decisions it returned say which rows these are;
+  a thickness whose table row names a hook, a routine, a required step,
+  or a program the project lacks is marked whatever the builder returned.
+- A marked row says who decided it: the user, when they asked for it;
+  otherwise the agent, and the row is theirs to confirm or change.
 
 ## The layers
 
@@ -63,7 +87,7 @@ What an agent can run and observe to verify its own work.
 | --- | --- | --- |
 | omitted | nothing built; the closing report says nothing can be run and lists what a human verifies | a repository with nothing executable |
 | light | the fast and full checks as two task-runner entries over existing commands, named in the entrypoint, with one sentence on what a human verifies; no knowledge file | discarded within weeks |
-| medium | the fast and full checks, a scoped test returning in seconds, recipes that start, check, stop, and smoke-test the system, and a verification knowledge file routed from the entrypoint | everything else: kept beyond weeks, a wrong change cheap to undo, and agents attended |
+| medium | the fast and full checks, a scoped test returning in seconds, recipes that start, check, stop, and smoke-test the system, and a verification knowledge file routed from the entrypoint | kept beyond weeks, a wrong change cheap to undo, and agents attended |
 | thick | medium, plus a browser- or device-driving tool with screenshots for an interface (or queryable logs and smoke requests for a service), a read-only clean-context reviewer whose tools the client restricts, a session-start check where agents run unattended, and evidence in the pull or merge request text; still nothing that blocks | kept beyond weeks, and agents unattended or a wrong change costs real work to undo |
 
 ### Gates

@@ -32,14 +32,20 @@ and step 8 runs the project's checks before that commit.
       No built file routes an ordinary task to it.
 - [ ] No reference was copied into the project,
       and no built file routes tasks to a reference.
-      Every file written from a reference's asset is a row of the approved
-      plan, and none calls, imports, or points to the reference's copy.
+      Every file written from a reference's asset is named in the approved
+      overview, and none calls, imports, or points to the reference's copy.
 
 ## The agreement is realised
 
 - [ ] Every agreed decision that calls for an artifact has one,
       or is in the report as not built with the reason.
-- [ ] Every file the build wrote is in the plan or in an approved amendment.
+- [ ] Every file the build wrote is named in the approved overview,
+      or covered by one of its placeholders and listed in the conversation
+      with its layer's checkpoint, or in an approved amendment.
+- [ ] Every file that executes or grants permission, and every existing
+      file changed or deleted, was named in the overview by its exact path.
+- [ ] Nothing was written into the project before the overview was approved;
+      the decision tables and the drafts sit outside it.
 - [ ] Nothing was built that no agreed decision covers,
       except what the report lists as an assumption.
 - [ ] Every working habit recorded as kept is unchanged:

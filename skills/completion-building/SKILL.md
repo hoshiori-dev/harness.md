@@ -10,9 +10,7 @@ compatibility: The inventory script needs Python 3.10+; run it with uv or plain 
 
 # Completion Building
 
-An agent without an agreed goal anchors on the first code it writes,
-and an agent without a checkable finish either stops at "the tests ran"
-or never stops. This skill handles how a project agrees a goal
+This skill handles how a project agrees a goal
 before work starts and decides a task is done:
 it returns the decisions that settle it, describes what a project already does,
 turns the agreed decisions into a specification contract
@@ -23,17 +21,18 @@ Running the specification tool itself belongs to the skill for that tool.
 
 <!-- shared:layer-modes -->
 Four modes, named by the entry or inferred from the request.
-**decide**: return a recommended thickness with reasons and this layer's decisions,
-settled (with evidence) or open (options, recommended first, reason, dependencies);
+**decide**: return a recommended thickness with reasons (open when
+no condition selects one) and this layer's decisions,
+settled (with evidence) or open (options, recommended first, reason, dependencies),
+marking any that omits the layer or adds a workflow or tool the project lacks;
 write nothing, and ask nothing under an entry.
 **describe**: return present state as prose for `HARNESS.md`,
 inferred intent marked; write nothing.
 **build**: realise agreed decisions in the plan's files for this layer;
 "plan only" stops after step 1 returning files to create, change, or delete.
 **audit**: report findings; write nothing.
-Never re-ask what a handover carries
-(goal, non-goals, conditions, all thicknesses, agreed decisions, planned files,
-go-aheads given for this layer's deletions, wider permissions, remote changes).
+Never re-ask what a handover carries (goal, non-goals, conditions,
+thicknesses, agreed decisions, planned files, go-aheads given).
 Run directly, show what evidence settles,
 ask the rest through the client's question tool when it has one,
 and write only after user acceptance.
@@ -93,8 +92,8 @@ Severities: **high** (safety boundary or always-on rule missing or contradicted)
 
 <!-- shared:nothing-lands-before-agreement -->
 Nothing lands before agreement. Create or change no file in the target
-project until the user has approved the plan that names it; an inspection
-step reads and reports, it never writes.
+project until the user approved the plan that names it or covers it
+by a placeholder; an inspection step only reads and reports.
 <!-- /shared:nothing-lands-before-agreement -->
 
 <!-- shared:pending-decisions -->

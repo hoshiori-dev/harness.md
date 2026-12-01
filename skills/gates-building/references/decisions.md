@@ -23,6 +23,10 @@ Recommend one thickness, with the conditions that selected it:
   agents run unattended; the default branch is protected;
   more than one person merges.
 
+When the conditions select none of these, or a condition that decides
+is not shown, return the thickness as open,
+with the options and what each costs and buys; never fall back to one.
+
 ## The thirteen decisions
 
 Return every row.
@@ -49,7 +53,7 @@ Return every row.
   (a tool observed running in that role, the platform of the remote),
   the handover settles it (an agreed decision,
   a sentence of the adopted anchor document),
-  or the evidence makes one option clearly better
+  or established practice points clearly one way
   (the secret scan while any agent commits;
   the check set once the thickness is settled).
 - **Open** otherwise: the options, the recommended one first,
@@ -67,3 +71,20 @@ Return every row.
 - On a host other than GitHub or GitLab the CI jobs are an open decision.
 
 Handed over by an entry, ask the user nothing.
+
+## Decisions shown on their own
+
+Mark each returned decision, settled or open, that does one of these;
+the entry shows a marked decision to the user on its own.
+Keeping what the project already uses carries no mark.
+
+| Mark | In this layer |
+|---|---|
+| leaves the layer out | a recommended thickness of omitted |
+| new workflow | a commit hook or a CI job where the project has none (check set, secret scan, where each check runs, CI platform); a summary gate proposed as required; a structure check; an agent-turn hook |
+| new tool | a formatter, linter, type checker, test runner, or secret scanner not running in that role (tool per role); a task runner or a hook framework where there is none |
+
+A decision this table does not list is marked all the same
+when it makes a person or an agent take a step they do not take today,
+makes a check run by itself, or needs a program installed, configured,
+or learned.

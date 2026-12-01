@@ -15,16 +15,18 @@ and this file makes the repetition checkable instead of silent drift.
 ## decision-rounds
 
 <!-- shared:decision-rounds -->
-Decide in rounds over an open decision tree.
-Each round takes the frontier (decisions whose parents are settled):
+Decide in rounds over an open decision tree,
+each taking the frontier (decisions with settled parents):
 find facts by reading or a read-only command, never ask;
-decide and record evidence where it makes one option clearly better;
-ask the rest together (recommended option first with its reason)
-through the client's question tool when it has one, else in one message.
-After answers, show what you decided with evidence, what the user answered,
+decide with evidence where repository facts, the user's words,
+or established practice point clearly one way;
+ask the rest together (recommended first, with its reason)
+through the client's question tool, else in one message;
+no default replaces a question.
+After answers, show your decisions with evidence, the user's answers,
 and what opened or closed, then offer: change a decision, go on,
-or leave the rest to you (decided on evidence and shown in the plan).
-A user change binds later steps; challenge it once when evidence contradicts it.
+or leave the rest to you (ask no more; judge it yourself).
+A user change binds; challenge it once if evidence contradicts it.
 <!-- /shared:decision-rounds -->
 
 ## layer-thickness
@@ -44,17 +46,18 @@ write none into a target-project file or `HARNESS.md` without this definition be
 
 <!-- shared:layer-modes -->
 Four modes, named by the entry or inferred from the request.
-**decide**: return a recommended thickness with reasons and this layer's decisions,
-settled (with evidence) or open (options, recommended first, reason, dependencies);
+**decide**: return a recommended thickness with reasons (open when
+no condition selects one) and this layer's decisions,
+settled (with evidence) or open (options, recommended first, reason, dependencies),
+marking any that omits the layer or adds a workflow or tool the project lacks;
 write nothing, and ask nothing under an entry.
 **describe**: return present state as prose for `HARNESS.md`,
 inferred intent marked; write nothing.
 **build**: realise agreed decisions in the plan's files for this layer;
 "plan only" stops after step 1 returning files to create, change, or delete.
 **audit**: report findings; write nothing.
-Never re-ask what a handover carries
-(goal, non-goals, conditions, all thicknesses, agreed decisions, planned files,
-go-aheads given for this layer's deletions, wider permissions, remote changes).
+Never re-ask what a handover carries (goal, non-goals, conditions,
+thicknesses, agreed decisions, planned files, go-aheads given).
 Run directly, show what evidence settles,
 ask the rest through the client's question tool when it has one,
 and write only after user acceptance.
@@ -149,17 +152,17 @@ these rules by reading.
 
 <!-- shared:nothing-lands-before-agreement -->
 Nothing lands before agreement. Create or change no file in the target
-project until the user has approved the plan that names it; an inspection
-step reads and reports, it never writes.
+project until the user approved the plan that names it or covers it
+by a placeholder; an inspection step only reads and reports.
 <!-- /shared:nothing-lands-before-agreement -->
 
 ## plan-is-not-approval
 
 <!-- shared:plan-is-not-approval -->
-An approved plan authorises only the files it names.
+An approved plan authorises only the files it names or a placeholder covers.
 Publishing outside the repository, changing a remote setting, deleting work,
-and widening agent autonomy each require an explicit user decision when reached,
-even if remaining decisions were left to you.
+and widening agent autonomy each need the user's decision when reached,
+even if the rest was left to you.
 <!-- /shared:plan-is-not-approval -->
 
 ## pending-decisions

@@ -24,17 +24,18 @@ and a plain list of what only a human can verify.
 
 <!-- shared:layer-modes -->
 Four modes, named by the entry or inferred from the request.
-**decide**: return a recommended thickness with reasons and this layer's decisions,
-settled (with evidence) or open (options, recommended first, reason, dependencies);
+**decide**: return a recommended thickness with reasons (open when
+no condition selects one) and this layer's decisions,
+settled (with evidence) or open (options, recommended first, reason, dependencies),
+marking any that omits the layer or adds a workflow or tool the project lacks;
 write nothing, and ask nothing under an entry.
 **describe**: return present state as prose for `HARNESS.md`,
 inferred intent marked; write nothing.
 **build**: realise agreed decisions in the plan's files for this layer;
 "plan only" stops after step 1 returning files to create, change, or delete.
 **audit**: report findings; write nothing.
-Never re-ask what a handover carries
-(goal, non-goals, conditions, all thicknesses, agreed decisions, planned files,
-go-aheads given for this layer's deletions, wider permissions, remote changes).
+Never re-ask what a handover carries (goal, non-goals, conditions,
+thicknesses, agreed decisions, planned files, go-aheads given).
 Run directly, show what evidence settles,
 ask the rest through the client's question tool when it has one,
 and write only after user acceptance.
@@ -99,8 +100,8 @@ Severities: **high** (safety boundary or always-on rule missing or contradicted)
 
 <!-- shared:nothing-lands-before-agreement -->
 Nothing lands before agreement. Create or change no file in the target
-project until the user has approved the plan that names it; an inspection
-step reads and reports, it never writes.
+project until the user approved the plan that names it or covers it
+by a placeholder; an inspection step only reads and reports.
 <!-- /shared:nothing-lands-before-agreement -->
 
 <!-- shared:pending-decisions -->
@@ -211,7 +212,7 @@ Recommend one thickness with the conditions that selected it
 Return every decision row: one removed by thickness is settled as "not built at this thickness".
 Otherwise a row is **settled**, with its evidence,
 when the repository or the handover settles it (an observed fact
-is taken as it is) or the evidence makes one option clearly better;
+is taken as it is) or established practice points clearly one way;
 else it is **open**: its options, the recommended one first, the reason,
 and the decisions it depends on.
 Handed over by an entry, ask the user nothing.

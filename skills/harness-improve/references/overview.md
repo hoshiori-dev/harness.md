@@ -1,0 +1,177 @@
+# The Overview
+
+Read before writing anything for approval,
+and again when a placeholder or a plan amendment comes up during the build.
+The plan is the overview together with the decision tables it links.
+The user approves the overview, so everything that changes how they work
+is in it, and it is short enough to read in full.
+
+## Where it is shown
+
+- In the conversation. Where the client has a plan mode and the work
+  runs in it, the plan the client shows for approval is the overview;
+  write no second summary before it.
+- In the language the user writes in, whatever language the built files use.
+  Paths, commands, and file names stay as they will be written.
+- Nothing of it is written into the project:
+  `git status` there is the same before and after it is shown.
+
+## The six parts
+
+Organise by what changes for the user, never by layer, in this order.
+A part with nothing to say stays as one line that says so.
+
+1. **Premises.** The goal and non-goals, and the conditions the design
+   rests on, a phrase each. Then the premises record as the entrypoint
+   will word it, when the project gets one.
+2. **How work goes from now on.** Each decision shown on its own
+   (next section) that brings a workflow or a tool: one line or two on
+   what the user or an agent does differently, who decided it, and why.
+   Then one sentence naming what is kept as it is.
+3. **What is not built.** Each layer left out, in plain words
+   (what is absent, never a thickness word), the reason,
+   who decided it, and when to decide again.
+4. **What the repository gains.** The grouped tree below.
+5. **What you handle separately.** Each command that installs
+   or downloads, exact, with where its package comes from;
+   each step that is asked again when the build reaches it (a publication,
+   a remote setting, a deletion, a wider permission for agents);
+   each setting only a person applies, with its exact value.
+6. **Detailed material.** The complete path of the decision tables
+   and of each draft, and the drafts available on request.
+
+Important information on another topic gets a short heading of its own:
+the order of a migration, a part of the repository treated separately,
+a reference whose premises differ from the project's.
+
+## Decisions shown on their own
+
+A decision is shown on its own, wherever decisions are shown
+for confirmation or approval, when it does one of three things:
+
+- it **leaves a layer out**;
+- it **brings a workflow** the project does not have: a step a person
+  or an agent takes from now on, or a check that now runs by itself
+  (a specification agreed before code, a hook on every commit,
+  a required review, a periodic routine);
+- it **brings a tool** the project does not have: a program, a service,
+  or a framework that is installed, configured, or learned.
+
+The builders mark these in what they return.
+Apply the same test yourself to every decision that carries no mark.
+Keeping what the project already uses is none of the three:
+it belongs to the one sentence on what is kept.
+
+Each such decision says who decided it:
+**you** (the user asked for it, answered it, or changed it)
+or **the agent** (every other case), with one sentence of reason
+that names the fact, the practice, or the judgement it rests on.
+It never appears only in the decision tables,
+and it is never shortened to make the overview fit.
+
+## The tree
+
+Group the files by when each takes effect, and draw a tree inside each group.
+Use the groups that apply, with headings in the user's language:
+
+- read at every start (the entrypoint, a file it imports);
+- read on demand (knowledge files, project skills);
+- runs by itself (commit hooks, CI jobs, an agent-turn hook);
+- run on request (task-runner recipes, scripts);
+- grants or limits what agents may do (permission files, sandbox settings);
+- opened only to change the harness (an anchor document);
+- skeleton an empty project needs for the commands to run.
+
+Each entry is one line: the path, then `new`, `changed`, or `deleted`,
+then a phrase on what it is.
+
+```text
+<group heading>
+├─ <path>                 new      <what it is>
+├─ <directory>/
+│  ├─ <path>              changed  <what changes>
+│  └─ (<about how many> <kind of file>, one per <agreed decision>)
+└─ <path>                 deleted  <where its content went>
+```
+
+Never give the files as one undivided list of paths.
+
+## What is always named exactly
+
+These appear by exact path, or as the exact command,
+and never behind a placeholder. Settle a name that is still open
+before the overview is shown; the content may wait for the build.
+
+- A file that executes: a script, a hook, a CI step, a task-runner recipe.
+- A file that grants or limits permission.
+- An existing file that is changed or deleted.
+- A command that installs or downloads.
+- The file of a decision shown on its own
+  (the instruction file of a new workflow, the configuration of a new tool).
+- The project file a chosen reference asset becomes.
+
+## Placeholders
+
+Where a detail is known only during the build,
+the tree stops at a directory or carries a placeholder entry in brackets.
+A placeholder names three things: the directory, the kind of file,
+and the agreed decision the files serve.
+Write no invented file name to make the tree look complete.
+
+Approving the overview authorises what a placeholder describes.
+During the build:
+
+- a file inside all three bounds is written without a question;
+- when a layer's checkpoint is made, list in the conversation
+  what each of its placeholders became, path by path, with that checkpoint;
+- when the user says a file should not exist or should differ,
+  revert or amend that checkpoint as they say,
+  and build the later layers from the corrected state;
+- a file outside a placeholder's directory, kind of file, or decision,
+  and any file of the kinds named exactly that the overview does not name,
+  is a plan amendment: ask for approval before it is written.
+
+## Length
+
+Count the lines of the overview before showing it.
+Aim at 80 or fewer; up to 100 is fine.
+To get there, in this order:
+
+1. collapse the tree to upper directories with placeholders;
+2. replace the decisions the repository settled by one sentence
+   that points at the decision tables.
+
+Never shorten or drop a decision shown on its own.
+When the overview is still over 100 lines
+(a repository whose parts are decided separately),
+end it with one sentence that says why.
+
+## Decision tables and drafts
+
+Write these to one temporary directory outside the project:
+the client's own temporary location when it offers one,
+the system's otherwise.
+Give each in the overview by its complete path.
+
+- **The decision tables.** Rework the tables asset line by line:
+  remove every `# CONFIGURE:` comment, placeholder, and empty section,
+  and keep every section that applies, with every decision
+  and who decided it. An item of them that is unusual or important
+  may also be mentioned in the overview.
+- **A draft of the entrypoint**, always when one is built or changed.
+- **A draft of the instruction file of each new workflow**
+  the overview shows on its own.
+
+A draft is in the user's language. Its first line says so
+and names the language the finished file will be written in.
+A draft that is long, or that depends on what the build finds,
+shows its key parts in full (the rules that always apply)
+and a bracketed placeholder for the rest (the routing rows).
+Write no other draft unasked: list the other files
+as available on request, and write the one the user names.
+
+When nothing can be written before approval
+(the client allows no write in its current mode),
+say in the overview that the decision tables and the drafts
+are available on request, list them,
+and show in the conversation the one the user names.

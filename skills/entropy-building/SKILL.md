@@ -11,9 +11,7 @@ compatibility: The self-check asset needs Python 3.10+; run it with uv or plain 
 
 # Entropy Building
 
-A stale harness is worse than none:
-an agent without one reads the code, while an agent with a wrong one trusts it,
-fails, or loops. This skill handles the Entropy layer of a project's harness:
+This skill handles the Entropy layer of a project's harness:
 it returns the layer's decisions, describes what a project already does,
 builds the mechanisms that keep the harness true to the code, or reports
 where they have slipped.
@@ -22,17 +20,18 @@ where they have slipped.
 
 <!-- shared:layer-modes -->
 Four modes, named by the entry or inferred from the request.
-**decide**: return a recommended thickness with reasons and this layer's decisions,
-settled (with evidence) or open (options, recommended first, reason, dependencies);
+**decide**: return a recommended thickness with reasons (open when
+no condition selects one) and this layer's decisions,
+settled (with evidence) or open (options, recommended first, reason, dependencies),
+marking any that omits the layer or adds a workflow or tool the project lacks;
 write nothing, and ask nothing under an entry.
 **describe**: return present state as prose for `HARNESS.md`,
 inferred intent marked; write nothing.
 **build**: realise agreed decisions in the plan's files for this layer;
 "plan only" stops after step 1 returning files to create, change, or delete.
 **audit**: report findings; write nothing.
-Never re-ask what a handover carries
-(goal, non-goals, conditions, all thicknesses, agreed decisions, planned files,
-go-aheads given for this layer's deletions, wider permissions, remote changes).
+Never re-ask what a handover carries (goal, non-goals, conditions,
+thicknesses, agreed decisions, planned files, go-aheads given).
 Run directly, show what evidence settles,
 ask the rest through the client's question tool when it has one,
 and write only after user acceptance.
@@ -92,15 +91,15 @@ Severities: **high** (safety boundary or always-on rule missing or contradicted)
 
 <!-- shared:nothing-lands-before-agreement -->
 Nothing lands before agreement. Create or change no file in the target
-project until the user has approved the plan that names it; an inspection
-step reads and reports, it never writes.
+project until the user approved the plan that names it or covers it
+by a placeholder; an inspection step only reads and reports.
 <!-- /shared:nothing-lands-before-agreement -->
 
 <!-- shared:plan-is-not-approval -->
-An approved plan authorises only the files it names.
+An approved plan authorises only the files it names or a placeholder covers.
 Publishing outside the repository, changing a remote setting, deleting work,
-and widening agent autonomy each require an explicit user decision when reached,
-even if remaining decisions were left to you.
+and widening agent autonomy each need the user's decision when reached,
+even if the rest was left to you.
 <!-- /shared:plan-is-not-approval -->
 
 <!-- shared:pending-decisions -->
@@ -214,8 +213,7 @@ With the thickness omitted, return no decisions.
 Return each decision in one of two states:
 
 - **settled**, with its evidence, when the repository or the handover
-  settles it or the evidence makes one option clearly better
-  ("self-check on: two maintainers, second release tagged");
+  settles it or established practice points clearly one way;
 - **open** otherwise, with its options (the recommendation first),
   the reason, and the decisions it depends on.
 

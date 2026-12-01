@@ -29,6 +29,9 @@ when the agent never read the policy;
 **medium** where nothing in the project can enforce the rules;
 **light** for a throwaway project;
 **omitted** only when no agent can write to the repository or its remote.
+When the conditions select none of these, or a condition that decides
+is not shown, return the thickness as open,
+with the options and what each costs and buys; never fall back to one.
 
 ## The eleven policy decisions
 
@@ -52,7 +55,7 @@ Return each row in one of three forms:
 
 - **Settled**, with its evidence (a file and line, a command's output,
   or the handover's sentence), when the repository, the remote,
-  or the handover settles it, or the evidence makes one option clearly better:
+  or the handover settles it, or established practice points clearly one way:
   the commit convention from the last 30 commits,
   the platform from `origin`, the allow entries from the observed recipes.
 - **Open** otherwise: the options, the recommended one first, its reason,
@@ -68,3 +71,20 @@ permission lists and the Codex approval mode on the clients in use;
 the standing list and the ready rule on who reviews
 and on how unattended agents run;
 the required check on a gate job that runs green.
+
+## Decisions shown on their own
+
+Mark each returned decision, settled or open, that does one of these;
+the entry shows a marked decision to the user on its own.
+Keeping what the project already uses carries no mark.
+
+| Mark | In this layer |
+|---|---|
+| leaves the layer out | a recommended thickness of omitted |
+| new workflow | permission lists that refuse or allow what a client asked about before; checkpoint, squash, and rollback rules; a commit convention the history does not show; step-by-step approval; parallel agents; and every platform row that adds a label scheme, a form, a request template, a branch rule, a merge method, a required check, or a sync job |
+| new tool | a task runner where the checkpoint recipes need one and there is none; a platform CLI not yet installed |
+
+A decision this table does not list is marked all the same
+when it makes a person or an agent take a step they do not take today,
+makes a check run by itself, or needs a program installed, configured,
+or learned.
