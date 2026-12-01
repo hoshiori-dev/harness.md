@@ -32,8 +32,8 @@ and the conditions.
   scripting practice; plan no script before the answer.
 - **Start thin.** A first harness is a root entrypoint,
   the always-on rules, and the few checks the conditions call for.
-  A layer whose conditions select two rows with no stated order starts at the thinner;
-  say that it can be raised later when agents hit friction.
+  It builds what the conditions select and nothing more;
+  say that a layer can be raised later when agents hit friction.
 - **Specifications start with the first change.**
   The Completion layer decides how the next change is agreed,
   never a back-fill of documents for code that does not exist.

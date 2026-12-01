@@ -23,7 +23,7 @@ and the settings that keep every command non-interactive.
 ## Rules on every step
 
 <!-- shared:layer-modes -->
-Four modes, named by the entry or inferred from the request.
+Four modes, named by the entry or inferred.
 **decide**: return a recommended thickness with reasons (open when
 no condition selects one) and this layer's decisions,
 settled (with evidence) or open (options, recommended first, reason, dependencies),
@@ -35,10 +35,10 @@ inferred intent marked; write nothing.
 "plan only" stops after step 1 returning files to create, change, or delete.
 **audit**: report findings; write nothing.
 Never re-ask what a handover carries (goal, non-goals, conditions,
-thicknesses, agreed decisions, planned files, this layer's go-aheads).
-Run directly, show what evidence settles,
-ask the rest through the client's question tool when it has one,
-and write only after user acceptance.
+thicknesses, agreed decisions, planned files, go-aheads for
+this layer's deletions, wider permissions, remote changes).
+Run directly, show what evidence settles, ask the rest
+(by the client's question tool if any), and write only after user acceptance.
 <!-- /shared:layer-modes -->
 
 | Mode | Steps |
@@ -228,8 +228,8 @@ Each decision is returned in one of two states:
 
 - **settled**, with its evidence, when the handover settles it,
   the repository shows it (an environment already in use, a file, a scope),
-  or established practice for the settled conditions points clearly
-  one way and it changes nothing that exists;
+  or established practice points clearly one way
+  and it changes nothing that exists;
 - **open**, with its options (the recommendation first),
   the reason, and the decisions it depends on, in every other case:
   always when the recommendation cuts or replaces something that exists,

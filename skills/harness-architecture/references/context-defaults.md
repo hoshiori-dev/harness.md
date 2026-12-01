@@ -62,7 +62,7 @@ For Completion, whether the goal can be stated is read first:
 "no" recommends leaving the layer out, and "roughly" its light form
 where no specification tool is in use, whatever the horizon;
 neither answer settles it without the user.
-A specification tool with active changes and a goal that cannot be stated
+A specification tool in use and a goal that cannot be stated
 is asked, not recommended.
 After the goal condition, Completion's cells are tried in a fixed order
 (omitted, thick, light, medium) and the first that matches is recommended;

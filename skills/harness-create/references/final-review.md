@@ -42,8 +42,12 @@ and step 8 runs the project's checks before that commit.
 - [ ] Every file the build wrote is named in the approved overview,
       or covered by one of its placeholders and listed in the conversation
       with its layer's checkpoint, or in an approved amendment.
-- [ ] Every file that executes or grants permission, and every existing
-      file changed or deleted, was named in the overview by its exact path.
+- [ ] Every file of the kinds the overview reference lists under
+      "What is always named exactly" was named in the overview
+      by its exact path; none was written under a placeholder.
+- [ ] Every risk kept for the user (an exposure that stays,
+      a guard the conditions call for that was not built)
+      was in the overview under a heading of its own.
 - [ ] Nothing was written into the project before the overview was approved;
       the decision tables and the drafts sit outside it.
 - [ ] Nothing was built that no agreed decision covers,

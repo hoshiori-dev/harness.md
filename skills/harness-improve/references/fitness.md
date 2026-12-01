@@ -62,11 +62,14 @@ compare each recorded premise and each left-out part with today:
   whether the goal of a change can be stated first,
   and how long the project is maintained.
   A layer that is absent and that the work does not touch is listed
-  as left out only after the user said, in the round that confirms
-  thicknesses, that it was left out on purpose, why,
-  and when to decide again. Invent no reason and no event:
+  as left out only after the user said that it was left out on purpose,
+  why, and when to decide again. Ask that in the round that confirms
+  thicknesses: it is the one question asked about an untouched layer. Invent no reason and no event:
   without that answer the record lists no such layer
   and the report says which absent layers it does not explain.
+
+A project with no entrypoint records nothing:
+say so in the closing report.
 
 Where the record and an anchor document's context disagree,
 that is one contradictory finding; the anchor document stays

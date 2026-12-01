@@ -134,8 +134,8 @@ or leave the rest to the agent.
 A decision that changes how you work (a layer left out,
 a workflow or a tool your project does not have) is always shown on its own,
 with who decided it and why.
-Nothing is written until you have approved an overview short enough
-to read in full, about eighty lines:
+Nothing is written until you have approved an overview
+short enough to read in full, about eighty lines:
 what changes for you, what is not built, and the files as a tree.
 The full decision tables and drafts of the key files are linked from it.
 

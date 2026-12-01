@@ -43,7 +43,7 @@ lists them under Depends on.
 
 | # | Layer | File | Action | Finding | Disposition | Verification | Depends on |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| {{N}} | {{LAYER}} | {{PATH}} | {{ACTION}} | {{FINDING}} | {{DISPOSITION}} | {{VERIFICATION}} | {{DEPENDS}} | <!-- # CONFIGURE: one row per file; {{PATH}}: exact for every file changed or deleted and for every added file that executes, grants permission, or belongs to a marked decision; other added files may be one placeholder row giving the directory, the kind of file, and the decision served; {{ACTION}}: add, change, or delete; {{FINDING}}: the finding's number and class; {{VERIFICATION}}: the command, or "read-back"; {{DEPENDS}}: item numbers, or "-". -->
+| {{N}} | {{LAYER}} | {{PATH}} | {{ACTION}} | {{FINDING}} | {{DISPOSITION}} | {{VERIFICATION}} | {{DEPENDS}} | <!-- # CONFIGURE: one row per file; {{PATH}}: exact for every file changed or deleted and for every added file of a kind the overview reference lists under "What is always named exactly"; other added files may be one placeholder row giving the directory, the kind of file, and the decision served; {{ACTION}}: add, change, or delete; {{FINDING}}: the finding's number and class; {{VERIFICATION}}: the command, or "read-back"; {{DEPENDS}}: item numbers, or "-". -->
 
 ## Reference assets
 
@@ -91,6 +91,14 @@ One commit per verified layer, in the project's convention
 ({{CONVENTION}}), with no attribution to an AI or a tool; nothing pushed. <!-- # CONFIGURE: {{CONVENTION}}: the convention the history shows, with one example title. -->
 Checks run before each commit: {{CHECKS}} <!-- # CONFIGURE: {{CHECKS}}: the project's check commands. -->
 
-## Left out
+## Commands that install or download
+
+- {{COMMAND}} <!-- # CONFIGURE: one line per command, exact, with where its package comes from; "none" when there are none. -->
+
+## Left to a person
+
+- {{HUMAN_ACTION}} <!-- # CONFIGURE: one line per setting only a person applies, with the exact value; "none" when there are none. -->
+
+## Not part of this work
 
 - {{LEFT_OUT}} <!-- # CONFIGURE: a contradiction the user declined to settle, with every file it touches, all left out of this work; a tool replacement recommended separately; or "nothing". -->

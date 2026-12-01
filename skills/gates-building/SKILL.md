@@ -16,13 +16,12 @@ the formatter, secret scan, lint, typecheck, tests,
 and structure checks that run in a seconds-fast commit hook and in CI on GitHub
 or GitLab, the single summary gate a pull request depends on,
 and the rule that no check is weakened to make a change pass.
-A failing gate is context injected into the agent:
-it must arrive as errors and a route, not as a log.
+A failing gate must arrive as errors and a route, not as a log.
 
 ## Rules on every step
 
 <!-- shared:layer-modes -->
-Four modes, named by the entry or inferred from the request.
+Four modes, named by the entry or inferred.
 **decide**: return a recommended thickness with reasons (open when
 no condition selects one) and this layer's decisions,
 settled (with evidence) or open (options, recommended first, reason, dependencies),
@@ -34,10 +33,10 @@ inferred intent marked; write nothing.
 "plan only" stops after step 1 returning files to create, change, or delete.
 **audit**: report findings; write nothing.
 Never re-ask what a handover carries (goal, non-goals, conditions,
-thicknesses, agreed decisions, planned files, this layer's go-aheads).
-Run directly, show what evidence settles,
-ask the rest through the client's question tool when it has one,
-and write only after user acceptance.
+thicknesses, agreed decisions, planned files, go-aheads for
+this layer's deletions, wider permissions, remote changes).
+Run directly, show what evidence settles, ask the rest
+(by the client's question tool if any), and write only after user acceptance.
 <!-- /shared:layer-modes -->
 
 | Mode | Steps |

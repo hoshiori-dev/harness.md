@@ -82,6 +82,9 @@ are confirmed or approved, with who decided it and a short reason.
 The class is defined twice: by that criterion,
 and by the marks table that ends each builder's `references/decisions.md`.
 Keeping what the project uses is outside it.
+A risk kept for the user (an exposure that stays, a guard the conditions
+call for that is not built) is not of the class and carries no mark;
+the overview gives it a heading of its own.
 
 `harness-create` and `harness-improve` get approval on an overview,
 not on the full plan: organised by effect on the user,

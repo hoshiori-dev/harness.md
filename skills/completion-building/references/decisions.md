@@ -33,7 +33,11 @@ comes from the handover and is read first:
    Give the unstated goal as the reason, name the two events that reopen
    the decision (the result is kept; the goal can be stated),
    and mark the recommendation as leaving the layer out.
-   When a specification tool with active changes is in use,
+   When agents work with no one in the conversation, or there are
+   several committers or outside contributors, name that condition
+   beside the recommendation and say what is given up:
+   no agreement before such work starts.
+   When a specification tool is in use,
    recommend nothing: return the thickness open,
    with keeping the tool and leaving the layer out as the options.
 2. It is roughly known (the direction is clear, details settle on the way)

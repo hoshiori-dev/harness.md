@@ -235,11 +235,9 @@ Levels whose parents are already settled share a round.
    A part of the goal that reaches beyond the harness
    (splitting a monolith, changing a framework)
    is named as a non-goal of the harness; record the user's answer.
-   Ask here too whether a change's goal can be stated before work
-   starts (conditions.md).
+   Read [references/conditions.md](references/conditions.md) before this round: one condition is asked in it.
 2. **The project's conditions.**
-   Read [references/conditions.md](references/conditions.md) before settling the conditions,
-   and settle each one as it states: observed, inferred, or asked.
+   Settle each one as conditions.md states: observed, inferred, or asked.
 3. **What to inherit from each reference.**
    Complete the comparison of step 3 against the settled conditions,
    show each reference's decisions with their marks,
@@ -355,7 +353,7 @@ For each layer:
    with no AI or tool attribution.
    When a hook rejects the commit, fix what it flags and commit again;
    never bypass a hook. Push nothing.
-   List what each placeholder of the layer became, as overview.md states.
+   Read [references/overview.md](references/overview.md) again before listing what the layer's placeholders became.
 
 After the last layer, hand routes owed to the Knowledge builder
 and checkpoint what it writes.

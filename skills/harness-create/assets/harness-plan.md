@@ -39,7 +39,7 @@ Assumed: one agent writes to the repository at a time. <!-- # CONFIGURE: replace
 
 ## Premises record
 
-Written into the entrypoint by the Knowledge layer; delete the section when no entrypoint is built. <!-- # CONFIGURE: delete this line together with the section in that case, and say in the closing report that nothing was recorded. -->
+Written into the entrypoint by the Knowledge layer. <!-- # CONFIGURE: delete the whole section when no entrypoint is built, and say in the closing report that nothing was recorded. -->
 
 - Premises likely to change: {{PREMISES}} <!-- # CONFIGURE: {{PREMISES}}: each such condition as the entrypoint will word it, in plain words. -->
 - Left out on purpose: {{LEFT_OUT}} <!-- # CONFIGURE: {{LEFT_OUT}}: per layer left out, what is absent, the reason, and the event that reopens the decision; "nothing" when every layer is built. -->
@@ -89,7 +89,7 @@ thick: enforced by a machine.
 
 | File or placeholder | Action | Realises | Verified by |
 | --- | --- | --- | --- |
-| {{PATH}} | {{ACTION}} | {{REALISES}} | {{VERIFICATION}} | <!-- # CONFIGURE: one row per file, or per placeholder where names are known only during the build; {{PATH}}: project-relative and exact for a file that executes, grants permission, exists already, or belongs to a marked decision; a placeholder gives the directory, the kind of file, and the decision served; {{ACTION}}: create, change, or delete; {{REALISES}}: the decision above, quoted; {{VERIFICATION}}: the command, or the read-back. -->
+| {{PATH}} | {{ACTION}} | {{REALISES}} | {{VERIFICATION}} | <!-- # CONFIGURE: one row per file, or per placeholder where names are known only during the build; {{PATH}}: project-relative and exact for every kind the overview reference lists under "What is always named exactly"; a placeholder gives the directory, the kind of file, and the decision served; {{ACTION}}: create, change, or delete; {{REALISES}}: the decision above, quoted; {{VERIFICATION}}: the command, or the read-back. -->
 
 ## Anchor document
 

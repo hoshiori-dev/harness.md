@@ -8,8 +8,9 @@ is in it, and it is short enough to read in full.
 
 ## Where it is shown
 
-- In the conversation. Where the client has a plan mode and the work
-  runs in it, the plan the client shows for approval is the overview;
+- In the conversation. Where the client has a plan mode
+  and the work runs in it,
+  the plan the client shows for approval is the overview;
   write no second summary before it.
 - In the language the user writes in, whatever language the built files use.
   Paths, commands, and file names stay as they will be written.
@@ -21,9 +22,10 @@ is in it, and it is short enough to read in full.
 Organise by what changes for the user, never by layer, in this order.
 A part with nothing to say stays as one line that says so.
 
-1. **Premises.** The goal and non-goals, and the conditions the design
-   rests on, a phrase each. Then the premises record as the entrypoint
-   will word it, when the project gets one.
+1. **Premises.** The goal and non-goals,
+   and the conditions the design rests on, a phrase each.
+   Then the premises record as the entrypoint will word it,
+   when the project gets one.
 2. **How work goes from now on.** Each decision shown on its own
    (next section) that brings a workflow or a tool: one line or two on
    what the user or an agent does differently, who decided it, and why.
@@ -72,12 +74,14 @@ confirmed the proposal), with one sentence of reason
 that names the fact, the practice, or the judgement it rests on.
 It never appears only in the decision tables,
 and it is never dropped to make the overview fit.
-A fourth kind is shown the same way, whoever returned it and whether
-or not it carries a mark: a decision that **accepts a risk** for the user.
-An exposure that is kept, a guard that is deliberately not built or is
-relaxed, something agents may now do without asking.
-After the user left the rest to the agent, every such decision
-the agent took is in the overview, never only in the tables.
+A risk kept for the user is not one of the three,
+and it gets a short heading of its own in the overview all the same:
+an exposure the user was not shown that stays,
+or a guard the conditions call for that is not built.
+After the user left the rest to the agent this holds for every such
+decision the agent took; none stays only in the tables.
+An allow entry or a pre-authorisation the Authority decisions list
+is not one: the file that grants it is named exactly below.
 
 Decisions of one kind may share a line, each still named
 (the formatter, the linter, and the test runner as one line of new tools;
@@ -123,7 +127,8 @@ before the overview is shown; the content may wait for the build.
   a package manifest with dependencies or lifecycle scripts,
   a container definition, a file a shell or a tool loads at start,
   the registration of a tool or a server.
-- A file that grants or limits permission.
+- A file that grants or limits permission, a policy file included:
+  any file that tells agents what they may do without asking.
 - An existing file that is changed or deleted.
 - A command that installs or downloads.
 - The file of a decision shown on its own
@@ -149,16 +154,19 @@ Approving the overview authorises what a placeholder describes.
 During the build:
 
 - hand the layer's builder each of its placeholders with the three bounds,
-  and say that a file that runs, installs, grants permission,
-  or exists already is never written under one;
+  and say that files inside the bounds are planned files, to be written
+  and reported and never treated as deviations, and that no file of the
+  kinds named exactly above is written under one;
 - a file inside all three bounds is written without a question;
 - when a layer's checkpoint is made, list in the conversation
   what each of its placeholders became, path by path, with that checkpoint;
 - when the user says a file should not exist or should differ,
   remove or change that file in a new commit, as they say,
   and build the later layers from the corrected state.
-  Never reset or rewrite history for it, and leave alone every file
-  they did not name and every change that is not this build's;
+  When they ask for the whole layer to be undone, add a commit
+  that reverts its checkpoint. Never reset or rewrite history,
+  and leave alone every file they did not name
+  and every change that is not this build's;
 - a file outside a placeholder's directory, kind of file, or decision,
   and any file of the kinds named exactly that the overview does not name,
   is a plan amendment: ask for approval before it is written.
@@ -171,7 +179,8 @@ To get there, in this order:
 
 1. collapse the tree to upper directories with placeholders,
    keeping every entry that is always named exactly;
-2. replace the decisions the repository settled by one sentence
+2. replace the decisions a fact in the repository settled
+   (what is kept as it is) by one sentence
    that points at the decision tables.
 
 Never drop a decision shown on its own.
@@ -181,12 +190,12 @@ end it with one sentence that says why.
 
 ## Decision tables and drafts
 
-Write these to one new temporary directory of this run, outside the project
-and readable by the user alone where the system allows:
+Write these to one new temporary directory of this run, outside the project,
+created private to the user (no access for other accounts):
 in the client's own temporary location when it offers one,
 in the system's otherwise.
-Give each in the overview by its complete path,
-and say that the directory may be cleaned up afterwards.
+Give each in the overview by its complete path, and say that the user
+may delete the directory afterwards; delete nothing there yourself.
 
 - **The decision tables.** Rework the tables asset line by line:
   remove every `# CONFIGURE:` comment, placeholder, and empty section,

@@ -21,8 +21,8 @@ opens the ones that depend on it, and works through the tree in rounds.
 In each round the agent looks at the decisions it can settle now.
 Facts it finds itself: it reads the repository and never asks you
 what a file could tell it.
-Where facts in the repository, what you said, or established practice
-point clearly one way, it decides,
+Where facts in the repository, what you said,
+or established practice point clearly one way, it decides,
 and shows you the decision with the evidence behind it.
 The rest it asks you, each question with a recommended answer
 and the reason for it. It does not fill a gap with a default:

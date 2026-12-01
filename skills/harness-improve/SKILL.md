@@ -238,8 +238,8 @@ the project's conditions as observed (unknown ones marked unknown),
 every layer's observed thickness, the inventory rows of the layer,
 and the anchor document's text for the layer when there is one,
 naming the document the user confirmed as one.
-Take back its findings. Check each one has the five parts
-of a finding and complete what is missing.
+Take back its findings and complete any that lacks
+one of a finding's five parts.
 
 With the builders' findings in, give each layer a verdict
 as fitness.md states: fits, too little, or too much.
@@ -282,7 +282,7 @@ until the levels above it are settled.
 3. **Repair or rebuild.** Recommend repair,
    because a rebuild discards conventions people rely on,
    unless no entrypoint survives the findings and most findings are stale
-   or contradictory; then recommend rebuild. Wait for the choice.
+   or contradictory; then recommend rebuild.
    A rebuild touches every layer and still keeps what works.
 4. **The kinds of work**, each with what it changes and what it preserves:
    - hardening: read [references/hardening.md](references/hardening.md) when a prototype becomes long-lived or a condition moved toward more risk;
@@ -353,7 +353,7 @@ Read [references/checkpoints.md](references/checkpoints.md) before the first cha
 Work in plan order, drift items first. For each touched layer, first ask
 for the separate go-ahead each deletion, widening of agent autonomy,
 publication, or remote setting change needs.
-Show the exact value, or the tool's dry run. Put unapproved actions and dependent
+Show the exact value or a dry run. Put unapproved actions and dependent
 edits on the pending decisions list and leave them out of the handover.
 
 Hand over to the builder in **build** mode: the handover of step 6,
@@ -361,7 +361,7 @@ the plan's files and asset rows for the layer, and each go-ahead given
 for its deletions, wider permissions, and remote changes.
 A file the overview does not name and no placeholder covers
 is a plan amendment the user approves first.
-After a layer's checkpoint, list what its placeholders became.
+Read [references/overview.md](references/overview.md) again when a layer is committed: list what its placeholders became.
 
 With an anchor document, write realised changes of intent back to it
 as anchor-document.md states.

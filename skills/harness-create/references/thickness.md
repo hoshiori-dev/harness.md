@@ -37,11 +37,10 @@ Write none of the four words into a file of the project.
 3. State what exists now. A layer the project already realises
    at some thickness starts there: the plan builds only the difference,
    and thinning what works is a suggestion for a separate change.
-4. Where the builder's rules and the layer's table give no order
-   between two rows the conditions select, start at the thinner:
-   a layer does more when the friction agents actually hit calls for it.
-   A stated order (Completion's, below) comes first,
-   and this never fills in a layer no row selects: that one is asked.
+4. Where two rows match and neither the builder's rules nor the
+   layer's table give an order, recommend the thicker and name both
+   conditions. A stated order (Completion's, below) comes first.
+   A layer no row selects is asked, never filled in.
 5. Where a non-goal constrains a layer ("no changes to CI"),
    the row names the non-goal as the reason.
 
@@ -63,7 +62,7 @@ the row says so and gives the options; it shows none as chosen.
   a thickness whose table row names a hook, a routine, a required step,
   or a program the project lacks is marked whatever the builder returned.
 - A marked row says who decided it: the user, when they asked for it;
-  otherwise the agent, and the row is theirs to confirm or change.
+  otherwise the agent, and the user confirms or changes the row.
 
 ## The layers
 
@@ -139,7 +138,7 @@ How a change is agreed before work and how done is decided.
 Whether the goal can be stated is read first: "no" proposes omitted,
 and "roughly" proposes light where no specification tool is in use,
 whatever the horizon; the user confirms either.
-A specification tool with active changes and a goal that cannot be stated
+A specification tool in use and a goal that cannot be stated
 is asked, with keeping the tool and leaving the layer out as the options:
 the question is whether the layer is built, never whether a tool in use
 is replaced.
