@@ -149,7 +149,7 @@ independent reviewers, in rounds, five at most.
 The review ends with one comment on the pull request,
 posted through the publishing gate.
 
-- **Passed:** `gh pr ready`, then a comment headed `Ready for review`
+- **Passed:** `gh pr ready`, then a comment headed `Ready for review`,
   naming what changed, the review's record (per round: the reviewers run,
   the findings fixed, the findings left and why), where to start reading,
   and the behavioural test results when a skill changed.
@@ -158,8 +158,8 @@ posted through the publishing gate.
   The pull request stays a draft,
   and what to do with it is a pending decision.
 
-A security or pipeline finding that is inside the model and left unfixed
-never enters a comment: `SECURITY.md` asks for private reports,
+A security or pipeline finding left unfixed never enters a comment:
+`SECURITY.md` asks for private reports,
 and a comment cannot be fully deleted.
 The record gives the number of such findings;
 their detail goes to the maintainer in the session, as a pending decision.

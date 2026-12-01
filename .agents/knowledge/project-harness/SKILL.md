@@ -496,7 +496,7 @@ A skill change is done when its behavioural tests were also run and recorded.
 A pull request is ready when its checks are green
 and a review by independent agents has passed;
 it is mergeable when the OpenSpec change, if any,
-has been archived on the branch after review.
+has been archived on the branch after the maintainer's review.
 
 A review, by an agent or a person, judges a change in the scenario
 its component is used in, never fragment by fragment.
@@ -530,12 +530,12 @@ The agent that owns the task confirms each finding is real,
 judges whether fixing it is worth its cost, and fixes only those.
 Fixes that changed logic or reach widely are reviewed in another round;
 fixes of wording alone end the review.
-The review passes when a round leaves nothing worth fixing
-but small flaws, and those are fixed before it ends.
+The review passes when a round leaves nothing worth fixing but small flaws,
+and those are fixed before it ends.
 Five rounds without passing end it too,
 and so does a finding whose fix is the maintainer's to decide.
 The record is posted either way,
-without the detail of any security finding left unfixed,
+without the detail of any security or pipeline finding left unfixed,
 which goes to the maintainer alone;
 and only a passed review makes the pull request ready,
 so a change that will not settle reaches the maintainer as a draft
