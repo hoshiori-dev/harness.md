@@ -537,7 +537,8 @@ and so does a finding whose fix is the maintainer's to decide.
 The record is posted either way,
 without the detail of any security or pipeline finding left unfixed,
 which goes to the maintainer alone;
-a security flaw that `main` already carries is not fixed on the branch either,
+a security or pipeline flaw that `main` already carries
+is not fixed on the branch either,
 because the pushed fix would disclose it;
 and only a passed review makes the pull request ready,
 so a change that will not settle reaches the maintainer as a draft

@@ -127,8 +127,8 @@ list it under that heading with one line, and do not fix it.
 - A security or pipeline flaw that `main` already carries
   is never fixed on this branch, whichever file holds it:
   the pushed fix would disclose it.
-  It goes to the maintainer in the session (`SECURITY.md`),
-  and does not keep the review from passing.
+  It goes to the maintainer in the session (`SECURITY.md`).
+- Neither of these two keeps the review from passing.
 - Any other review loop (an audit, someone else's pull request)
   stops when a round returns only findings outside the model,
   or only low findings caused by the previous round's fixes.

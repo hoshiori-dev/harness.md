@@ -72,8 +72,8 @@ in the body and pass the form's labels:
    (`.agents/knowledge/agent-authority.md`);
    fix only what changes correctness, scope, or reviewability;
    no style or refactoring pass. Push.
-3. Wait until `checks / gate`, `checks / pr`, and `secrets / scan`
-   report success on the head commit and no check is red
+3. Wait until, on the head commit, `checks / gate`, `checks / pr`,
+   and `secrets / scan` report success and no check is red
    (`gh pr checks <n> --watch`, then read the list:
    the watch can end before a late check appears).
    A red check is fixed first (Checks below); never review past one.
@@ -97,7 +97,7 @@ in the body and pass the form's labels:
    run steps 3 to 5 now. When that review does not pass,
    stop there and wait for the maintainer;
    a pull request that is already ready stays ready.
-   Otherwise `gh pr ready <n>` if it went back to draft,
+   When no review was asked for, `gh pr ready <n>` if it went back to draft,
    and comment that it is ready for another look.
    Then archive the OpenSpec change on the branch (`openspec-archive-change`)
    and push; a spec-less change carries `spec:skipped` and needs nothing.
