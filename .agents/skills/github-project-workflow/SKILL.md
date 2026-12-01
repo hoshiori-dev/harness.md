@@ -72,7 +72,10 @@ in the body and pass the form's labels:
    (`.agents/knowledge/agent-authority.md`);
    fix only what changes correctness, scope, or reviewability;
    no style or refactoring pass. Push.
-3. Wait until no check is red or pending: `gh pr checks <n> --watch`.
+3. Wait until `checks / gate`, `checks / pr`, and `secrets / scan`
+   report success on the head commit and no check is red
+   (`gh pr checks <n> --watch`, then read the list:
+   the watch can end before a late check appears).
    A red check is fixed first (Checks below); never review past one.
 4. Run "Review before ready" in `.agents/knowledge/review.md`:
    independent reviewers in subagents, in rounds, five at most.
@@ -89,10 +92,12 @@ in the body and pass the form's labels:
    Either way, the same report in the session,
    with the checks run and what was not verified.
 6. After the maintainer's review, answer it on the pull request:
-   push the fixes, reply to each point,
-   `gh pr ready <n>` if it went back to draft,
+   push the fixes and reply to each point.
+   Only when the maintainer asked for the independent review again,
+   run steps 3 to 5 now; a pull request that is already ready stays ready
+   when that review does not pass: stop there and wait for the maintainer.
+   Otherwise `gh pr ready <n>` if it went back to draft,
    and comment that it is ready for another look.
-   Run step 4 again only when the maintainer asks for it.
    Then archive the OpenSpec change on the branch (`openspec-archive-change`)
    and push; a spec-less change carries `spec:skipped` and needs nothing.
    Until the archive is pushed the required archive check

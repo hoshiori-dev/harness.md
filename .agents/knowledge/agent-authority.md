@@ -157,8 +157,9 @@ posted through the publishing gate.
   and the behavioural test results when a skill changed.
 - **Not passed:** a comment headed `Review not passed`
   with the same record and the findings still open.
-  The pull request stays a draft,
-  and what to do with it is a pending decision.
+  A draft stays a draft; a pull request that was already ready
+  (a review the maintainer asked for again) stays ready.
+  What to do with it is a pending decision.
 
 A security or pipeline finding left unfixed never enters a comment:
 `SECURITY.md` asks for private reports,

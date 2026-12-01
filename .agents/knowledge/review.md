@@ -38,7 +38,9 @@ A change to a component the table lacks adds its row in the same pull request.
 The review that admits your own pull request.
 Start it when the work is complete and pushed,
 you have read the whole diff once (`.agents/knowledge/agent-authority.md`),
-and no check on the head commit is red or pending (`gh pr checks <n>`).
+and the checks are green: on the head commit, `checks / gate`,
+`checks / pr`, and `secrets / scan` report success and no check is red
+(`gh pr checks <n>`; a check that has not appeared yet has not passed).
 A red check is a defect, not a subject of review:
 fix it at the source (`.agents/knowledge/github/checks.md`) and push again.
 
@@ -75,7 +77,7 @@ Each round:
    and record every other with the reason it stays.
 4. `just check`, and the behavioural tests again
    when a fix changed what a skill does;
-   commit the fixes, push, and wait for green checks.
+   commit the fixes, push, and wait until the checks are green as above.
 5. Decide the next step, taking the first line that applies:
    - a finding worth fixing stays open,
      because its fix is the maintainer's decision:
