@@ -28,9 +28,10 @@ A part with nothing to say stays as one line that says so.
    (next section) that brings a workflow or a tool: one line or two on
    what the user or an agent does differently, who decided it, and why.
    Then one sentence naming what is kept as it is.
-3. **What is not built.** Each layer left out, in plain words
-   (what is absent, never a thickness word), the reason,
-   who decided it, and when to decide again.
+3. **What is not built.** Each layer left out as a whole, in plain words
+   (what is absent, never a thickness word or a layer name alone),
+   the reason, who decided it, and when to decide again.
+   A part left out of a layer that is built belongs to the decision tables.
 4. **What the repository gains.** The grouped tree below.
 5. **What you handle separately.** Each command that installs
    or downloads, exact, with where its package comes from;
@@ -50,10 +51,12 @@ A decision is shown on its own, wherever decisions are shown
 for confirmation or approval, when it does one of three things:
 
 - it **leaves a layer out**;
-- it **brings a workflow** the project does not have: a step a person
-  or an agent takes from now on, or a check that now runs by itself
-  (a specification agreed before code, a hook on every commit,
-  a required review, a periodic routine);
+- it **brings a workflow** the project does not have: something the user
+  now takes part in, waits for, or has to keep running
+  (a specification agreed before code, a hook that can reject a commit,
+  a required review or check, a periodic routine).
+  A step an agent takes by itself inside a task
+  (running a check after an edit, cleaning up a branch) is not one;
 - it **brings a tool** the project does not have: a program, a service,
   or a framework that is installed, configured, or learned.
 
@@ -71,7 +74,9 @@ and it is never shortened to make the overview fit.
 
 ## The tree
 
-Group the files by when each takes effect, and draw a tree inside each group.
+Group the files by when each takes effect, and draw a tree inside each group,
+in a code block, with the tree characters of the shape below;
+a group is never a plain list of bullets.
 Use the groups that apply, with headings in the user's language:
 
 - read at every start (the entrypoint, a file it imports);

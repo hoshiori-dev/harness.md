@@ -85,6 +85,7 @@ Keeping what the project already uses carries no mark.
 | new tool | a task runner where the checkpoint recipes need one and there is none; a platform CLI not yet installed |
 
 A decision this table does not list is marked all the same
-when it makes a person or an agent take a step they do not take today,
-makes a check run by itself, or needs a program installed, configured,
-or learned.
+when the user would take part in, wait for, or have to keep running
+something they do not today, or when it needs a program installed,
+configured, or learned. A step an agent takes by itself inside a task
+carries no mark.

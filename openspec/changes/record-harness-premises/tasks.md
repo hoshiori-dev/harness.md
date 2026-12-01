@@ -35,6 +35,6 @@
 
 - [x] 5.1 `just check`.
   Verify: exits 0.
-- [ ] 5.2 Run the behavioural tests of every new scenario,
+- [x] 5.2 Run the behavioural tests of every new scenario,
   "Premise moves during an ordinary task" as a task in a built project.
   Verify: pass or fail per scenario is recorded in the pull request.

@@ -28,8 +28,9 @@ reworked from the Premises section of [the entrypoint shape](../assets/agents-md
   how closely a person watches the agents;
   whether the goal of a change can be stated before work starts;
   how long the project is meant to live;
-- each layer left out on purpose, one line each:
-  what is absent, why, and the event that reopens the decision;
+- each layer left out as a whole, one line each:
+  what is absent, why, and the event that reopens the decision.
+  A part left out of a layer that was built gets no line;
 - what an agent does when one of these stops holding (next section).
 
 It does not hold the conditions that rarely move
@@ -84,6 +85,9 @@ and an overrun that remains is reported as a deviation.
 
 ## Verify
 
+- The block carries all three instructions of the section above:
+  say so once and change nothing; a redesign is its own piece of work;
+  when the design is kept, propose the dated edit and make it on agreement.
 - Every layer the handover lists as left out has its line,
   with a reason and an event.
 - No line names a layer that was built.

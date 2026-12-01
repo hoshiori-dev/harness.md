@@ -41,8 +41,8 @@
 
 - [x] 5.1 `just gen --check` and `just check`.
   Verify: both exit 0.
-- [ ] 5.2 Run the behavioural tests of every new or changed scenario
+- [x] 5.2 Run the behavioural tests of every new or changed scenario
   through clean-context subagents on the least capable tier available.
   Verify: pass or fail per scenario is recorded in the pull request.
-- [ ] 5.3 `just clients-validate`.
+- [x] 5.3 `just clients-validate`.
   Verify: the result is recorded in the pull request.

@@ -26,7 +26,7 @@
 
 - [x] 4.1 `just check`.
   Verify: exits 0.
-- [ ] 4.2 Run the behavioural tests of every new or changed scenario,
+- [x] 4.2 Run the behavioural tests of every new or changed scenario,
   "Feasibility being explored" and "Asked in an exploratory project"
   on the same project description.
   Verify: pass or fail per scenario is recorded in the pull request.

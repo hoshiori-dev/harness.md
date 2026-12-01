@@ -85,6 +85,7 @@ Keeping what the project already uses carries no mark.
 | new tool | a formatter, linter, type checker, test runner, or secret scanner not running in that role (tool per role); a task runner or a hook framework where there is none |
 
 A decision this table does not list is marked all the same
-when it makes a person or an agent take a step they do not take today,
-makes a check run by itself, or needs a program installed, configured,
-or learned.
+when the user would take part in, wait for, or have to keep running
+something they do not today, or when it needs a program installed,
+configured, or learned. A step an agent takes by itself inside a task
+carries no mark.

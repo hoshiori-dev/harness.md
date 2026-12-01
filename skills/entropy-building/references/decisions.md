@@ -58,6 +58,7 @@ Keeping what the project already uses carries no mark.
 | new tool | a task runner or a CI platform the self-check would need and the project lacks (4) |
 
 A decision this table does not list is marked all the same
-when it makes a person or an agent take a step they do not take today,
-makes a check run by itself, or needs a program installed, configured,
-or learned.
+when the user would take part in, wait for, or have to keep running
+something they do not today, or when it needs a program installed,
+configured, or learned. A step an agent takes by itself inside a task
+carries no mark.
