@@ -68,17 +68,24 @@ in the body and pass the form's labels:
 
 1. `just check` green, generated files regenerated, mirrors updated,
    checklist ticked, pull request body final.
-2. Self-review per `.agents/knowledge/agent-authority.md`:
-   one read of the whole diff against the issue and the spec;
+2. Read the whole diff once against the issue and the spec
+   (`.agents/knowledge/agent-authority.md`);
    fix only what changes correctness, scope, or reviewability;
-   no style or refactoring pass.
-3. When you judge the work complete and the self-review found nothing,
-   `gh pr ready <n>`, then hand off:
+   no style or refactoring pass. Push.
+3. Wait until no check is red or pending: `gh pr checks <n> --watch`.
+   A red check is fixed first (Checks below); never review past one.
+4. Run "Review before ready" in `.agents/knowledge/review.md`:
+   independent reviewers in subagents, in rounds, five at most.
+5. Review passed: `gh pr ready <n>`, then hand off:
    one comment headed `Ready for review` (what changed,
-   what the self-review changed, where to start,
-   the behavioural test results when a skill changed) and the same report
-   in the session, with the checks run and what was not verified.
-4. After the maintainer's review, answer it on the pull request:
+   the review's record, where to start,
+   the behavioural test results when a skill changed).
+   Not passed after five rounds:
+   one comment headed `Review not passed` with the record
+   and the open findings; leave the draft and queue a pending decision.
+   Either way, the same report in the session,
+   with the checks run and what was not verified.
+6. After the maintainer's review, answer it on the pull request:
    push the fixes, reply to each point,
    `gh pr ready <n>` if it went back to draft,
    and comment that it is ready for another look.
@@ -88,8 +95,9 @@ in the body and pass the form's labels:
    is withheld and the merge stays blocked;
    `just spec-archived` names what is still open. Report once more.
 
-Done when: the pull request is ready, the handoff comment is posted,
-and no OpenSpec change is left unarchived after review.
+Done when: the pull request is ready and the handoff comment is posted,
+or the `Review not passed` comment is posted on the draft;
+and no OpenSpec change is left unarchived after the maintainer's review.
 
 ## Checks
 

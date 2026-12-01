@@ -389,8 +389,12 @@ and opens the draft pull request.
 A change that carries an OpenSpec proposal stops there
 until the maintainer adds `spec:approved`;
 then the agent writes the tasks, implements, and pushes.
-When it judges the work complete and its self-review finds nothing to fix,
-it marks the pull request ready and posts the ready-for-review comment.
+When it judges the work complete and the checks on the pushed branch are green,
+it has the change reviewed by independent agents (Completion).
+When that review passes,
+it marks the pull request ready and posts the ready-for-review comment
+with the review's record;
+when five rounds have not passed, it posts the record and leaves the draft.
 A spec-less change takes the same path without the wait.
 After the maintainer's review,
 the agent answers it on its own pull request
@@ -489,8 +493,8 @@ A task is done when `just check` passes,
 the change does what the spec's scenarios say, the mirrors are updated,
 and the work is committed.
 A skill change is done when its behavioural tests were also run and recorded.
-A pull request is ready when the agent has re-read its own diff
-as a reviewer would and found nothing to fix;
+A pull request is ready when its checks are green
+and a review by independent agents has passed;
 it is mergeable when the OpenSpec change, if any,
 has been archived on the branch after review.
 
@@ -508,6 +512,32 @@ Assets a skill deposits are held to the strict standard,
 because the project they land in is unknown.
 Without this basis a reviewing agent widens the model by itself,
 and each fix makes the text longer and the next round no shorter.
+
+The review that admits a pull request
+(the maintainer's decision of 2026-12-01) is done by subagents
+with clean context, because the agent that wrote a change reads
+it under the assumptions it was written with.
+It starts only when the checks on the pushed branch are green:
+a red check is a defect to fix, not a subject of review.
+An implementation review and a security review run in separate subagents;
+a change to a workflow, or to a script or recipe a workflow runs,
+gets a third that follows only the pipeline,
+what runs on which event and with which permissions,
+because a mistake there puts the repository itself at risk.
+Every reviewer works from `.agents/knowledge/review.md`
+and the quality rules of what the change touches.
+The agent that owns the task confirms each finding is real,
+judges whether fixing it is worth its cost, and fixes only those.
+Fixes that changed logic or reach widely are reviewed in another round;
+fixes of wording alone end the review.
+The review passes when a round leaves nothing worth fixing
+but small flaws, and those are fixed before it ends.
+Five rounds without passing end it too:
+the record is posted either way,
+and only a passed review makes the pull request ready,
+so a change that will not settle reaches the maintainer as a draft
+with its history, not as a claim of readiness.
+The procedure is in `.agents/knowledge/review.md`.
 
 An agent that cannot finish says what is done, what is not, and why,
 and leaves the pending decisions list.

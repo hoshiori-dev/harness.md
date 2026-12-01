@@ -33,6 +33,58 @@ and review rounds that chase such findings do not end.
 
 A change to a component the table lacks adds its row in the same pull request.
 
+## Review before ready
+
+The review that admits your own pull request.
+Start it when the work is complete and pushed,
+you have read the whole diff once (`.agents/knowledge/agent-authority.md`),
+and no check on the head commit is red or pending (`gh pr checks <n>`).
+A red check is a defect, not a subject of review:
+fix it at the source (`.agents/knowledge/github/checks.md`) and push again.
+
+Each round:
+
+1. Start the reviewers as subagents with clean context, in parallel,
+   one job each:
+   - **Implementation:** the implementation question of every row touched,
+     and the quality rules of what the change touches
+     (the files `AGENTS.md` routes that kind of change to).
+   - **Security:** the security question of every row touched.
+   - **Pipeline**, only when the change touches `.github/workflows/`,
+     or a script or recipe a workflow runs:
+     each changed job from its trigger to its result.
+     Which events start it, whose code it then runs,
+     what its token may write, which secrets it holds,
+     and whether a required check or a label state
+     can now be gained or skipped.
+
+   Each brief carries what "Before reviewing" lists,
+   the base and head of the diff,
+   and the order to report findings and change nothing.
+   It never carries your opinion of the change.
+2. Confirm each finding yourself: open the passages it names
+   and fill its form in the row's scenario.
+   One that cannot be filled is outside the model.
+3. Judge each confirmed finding by "Acting on findings".
+   Fix the ones whose harm someone in the row's scenario would meet;
+   record every other with the reason it stays.
+4. Commit the fixes, `just check`, push, and wait for green checks.
+5. Decide the next step by what this round's fixes changed:
+   - nothing, or only wording, typos, and layout: the review has passed;
+   - logic (a script, a workflow, a check, the meaning of a rule,
+     the steps of a procedure) or anything beyond the passage a finding
+     named: another round, on the whole change;
+   - another round is needed after the fifth: the review has not passed.
+
+Keep a record as you go: per round, the reviewers run,
+the findings fixed, and the findings left with their reasons.
+It goes into the comment that ends the review
+(`.agents/knowledge/agent-authority.md`, Handoff),
+and only a passed review marks the pull request ready.
+
+When the client offers no subagent,
+run each reviewer in a fresh session instead and say so in the record.
+
 ## What a finding states
 
 - **Security:** who (a careless user of which kind,

@@ -81,7 +81,8 @@ one that holds only because of the chosen approach goes in the design.
    for a skill change the agent runs the behavioural tests the delta specs
    define (`.agents/knowledge/skill-quality.md`)
    and records the results in the pull request;
-   it self-reviews and marks the pull request ready
+   it has the change reviewed by independent agents
+   and marks the pull request ready when that review passes
    (`.agents/knowledge/agent-authority.md`); the maintainer reviews.
 5. **Freeze**: after the review,
    the implementer archives on the branch with `openspec-archive-change`;
