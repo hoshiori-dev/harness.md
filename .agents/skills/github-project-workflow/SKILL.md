@@ -94,8 +94,9 @@ in the body and pass the form's labels:
 6. After the maintainer's review, answer it on the pull request:
    push the fixes and reply to each point.
    Only when the maintainer asked for the independent review again,
-   run steps 3 to 5 now; a pull request that is already ready stays ready
-   when that review does not pass: stop there and wait for the maintainer.
+   run steps 3 to 5 now. When that review does not pass,
+   stop there and wait for the maintainer;
+   a pull request that is already ready stays ready.
    Otherwise `gh pr ready <n>` if it went back to draft,
    and comment that it is ready for another look.
    Then archive the OpenSpec change on the branch (`openspec-archive-change`)

@@ -78,17 +78,18 @@ Each round:
 4. `just check`, and the behavioural tests again
    when a fix changed what a skill does;
    commit the fixes, push, and wait until the checks are green as above.
-5. Decide the next step, taking the first line that applies:
+5. Start again any reviewer that did not report.
+   Then decide the next step, taking the first line that applies:
    - a finding worth fixing stays open,
      because its fix is the maintainer's decision:
      the review has not passed;
    - a fix of this round changed logic (a script, a workflow, a check,
      the meaning of a rule, the steps of a procedure),
-     or reached beyond the passage its finding named:
+     or changed what another part of the repository does:
      another round, on the whole change;
      after the fifth round, the review has not passed instead;
-   - otherwise (every reviewer reported, and nothing was fixed,
-     or only wording, typos, and layout): the review has passed.
+   - otherwise (nothing was fixed, or only wording, typos, and layout,
+     in however many places): the review has passed.
 
 Keep a record as you go: per round, the reviewers run,
 the findings fixed, and the findings left with their reasons.
