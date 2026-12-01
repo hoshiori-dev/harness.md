@@ -63,8 +63,11 @@ the row says so and gives the options; it shows none as chosen.
   The builder's marks on the decisions it returned say which rows these are;
   a thickness whose table row names a hook, a routine, a required step,
   or a program the project lacks is marked whatever the builder returned.
-- A marked row says who decided it: the user, when they asked for it;
+- A marked row says who decided it: the user, when they asked for it
+  or chose it among options they were asked;
   otherwise the agent, and the user confirms or changes the row.
+- A row repeats what its builder says is given up
+  (no agreement before work that nobody watches starts).
 
 ## The layers
 

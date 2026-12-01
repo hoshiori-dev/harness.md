@@ -25,8 +25,7 @@ Ask it in the first round, with the goal or its restatement,
 so that it is answered before the user can leave the rest to you;
 it is never judged in the user's place.
 When the user left everything to you before answering it,
-ask this one question all the same; while it is unanswered
-it is a pending decision and the Completion layer's thickness stays open.
+ask this one question all the same, and go on once it is answered.
 
 Record every condition for the plan with how it was settled:
 observed (with the evidence), inferred and not corrected, or answered.

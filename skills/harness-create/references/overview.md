@@ -5,6 +5,8 @@ and again when a placeholder or a plan amendment comes up during the build.
 The plan is the overview together with the decision tables it links.
 The user approves the overview, so everything that changes how they work
 is in it, and it is short enough to read in full.
+The overview alone carries the approval: a file the tables name
+and the overview neither names nor covers by a placeholder is not approved.
 
 ## Where it is shown
 
@@ -156,7 +158,8 @@ Write no invented file name to make the tree look complete.
 
 A builder asked for its plan returns files by path.
 Turn into a placeholder only files to be created whose number or names
-depend on what the build finds, and none of the kinds named exactly.
+depend on what the build finds, or that the length rule below collapses,
+and none of the kinds named exactly.
 
 Approving the overview authorises what a placeholder describes.
 During the build:
@@ -230,3 +233,5 @@ or none outside the project), ask for no wider permission:
 say in the overview that the decision tables and the drafts
 are available on request, list them,
 and show in the conversation the one the user names.
+Once approval allows writing, write the decision tables to that directory
+before the first project file, and build from them, never from memory.

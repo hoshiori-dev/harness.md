@@ -10,8 +10,11 @@ and can say so when a condition has moved.
 
 ## When one is written
 
-- The handover carries the project's conditions: write the record,
+- The handover carries the project's conditions,
+  and no agreed decision declines the record: write it,
   with the layers left out when there are any.
+  In a record the entrypoint already holds, change only the lines
+  the handover changes; a dated note of what the user decided stays.
   Asked for the plan only, return the entrypoint and, where the shape
   has knowledge files, the conditions file by its path.
   When the handover carries the record's lines as the user approved them,
@@ -112,7 +115,7 @@ and an overrun that remains is reported as a deviation.
   here and in the copies, naming no one, and make it on agreement),
   and the sentence that only the person in the session answers or agrees.
 - Every layer the handover lists as left out has its line,
-  with a reason and an event.
+  with a reason and an event, or the missing one is reported as pending.
 - No line names a layer that was built.
 - A search of the block for the four thickness words and for the names
   this skill may not deposit finds nothing.

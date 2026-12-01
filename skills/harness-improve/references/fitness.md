@@ -52,7 +52,9 @@ compare each recorded premise and each left-out part with today:
 - when the work changes a premise or a layer left out,
   the plan brings the record up to date in the same work,
   through the Knowledge layer's builder: the Knowledge layer then counts
-  as touched, whatever else the work does to it;
+  as touched, whatever else the work does to it,
+  and so does the Entropy layer where a periodic review
+  repeats the record's lines as its questions;
 - an entrypoint with no such record gets the one low finding the
   Knowledge layer's builder returns for it and no second one here:
   settle the conditions as usual, and have the plan propose the record

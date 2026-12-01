@@ -14,4 +14,4 @@ Settled on {{DATE}}. <!-- # CONFIGURE: {{DATE}}: the absolute date the condition
 
 ## Source of truth
 
-The entrypoint's premises and this file say the same; when the project's situation changes, both change in the same edit.
+The entrypoint's premises and this file say the same; when the project's situation changes, both change in the same edit, made after the user agrees to it.

@@ -41,7 +41,7 @@ Assumed: one agent writes to the repository at a time. <!-- # CONFIGURE: replace
 
 Written into the entrypoint by the Knowledge layer. <!-- # CONFIGURE: delete the whole section when no entrypoint is built, and say in the closing report that nothing was recorded. -->
 
-- Premises likely to change: {{PREMISES}} <!-- # CONFIGURE: {{PREMISES}}: each such condition as the entrypoint will word it, in plain words. -->
+- Premises likely to change: {{PREMISES}} <!-- # CONFIGURE: {{PREMISES}}: each such condition in plain words; the builder words it for the entrypoint. -->
 - Left out on purpose: {{LEFT_OUT}} <!-- # CONFIGURE: {{LEFT_OUT}}: per layer left out, what is absent, the reason, and the event that reopens the decision; "nothing" when every layer is built. -->
 - Remaining conditions: {{CONDITIONS_FILE}} <!-- # CONFIGURE: {{CONDITIONS_FILE}}: the path of the knowledge file that holds them, or "not recorded: single-file harness". -->
 
