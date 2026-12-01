@@ -9,6 +9,17 @@ never fragment by fragment.
 A finding that fits no scenario below costs function and length when fixed,
 and review rounds that chase such findings do not end.
 
+The agent that reads a skill or this harness is taken to be a developer
+with common sense who follows the text in good faith.
+It may be less capable; it is not an adversary looking for a loophole,
+and it does not read word by word against the plain sense.
+A finding stands only when such a reader would plausibly do the wrong thing,
+or when two passages tell it to do opposite things.
+The limit case of a rule, a reading that takes deliberate perversity,
+and wording that could be tighter but would be understood are not findings.
+An outside actor a row names is still treated as hostile:
+this standard is about the reader, not about who supplies input.
+
 ## Before reviewing
 
 1. Name the components the change touches and take their rows from the table.
@@ -16,7 +27,7 @@ and review rounds that chase such findings do not end.
    for a skill, from the entry through the handover to the builder
    and the files it writes; for a workflow, from the event to the job's result.
 3. A brief for another reviewer carries those rows word for word,
-   the flow, and the two forms of a finding below.
+   the flow, the reading standard above, and the two forms of a finding below.
    A reviewer briefed without them invents a wider model.
 
 ## Components
@@ -117,6 +128,8 @@ Never make that substitution yourself.
 
 A finding that cannot fill its form in a row's scenario is outside the model:
 list it under that heading with one line, and do not fix it.
+So is one that needs a reader other than the one the reading standard names.
+A round with no finding is a valid result.
 
 ## Acting on findings
 
