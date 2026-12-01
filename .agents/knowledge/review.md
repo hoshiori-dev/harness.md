@@ -73,7 +73,9 @@ Each round:
 3. Judge each confirmed finding by "Acting on findings":
    fix it only when the fix costs less than the harm,
    and record every other with the reason it stays.
-4. `just check`, commit the fixes, push, and wait for green checks.
+4. `just check`, and the behavioural tests again
+   when a fix changed what a skill does;
+   commit the fixes, push, and wait for green checks.
 5. Decide the next step, taking the first line that applies:
    - a finding worth fixing stays open,
      because its fix is the maintainer's decision:
