@@ -33,8 +33,10 @@ who also reviews outside contributions. Remote settings:
    (`.agents/knowledge/spec-workflow.md`).
 4. Implement with task-level commits; keep `just check` green;
    push the one branch.
-5. Run the behavioural tests when a skill changed, self-review,
-   mark ready (`.agents/knowledge/agent-authority.md`).
+5. Run the behavioural tests when a skill changed;
+   with the checks green, have the change reviewed by independent agents,
+   and mark ready when that review passes
+   (`.agents/knowledge/agent-authority.md`).
 6. Review, archive on the branch, squash merge by the maintainer;
    the branch is deleted.
 
