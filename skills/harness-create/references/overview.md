@@ -234,4 +234,5 @@ say in the overview that the decision tables and the drafts
 are available on request, list them,
 and show in the conversation the one the user names.
 Once approval allows writing, write the decision tables to that directory
-before the first project file, and build from them, never from memory.
+before the first project file, and build from them, never from memory;
+where it still allows none there, show the tables in the conversation instead.

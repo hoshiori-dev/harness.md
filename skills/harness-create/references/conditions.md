@@ -104,7 +104,8 @@ anyone can say what the change has to achieve.
 - Always asked, never recorded as observed or inferred.
   What the repository suggests only sets which answer is offered first:
   a README that calls the project a prototype, a demo, or an experiment,
-  or a repository with no tests, puts "no" first; otherwise "yes".
+  in a repository with no tests, puts "no" first; otherwise "yes".
+  A new project has no tests yet: that alone suggests nothing.
   A README describes the code; this condition is about how the user works.
 - The three answers: "yes"; "roughly: the direction is clear
   and the details settle on the way";
