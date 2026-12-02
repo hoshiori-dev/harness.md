@@ -44,7 +44,7 @@ spec/spec.md  spec/spec.zh.md  <- the format, prose
 plugin.json  skills/<name>/    <- the plugin and its skills (scripts: Python + uv)
 com.anthropic.claude-code/     <- Claude Code's hand-written agent files
 .claude-plugin/  .agents/plugins/  <- generated client manifests
-openspec/specs/<domain>/       <- long-lived specs: format, cli, skill, agent, hub, site
+openspec/specs/<domain>/       <- long-lived specs: format, cli, skill, agent, site
 scripts/  scripts/lib/         <- management code (TypeScript on Node) and tests
 site/  DESIGN.md               <- the website (Astro; own pnpm package) and its visual design
 .agents/knowledge/  .agents/skills/  <- knowledge files, project-harness/; project skills (.claude/skills links)
