@@ -9,7 +9,6 @@ body:
       options:
         - "Format (specification, validator)"
         - "Plugin (a skill or the verifier agent)"
-        - "Hub entry"
         - "Website"
         - "Repository tooling"
     validations:
