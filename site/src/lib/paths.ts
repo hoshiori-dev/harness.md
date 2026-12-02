@@ -3,6 +3,7 @@ import { DEFAULT_LANG, LANGS, LANGUAGES, type Lang } from "./languages";
 export { DEFAULT_LANG, LANGS, LANGUAGES, type Lang };
 
 export const REPO_URL = "https://github.com/hoshiori-dev/harness.md";
+export const HUB_SITE_URL = "https://hoshiori-dev.github.io/harness.hub/";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const origin = (import.meta.env.SITE ?? "").replace(/\/$/, "");
@@ -12,7 +13,7 @@ export function href(path: string, lang: Lang = DEFAULT_LANG): string {
   return `${base}${lang === DEFAULT_LANG ? "" : `/${lang}`}${path}`;
 }
 
-/** A URL for a file that has no language variant (assets, raw hub files). */
+/** A URL for a file that has no language variant (assets, llms.txt). */
 export function asset(path: string): string {
   return `${base}${path}`;
 }
@@ -30,19 +31,10 @@ export function htmlLang(lang: Lang): string {
 
 /**
  * Where the Markdown version of a page lives: `/x/y/` is at `/x/y.md` and the
- * home page at `/index.md`. A hub entry is the exception: its Markdown version
- * is the repository file itself (`hubFile()`), the same in every language.
+ * home page at `/index.md`.
  */
 export function markdownPath(path: string): string {
   return path === "/" ? "/index.md" : `${path.replace(/\/$/, "")}.md`;
-}
-
-/**
- * A file of a hub entry, byte for byte, as a site URL. `path` is the file's
- * path inside the entry's directory; without it, the entry's `SKILL.md`.
- */
-export function hubFile(id: string, path = "SKILL.md"): string {
-  return asset(`/hub/${id}/${path.split("/").map(encodeURIComponent).join("/")}`);
 }
 
 /** `getStaticPaths` entries for a page that exists once per language. */

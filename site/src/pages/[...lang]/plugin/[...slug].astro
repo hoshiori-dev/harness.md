@@ -52,10 +52,10 @@ const html = wrapTables(doc.rendered.html);
           lang={lang}
           markdown={docMarkdown(lang, page, doc.data.title, doc.body ?? "")}
           markdownHref={href(markdownPath(docPath(page)), lang)}
-          github={{ href: `${REPO_URL}/blob/main/site/src/content/docs/${lang}/${page}.md`, kind: "source" }}
+          github={{ href: `${REPO_URL}/blob/main/site/src/content/docs/${lang}/${page}.md` }}
         />
       </div>
-      <article class="prose" data-pagefind-body data-pagefind-filter="type:docs">
+      <article class="prose">
         <h1>{doc.data.title}</h1>
         <Fragment set:html={html} />
       </article>
