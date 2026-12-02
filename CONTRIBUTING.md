@@ -1,11 +1,15 @@
 # Contributing
 
 Contributions are welcome, and most of them are small:
-a new hub entry, a fix to a skill, a clearer sentence in the specification.
+a fix to a skill, a clearer sentence in the specification, a script improvement.
 This page tells you which kind of change you are making and what it needs
 before it can merge.
 The detailed rules live in `AGENTS.md` and `.agents/knowledge/`;
 they are written for coding agents, but people can read them too.
+
+Hub entries live in
+[hoshiori-dev/harness.hub](https://github.com/hoshiori-dev/harness.hub),
+under `skills/<name>/SKILL.md`; open entry pull requests there instead of here.
 
 If you work with a coding agent,
 point it at this repository and it will pick up `AGENTS.md` on its own.
@@ -23,13 +27,6 @@ Antigravity) are only needed for `just clients-validate`.
 
 ## Which kind of change is it?
 
-**A hub entry.** Add a directory `hub/<name>/` with a `SKILL.md`
-and open a pull request.
-No proposal is needed. `hub/README.md` has the entry rules,
-and `just hub-check` verifies the mechanical ones.
-The review is about substance:
-could an agent with nothing but your entry build the harness it describes?
-
 **A fix or an improvement that does not change what users get.**
 This covers scripts, CI, documentation, the website's styling or copy,
 and a typo anywhere, including a clearer sentence in the specification
@@ -37,7 +34,7 @@ that changes no rule. Open a pull request; an issue first is optional.
 
 **A change to what the project ships.**
 That covers the format itself, a skill or the verifier agent,
-the hub's entry rules, and how the website behaves.
+and how the website behaves.
 These start as an OpenSpec change
 (a short proposal with spec deltas under `openspec/changes/<id>/`,
 created with `openspec new change <id>`) in a draft pull request.
@@ -50,7 +47,7 @@ If you are unsure which kind you have, open an issue and ask.
 
 ## Make the change
 
-1. Pick an issue or open one with the forms (bug, feature, task, hub entry).
+1. Pick an issue or open one with the forms (bug, feature, task).
 2. Create a branch and open a draft pull request early.
    Keep every heading of the pull request template.
 3. Make the change. Run `just check` before each push;
@@ -72,7 +69,7 @@ A few changes carry extra steps:
 - Changed `plugin.json` or an agent file?
   Run `just gen` and commit the generated files. Never edit them by hand.
 - Changed English text that has a Chinese translation (`README.md`,
-  `spec/spec.md`, `hub/README.md`, a page of the website)?
+  `spec/spec.md`, a page of the website)?
   Update the translation in the same pull request.
   If you do not write Chinese, say so and a maintainer will do it.
 - Changed the format?
@@ -83,13 +80,11 @@ A few changes carry extra steps:
 
 - English is the authoritative language for everything in the repository.
 - Commit messages and pull request titles follow Conventional Commits
-  with a lowercase subject, for example `feat(hub): add data-pipeline entry`.
+  with a lowercase subject, for example `feat(site): clarify install steps`.
   Do not add AI or tool attribution.
 - Management scripts under `scripts/` are TypeScript run directly by Node.
   Scripts that ship inside the skills under `skills/` are Python
   with PEP 723 metadata and a `_test.py` beside each.
-  The rule binds `skills/` only: a script that a hub entry carries
-  is not held to it.
 - Never commit secrets. betterleaks runs on every commit locally,
   and CI scans every pushed commit. Issues and pull requests are public too.
 

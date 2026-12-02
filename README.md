@@ -1,7 +1,7 @@
 # harness.md
 
 [中文](README.zh.md) · [Website](https://hoshiori-dev.github.io/harness.md/) ·
-[Specification](spec/spec.md) · [Hub](hub/)
+[Specification](spec/spec.md) · [Hub](https://github.com/hoshiori-dev/harness.hub)
 
 A `HARNESS.md` records how a project is set up for coding agents:
 where the agent runs, what it reads, how it checks its own work,
@@ -15,22 +15,24 @@ and the CI checks are what an agent works with on every task.
 An agent opens it only when the harness itself is being built, checked,
 or changed.
 
-This repository holds four things:
+This repository holds three things:
 
 - the [format specification](spec/spec.md);
-- the [hub](hub/), a collection of ready-to-use designs;
 - `harness-md`, a plugin for Claude Code, Codex,
   and Antigravity with which you and your coding agent work out
   and build a project's harness together, and write designs down;
-- the [website](https://hoshiori-dev.github.io/harness.md/),
-  where the hub can be searched.
+- the [website](https://hoshiori-dev.github.io/harness.md/).
+
+Ready-made designs live in the
+[official hub](https://github.com/hoshiori-dev/harness.hub).
 
 ## Try it without installing anything
 
-1. Pick a design from the [hub](hub/),
+1. Pick a design from the [hub](https://github.com/hoshiori-dev/harness.hub),
    for example
-   [`solo-open-source-library`](hub/solo-open-source-library/SKILL.md).
-2. Give your coding agent the address of its `SKILL.md`
+   [`solo-open-source-library`](https://github.com/hoshiori-dev/harness.hub/blob/main/skills/solo-open-source-library/SKILL.md).
+2. Give your coding agent the raw address of its `SKILL.md`
+   (`https://raw.githubusercontent.com/hoshiori-dev/harness.hub/main/skills/<name>/SKILL.md`)
    and tell it what the project is for.
    The design does not have to be in your repository.
 3. Ask the agent to use the design as a reference:
@@ -168,10 +170,10 @@ uv run skills/harness-md/scripts/lint_harness_md.py path/to/<name>
 
 ## Contribute a hub entry
 
-A hub entry is a design, complete or of one stated aspect,
-in a directory `hub/<name>/` whose main file is `SKILL.md`.
-The rules are in [hub/README.md](hub/README.md).
-Entries come in by pull request.
+Hub entries live in
+[hoshiori-dev/harness.hub](https://github.com/hoshiori-dev/harness.hub),
+where each entry is a directory under `skills/<name>/` with a `SKILL.md`.
+Read that repository's README for the entry rules and open a pull request there.
 
 ## All skills
 
