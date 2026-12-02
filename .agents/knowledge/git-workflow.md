@@ -41,7 +41,7 @@ lowercase, imperative, no trailing period, at most 50 characters.
 Body, when present: a blank line after the subject,
 lines of at most 72 characters. Types:
 `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`, `build`, `perf`,
-`style`, `revert`. Scopes: a skill name or an area (`format`, `plugin`, `hub`,
+`style`, `revert`. Scopes: a skill name or an area (`format`, `plugin`,
 `site`, `harness`, `ci`).
 
 For a shipped skill, `fix` corrects behaviour the installed skill gets wrong,

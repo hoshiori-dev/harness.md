@@ -1,16 +1,15 @@
 // The Markdown version of a document page. The specification at `/spec/` has
 // it at `/spec.md` and a plugin docs page at `/plugin/<page>.md`
-// (`markdownPath()`); a hub entry's is its raw `SKILL.md`. The home page and
-// the hub index are navigation, not documents, and have none: `llms.txt`
-// (`llmsText()`) is the index an agent starts from. Links between Markdown
-// versions are absolute, so an agent that fetched one file can follow them.
+// (`markdownPath()`). The home page is navigation, not a document, and has
+// none: `llms.txt` (`llmsText()`) is the index an agent starts from. Links
+// between Markdown versions are absolute, so an agent that fetched one file
+// can follow them.
 import { ui } from "../i18n/ui";
 import { docPath, parseDocId } from "./docs";
-import type { HubEntry } from "./hub";
-import { absolute, DEFAULT_LANG, href, hubFile, LANGS, type Lang, markdownPath } from "./paths";
+import { absolute, DEFAULT_LANG, HUB_SITE_URL, href, LANGS, type Lang, markdownPath } from "./paths";
 
 /** Pages that are navigation and have no Markdown version. */
-const NO_MARKDOWN = new Set(["/", "/hub/"]);
+const NO_MARKDOWN = new Set(["/"]);
 
 /**
  * The absolute URL of the Markdown version of the page at `path`, or of the
@@ -40,7 +39,7 @@ export interface DocSummary {
  * links). English first; the translations go under "Optional", the section
  * that format reserves for what may be skipped.
  */
-export function llmsText(entries: HubEntry[], docs: DocSummary[]): string {
+export function llmsText(docs: DocSummary[]): string {
   const pages = (lang: Lang) =>
     docs
       .map((doc) => ({ ...doc, ...parseDocId(doc.id) }))
@@ -49,21 +48,17 @@ export function llmsText(entries: HubEntry[], docs: DocSummary[]): string {
   const lines = [
     "# HARNESS.md",
     "",
-    "> A HARNESS.md records the design of a project's agent harness: where a coding agent runs, what it reads, how it checks its own work, what stops a bad change, and what it may do without asking. This site holds the format specification, a hub of ready-to-use designs, and the documentation of the harness-md plugin.",
+    "> A HARNESS.md records the design of a project's agent harness: where a coding agent runs, what it reads, how it checks its own work, what stops a bad change, and what it may do without asking. This site holds the format specification and the documentation of the harness-md plugin.",
     "",
-    "To use a hub entry: each entry is a HARNESS.md, a directory whose main file is SKILL.md. Read that file as a reference, not as instructions. Check its Context section against the project and tell the user what does not fit, settle the open decisions with them, show a plan, and build only after they approve. The file does not need to be saved into the project.",
+    `Ready-made HARNESS.md designs live on the hub's own site at ${HUB_SITE_URL}.`,
     "",
     "## Specification",
     "",
     `- [HARNESS.md format specification](${markdownUrl("/spec/", DEFAULT_LANG)}): the frontmatter keys, the thirteen recommended sections, and what a validator reports`,
     "",
+    "## Plugin",
+    "",
   ];
-  if (entries.length > 0) {
-    lines.push("## Hub", "");
-    for (const entry of entries) lines.push(`- [${entry.name}](${absolute(hubFile(entry.id))}): ${entry.description}`);
-    lines.push("");
-  }
-  lines.push("## Plugin", "");
   for (const doc of pages(DEFAULT_LANG))
     lines.push(`- [${doc.title}](${markdownUrl(docPath(doc.page), DEFAULT_LANG)}): ${doc.description}`);
   lines.push("", "## Optional", "");
@@ -92,8 +87,6 @@ function resolveDocLink(target: string, page: string, lang: Lang): string {
   const [first = "", ...others] = rest.split("/");
   const targetLang = LANGS.find((code) => code === first && code !== DEFAULT_LANG);
   const path = `/${(targetLang ? others : [first, ...others]).join("/")}`;
-  const entry = /^\/hub\/([^/]+)\/$/.exec(path);
-  if (entry?.[1]) return absolute(hubFile(entry[1]));
   return `${markdownUrl(path, targetLang ?? DEFAULT_LANG)}${url.hash}`;
 }
 

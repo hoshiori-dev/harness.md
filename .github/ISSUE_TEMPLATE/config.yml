@@ -2,7 +2,10 @@ blank_issues_enabled: false
 contact_links:
   - name: HARNESS.md specification
     url: https://hoshiori-dev.github.io/harness.md/
-    about: Read the format specification and browse the hub before opening an issue.
+    about: Read the format specification before opening an issue.
+  - name: HARNESS.md Hub
+    url: https://github.com/hoshiori-dev/harness.hub
+    about: Browse or contribute ready-to-use HARNESS.md entries in the hub repository.
   - name: Agent Plugins specification
     url: https://github.com/agentplugins/agent-plugins-spec
     about: Questions about the portable plugin format itself belong upstream.

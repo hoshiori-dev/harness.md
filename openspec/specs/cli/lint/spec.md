@@ -282,4 +282,4 @@ beside its line.
 
 #### Scenario: No argument in this repository
 - **WHEN** `just harness-md-lint` runs with no path
-- **THEN** it validates `.agents/knowledge/project-harness` and every directory directly under `hub/`
+- **THEN** it validates `.agents/knowledge/project-harness` and nothing else

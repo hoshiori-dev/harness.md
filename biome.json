@@ -12,7 +12,6 @@
       ".github/**/*.json",
       "!scripts/schemas",
       "!site",
-      "!hub",
       "!.claude-plugin",
       "!.agents/plugins"
     ]

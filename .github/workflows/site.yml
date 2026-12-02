@@ -1,6 +1,6 @@
 # Publishes the website (Astro, English and Chinese) to GitHub Pages on every
 # push to main that touches what the site renders: its own source, the
-# specification, the hub, or the build. Pull requests do not run this
+# specification, or the build. Pull requests do not run this
 # workflow; `checks / site` in checks.yml builds the site on each of them.
 # Pages must be set to "GitHub Actions" as its source in the repository
 # settings before the first deploy; that is a human step.
@@ -12,7 +12,6 @@ on:
     paths:
       - "site/**"
       - "spec/**"
-      - "hub/**"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"

@@ -6,11 +6,15 @@ order: 4
 ---
 
 写一份 `HARNESS.md` 要对照规范，读懂一份不用。
-所以 [hub](../../hub/) 里的条目，任何编码 Agent 都能用，什么都不必装。
+所以 [hub](https://hoshiori-dev.github.io/harness.hub/) 里的条目，
+任何编码 Agent 都能用，什么都不必装。
 
 ## 把条目交给 Agent，再说明目标
 
-1. 在 hub 里挑一个条目，复制它的 `SKILL.md` 的地址，或者把这个文件下载到任意位置。
+1. 在 [hub](https://hoshiori-dev.github.io/harness.hub/) 里挑一个条目，
+   复制它的 `SKILL.md` 的地址
+   （或从 [hoshiori-dev/harness.hub](https://github.com/hoshiori-dev/harness.hub) 仓库取 `skills/<name>/SKILL.md`），
+   或者把这个文件下载到任意位置。
 2. 告诉编码 Agent 这个项目要做什么，并把地址或路径给它。
 3. 让它把这个条目当作参考，来设计你项目的 harness。
 

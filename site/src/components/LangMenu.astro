@@ -51,8 +51,8 @@ const menuId = "language-menu";
 </div>
 
 <script>
-  // Keep the query and the fragment when switching language, so a filtered
-  // hub list or a section of the specification stays where the reader was.
+  // Keep the query and the fragment when switching language, so a section
+  // of the specification stays where the reader was.
   for (const menu of document.querySelectorAll<HTMLElement>("[data-language-menu]")) {
     menu.addEventListener("toggle", () => {
       for (const link of menu.querySelectorAll<HTMLAnchorElement>("a[data-href]")) {

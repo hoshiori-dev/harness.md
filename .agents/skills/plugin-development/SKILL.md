@@ -8,7 +8,7 @@ description: >-
   per-client verification. Use when asked to add or modify what the plugin
   ships, when the catalog or skills check fails, or when a client stops
   loading a component. Not for the HARNESS.md format or its validator
-  (read the format-changes knowledge file), hub entries, or GitHub issue and
+  (read the format-changes knowledge file) or GitHub issue and
   pull-request mechanics.
 ---
 

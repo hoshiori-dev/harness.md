@@ -58,13 +58,9 @@ skills-check:
 harness-check:
     node scripts/check_harness.ts
 
-# Validate HARNESS.md directories against the format specification (no path: .agents/knowledge/project-harness and every hub/*/).
+# Validate HARNESS.md directories against the format specification (no path: .agents/knowledge/project-harness).
 harness-md-lint *paths:
     node scripts/lint_harness_md.ts "$@"
-
-# Hub entries against the hub's own entry rules.
-hub-check:
-    node scripts/check_hub.ts
 
 # OpenSpec specs and changes, strict mode.
 spec-check:
@@ -103,12 +99,12 @@ site-stop:
     pnpm --filter ./site exec astro dev stop
     pnpm --filter ./site exec astro preview stop
 
-# Serve the website locally with live reload, on a fresh server (no search: the index exists only in a build).
+# Serve the website locally with live reload, on a fresh server.
 site-dev: site-stop
     @echo "Open http://localhost:4321/harness.md/ (Chinese: /harness.md/zh/). The path is required; the first page takes about 30 seconds."
     pnpm --filter ./site run dev
 
-# Build the website and serve the result as GitHub Pages will, search included.
+# Build the website and serve the result as GitHub Pages will.
 site-preview: site-stop site-build
     @echo "Open http://localhost:4321/harness.md/ (Chinese: /harness.md/zh/). The path is required."
     pnpm --filter ./site run preview
@@ -122,7 +118,7 @@ site-check:
     pnpm --filter ./site run check
 
 # The checks that need neither openspec, the website build, nor betterleaks; the push workflow runs them on every branch but main.
-check-fast: (gen "--check") lint validate skills-check harness-check harness-md-lint hub-check test
+check-fast: (gen "--check") lint validate skills-check harness-check harness-md-lint test
 
 # Everything CI runs.
 check: check-fast spec-check site-check site-build secrets
