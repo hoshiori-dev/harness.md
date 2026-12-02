@@ -7,7 +7,7 @@
   {
     "name": "type:feature",
     "color": "0e8a16",
-    "description": "New or changed behaviour of the format, a skill, the agent, the hub, or the website"
+    "description": "New or changed behaviour of the format, a skill, the agent, or the website"
   },
   {
     "name": "type:task",
@@ -24,7 +24,6 @@
     "color": "c5def5",
     "description": "skills/, the verifier agent, plugin.json, and client wiring"
   },
-  { "name": "area:hub", "color": "c5def5", "description": "hub/ entries and the hub entry rules" },
   {
     "name": "area:site",
     "color": "c5def5",

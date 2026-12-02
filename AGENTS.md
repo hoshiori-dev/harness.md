@@ -1,7 +1,7 @@
 # harness.md
 
 Home of the `HARNESS.md` format (an Agent Skill directory that records
-a project's agent harness design), the official hub of ready-to-use designs, the website, and
+a project's agent harness design), the website, and
 `harness-md`, an Agent Plugins v1.0.0 plugin that creates, improves,
 distills, and adopts harness designs with the user. The repository root is the plugin.
 This repository's own design is `.agents/knowledge/project-harness/SKILL.md`:
@@ -11,11 +11,11 @@ never for an ordinary task.
 ## Always
 
 - English is authoritative. A Chinese mirror (`README.zh.md`,
-  `spec/spec.zh.md`, `hub/README.zh.md`, the site's `/zh/` pages) changes in
+  `spec/spec.zh.md`, the site's `/zh/` pages) changes in
   the same change as its English source. Talk to the user in their language.
-- A change to the format, a shipped skill, an agent, the hub's entry rules,
+- A change to the format, a shipped skill, an agent,
   or the site's behaviour starts as an OpenSpec change and waits for the
-  `spec:approved` label; harness, scripts, CI, docs, a hub entry, and site
+  `spec:approved` label; harness, scripts, CI, docs, and site
   styling or copy go straight to a pull request.
 - Never hand-edit generated files: `.claude-plugin/*`,
   `.agents/plugins/marketplace.json` (`just gen`), and
@@ -41,13 +41,12 @@ never for an ordinary task.
 
 ```text
 spec/spec.md  spec/spec.zh.md  <- the format, prose
-hub/<name>/SKILL.md            <- hub entries; hub/README.md holds the entry rules
 plugin.json  skills/<name>/    <- the plugin and its skills (scripts: Python + uv)
 com.anthropic.claude-code/     <- Claude Code's hand-written agent files
 .claude-plugin/  .agents/plugins/  <- generated client manifests
 openspec/specs/<domain>/       <- long-lived specs: format, cli, skill, agent, hub, site
 scripts/  scripts/lib/         <- management code (TypeScript on Node) and tests
-site/  DESIGN.md               <- the website (Astro, Pagefind; own pnpm package) and its visual design
+site/  DESIGN.md               <- the website (Astro; own pnpm package) and its visual design
 .agents/knowledge/  .agents/skills/  <- knowledge files, project-harness/; project skills (.claude/skills links)
 ```
 
@@ -59,7 +58,6 @@ site/  DESIGN.md               <- the website (Astro, Pagefind; own pnpm package
 | Writing or editing any file under `skills/`; a skill misbehaves | `.agents/knowledge/skill-quality.md` |
 | Editing a `<!-- shared:… -->` block in a skill | `.agents/knowledge/shared-blocks.md` |
 | Changing the format, the prose specification, or a validator | `.agents/knowledge/format-changes.md` |
-| Adding or reviewing a hub entry | `.agents/knowledge/hub.md` |
 | Editing `site/` or its workflow | `.agents/knowledge/site.md`; `DESIGN.md` before anything visual |
 | A client does not load something; touching a wiring or generated file | `.agents/knowledge/client-matrix.md` |
 | A client or OpenSpec was upgraded; removing a workaround | `.agents/knowledge/compatibility-watch.md` |
@@ -89,7 +87,7 @@ person's own login. Never store a credential in the repository.
 | Plugin layout, wiring, one spec per shipped entry | `just validate` |
 | Skill rules: budgets, layers, steps, shared blocks, links, spec copy | `just skills-check` |
 | Harness links, recipes, budget, symlinks, mirrors | `just harness-check` |
-| `project-harness` and every hub entry conform; hub entry rules | `just harness-md-lint`; `just hub-check` |
+| `project-harness` conforms | `just harness-md-lint` |
 | Specs strict; no unarchived change (merge gate) | `just spec-check`; `just spec-archived` |
 | Site checks and static build | `just site-check`; `just site-build` |
 | Plugin loads in the real clients (local only) | `just clients-validate` |
@@ -113,7 +111,7 @@ archive on the branch → maintainer squash-merges → version bump, `v*` tag re
 | `spec/spec.md` | `spec/spec.zh.md`, `skills/harness-md/references/specification.md`, the format specs |
 | A validator rule | the other validator, the unit tests of both, `openspec/specs/cli/lint/spec.md` |
 | A `justfile` recipe or CI job | the Validation table above, `.agents/knowledge/github/checks.md` |
-| `README.md`, `hub/README.md` | their `.zh.md` mirrors, same change |
+| `README.md` | `README.zh.md`, same change |
 | The site's colours, type, spacing, or components | `DESIGN.md`, same change |
 | A client's loading behaviour | `.agents/knowledge/client-matrix.md` and the watch list |
 | Harness intent (a rule here, a check, a permission) | `.agents/knowledge/project-harness/SKILL.md` first, same pull request |

@@ -10,9 +10,9 @@ the recipe is the source of truth and this table is the map.
 | `checks / lint` | `checks`: pull requests, push to `main` | `just pre-commit` | every hook `Passed`, including `just gen --check` and betterleaks on the whole tree |
 | `checks / test` | `checks` | `just test` | the Node tests of the management scripts and pytest of the skills' Python pass |
 | `checks / plugin` | `checks` | `just gen --check`, `just validate`, `just skills-check`, `just harness-check` | each ends with `...: ok` |
-| `checks / format` | `checks` | `just harness-md-lint`, `just hub-check` | `0 error(s), 0 warning(s)` for `.agents/knowledge/project-harness` and every hub entry; `0 problem(s)` for the hub |
+| `checks / format` | `checks` | `just harness-md-lint` | `0 error(s), 0 warning(s)` for `.agents/knowledge/project-harness` |
 | `checks / spec` | `checks` | `just spec-check` | `openspec validate --all --strict` lists every spec and change as passed |
-| `checks / site` | `checks` | `just site-check`, `just site-build` | the Astro and Biome checks pass and the static build with its Pagefind index completes |
+| `checks / site` | `checks` | `just site-check`, `just site-build` | the Astro and Biome checks pass and the static build completes |
 | `checks / gate` | `checks` | none (aggregator) | success when every `checks /` job above succeeded; required by the ruleset |
 | `secrets / scan` | `secrets`: every push and every pull request | `just secrets-commits <range>` | betterleaks reports no leaks for the commits the push or pull request added; required by the ruleset |
 | `checks / pr` | `pr`: pull request opened, edited, synchronized, reopened, ready for review | `node scripts/check_pr.ts` | `check_pr: ok` (Conventional Commits title of at most 72 characters, every template heading kept; no checklist tick is checked; a pull request opened by `dependabot[bot]` is checked only on the form of its title, not its length or body); required by the ruleset |
@@ -21,7 +21,7 @@ the recipe is the source of truth and this table is the map.
 | `labels / pr` | `pr-labels`: pull request opened, reopened, synchronized, labeled, unlabeled (`pull_request_target`), or dispatch | `just pr-labels <n>` prints the same decision without writing | the decided state label and the label writes; never a required check |
 | `labels / sync` | `labels`: push to `main` touching `.github/labels.json`, or dispatch | `just labels --apply` | the applied changes, or that labels are in sync; holds `issues: write` and never runs on a pull-request event |
 | `release / publish` | `release`: tag `v*` | `just check`, `just dist --tag` | a published release with the plugin archive attached |
-| `site / build`, `site / deploy` | `site`: push to `main` touching `site/`, `spec/`, `hub/`, or the build inputs, or dispatch | `just site-build` | the static output is uploaded and deployed to Pages; never a required check, and it never runs on a pull request (`checks / site` covers those) |
+| `site / build`, `site / deploy` | `site`: push to `main` touching `site/`, `spec/`, or the build inputs, or dispatch | `just site-build` | the static output is uploaded and deployed to Pages; never a required check, and it never runs on a pull request (`checks / site` covers those) |
 
 ## Workflows
 
