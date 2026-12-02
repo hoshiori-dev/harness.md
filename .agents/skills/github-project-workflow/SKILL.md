@@ -61,7 +61,7 @@ Mirror the chosen form's `### <label>` headings
 (the forms are under `.github/ISSUE_TEMPLATE/`)
 in the body and pass the form's labels:
 `gh issue create --title ... --body-file ... --label "type:task" --label "area:harness"`
-. Area labels: `area:format`, `area:plugin`, `area:hub`, `area:site`,
+. Area labels: `area:format`, `area:plugin`, `area:site`,
 `area:harness`.
 
 ## Finish

@@ -6,7 +6,7 @@ and when unsure whether a change needs one.
 Level: spec-anchored.
 The specs under `openspec/specs/`
 are the living description of what the repository ships;
-the format prose, the validators, the skills, the agent, the hub rules,
+the format prose, the validators, the skills, the agent,
 and the site implement them. Tool: OpenSpec 1.17.0 (`openspec` CLI,
 `spec-driven` schema), initialised
 on 2026-11-11 with `openspec init --tools agents`.
@@ -19,7 +19,6 @@ on 2026-11-11 with `openspec init --tools agents`.
 | Validator specs | `openspec/specs/cli/spec.md` (rules for every tool), `openspec/specs/cli/lint/spec.md` | what the validator reports; each implementation's unit tests hold a case for every finding code |
 | Catalog rules | `openspec/specs/skill/spec.md`, `openspec/specs/agent/spec.md` | rules every shipped skill or agent follows |
 | Entry spec | `openspec/specs/<catalog>/<name>/spec.md` for `skill` and `agent` | observable behaviour of one shipped entry, the clients it ships to, and its behavioural test cases (scenarios) |
-| Hub rules | `openspec/specs/hub/spec.md` | what a hub entry must satisfy |
 | Site spec | `openspec/specs/site/spec.md` | the website's behaviour |
 | Change | `openspec/changes/<id>/` (`proposal.md`, `design.md`, `tasks.md`, `specs/` deltas, `.openspec.yaml`) | one proposed change until archived |
 | Archive | `openspec/changes/archive/<date>-<id>/` | the record of a merged change |
@@ -38,8 +37,8 @@ Nothing restates a spec; `AGENTS.md` and the skills point to it.
 |---|---|
 | the format, the prose specification's meaning, a validator finding | OpenSpec change with delta specs under `format/` or `cli/` (`.agents/knowledge/format-changes.md`) |
 | a shipped skill or the agent | OpenSpec change with a delta spec under `skill/<name>` or `agent/<name>`; `just validate` enforces one spec per entry and one entry per spec |
-| the hub's entry rules, the site's behaviour | OpenSpec change with a delta under `hub/` or `site/` |
-| harness, scripts, CI, documentation, a hub entry, site styling or copy, generated files, a reworded sentence that changes no rule | spec-less: straight to a pull request, labelled `spec:skipped` by the `pr-labels` workflow |
+| the site's behaviour | OpenSpec change with a delta under `site/` |
+| harness, scripts, CI, documentation, site styling or copy, generated files, a reworded sentence that changes no rule | spec-less: straight to a pull request, labelled `spec:skipped` by the `pr-labels` workflow |
 
 The harness is machine-checked (`just harness-check`, `just skills-check`)
 instead of specified; a spec for it would be a second copy.

@@ -1,9 +1,8 @@
 ---
-import HubSearch from "../../components/HubSearch.astro";
+import Icon from "../../components/Icon.astro";
 import { SECTIONS, ui } from "../../i18n/ui";
 import Base from "../../layouts/Base.astro";
-import { hubEntries } from "../../lib/hub";
-import { href, type Lang, langPaths } from "../../lib/paths";
+import { HUB_SITE_URL, href, type Lang, langPaths } from "../../lib/paths";
 
 export const getStaticPaths = langPaths;
 
@@ -13,26 +12,13 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = ui(lang);
-const entries = await hubEntries();
 ---
 
 <Base lang={lang} path="/" markdown={false}>
   <div class="wrap">
-    <section class="finder">
-      <h1>{t.home.heading}</h1>
-      <HubSearch lang={lang} entries={entries} size="large" limit={5} />
-      {
-        entries.length > 0 && (
-          <p class="browse">
-            <a href={href("/hub/", lang)}>{t.search.browseAll(entries.length)}</a>
-          </p>
-        )
-      }
-    </section>
-
     <div class="about">
       <section class="what">
-        <h2>{t.home.whatHeading}</h2>
+        <h1>{t.home.heading}</h1>
         {t.home.what.map((paragraph) => <p set:html={paragraph} />)}
 
         <h2 class="next-heading">{t.home.nextHeading}</h2>
@@ -40,7 +26,18 @@ const entries = await hubEntries();
           {
             t.home.next.map((item) => (
               <li>
-                <a href={href(item.path, lang)}>{item.label}</a>
+                <a
+                  href={item.external ? HUB_SITE_URL : href(item.path, lang)}
+                  class={item.external ? "external" : undefined}
+                >
+                  {item.label}
+                  {item.external && (
+                    <>
+                      <Icon name="arrow-up-right" size={14} />
+                      <span class="visually-hidden">{t.parens(t.externalSite)}</span>
+                    </>
+                  )}
+                </a>
                 <span>{item.note}</span>
               </li>
             ))
@@ -72,28 +69,17 @@ const entries = await hubEntries();
 </Base>
 
 <style>
-  .finder {
-    max-width: 46rem;
-    padding-block: clamp(2rem, 6vh, 4rem) 1rem;
-  }
-
-  .finder h1 {
-    font-size: clamp(1.75rem, 1.1rem + 2.6vw, 2.75rem);
-    letter-spacing: -0.015em;
-    margin-bottom: 1.5rem;
-  }
-
-  .browse {
-    margin-top: 1.25rem;
-  }
-
   .about {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 3rem;
-    margin-top: 4rem;
     padding-top: 3rem;
-    border-top: 1px solid var(--rule);
+  }
+
+  .what h1 {
+    font-size: 2.25rem;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
   }
 
   h2 {
@@ -171,7 +157,13 @@ const entries = await hubEntries();
     font-size: 1.0625rem;
   }
 
-  .next span {
+  .next a.external {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .next span:not(.visually-hidden) {
     display: block;
     margin-top: 0.125rem;
     color: var(--muted);

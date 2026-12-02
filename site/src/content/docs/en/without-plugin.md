@@ -6,12 +6,15 @@ order: 4
 ---
 
 Writing a `HARNESS.md` requires the specification; understanding one does not.
-So an entry from the [hub](../../hub/) works with any coding agent,
-with nothing installed.
+So an entry from the [hub](https://hoshiori-dev.github.io/harness.hub/)
+works with any coding agent, with nothing installed.
 
 ## Give the agent the entry, then state the goal
 
-1. Pick an entry in the hub and copy the address of its `SKILL.md`,
+1. Pick an entry in the [hub](https://hoshiori-dev.github.io/harness.hub/)
+   and copy the address of its `SKILL.md`
+   (or take `skills/<name>/SKILL.md` from
+   [hoshiori-dev/harness.hub](https://github.com/hoshiori-dev/harness.hub)),
    or download that file to any place you like.
 2. Tell your coding agent what the project is for
    and give it the address or the path.
