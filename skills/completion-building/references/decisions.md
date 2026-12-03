@@ -80,8 +80,10 @@ recommend medium, say that at this thickness the project gets
 the review rules alone (no step that agrees a change, no contract, no tool),
 give the row's reason for leaving the rest out,
 and return decisions 1 to 10 as not built.
-When decision 11 is open, return the thickness open too,
-with omitted and the review alone as the options.
+When decision 11 is open, the thickness a row selects stands,
+omitted included: return decision 11 open beside it,
+and with omitted say that any answer but no review
+keeps the layer, for the review rules alone.
 A handover that settled omitted stands: say once, with the evidence,
 that agents review changes here and nothing will state what a review
 is judged on.

@@ -267,7 +267,8 @@ Report a fitting one that was left out.
    `.gitignore` line, each marker file, and each restating document or spec
    an agreed decision says to change. At a thickness of light the list is
    the entrypoint entry and, when agreed, the `.gitignore` line.
-   An agreed review adds the files `references/review.md` lists.
+   An agreed review adds the files `references/review.md` lists;
+   with the review alone, do only steps 1 and 10.
    Under an entry this list is checked against
    the plan's files: report a difference and write only what the plan
    lists. A handover that asks for the plan only gets this list
@@ -276,7 +277,7 @@ Report a fitting one that was left out.
    behaviour changes in plan mode with the four answers,
    and name the agreed full check for finishing a task.
    Read [references/completion-boundary.md](references/completion-boundary.md) when stating the four answers.
-   Apply the handoff step below when agreed, then go to Verify.
+   Apply the handoff step and step 10 when agreed, then go to Verify.
 3. **Deposit the contract.** Rework
    [assets/knowledge-spec-workflow.md](assets/knowledge-spec-workflow.md)
    line by line: resolve every `# CONFIGURE:` line from the agreed decisions
@@ -320,7 +321,6 @@ Report a fitting one that was left out.
 10. **Review.** Read [references/review.md](references/review.md) when a review was agreed:
     its build section reworks [assets/knowledge-review.md](assets/knowledge-review.md)
     and [assets/reviewer-brief.md](assets/reviewer-brief.md).
-    With the review alone, skip steps 4.2 to 4.9.
 
 Done when: every file on the list is written or its blocker
 is on the pending decisions list, and nothing outside the list changed.
