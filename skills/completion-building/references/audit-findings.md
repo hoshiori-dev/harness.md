@@ -32,6 +32,31 @@ Report a finding when:
   recorded approval for one person who reviews in conversation (**excessive**, **low**),
   or conversational approval where agents work unattended (**missing**, **high**).
 
+Review (read [review.md](review.md) when reporting one of these).
+Report none of them when no agent reviews code
+and no file tells one to: a missing basis is then no finding.
+
+- agents are told to review changes and no file says
+  what a review is judged on: **missing**, **high**
+  (cite the line that orders the review; disposition: a review basis).
+  A read-only reviewer and its instructions already in the project
+  are named in the finding as kept; never propose deleting them;
+- a review repeats until the reviewer reports nothing,
+  or passes only with no findings: **contradictory**, **medium**
+  (a reviewer asked for problems always reports some, so the loop
+  has no end; disposition: a rule that ends the review
+  by what the last round's fixes changed, and a limit on rounds);
+- rounds with no limit, or no rule for when another round is needed:
+  **missing**, **medium**;
+- a review that may start before its pre-review checks are green:
+  **contradictory**, **medium** (cite both steps;
+  disposition: the review starts on green checks);
+- a reviewer that can change files: **contradictory**, **high**;
+- a basis with a row for a component the project lacks,
+  or naming a party who cannot supply input here: **stale**, **medium**;
+- a reviewer whose standing instructions and per-run brief together
+  omit the applicable rows: **invisible**, **medium** (fix the handoff).
+
 ## Form and disposition
 
 Each finding takes the form of the finding classes rule above,

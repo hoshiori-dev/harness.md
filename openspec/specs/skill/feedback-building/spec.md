@@ -53,15 +53,19 @@ Every check or test command the agent writes SHALL use the tool's own quiet flag
 - **THEN** the agent keeps its native output, records that in one sentence in the knowledge file, and offers a scoped command
 
 ### Requirement: Nothing built here blocks
-The agent SHALL NOT add a hook, a CI job, or any mechanism that stops a commit or a merge; a check that must block SHALL be described in the hand back for the layer that owns Gates. A reviewer it sets up SHALL be read-only and SHALL be asked to skip style.
+The agent SHALL NOT add a hook, a CI job, or any mechanism that stops a commit or a merge; a check that must block SHALL be described in the hand back for the layer that owns Gates. It SHALL NOT build a reviewer or a review procedure; a review among the decisions handed to it SHALL be described in the hand back for the layer that owns Completion.
 
 #### Scenario: Style sentence a tool could enforce
 - **WHEN** the agreed decisions handed over for the layer include the style rule "coverage never drops below 80%"
 - **THEN** the sentence is returned in the hand back for the layer that owns Gates and no coverage gate is built
 
+#### Scenario: Review handed over
+- **WHEN** the agreed decisions handed over for the layer include "a second agent reviews every change before the pull request"
+- **THEN** the agent builds no reviewer and no reviewer instructions, and returns the sentence in the hand back for the layer that owns Completion
+
 #### Scenario: Client without subagents
-- **WHEN** the agreed decisions include a review pass and the client cannot dispatch subagents
-- **THEN** the agent delivers the self-check step only and records the missing reviewer in the knowledge file
+- **WHEN** the agreed decisions include a self-check step and a review pass, and the client cannot dispatch subagents
+- **THEN** the agent delivers the self-check step, builds nothing for the review, and returns the review in the hand back for the layer that owns Completion
 
 #### Scenario: Missing observation tool
 - **WHEN** the agreed decisions rely on a browser-driving tool that is not registered with the client
@@ -99,7 +103,7 @@ In audit mode the agent SHALL compare the project with the anchor document's tex
 
 #### Scenario: Reviewer that can write
 - **WHEN** the project's reviewer subagent is configured with tools that edit files
-- **THEN** the finding's severity is `high`
+- **THEN** the audit of this layer reports no finding about the reviewer and names it in the hand back for the layer that owns Completion
 
 ### Requirement: Routes are added or owed
 The agent SHALL put the fast, full, and scoped commands and the route to its knowledge file into the entrypoint only when the entrypoint exists and stays within its budget, and otherwise SHALL hand them back as a route owed, naming the situation, the file, and the command lines.
@@ -151,7 +155,7 @@ In decide mode the agent SHALL return a recommended thickness with its reasons a
 
 #### Scenario: Decisions covered
 - **WHEN** decide mode hands back for a project where the layer is not recommended as omitted
-- **THEN** the command surface, a scoped test command, time budgets, output shape, how the system is run, how it is driven and observed, test practice, evidence, a review pass, a session-start check, and human verification each appear as settled or as open
+- **THEN** the command surface, a scoped test command, time budgets, output shape, how the system is run, how it is driven and observed, test practice, evidence, self-check steps, a session-start check, and human verification each appear as settled or as open, and no decision about a reviewer appears
 
 #### Scenario: Library
 - **WHEN** the project is a library with a test suite
@@ -163,7 +167,7 @@ In decide mode the agent SHALL return a recommended thickness with its reasons a
 
 #### Scenario: Throwaway project
 - **WHEN** the conditions say the project is discarded within weeks
-- **THEN** the hand back recommends no review pass and says so with the reason
+- **THEN** the hand back recommends no self-check step and says so with the reason
 
 #### Scenario: Slow suite
 - **WHEN** the full check is reported to take forty minutes
@@ -174,7 +178,7 @@ In decide mode the agent SHALL return a recommended thickness with its reasons a
 - **THEN** the decision is returned as open with its options, the recommended one first with its reason, and the agent asks the user nothing
 
 ### Requirement: Returned decisions and descriptions stand alone
-What the agent returns in decide or describe mode SHALL name the fast, full, and scoped commands as typed with their durations, what each prints on success and failure, how the system is started, checked, and stopped, each observation tool and its use, where fixtures and seed data live, how golden files are updated, what evidence a finished task carries, any review pass, and what is left to a human, in prose that uses no term defined only by the plugin.
+What the agent returns in decide or describe mode SHALL name the fast, full, and scoped commands as typed with their durations, what each prints on success and failure, how the system is started, checked, and stopped, each observation tool and its use, where fixtures and seed data live, how golden files are updated, what evidence a finished task carries, any self-check step, and what is left to a human, in prose that uses no term defined only by the plugin.
 
 #### Scenario: Reader without the plugin
 - **WHEN** a reader who has never seen the plugin reads a returned description, or the settled decisions of a hand back
@@ -192,5 +196,5 @@ What the agent returns in decide or describe mode SHALL name the fast, full, and
 In describe mode the agent SHALL describe the verification the project has today as prose fit for a `HARNESS.md`, SHALL mark inferred intent as inferred, and SHALL NOT replace an observed practice with a recommendation.
 
 #### Scenario: Intent not recorded
-- **WHEN** describe mode finds a reviewer subagent and no document says why the project has one
-- **THEN** the description states that the reviewer exists and marks its purpose as inferred
+- **WHEN** describe mode finds a self-check step before every pull request and no document says why the project has one
+- **THEN** the description states that the step exists and marks its purpose as inferred

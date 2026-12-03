@@ -46,12 +46,15 @@ Approval is given {{MODE}}. <!-- # CONFIGURE: {{MODE}}: "in the conversation: <o
    change touches structure, interfaces, or dependencies, is approved by
    {{OWNER}} before any task list is written. The draft pull request opens <!-- # CONFIGURE: {{OWNER}}: a role or name, never "the team". -->
    when the spec is complete, and the agent stops there until approval.
-2. When the last task is verified, the pull request is marked ready with the
-   record still open. After the review closes, {{FREEZER}} freezes the <!-- # CONFIGURE: {{FREEZER}}: "the implementer, or a maintainer who pulled the fork's branch". -->
+2. When the last task is verified, {{REVIEW_STEP}}mark the pull request <!-- # CONFIGURE: {{REVIEW_STEP}}: when a review procedure is built, "follow <review file>'s procedure and, when its outcome allows handoff, "; otherwise leave empty. -->
+   ready with the record still open.
+   After the human review closes, {{FREEZER}} freezes the <!-- # CONFIGURE: {{FREEZER}}: "the implementer, or a maintainer who pulled the fork's branch". -->
    record on the pull request's branch: the change is archived, merged into
-   the living specs, or declared frozen at a named commit. A commit after
-   the freeze reopens the review. Tasks follow the first approval; the
-   freeze follows the review of the ready pull request.
+   the living specs, or declared frozen at a named commit.
+   Push the freeze through the project's authorized workflow.
+   A commit after the freeze reopens the review. Ask the gate owner again.
+   Tasks follow the first approval.
+   The freeze follows the review of the ready pull request.
 
 {{RECORDED}} <!-- # CONFIGURE: {{RECORDED}}: approval on the pull request: "A person with write access adds `spec:approved`; it records the version approved and is removed automatically when the spec or design changes afterwards, so it is taken again. The awaiting-archive check stays red on a ready pull request until the freeze; that is the merge block." Approval in the conversation: "Nothing revokes a closing: before pushing or handing over, compare the branch tip with the freeze commit and ask again when they differ." -->
 
