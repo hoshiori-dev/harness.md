@@ -78,3 +78,7 @@
   within their approved audience. Check the actual scope a reviewer receives.
   Verify: cases for fixes requiring CI, checks on untrusted changes,
   a record with a restricted audience, updated input scope, and dynamic briefs.
+- [x] 5.3 Use the contract as the source of the workflow skill's finish rules
+  and keep check output inside the review's data boundary.
+  Verify: the workflow marker reaches the contract before ready,
+  and a red check's output is treated as evidence.
