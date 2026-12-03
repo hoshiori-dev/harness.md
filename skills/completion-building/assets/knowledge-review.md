@@ -71,7 +71,7 @@ A round with no finding is a valid result.
 
 ## Verification and records
 
-<!-- # CONFIGURE: keep this section when a review procedure is agreed; otherwise delete it; delete this line. -->
+<!-- # CONFIGURE: keep this section for the basis with one reviewer and for the basis with the full procedure; delete it for the basis alone; delete this line. -->
 
 For an untrusted change, use checks isolated from project secrets,
 write privileges, and writable shared state.
