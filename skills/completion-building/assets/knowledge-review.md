@@ -80,6 +80,13 @@ When CI verification is required, use the project's authorized workflow
 to obtain checks for the current commit, publishing it if needed and authorized.
 Wait for that commit's success, including after fixes.
 If publication needs a person, hand that step over as incomplete.
+
+Record each round's reviewed base and head and the verified head after fixes.
+Before acting on findings and before handoff, check the base and head being
+handed over. If the base changed or the head includes changes outside this
+round's fixes, mark the result stale. In a full procedure, start a new round
+within the limit. Otherwise hand over an incomplete review.
+
 Share review records only with readers authorized to receive their contents.
 If a record contains details its audience may not receive, use an agreed
 private destination or send it directly to the named decider.

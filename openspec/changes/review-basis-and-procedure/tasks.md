@@ -82,3 +82,5 @@
   and keep check output inside the review's data boundary.
   Verify: the workflow marker reaches the contract before ready,
   and a red check's output is treated as evidence.
+- [x] 5.4 Bind each review result to the commits the reviewer read.
+  Verify: an outside update during review invalidates the older result.
