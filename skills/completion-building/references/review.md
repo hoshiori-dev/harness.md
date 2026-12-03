@@ -60,16 +60,17 @@ The parts of every shape but the first are settled or open one by one:
 
 - the rows of the basis (next section);
 - the checks a review waits for:
-  the full check, and where the project has CI the checks that report
-  on a change, both from the agreed decisions of the Feedback and Gates layers
-  or found in step 1; with none, say so and return the gap for those layers;
+  the full check and any CI checks that verify the change before review.
+  Take them from the agreed Feedback and Gates decisions or step 1.
+  Leave merge gates that wait for review or freeze in their later step.
+  With no pre-review check, say so and return the gap for those layers;
 - the limit on rounds (the full procedure only): five, unless the handover gives another;
 - where the record goes: where the Feedback layer's evidence decision
   puts evidence (the final message, or the pull or merge request);
   posting it is an outward action under the Authority layer's rules;
 - who decides a finding the agent may not settle alone:
   open unless the handover or a project file names the person or role;
-- the pipeline reviewer (the full procedure only): only where the project has CI;
+- the pipeline reviewer (the full procedure only): when a change adds or touches CI;
 - the two rules under "A project others can read": only where they apply.
 
 ## The rows of a basis
@@ -94,10 +95,9 @@ Rules for every row:
 
 - State only what was observed or given.
   Nothing assumes the project is public.
-  A private repository where only named people can push
-  has no outside actor: no row names one,
-  and "outside the model" says so ("anyone without push access:
-  the repository is private").
+  A private repository with no outside contributors has no outside
+  supplier through its repository channels.
+  Settle runtime suppliers from each component's observed input channels.
 - A supplier the evidence does not show is an open decision
   ("who can send requests to the API: not shown by the repository"),
   with the kinds of supplier as options. Fill in none.
@@ -114,6 +114,12 @@ Rules for every row:
   A defect seen while reading is returned among the contradictions found.
 
 ## What a finding states
+
+Use the base's review rules. When a component or input channel is absent
+or unsettled there, use only provisional scope independently checked
+against project facts and observed input channels. Review proposed table edits
+as part of the change. Leave review coverage incomplete where scope remains
+unresolved.
 
 The same two forms wherever a basis is built:
 
@@ -146,7 +152,8 @@ names the job and hands over the rows each time.
 - **Read-only.** Tools that read and search, and none that write.
   Where the client can restrict a subagent's tools, restrict them there,
   so the limit is enforced and not merely requested.
-- **Clean context.** It is given the base and head of the change,
+- **Clean context.** Start it with the base's trusted project instructions
+  and tooling. It is given the base and head of the change,
   the task statement or specification, the rows of the components touched
   word for word, and the two forms of a finding.
   Never the conversation that produced the change,
@@ -163,7 +170,7 @@ Where the instructions live:
 | Client | Form |
 |---|---|
 | A client with subagents | that client's own subagent definition, holding the instructions and only tools that read, search, and list; confirm the format in the client's current documentation |
-| No subagents | a file in the knowledge directory, given to a fresh session together with the rows and the change |
+| No subagents | a file in the knowledge directory, given with the rows and the change to a fresh session started in the trusted base context |
 
 With more than one client in use, the instructions are that file,
 and each client's definition, where it has one, points to it.
@@ -192,20 +199,21 @@ it is fixed and the checks run again.
    implementation (the implementation question of every row touched,
    and whether the change does what its task or specification asks);
    security (the security question of every row touched);
-   and, where the project has CI and the change touches a workflow file
+   and, when the change adds CI or touches a workflow file
    or a script, recipe, or hook configuration a workflow runs,
    pipeline (each changed job from its trigger to its result:
    which events start it, whose code it then runs,
    what its token may write, which secrets it holds,
    and whether a required check can now be gained or skipped).
 2. A reviewer that did not report is started again, once;
-   when it fails again, the review has not run.
-   The owning agent confirms each finding itself:
+   on the second failure, stop and follow "No reviewer available".
+   Once every reviewer has reported, the owning agent confirms each finding:
    it opens what the finding names and fills the form in the row's typical use.
 3. It fixes a confirmed finding only when the fix costs less than the harm,
    and records every other with the reason it stays.
 4. It runs the checks again and waits until they are green as at the start.
 5. It decides the next step, taking the first line that applies:
+   - review coverage is incomplete: hand the decision to a person;
    - a finding worth fixing stays open,
      because its fix is a person's decision: the review has not passed;
    - a fix of this round changed logic (code, a script, a check,
@@ -215,8 +223,7 @@ it is fixed and the checks run again.
    - otherwise (nothing was fixed, or only wording, typos, and layout):
      the review has passed.
 
-Passing is decided by what the last round's fixes changed,
-never by a reviewer reporting nothing.
+A complete round with no findings can pass under the same decision above.
 
 **Record.** Per round: the reviewers run, the findings fixed,
 and the findings left with their reasons.
@@ -235,8 +242,9 @@ From then on the person decides change by change
 and controls when a review runs.
 
 **No reviewer available.** When the client cannot start a subagent,
-each reviewer runs in a fresh session, and the record says so.
-When that is not possible either, or a reviewer failed twice,
+each reviewer runs in a fresh session started with the base's trusted project
+instructions and tooling, with the head read only as change data.
+Record the fallback. When it is unavailable, or a reviewer failed twice,
 the review has not run: the change is left as it is,
 and the agent asks a person whether its own review may stand in this once.
 It never makes that substitution itself.
@@ -301,11 +309,14 @@ Deposit what the agreed shape lists and nothing more.
    invent no command: build the basis alone, leave the procedure out,
    report the deviation, and hand back the missing check
    for the layers that own Feedback and Gates.
-4. Route the file from the entrypoint, with the condition
-   "before reviewing a change, briefing a reviewer,
-   or deciding which review findings to act on";
-   only when the entrypoint exists and stays within its budget,
-   otherwise hand back a route owed.
+4. Route the file from the entrypoint before an agent reviews a change.
+   When a procedure is built, route it also before handing over a finished
+   change. In a specification contract built alongside it, point the finishing
+   step at the review file before marking the change ready.
+   Include that pointer in the plan for any existing finishing file that
+   needs it, and write it only when the plan lists the file.
+   Add the entrypoint route only when the entrypoint exists and stays
+   within budget. Otherwise hand back a route owed.
 
 ## Verifying a built review
 

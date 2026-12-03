@@ -28,7 +28,7 @@ for the parties that row says can supply input and for no one else.
 **Pipeline.** Follow each changed job from its trigger to its result:
 which events start it, whose code it then runs, what its token may write,
 which secrets it holds,
-and whether a required check can now be gained or skipped. <!-- # CONFIGURE: delete the Pipeline paragraph when the project has no CI; delete this comment. -->
+and whether a required check can now be gained or skipped.
 
 Skip style, naming, and formatting: tools check those.
 

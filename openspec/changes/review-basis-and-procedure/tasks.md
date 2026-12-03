@@ -65,3 +65,12 @@
   Verify: every scenario has a recorded pass or fail.
 - [x] 4.5 `just clients-validate`.
   Verify: exits 0, or the pull request says which client was not available.
+
+## 5. Review follow-up
+
+- [x] 5.1 Correct the review start, scope, and outcome in the deposited rules
+  and the methodology manual.
+  Verify: the generated review runs before handoff, starts with the checks
+  available before review, covers actual inputs and new components,
+  uses a trusted context, and stops when a reviewer fails twice.
+  A completed round with no findings can pass.

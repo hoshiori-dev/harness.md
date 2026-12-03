@@ -46,8 +46,9 @@ Approval is given {{MODE}}. <!-- # CONFIGURE: {{MODE}}: "in the conversation: <o
    change touches structure, interfaces, or dependencies, is approved by
    {{OWNER}} before any task list is written. The draft pull request opens <!-- # CONFIGURE: {{OWNER}}: a role or name, never "the team". -->
    when the spec is complete, and the agent stops there until approval.
-2. When the last task is verified, the pull request is marked ready with the
-   record still open. After the review closes, {{FREEZER}} freezes the <!-- # CONFIGURE: {{FREEZER}}: "the implementer, or a maintainer who pulled the fork's branch". -->
+2. When the last task is verified, {{REVIEW_STEP}}mark the pull request <!-- # CONFIGURE: {{REVIEW_STEP}}: when a review procedure is built, "follow <review file>'s procedure and, when its outcome allows handoff, "; otherwise leave empty. -->
+   ready with the record still open.
+   After the human review closes, {{FREEZER}} freezes the <!-- # CONFIGURE: {{FREEZER}}: "the implementer, or a maintainer who pulled the fork's branch". -->
    record on the pull request's branch: the change is archived, merged into
    the living specs, or declared frozen at a named commit. A commit after
    the freeze reopens the review. Tasks follow the first approval; the

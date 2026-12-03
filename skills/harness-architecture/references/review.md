@@ -31,16 +31,18 @@ The basis is what tells a reachable problem from an unreachable one;
 a reviewer briefed without it invents a wider model than the project has.
 
 The basis comes from the project.
-A private repository with three committers has no outside attacker,
-and a template handed to unknown projects has to assume the worst of them.
+A private repository without outside contributors has no outside input
+through its contribution channels. Its deployed services may have outside
+callers. Judge templates handed to unknown projects for the least protected
+project that could receive them.
 
 ## When a review is over
 
-Never when a reviewer reports nothing: that day may not come,
-and "no findings" as the pass mark fails sound code.
-A review passes by what its last round's fixes changed:
-when they changed logic, another round looks at the whole change;
-when nothing was fixed, or only wording and layout, it has passed.
+A review can pass after a complete round with no findings.
+When there are findings, confirm them and fix the ones worth fixing.
+A fix to logic calls for another round on the whole change.
+When the round is complete and no finding worth fixing is left open,
+it passes if nothing was fixed or the fixes were limited to wording and layout.
 A limit on rounds ends the rest without a pass,
 and a person decides what happens to that change.
 
