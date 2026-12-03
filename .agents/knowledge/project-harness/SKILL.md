@@ -41,9 +41,7 @@ those tests are run by hand.
 
 Always with a human: approving a specification, merging, tagging and releasing,
 changing any setting on GitHub,
-and anything that touches another repository
-(including deprecating `hoshiori-dev/harness-builder`,
-the plugin this one replaces).
+and anything that touches another repository.
 
 The repository's first implementation was written in one pass,
 before these rules existed. The rules below apply to every change after it.
@@ -618,5 +616,3 @@ the artifact is fixed or this file is changed first, in its own pull request.
   <https://www.thoughtworks.com/radar/techniques/agent-instruction-bloat>
 - Anthropic, "Claude Code sandboxing", for isolation over prompts:
   <https://www.anthropic.com/engineering/claude-code-sandboxing>
-- `hoshiori-dev/harness-builder`, the predecessor plugin whose practice the
-  skills here carry forward: <https://github.com/hoshiori-dev/harness-builder>

@@ -187,10 +187,6 @@ Claude Code 版的插件另外带两个只读的 Agent。
 Codex 和 Antigravity 的插件目前还不能包含 Agent，在这两个客户端里，
 入口改用普通的子 Agent。
 
-如果你用过
-[`harness-builder`](https://github.com/hoshiori-dev/harness-builder)，
-它已经由这个插件取代。
-
 ## 开发
 
 打开开发容器，运行 `just check`。这个仓库对自己用的是同一套方法：

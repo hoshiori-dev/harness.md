@@ -22,8 +22,7 @@ The matrix describes how things work today and points here for why.
 The Agent Skills specification is also a dependency of the `HARNESS.md`
 format, which writes out its hard rules: a change of one of them
 is a format change (`.agents/knowledge/format-changes.md`).
-The rows below were verified in the predecessor repository (harness-builder)
-and carried over; re-run each "Re-check how" at the first reclamation.
+Re-run each "Re-check how" of the rows below at the first reclamation.
 
 ## Watch list
 
@@ -32,7 +31,7 @@ with the workaround built for it or, where the capability is simply not offered,
 the check that keeps it from creeping back.
 When the resolving condition is true, apply the disposition in one change,
 update the matrix, and delete the row.
-IDs are kept from the predecessor, so numbers are not contiguous.
+IDs are never reused, so numbers are not contiguous.
 
 | ID | Limitation | Workaround in this repository | Re-check how | Resolved when | Then |
 |---|---|---|---|---|---|
