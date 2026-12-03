@@ -128,7 +128,7 @@ site-check:
 # The checks that need neither openspec, the website build, nor betterleaks; the push workflow runs them on every branch but main.
 check-fast: (gen "--check") lint validate skills-check harness-check harness-md-lint test
 
-# Everything CI runs.
+# Everything CI runs except version-check, which needs the base commit and the release tags.
 check: check-fast spec-check site-check site-build secrets
 
 # Validate the package with the installed client CLIs (local only; CI has no clients). Antigravity installs from the unpacked release archive: it copies the whole directory it is given, and the working tree holds node_modules and the website.
