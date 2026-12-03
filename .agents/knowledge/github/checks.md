@@ -9,7 +9,7 @@ the recipe is the source of truth and this table is the map.
 | `push / check-fast` | `push`: every push to a branch other than `main` | `just check-fast` | Biome, `tsc`, Ruff, the tests, and each check script end clean |
 | `checks / lint` | `checks`: pull requests, push to `main` | `just pre-commit` | every hook `Passed`, including `just gen --check` and betterleaks on the whole tree |
 | `checks / test` | `checks` | `just test` | the Node tests of the management scripts and pytest of the skills' Python pass |
-| `checks / plugin` | `checks` | `just gen --check`, `just validate`, `just skills-check`, `just harness-check` | each ends with `...: ok` |
+| `checks / plugin` | `checks` | `just gen --check`, `just validate`, `just skills-check`, `just harness-check`, `just version-check` | each ends with `...: ok` |
 | `checks / format` | `checks` | `just harness-md-lint` | `0 error(s), 0 warning(s)` for `.agents/knowledge/project-harness` |
 | `checks / spec` | `checks` | `just spec-check` | `openspec validate --all --strict` lists every spec and change as passed |
 | `checks / site` | `checks` | `just site-check`, `just site-build` | the Astro and Biome checks pass and the static build completes |
@@ -20,7 +20,8 @@ the recipe is the source of truth and this table is the map.
 | `checks / spec-archived` or `checks / awaiting-archive` | `pr`, after `archive-verdict` | none (carrier) | the job succeeds under the first name when no change is unarchived and under the second while one is; only `checks / spec-archived` is required by the ruleset, so the merge stays blocked until the archive lands and nothing turns red |
 | `labels / pr` | `pr-labels`: pull request opened, reopened, synchronized, labeled, unlabeled (`pull_request_target`), or dispatch | `just pr-labels <n>` prints the same decision without writing | the decided state label and the label writes; never a required check |
 | `labels / sync` | `labels`: push to `main` touching `.github/labels.json`, or dispatch | `just labels --apply` | the applied changes, or that labels are in sync; holds `issues: write` and never runs on a pull-request event |
-| `release / publish` | `release`: tag `v*` | `just check`, `just dist --tag` | a published release with the plugin archive attached |
+| `release / check` | `release`: push to `main` touching `plugin.json`, or dispatch on `main` | `just release-plan` | decides whether `HEAD` advanced to an untagged version and should release |
+| `release / publish` | `release`, after `release / check` when version advanced | `just check`, `just dist --tag` | a published release (with `--prerelease` when applicable) and archive attached |
 | `site / build`, `site / deploy` | `site`: push to `main` touching `site/`, `spec/`, or the build inputs, or dispatch | `just site-build` | the static output is uploaded and deployed to Pages; never a required check, and it never runs on a pull request (`checks / site` covers those) |
 
 ## Workflows
@@ -62,6 +63,14 @@ the recipe is the source of truth and this table is the map.
   no third-party action beyond the pinned checkout, pnpm, and node setup;
   dependencies installed from `main`'s lockfile without install scripts.
   A change to it is reviewed against this list.
+- `release` splits into `release / check` (`contents: read`)
+  and `release / publish` (`contents: write`).
+  On a push to `main` touching `plugin.json`,
+  `release / check` skips non-version edits and already-tagged commits,
+  and refuses downgrades;
+  when a new version lands, `release / publish` checks out that exact commit SHA,
+  runs `just check` and `just dist --tag`,
+  and creates the `v<version>` tag and GitHub Release.
 
 Not in CI: `just clients-validate` needs the client CLIs and runs
 in the dev container only;

@@ -340,6 +340,9 @@ What the gates enforce, by concern:
 - the plugin package and client wiring are consistent
   and every shipped entry has exactly one spec (`just validate`,
   `just gen --check`);
+- `plugin.json#version` is valid SemVer, does not decrease against the base branch,
+  and does not collide with or fall below an existing release tag
+  (`just version-check`, leaving unchanged versions passing);
 - the harness is true to the repository:
   links, recipes, budgets, symlinks, mirrors (`just harness-check`);
 - specs are valid in strict mode (`just spec-check`);
@@ -451,9 +454,12 @@ Squash is the only merge method.
 under Gates, on a branch that is up to date with `main`,
 and forbids direct pushes. Only the maintainer merges.
 
-Releases are cut by the maintainer:
-a version bump in `plugin.json` on `main`, then a `v*` tag,
-which triggers the release workflow.
+Releases are cut by the maintainer through `main`:
+ordinary pull requests leave `plugin.json#version` unchanged,
+and merging a dedicated version-bump pull request into `main`
+triggers the release workflow to tag `v<version>`
+and publish the archive automatically
+(`workflow_dispatch` on `main` handles an initial or manual cut).
 
 Labels are `type:*`, `area:*` (`format`, `plugin`, `site`, `harness`),
 and `spec:*` (the state of a pull request's OpenSpec change);

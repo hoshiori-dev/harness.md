@@ -130,9 +130,12 @@ execute non-interactively, and read the result back.
 
 ## Releases (the maintainer's)
 
-Bump `version` in `plugin.json` through a normal pull request
-(`just gen` updates the mirrors), merge,
-then the maintainer tags `v<version>` on `main` and pushes the tag;
-the release workflow builds and publishes the archive.
-An agent prepares the bump and verifies afterwards
-with `gh release view v<version>`; it never tags.
+Ordinary pull requests leave `version` in `plugin.json` unchanged.
+To release, prepare a dedicated version-bump pull request
+(`plugin.json` plus `just gen` to update the mirrors);
+once the maintainer merges it into `main`,
+the release workflow automatically tags `v<version>`
+and builds and publishes the archive
+(`workflow_dispatch` on `main` handles an initial release or manual retry).
+An agent prepares the bump pull request when asked and verifies afterwards
+with `gh release view v<version>`; it never merges, tags, or dispatches a release.

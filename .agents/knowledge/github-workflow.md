@@ -15,7 +15,7 @@ who also reviews outside contributions. Remote settings:
 | Issues | every unit of work; the forms (bug, feature, task) set the type label |
 | Labels | `type:*` (what), `area:*` (where: `format`, `plugin`, `site`, `harness`), `spec:skipped \| pending \| approved \| archived` (OpenSpec state, maintained by the `pr-labels` workflow; only `spec:approved` is added by a person), `dependencies`; defined in `.github/labels.json`, applied by the `labels` workflow on push to `main` (`just labels` shows drift) |
 | Pull requests | the only path into `main`; draft first, body from `.github/pull_request_template.md` |
-| Releases | one per `v*` tag, with the plugin archive attached by the release workflow |
+| Releases | created automatically by the release workflow when a `plugin.json` version bump enters `main` (or via `workflow_dispatch` on `main`), tagging `v<version>` and attaching the plugin archive |
 | Pages | the website, built from `site/` and deployed by the site workflow from `main` |
 | Not used | milestones, projects, discussions, wikis: they would repeat state the issues and pull requests already hold; add one only when something would be lost without it |
 
