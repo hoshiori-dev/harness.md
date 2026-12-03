@@ -184,6 +184,12 @@ Then, by branch:
 - **Lookup**: read [references/layers.md](references/layers.md) when asked
   which layer or section covers a topic; name the section and the layer.
 
+Whatever the branch, read [references/review.md](references/review.md) when the question is about agents reviewing changes:
+why a reviewer keeps reporting problems, how much review a project needs,
+which findings to fix, or when a review is over.
+A request to write a project's review rules is a build (step 4);
+the layer that owns it is Completion.
+
 Done when: every decision has exactly one recommendation with its reason,
 and every placement names one home.
 
