@@ -82,7 +82,7 @@ the behavioural tests of the skills need an agent and run by hand
 In CI but not in `just check`: `just version-check`,
 which needs the base commit and the `v*` tags
 that a shallow or detached checkout lacks;
-run it yourself before pushing a version bump.
+run it yourself after `git fetch` before pushing a version bump.
 
 Every `uses:` is pinned to a commit SHA with the version tag
 in a trailing comment, and every checkout sets `persist-credentials: false`;

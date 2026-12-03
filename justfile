@@ -51,7 +51,7 @@ validate:
     node scripts/check_plugin.ts
 
 # Check that plugin.json#version is valid SemVer, did not decrease against base, and does not collide with an existing release tag.
-version-check base="main":
+version-check base="origin/main":
     node scripts/check_version.ts --base "$1"
 
 # Decide whether HEAD should publish a release (`--before <sha>` or `--dispatch`).
