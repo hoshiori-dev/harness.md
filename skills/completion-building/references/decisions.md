@@ -1,7 +1,7 @@
 # Completion Decisions
 
 Read when running step 2 (decide mode) or auditing without an anchor document:
-this file holds the layer's thickness table and all ten decisions.
+this file holds the layer's thickness table and all eleven decisions.
 
 ## Thickness
 
@@ -69,10 +69,24 @@ that this condition was not given and which answer would change it.
 When the handover carries a settled thickness, return the decisions that
 thickness leaves and do not re-decide it;
 when the conditions select another, say so once with the evidence.
-Omitted leaves no decision below. Light leaves decisions 6, 7, 8, and 9;
+Omitted leaves no decision below. Light leaves decisions 6, 7, 8, 9, and 11;
 the others fall away with the contract.
 
-## The ten decisions
+**Review keeps the layer.** Decision 11 is settled from its own conditions,
+not from the thickness, and is returned with every recommendation.
+When a row above selects omitted and decision 11 comes out
+as anything but no review, do not recommend omitted:
+recommend medium, say that at this thickness the project gets
+the review rules alone (no step that agrees a change, no contract, no tool),
+give the row's reason for leaving the rest out,
+and return decisions 1 to 10 as not built.
+When decision 11 is open, return the thickness open too,
+with omitted and the review alone as the options.
+A handover that settled omitted stands: say once, with the evidence,
+that agents review changes here and nothing will state what a review
+is judged on.
+
+## The eleven decisions
 
 Each row gives the recommendation and the condition that selects it;
 the reason follows "because" or is the condition itself.
@@ -89,9 +103,11 @@ the reason follows "because" or is the condition itself.
 | 8 | Exploration and progress | Exploratory worktrees and branches are removed when their evaluation ends; progress lives in the tool's task list, with no separate diary. |
 | 9 | Handoff notes | `.agents/handoff/`, gitignored, because such notes carry logs and credentials more often than code does. The alternative is the system temporary directory. |
 | 10 | Requirements written elsewhere, and specs that contradict the code | Each restating document becomes a pointer to the spec. For each contradicting spec the user decides which side is right. |
+| 11 | How agents review a finished change | First match wins, read from how unattended agents are. Agents open and finish changes with no person watching each one: a review basis and the full procedure (review after green checks, separate implementation and security reviewers, rounds, a limit on rounds, a record kept with the change). An agent works a task through alone and a person looks at the result: the basis and one read-only reviewer in a clean context for one round. A person in every session who sometimes asks an agent to review: the basis alone. A person in every session and no agent asked to review: no review, because a basis guides an agent reviewer and the project has none. Not shown: open. A reviewer asked for problems always reports some, so each amount of agent review needs a stated basis and, with rounds, a rule that ends them. |
 
 Read [carrier-choice.md](carrier-choice.md) when the tool in use does not fit the project's shape or is none of the three.
 Read [approval-gates.md](approval-gates.md) when stating decisions 3 and 4 or when the user wants a job that approves or archives.
+Read [review.md](review.md) when settling decision 11: it holds the conditions in full, the rows of a basis, and the parts returned with each amount of review.
 
 ## How each decision is returned
 
@@ -112,6 +128,9 @@ Read [approval-gates.md](approval-gates.md) when stating decisions 3 and 4 or wh
 - A spec that contradicts the code is always open, with three options
   and one recommendation; no settled decision rules on it.
   Read [spec-drift.md](spec-drift.md) when returning one.
+- Decision 11 depends on how unattended agents are and on nothing above.
+  Each row of a review basis is settled only from what was observed
+  or given; a party that can supply input and is not shown is open.
 - Handed over by an entry, ask the user nothing:
   everything unsettled goes back as open.
 
@@ -127,6 +146,12 @@ where each approval is recorded, when the task list may be written,
 and who freezes the record; which changes need no spec;
 the four answers and four rules every spec carries;
 the two check commands by name; where handoff notes go;
+whether agents review changes and why;
+where they do, each component with its typical use,
+who can supply input, and what each kind of review asks,
+who reviews, which checks a review waits for,
+when another round is needed, when the review ends,
+and where its record is kept;
 and what was deliberately left out (for example "no job archives a spec;
 a person does").
 
@@ -139,7 +164,7 @@ Keeping what the project already uses carries no mark.
 | Mark | In this layer |
 |---|---|
 | leaves the layer out | a recommended thickness of omitted |
-| new workflow | agreeing a change before work where the project has no such step, at any thickness: the entrypoint entry, the specification contract with its two approvals (decisions 1, 3), approval recorded on the pull or merge request with its label and blocking check (4) |
+| new workflow | agreeing a change before work where the project has no such step, at any thickness: the entrypoint entry, the specification contract with its two approvals (decisions 1, 3), approval recorded on the pull or merge request with its label and blocking check (4); a reviewer or review rounds where agents do not review changes today (11); a review basis alone carries no mark |
 | new tool | a specification tool the project does not use (2) |
 
 A decision this table does not list is marked all the same

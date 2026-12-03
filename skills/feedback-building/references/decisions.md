@@ -13,7 +13,7 @@ Otherwise recommend one and give as reasons the conditions that select it.
 | omitted | Nothing is built. The hand back says that nothing can be run to verify a change, and why, and lists what a human verifies. |
 | light | The fast and the full check as two task-runner entries over the commands that already exist, named in the agent entrypoint with one sentence on what a human verifies. Nothing is started, driven, or reviewed; no knowledge file. |
 | medium | The fast and full checks, a scoped test, recipes that start, check, stop, and smoke-test the system, and a verification knowledge file routed from the entrypoint, kept by convention. |
-| thick | Medium, plus a browser- or device-driving tool with screenshots for an interface, a reviewer whose read-only tools the client restricts, the session-start check where agents run unattended, and the evidence in the pull or merge request text. Still nothing that blocks. |
+| thick | Medium, plus a browser- or device-driving tool with screenshots for an interface, the session-start check where agents run unattended, and the evidence in the pull or merge request text. Still nothing that blocks. |
 
 Thicker: a costly wrong change, unattended agents, an interface people see,
 years of maintenance, several agents working at once.
@@ -46,7 +46,7 @@ A row the thickness removes is settled as "not built at this thickness".
 | Driving and observing | A web interface gets a browser-driving tool and screenshots, with what the tooling cannot see listed for a human, when a wrong change costs real work to undo or agents run unattended; otherwise it is optional. A service gets a smoke request and bounded log reading. Where the environment has no tool to drive the system (a mobile application without a simulator), say that the agent cannot drive it here. Same reference as above. | running the system |
 | Test practice | A bug fix starts with a test or script that fails for the reported reason. Tests are deterministic: no network, no wall clock, seeded randomness; a flaky suite teaches the agent the wrong answer. Read [test-practice.md](test-practice.md) when a decision covers test granularity, fixtures, seed data, or golden files. | scoped test |
 | Evidence | An agent reports the command it ran and the tail of its output, or the screenshot path, so a reader can judge without rerunning. When agents run unattended or a wrong change is costly, the evidence goes into the pull or merge request text. | thickness |
-| Review pass | None for a throwaway project, said with the reason: a second look costs more than the project's mistakes. A read-only reviewer in a fresh context before a pull or merge request when a wrong change is costly or agents run unattended and the client supports subagents. Read [review-pass.md](review-pass.md) when the decisions include a review pass or a check no tool can decide. | thickness, evidence |
+| Self-check steps | None for a throwaway project, said with the reason: the step costs more than the project's mistakes. Otherwise one named step, with numbered questions and a fixed place, for each rule handed over that no tool can decide. A review by another reader is not decided here: return it in the hand back for the layer that owns Completion. Read [review-pass.md](review-pass.md) when the decisions include a self-check step or a check no tool can decide. | thickness, evidence |
 | Session-start check | Off. When agents run unattended across sessions, the fast check and the smoke test run before new work starts, so a broken baseline is found first. | command surface, running the system |
 | Human verification | Always stated, at every thickness: what an agent cannot verify here (visual judgement, real devices, production behaviour, paid third-party calls), with the manual steps, and that it reports each as unverified. | driving and observing |
 
@@ -59,7 +59,7 @@ Keeping what the project already uses carries no mark.
 | Mark | In this layer |
 |---|---|
 | leaves the layer out | a recommended thickness of omitted |
-| new workflow | a review pass, a session-start check, evidence written into the pull or merge request, or a test-first rule for bug fixes, where the project has none |
+| new workflow | a self-check step, a session-start check, evidence written into the pull or merge request, or a test-first rule for bug fixes, where the project has none |
 | new tool | a task runner where there is none (command surface); a browser- or device-driving tool (driving and observing) |
 
 A decision this table does not list is marked all the same

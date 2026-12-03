@@ -1,9 +1,9 @@
 ---
 name: completion-building
 description: >-
-  Owns the Completion layer of an agent harness (how a project agrees a goal
-  and when a task is done); use when a harness entry hands it over or a
-  project's spec workflow or approval is decided, built, or audited.
+  Owns the Completion layer of an agent harness (how a project agrees a goal,
+  reviews a change, and calls a task done); use when an entry hands it over
+  or spec workflow, approval, or agent review is decided, built, or audited.
 license: Apache-2.0
 compatibility: The inventory script needs Python 3.10+; run it with uv or plain python3.
 ---
@@ -15,6 +15,7 @@ before work starts and decides a task is done:
 it returns the decisions, describes what a project does,
 turns the agreed decisions into a specification contract
 in the project's words, or reports where it has drifted.
+It also settles how agents review a finished change.
 Running the specification tool itself belongs to the skill for that tool.
 
 ## Rules on every step
@@ -120,7 +121,8 @@ The path of the project's own design document may be named.
   In build mode report "Completion: omitted by agreement", write nothing,
   and go to step 7. In audit mode do the same,
   plus one finding when step 1 shows the project runs
-  a specification tool or keeps a specification contract:
+  a specification tool, keeps a specification contract,
+  or tells agents to review changes:
   class contradictory (the project does what the agreement or document leaves out);
   disposition: amend the anchor document when there is one,
   otherwise to settle the thickness again.
@@ -185,7 +187,7 @@ Then read in full:
 - The handover: the goal and non-goals, the project's conditions,
   every layer's thickness, this layer's agreed decisions, the plan's files,
   and what the agreed decisions of the Feedback, Gates, and Authority layers
-  say about check commands and who merges.
+  say about check commands, where evidence goes, and who merges.
 - The anchor document, when the project adopted one:
   what it says about this layer, about check commands, and about who merges.
   Follow the links from its `SKILL.md`:
@@ -204,6 +206,7 @@ Then read in full:
 - `.gitignore`, for a handoff or scratch directory.
 - How approval is recorded today: labels on recent pull or merge requests,
   a check that blocks on an unarchived spec, or nothing.
+- How agents review changes today: read [references/review.md](references/review.md) when the mode is decide or audit, or a review was agreed.
 - When specs exist: each requirement against the code it names. Read
   [references/spec-drift.md](references/spec-drift.md) when one disagrees
   with the code or with another spec.
@@ -215,7 +218,7 @@ and contradiction is listed with its path; and no file in the project changed.
 ### 2. Decide
 
 Read [references/decisions.md](references/decisions.md) when running step 2 (decide mode) or auditing without an anchor document:
-it holds this layer's thickness table and all ten decisions.
+it holds this layer's thickness table and all eleven decisions.
 
 Return a recommended thickness (or use the handover's settled thickness,
 noting once if conditions select another), then each decision that thickness leaves,
@@ -237,7 +240,8 @@ and write no file.
 Cover what exists of: the tool and where its files live;
 how long a spec lives; who approves the spec and the finished work
 and where each approval is recorded; which changes carry no spec;
-what a spec contains; the check commands by name; where handoff notes go.
+what a spec contains; the check commands by name; where handoff notes go;
+how agents review changes: on what basis, by whom, and until when.
 Mark every intent the files do not state as inferred
 ("approval appears to be given in conversation: no label or check records it").
 Describe a contradiction as one; do not resolve it.
@@ -263,6 +267,7 @@ Report a fitting one that was left out.
    `.gitignore` line, each marker file, and each restating document or spec
    an agreed decision says to change. At a thickness of light the list is
    the entrypoint entry and, when agreed, the `.gitignore` line.
+   An agreed review adds the files `references/review.md` lists.
    Under an entry this list is checked against
    the plan's files: report a difference and write only what the plan
    lists. A handover that asks for the plan only gets this list
@@ -312,6 +317,10 @@ Report a fitting one that was left out.
 9. **Apply the agreed decisions on restating documents and contradicting
    specs.** One left open goes to the pending decisions list, and the
    contract names that spec as not yet authoritative.
+10. **Review.** Read [references/review.md](references/review.md) when a review was agreed:
+    its build section reworks [assets/knowledge-review.md](assets/knowledge-review.md)
+    and [assets/reviewer-brief.md](assets/reviewer-brief.md).
+    With the review alone, skip steps 4.2 to 4.9.
 
 Done when: every file on the list is written or its blocker
 is on the pending decisions list, and nothing outside the list changed.
@@ -325,23 +334,13 @@ is on the pending decisions list, and nothing outside the list changed.
 
 For a build with a contract:
 
-- `grep -n '{{' <contract>` returns nothing.
-- The contract contains no specification-tool command, no path into a skill
-  directory, none of the words this skill keeps to itself, and no bare
-  "request".
-- The contract states: the tool; how long a spec lives; both approvals with
-  owner and how each is recorded; who freezes; which changes carry no spec;
-  the four answers and four rules; both check commands; worktree cleanup;
-  the handoff location.
-- The entrypoint points at the contract with a read condition, or the route
-  is handed back as owed, and the entrypoint restates none of the contract.
-- A second marker fill on the unchanged contract produces no diff.
-- `git status` shows no changed file outside the list of step 4.1.
-- Read-back: read [references/contract-design.md](references/contract-design.md) when running the read-back for its read-back questions;
-  every one must be answerable from the project's files alone.
+- Read [references/contract-design.md](references/contract-design.md) when verifying it: run every check it lists.
+- Read-back: its questions must be answerable from the project's files alone.
   Under an entry, hand the questions back for its clean-context read-back;
   otherwise give a clean-context subagent only the file paths and questions,
   or answer them yourself in a fresh pass and record "read-back not clean-context".
+
+With a review built, run the checks `references/review.md` lists.
 
 Done when: every check has a stated result and every gap found
 is fixed or reported.

@@ -17,6 +17,7 @@ and stop at the first the evidence supports.
 | An agent did something outward nobody approved (pushed, commented, deleted) | Does a permission entry allow it (Authority)? Is the rule only prose? Does the token permit it when the policy forbids it (Environment)? |
 | Agents report work as done that does not work | Can the agent run the thing and see the result (Feedback)? Is "done" defined beyond "tests pass" (Completion)? Is the scoped test command fast enough to be used? |
 | Agents never stop, or over-build | Are non-goals agreed before work (Completion)? Is there an acceptance the agent can observe? |
+| Agent review rounds never end, reviewers keep reporting problems nobody could reach, or review fixes keep making code or text longer | Does any file say what a review is judged on: per component, the typical use and who can supply input (Completion)? Does the brief given to reviewers carry it? Is there a rule that ends a review, other than "no findings"? A stricter reviewer or more rounds is never the repair. When the long reviews are a person's, propose nothing: a review basis guides agent reviewers. |
 | Agents stop and ask about everything | Is reversible local work stated as never needing a question (Authority)? Is there a way to queue a decision and continue? |
 | Commands hang | Pager, prompt, or watch mode not disabled (Environment)? |
 | A project skill never loads, or loads on the wrong task | Is a critical procedure left to description matching instead of an entrypoint route (Knowledge)? |

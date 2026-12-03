@@ -102,7 +102,7 @@ What an agent can run and observe to verify its own work.
 | omitted | nothing built; the closing report says nothing can be run and lists what a human verifies | a repository with nothing executable |
 | light | the fast and full checks as two task-runner entries over existing commands, named in the entrypoint, with one sentence on what a human verifies; no knowledge file | discarded within weeks |
 | medium | the fast and full checks, a scoped test returning in seconds, recipes that start, check, stop, and smoke-test the system, and a verification knowledge file routed from the entrypoint | kept beyond weeks, a wrong change cheap to undo, and agents attended |
-| thick | medium, plus a browser- or device-driving tool with screenshots for an interface (or queryable logs and smoke requests for a service), a read-only clean-context reviewer whose tools the client restricts, a session-start check where agents run unattended, and evidence in the pull or merge request text; still nothing that blocks | kept beyond weeks, and agents unattended or a wrong change costs real work to undo |
+| thick | medium, plus a browser- or device-driving tool with screenshots for an interface (or queryable logs and smoke requests for a service), a session-start check where agents run unattended, and evidence in the pull or merge request text; still nothing that blocks | kept beyond weeks, and agents unattended or a wrong change costs real work to undo |
 
 ### Gates
 
@@ -150,6 +150,12 @@ is replaced.
 Otherwise the first row that matches is proposed, in this order:
 omitted, thick, light, medium. When none matches, ask;
 medium is never a fallback.
+
+How agents review a finished change is one of this layer's decisions
+and no row above sets it: the layer's builder returns it
+from how unattended agents are and whether any agent reviews code.
+Where agents review changes the builder does not propose omitted;
+it says what the layer then holds, and that is what the user confirms.
 
 ### Entropy
 

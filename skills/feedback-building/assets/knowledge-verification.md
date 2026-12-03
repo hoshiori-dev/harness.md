@@ -35,9 +35,9 @@ A bug fix starts with a test or a script that fails for the reported reason.
 A finished task reports the commands that were run and the tail of their
 output, or the path of the screenshot. {{EVIDENCE_PLACE}} <!-- # CONFIGURE: {{EVIDENCE_PLACE}}: where the evidence goes (the final message; the pull or merge request text). -->
 
-## Review
+## Self-check steps
 
-{{REVIEW}} <!-- # CONFIGURE: {{REVIEW}}: when the reviewer runs, how it is started, and that its result is part of the evidence; each self-check step with its numbered questions; or the sentence recording that the client has no subagents; delete the heading when no review was agreed. -->
+{{SELF_CHECKS}} <!-- # CONFIGURE: {{SELF_CHECKS}}: each agreed self-check step with its place and its numbered questions; delete the heading when none was agreed. -->
 
 ## A human verifies
 

@@ -1,6 +1,6 @@
-# Review Pass and Self-Check Steps
+# Evidence and Self-Check Steps
 
-Read when the agreed decisions include a review pass,
+Read when the agreed decisions include a self-check step,
 when a rule is handed over that no tool can decide (business-logic consistency,
 a privacy review, a design rule with no linter),
 or when deciding what evidence a finished task carries.
@@ -41,48 +41,19 @@ When a project skill drives the pull-request procedure,
 the step also belongs in its finishing step;
 describe that change in the hand back for whoever maintains project skills.
 
-## A reviewer in a fresh context
+## Not a review
 
-A reader that did not write the change is not swayed by the reasoning
-that produced it. It is the same model on the same task,
-so it adds a second look, not a smarter one;
-use it where a second look is worth its tokens (the recommendation:
-a costly wrong change, or unattended agents).
-
-- **Read-only.** It gets tools that read and search, and none that write.
-  Where the client can restrict a subagent's tools, restrict them there,
-  so the limit is enforced and not merely requested.
-- **Narrow input.** The diff or the list of changed files,
-  and the specification or task statement the change was built from.
-  Not the conversation that produced it.
-- **Narrow question.** Every requirement implemented,
-  every listed edge case tested, nothing beyond the task. It skips style:
-  a reviewer asked to find problems always finds some,
-  and fixing every finding grows abstraction and tests for cases
-  that cannot happen.
-- **Fixed output.** `PASS` or `FAIL`, then findings with locations.
-  The working agent fixes or answers each finding and says which.
-
-Rework [assets/reviewer-instructions.md](../assets/reviewer-instructions.md)
-into the reviewer's instructions,
-adding the project's own questions on the `# CONFIGURE:` line.
-
-Where it lives depends on the client:
-
-| Client | Form |
-|---|---|
-| A client with subagents | that client's own subagent definition, holding the instructions and only tools that read, search, and list; confirm the format in the client's current documentation |
-| No subagents | a second session given the instructions and the diff by a person; or the self-check step alone |
-
-With no subagent support,
-deliver only the self-check step and record it in the knowledge file
-in one sentence: "No fresh-context reviewer: this client has no subagents;
-the self-check step is the only review."
+A self-check is the working agent answering questions about its own change.
+A reader that did not write the change (a reviewer in a clean context,
+review rounds, what a review is judged on) is not built here:
+return it in the hand back for the layer that owns Completion,
+in the words it was handed over in.
+When a self-check step and a review were agreed together,
+build the step and return the review.
 
 ## Placement
 
-The knowledge file says when the review runs (before a pull or merge request,
-by default) and that its result is part of the evidence.
-It does not block a commit or a merge;
-a review that must block is a human approval on the platform,
-which belongs to the layer that owns Authority.
+The knowledge file says when each self-check step runs
+(before a pull or merge request, by default)
+and that its answers are part of the evidence.
+It does not block a commit or a merge.
