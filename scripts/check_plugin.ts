@@ -21,6 +21,7 @@ import {
   PORTABLE_NAME_RE,
   SKILL_NAME_RE,
 } from "./lib/plugin.ts";
+import { parseSemver } from "./lib/semver.ts";
 
 const FENCE_OPEN = /^\s*(`{3,}|~{3,})(.*)/;
 const FENCE_CLOSE = /^\s*(`{3,}|~{3,})\s*$/;
@@ -60,6 +61,7 @@ for (const e of manifestErrors) {
 }
 
 checkName(manifest);
+checkVersion(manifest);
 checkNoMcp();
 const skills = checkSkills();
 const agents = checkAgents();
@@ -75,6 +77,27 @@ function checkName(manifest: PluginManifest) {
       rule: "name-portable",
       problem: `name "${manifest.name}" is not accepted by every supported client.`,
       fix: "use lowercase letters, digits, and single hyphens, starting and ending with a letter or digit.",
+    });
+  }
+}
+
+function checkVersion(manifest: PluginManifest) {
+  if (manifest.version === undefined) {
+    findings.add({
+      file: "plugin.json",
+      rule: "version-semver",
+      problem: "version is missing; a release needs a SemVer version.",
+      fix: "set version to X.Y.Z (or X.Y.Z-prerelease).",
+    });
+    return;
+  }
+  if (typeof manifest.version !== "string") return; // the schema finding covers it
+  if (parseSemver(manifest.version) === null) {
+    findings.add({
+      file: "plugin.json",
+      rule: "version-semver",
+      problem: `version "${manifest.version}" is not valid SemVer (X.Y.Z or X.Y.Z-prerelease).`,
+      fix: 'use semantic versioning without a leading "v" or build metadata.',
     });
   }
 }
