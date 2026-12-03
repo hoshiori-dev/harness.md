@@ -50,6 +50,14 @@ test:
 validate:
     node scripts/check_plugin.ts
 
+# Check that plugin.json#version is valid SemVer, did not decrease against base, and does not collide with an existing release tag.
+version-check base="main":
+    node scripts/check_version.ts --base "$1"
+
+# Decide whether HEAD should publish a release (`--before <sha>` or `--dispatch`).
+release-plan *flags:
+    node scripts/release_plan.ts "$@"
+
 # Shipped skills: description budgets, structure, links, reachability, script hygiene, shared blocks, layer ownership, the specification copy.
 skills-check:
     node scripts/check_skills.ts
