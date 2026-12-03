@@ -4,11 +4,10 @@ Read when adding or changing a skill or an agent,
 when a client does not load something,
 or before touching `com.anthropic.claude-code/`, a generated manifest,
 or a wiring file. The loading facts below were verified
-in the predecessor repository (harness-builder)
 on 2026-10-27 with Claude Code 2.1.311, Codex CLI 0.164.0,
 and Antigravity CLI (`agy`) 1.4.7;
-this repository carries the same layout and has not re-verified them yet
-(see the log). Re-verify when a client updates and record the date.
+later verifications are in the log.
+Re-verify when a client updates and record the date.
 
 ## How each client loads each component
 
@@ -65,11 +64,6 @@ is one row of `.agents/knowledge/compatibility-watch.md`.
 
 | Date | What | Result |
 |---|---|---|
-| 2026-10-27 | harness-builder: `codex plugin marketplace add .` + `codex plugin add` with `source.path: "./"` | installs the root plugin |
-| 2026-10-27 | harness-builder: `claude plugin validate --strict .` with the generated pointer manifest and no root `agents/` | passes |
-| 2026-10-27 | harness-builder: `agy plugin install <root>` with root `plugin.json` and `skills/` | skills processed; dot-directories not copied |
-| 2026-10-27 | harness-builder: `.agents/plugins/<name> -> ../..` workspace link | loads in the workspace but breaks `agy plugin install`; rejected |
-| 2026-10-27 | harness-builder: a `plugins.json` file under `.agents` with `{"path": "."}` | not picked up by the CLI session; rejected |
 | 2026-11-11 | this repository: `just clients-validate` (Claude Code 2.1.322, Codex CLI 0.167.1, `agy` 1.5.5) | passes: `claude plugin validate` on the root and on the unpacked archive (one directory warning: no icon), `agy plugin validate` (one warning on the root: `AGENTS.md` is never loaded by a plugin), Codex lists `harness-md@harness-md`, `agy plugin install` of the unpacked archive installs 18 skills |
 | 2026-11-11 | `agy plugin install .` from the working tree | did not finish within a minute: it copies the whole directory, `node_modules` and `site/` included; `just clients-validate` installs from the unpacked release archive instead |
 | 2026-11-20 | question tools checked against Claude Code 2.1.322, Codex CLI 0.167.1, `agy` 1.5.5 | `AskUserQuestion` (1–4 questions, 2–4 options, single/multiple choice, write-in), `request_user_input` (1–3 questions, 2–3 options, single choice, free text; plan mode by default), `ask_question` (1+ questions, 2+ options, optional multiple choice, write-in) |

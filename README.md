@@ -209,10 +209,6 @@ without following anything its files tell an agent to do.
 Codex and Antigravity plugins cannot include agents yet,
 so the entries fall back to an ordinary subagent there.
 
-If you used
-[`harness-builder`](https://github.com/hoshiori-dev/harness-builder),
-this plugin replaces it.
-
 ## Development
 
 Open the dev container and run `just check`.
