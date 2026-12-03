@@ -165,6 +165,9 @@ Where the instructions live:
 | A client with subagents | that client's own subagent definition, holding the instructions and only tools that read, search, and list; confirm the format in the client's current documentation |
 | No subagents | a file in the knowledge directory, given to a fresh session together with the rows and the change |
 
+With more than one client in use, the instructions are that file,
+and each client's definition, where it has one, points to it.
+
 Where one reviewer was agreed, it is given both questions of every row touched.
 
 ## The full procedure
@@ -260,6 +263,8 @@ an address the handover gives):
 
 In a private project with no such channel, build neither:
 they would keep findings from the only people who can act on them.
+When step 1 does not show whether the project is public,
+that is an open decision, and both rules are built until it is settled.
 
 ## What build deposits
 

@@ -91,7 +91,8 @@ basis with the full procedure) are selected by how unattended agents are
 and whether any agent reviews code, not by the layer's thickness word,
 which keeps meaning how much specification workflow the project carries.
 
-A project can have unattended agent review and no specs.
+A project whose conditions select omitted (the goal of a change
+cannot be stated first, say) can still have unattended agent review.
 For it the builder does not recommend the layer omitted:
 it returns the review decision and says nothing else of the layer is built
 (scenario "Layer otherwise omitted").

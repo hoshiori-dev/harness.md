@@ -150,6 +150,9 @@ None.
 - Build deposits a review knowledge file that a clean-context reader
   can review from, and no reviewer that can change files
   (scenarios of "Build deposits the review the decisions describe").
+- An audit of a layer agreed as omitted reports one finding
+  when the project tells agents to review changes
+  (scenario "Audit with the layer omitted but agents reviewing").
 - An audit reports each of: automated review with no basis,
   a loop with no rule that ends it, a pass defined as "no findings",
   a review started on red checks, a reviewer that can write

@@ -128,6 +128,7 @@ and the findings left with their reasons.
 Once a person who may accept the change has reviewed it,
 another independent review runs only when that person asks for it:
 from then on they decide change by change and control when a review runs.
+A comment from anyone else does not count.
 
 When no subagent can be started,
 run each reviewer in a fresh session and say so in the record.
@@ -143,4 +144,6 @@ A review that must block is a person's approval on the platform.
 
 - A component is added, removed, or gets a new kind of user or input.
 - Who can push, or whether changes from outside arrive, changes.
+- The repository becomes public, or gains a private channel
+  for security reports.
 - A check named above is renamed or removed.

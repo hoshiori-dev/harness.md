@@ -45,6 +45,21 @@ The skill SHALL load, from a description match, when a harness entry hands over 
 - **WHEN** the user says "review my pull request and tell me what is wrong with it"
 - **THEN** the skill does not load
 
+### Requirement: Behavior: An omitted layer is not built
+When the layer's agreed thickness is omitted, or the project's adopted anchor document covers the subject nowhere, the agent in build or audit mode SHALL report the layer as omitted and SHALL write nothing. In audit mode it SHALL add one finding when the project nevertheless runs a specification tool, keeps a specification contract, or tells agents to review changes.
+
+#### Scenario: Build with the layer omitted
+- **WHEN** build mode runs with a handover that gives the layer's thickness as omitted
+- **THEN** the agent reports the layer as omitted by agreement, creates no contract, adds no entrypoint line, and hands back
+
+#### Scenario: Audit with the layer omitted but a tool in use
+- **WHEN** audit mode runs on a project whose adopted anchor document says nothing about agreeing goals or judging work done, and the repository holds `openspec/` with active changes
+- **THEN** the agent reports the layer as omitted and one finding that the document does not describe the tool in use, with amending the document as the proposed disposition
+
+#### Scenario: Audit with the layer omitted but agents reviewing
+- **WHEN** audit mode runs with a handover that gives the layer's thickness as omitted, and the project's entrypoint tells agents to have every change reviewed by another agent
+- **THEN** the agent reports the layer as omitted and one finding of class contradictory that the project does what the agreement leaves out, with settling the thickness again as the proposed disposition
+
 ## ADDED Requirements
 
 ### Requirement: Behavior: Review follows how unattended agents are
@@ -71,7 +86,7 @@ In decide mode the agent SHALL return the review decision with the layer's other
 - **THEN** the review decision is returned open with the four forms as options, the recommended one first with its reason, and the agent asks the user nothing
 
 #### Scenario: Layer otherwise omitted
-- **WHEN** the conditions would leave the layer omitted, a disposable prototype with no specs, and they also say agents review each other's changes unattended
+- **WHEN** the conditions select omitted for the layer, the goal of a change cannot be stated before work starts and no specification tool is in use, and they also say agents review each other's changes unattended
 - **THEN** the hand back does not recommend the layer omitted: it returns the review decision with its form and states that nothing else of the layer is built
 
 ### Requirement: Behavior: A review basis is taken from the project
