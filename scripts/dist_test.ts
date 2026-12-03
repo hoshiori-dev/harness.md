@@ -61,7 +61,7 @@ test("dist rejects a tag that does not match the manifest version", () => {
   assert.match(mismatch.output, /does not match plugin\.json version 1\.2\.3/);
   const malformed = runScript("dist.ts", ["--tag", "1.2.3"], root);
   assert.equal(malformed.code, 2);
-  assert.match(malformed.output, /is not vX\.Y\.Z/);
+  assert.match(malformed.output, /is not vX\.Y\.Z or vX\.Y\.Z-prerelease/);
 });
 
 test("dist packages prerelease tags when plugin.json version matches", () => {

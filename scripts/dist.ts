@@ -31,7 +31,9 @@ const tagIndex = args.indexOf("--tag");
 if (tagIndex !== -1) {
   const tag = args[tagIndex + 1];
   if (!tag?.startsWith("v") || parseSemver(tag.slice(1)) === null) {
-    fail(`tag "${tag ?? ""}" is not vX.Y.Z. Fix: tag releases as v<plugin.json version>.`);
+    fail(
+      `tag "${tag ?? ""}" is not vX.Y.Z or vX.Y.Z-prerelease. Fix: tag releases as v<plugin.json version>.`,
+    );
   }
   if (tag.slice(1) !== manifest.version) {
     fail(
