@@ -17,9 +17,9 @@ and review rounds that chase such findings do not end.
 | {{COMPONENT}} | {{TYPICAL_USE}} | {{SUPPLIERS}} | {{SECURITY_QUESTION}} | {{IMPLEMENTATION_QUESTION}} | {{OUTSIDE}} | <!-- # CONFIGURE: one row per component the project has, every cell from the agreed decisions; a cell still open is written "not decided: <the question>" and listed as pending; delete this comment. -->
 
 A change to a component the table lacks adds its row in the same change.
-The rows, and a reviewer's instructions, are taken as they stand
-on the base of the change under review: a change that edits this file
-is judged on the base's rows, and the edit is reviewed as part of the change.
+This file, and a reviewer's instructions, are taken as they stand
+on the base of the change under review: a change that edits either
+is judged on the base's version, and the edit is reviewed as part of the change.
 
 ## Before reviewing
 

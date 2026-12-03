@@ -156,10 +156,6 @@ and no row above sets it: the layer's builder returns it
 from how unattended agents are and whether any agent reviews code.
 Where agents review changes the builder does not propose omitted;
 it says what the layer then holds, and that is what the user confirms.
-When the builder proposes omitted and returns the review decision open,
-ask that decision with this layer's row, before the row is confirmed:
-any answer but no review keeps the layer, for the review rules alone,
-and the layer is handed over again.
 
 ### Entropy
 

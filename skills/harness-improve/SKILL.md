@@ -314,7 +314,7 @@ until the levels above it are settled.
    When the user confirmed another thickness than the builder recommended,
    or one returned open,
    hand the layer over again with it first.
-   Omitted leaves none once its open decisions are asked.
+   A layer confirmed as omitted has no further decision.
 
 Done when: no decision is open, or the user left the rest to you;
 every finding has a disposition the user gave or was shown;
