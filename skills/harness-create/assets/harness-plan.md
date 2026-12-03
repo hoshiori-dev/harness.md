@@ -1,13 +1,20 @@
-# Harness plan: {{PROJECT}} <!-- # CONFIGURE: {{PROJECT}}: the repository name. -->
+# Harness decision tables: {{PROJECT}} <!-- # CONFIGURE: {{PROJECT}}: the repository name. -->
 
-Approving this plan authorises creating or changing exactly the files listed below.
+These tables hold every decision behind the overview shown for approval.
+Approving the overview authorises the files it names
+and the files its placeholders describe.
 Publishing, changing a remote setting, deleting work,
 and widening what agents may do on their own
 are each asked separately when the build reaches them.
 
-"Decided by" is one of: **user** (answered or changed in a round),
-**evidence** (the repository settles it; the evidence is given),
-**agent** (decided on the evidence after the user left the rest).
+"Decided by" is one of: **user** (asked for, answered, or changed in a round),
+**evidence** (a fact in the repository, the user's words,
+or established practice settles it; the evidence is given),
+**agent** (decided on its own judgement after the user left the rest,
+or proposed by it and confirmed by the user; the reason is given).
+A decision that leaves a layer out or brings a workflow or a tool
+the project does not have is the user's or the agent's, never "evidence",
+and is also shown on its own in the overview.
 
 ## Goal and non-goals
 
@@ -24,10 +31,19 @@ are each asked separately when the build reaches them.
 | How long the project is maintained | {{HORIZON}} | {{HORIZON_SOURCE}} | <!-- # CONFIGURE: as above. -->
 | Who relies on its conventions | {{PEOPLE}} | {{PEOPLE_SOURCE}} | <!-- # CONFIGURE: as above. -->
 | How unattended agents are | {{UNATTENDED}} | {{UNATTENDED_SOURCE}} | <!-- # CONFIGURE: as above. -->
+| Whether the goal of a change can be stated first | {{GOAL_STATABLE}} | answered | <!-- # CONFIGURE: {{GOAL_STATABLE}}: "yes", "roughly", or "no, feasibility is being explored"; always "answered": it is asked in the first round and never judged in the user's place. -->
 | Hosting platform | {{PLATFORM}} | {{PLATFORM_SOURCE}} | <!-- # CONFIGURE: as above; "no remote" is a value. -->
 | Clients and weakest model | {{CLIENTS}} | {{CLIENTS_SOURCE}} | <!-- # CONFIGURE: as above. -->
 
 Assumed: one agent writes to the repository at a time. <!-- # CONFIGURE: replace when the user said several agents write at once. -->
+
+## Premises record
+
+Written into the entrypoint by the Knowledge layer. <!-- # CONFIGURE: delete the whole section when no entrypoint is built, and say in the closing report that nothing was recorded. -->
+
+- Premises likely to change: {{PREMISES}} <!-- # CONFIGURE: {{PREMISES}}: each such condition in plain words; the builder words it for the entrypoint. -->
+- Left out on purpose: {{LEFT_OUT}} <!-- # CONFIGURE: {{LEFT_OUT}}: per layer left out, what is absent, the reason, and the event that reopens the decision; "nothing" when every layer is built. -->
+- Remaining conditions: {{CONDITIONS_FILE}} <!-- # CONFIGURE: {{CONDITIONS_FILE}}: the path of the knowledge file that holds them, or "not recorded: single-file harness". -->
 
 ## What exists
 
@@ -53,27 +69,27 @@ omitted: nothing is built. light: one sentence or one entry.
 medium: a dedicated file or configuration kept by convention.
 thick: enforced by a machine.
 
-| Layer | Exists now | Thickness | Conditions behind it | Decided by |
-| --- | --- | --- | --- | --- |
-| Environment | {{ENV_NOW}} | {{ENV_THICKNESS}} | {{ENV_REASON}} | {{ENV_BY}} | <!-- # CONFIGURE: "Exists now" is "nothing" for a new project; name a non-goal that constrains the row; the same for every row. -->
-| Knowledge | {{KN_NOW}} | {{KN_THICKNESS}} | {{KN_REASON}} | {{KN_BY}} | <!-- # CONFIGURE: as above. -->
-| Feedback | {{FB_NOW}} | {{FB_THICKNESS}} | {{FB_REASON}} | {{FB_BY}} | <!-- # CONFIGURE: as above. -->
-| Gates | {{GA_NOW}} | {{GA_THICKNESS}} | {{GA_REASON}} | {{GA_BY}} | <!-- # CONFIGURE: as above. -->
-| Authority | {{AU_NOW}} | {{AU_THICKNESS}} | {{AU_REASON}} | {{AU_BY}} | <!-- # CONFIGURE: as above. -->
-| Completion | {{CO_NOW}} | {{CO_THICKNESS}} | {{CO_REASON}} | {{CO_BY}} | <!-- # CONFIGURE: as above. -->
-| Entropy | {{EN_NOW}} | {{EN_THICKNESS}} | {{EN_REASON}} | {{EN_BY}} | <!-- # CONFIGURE: as above. -->
+| Layer | Exists now | Thickness | What it is here | Conditions behind it | Mark | Decided by |
+| --- | --- | --- | --- | --- | --- | --- |
+| Environment | {{ENV_NOW}} | {{ENV_THICKNESS}} | {{ENV_HERE}} | {{ENV_REASON}} | {{ENV_MARK}} | {{ENV_BY}} | <!-- # CONFIGURE: "Exists now" is "nothing" for a new project; {{ENV_HERE}}: the files and tools by name; name a non-goal that constrains the row; {{ENV_MARK}}: "left out", "new workflow", "new tool", or "-"; the same for every row. -->
+| Knowledge | {{KN_NOW}} | {{KN_THICKNESS}} | {{KN_HERE}} | {{KN_REASON}} | {{KN_MARK}} | {{KN_BY}} | <!-- # CONFIGURE: as above. -->
+| Feedback | {{FB_NOW}} | {{FB_THICKNESS}} | {{FB_HERE}} | {{FB_REASON}} | {{FB_MARK}} | {{FB_BY}} | <!-- # CONFIGURE: as above. -->
+| Gates | {{GA_NOW}} | {{GA_THICKNESS}} | {{GA_HERE}} | {{GA_REASON}} | {{GA_MARK}} | {{GA_BY}} | <!-- # CONFIGURE: as above. -->
+| Authority | {{AU_NOW}} | {{AU_THICKNESS}} | {{AU_HERE}} | {{AU_REASON}} | {{AU_MARK}} | {{AU_BY}} | <!-- # CONFIGURE: as above. -->
+| Completion | {{CO_NOW}} | {{CO_THICKNESS}} | {{CO_HERE}} | {{CO_REASON}} | {{CO_MARK}} | {{CO_BY}} | <!-- # CONFIGURE: as above. -->
+| Entropy | {{EN_NOW}} | {{EN_THICKNESS}} | {{EN_HERE}} | {{EN_REASON}} | {{EN_MARK}} | {{EN_BY}} | <!-- # CONFIGURE: as above. -->
 
 ## Layers
 
 ### {{LAYER}} <!-- # CONFIGURE: one block per layer that is not omitted, in build order: Environment, Knowledge, Feedback, Gates, Authority, Completion, Entropy. -->
 
-| Decision | Choice | Decided by | Evidence or reason |
-| --- | --- | --- | --- |
-| {{DECISION}} | {{CHOICE}} | {{BY}} | {{EVIDENCE}} | <!-- # CONFIGURE: one row per decision of the layer; {{BY}}: user, evidence, or agent; an inherited decision names its reference. -->
+| Decision | Choice | Mark | Decided by | Evidence or reason |
+| --- | --- | --- | --- | --- |
+| {{DECISION}} | {{CHOICE}} | {{MARK}} | {{BY}} | {{EVIDENCE}} | <!-- # CONFIGURE: one row per decision of the layer; {{MARK}}: "new workflow", "new tool", or "-", as the builder returned it or as the test in the overview reference gives it; {{BY}}: user, evidence, or agent; an inherited decision names its reference. -->
 
-| File | Action | Realises | Verified by |
+| File or placeholder | Action | Realises | Verified by |
 | --- | --- | --- | --- |
-| {{PATH}} | {{ACTION}} | {{REALISES}} | {{VERIFICATION}} | <!-- # CONFIGURE: one row per file; {{PATH}}: project-relative; {{ACTION}}: create, change, or delete; {{REALISES}}: the decision above, quoted; {{VERIFICATION}}: the command, or the read-back. -->
+| {{PATH}} | {{ACTION}} | {{REALISES}} | {{VERIFICATION}} | <!-- # CONFIGURE: one row per file, or per placeholder where names are known only during the build; {{PATH}}: project-relative and exact for every kind the overview reference lists under "What is always named exactly"; a placeholder gives the directory, the kind of file, and the decision served; {{ACTION}}: create, change, or delete; {{REALISES}}: the decision above, quoted; {{VERIFICATION}}: the command, or the read-back. -->
 
 ## Anchor document
 
@@ -111,4 +127,4 @@ thick: enforced by a machine.
 
 ## Checkpoints
 
-One commit per verified layer, in this convention: {{CONVENTION}}; no AI or tool attribution; nothing pushed. <!-- # CONFIGURE: {{CONVENTION}}: the agreed convention, else the one the history shows. -->
+One commit per verified layer, in this convention: {{CONVENTION}}; no AI or tool attribution; nothing pushed. With each commit, what the layer's placeholders became is listed in the conversation. <!-- # CONFIGURE: {{CONVENTION}}: the agreed convention, else the one the history shows. -->

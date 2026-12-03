@@ -3,7 +3,7 @@
 Read before settling the conditions in step 4,
 or when the user asks why a question is being asked.
 The conditions are what the harness cannot change and has to fit.
-Six of them set how much each layer does; none of them is a project type.
+Seven of them set how much each layer does; none of them is a project type.
 
 ## How to settle each one
 
@@ -18,6 +18,14 @@ Six of them set how much each layer does; none of them is a project type.
 3. Ask everything that remains in the same round.
    Each question carries its typical answers, the recommended one first,
    and which layers each answer makes thicker or thinner.
+
+One condition is the exception: whether the goal of a change can be stated
+before work starts is always asked, whatever the repository suggests.
+Ask it in the first round, with the goal or its restatement,
+so that it is answered before the user can leave the rest to you;
+it is never judged in the user's place.
+When the user left everything to you before answering it,
+ask this one question all the same, and go on once it is answered.
 
 Record every condition for the plan with how it was settled:
 observed (with the evidence), inferred and not corrected, or answered.
@@ -88,6 +96,31 @@ How long an agent works with nobody watching, and what starts it.
   is the case that needs an enforced isolated environment.
   A watched session lets Authority and Completion stay light.
 
+### Whether the goal of a change can be stated first
+
+Whether, before work on a change starts,
+anyone can say what the change has to achieve.
+
+- Always asked, never recorded as observed or inferred.
+  What the repository suggests only sets which answer is offered first:
+  a README that calls the project a prototype, a demo, or an experiment,
+  in a repository with no tests, puts "no" first; otherwise "yes".
+  A new project has no tests yet: that alone suggests nothing.
+  A README describes the code; this condition is about how the user works.
+- The three answers: "yes"; "roughly: the direction is clear
+  and the details settle on the way";
+  "no: we are finding out what is feasible".
+- Pushes: Completion, and nothing else here.
+  "No" makes the proposal for Completion to build nothing,
+  shown on its own with that reason and with when to decide again
+  (the result is kept, or the goal can be stated); the user confirms
+  or changes it. "Roughly" makes the proposal its lightest form.
+  Neither answer settles the layer, and neither does a person
+  watching every session.
+- A long horizon does not undo a "no": an exploration that runs for a year
+  still gets no specification workflow for its horizon.
+  The layers the horizon drives (Entropy, Knowledge) follow the horizon.
+
 ### Hosting platform
 
 - Evidence: observable from `git remote -v`
@@ -130,6 +163,36 @@ with the question "do agents work inside it?" in the conditions round.
 Whether several agents write to the repository at once is not a condition.
 One agent at a time is assumed and shown as an assumption;
 the user corrects it when the round is shown.
+
+## What the project keeps of them
+
+The conditions are premises of the design, and the project records them
+where it gets an entrypoint. Hand the Knowledge layer's builder:
+
+- every settled condition with how it was settled, in general words:
+  no person's name, no employer or client, nothing the user gave
+  as private ("one maintainer", never who);
+- which of them are likely to change. As a rule these four:
+  who relies on the conventions, how unattended agents are,
+  whether the goal of a change can be stated first,
+  and how long the project is maintained.
+  The platform, the clients, and the model rarely move;
+  add one of them only when the user said it is about to change;
+- each layer the user agreed to leave out, with the reason
+  and the event that reopens the decision
+  (taken from the builder's recommendation or the user's words;
+  where neither gives the event, propose one in the thickness round
+  for the user to confirm with the row).
+
+The builder writes the ones likely to change and the layers left out
+into the entrypoint, and the rest into a knowledge file
+where the project has knowledge files.
+Show those lines among the premises of the overview, in the user's language:
+their content is what the user approves,
+and the builder words them for the entrypoint.
+A layer built thin is not listed.
+With no entrypoint agreed nothing is recorded:
+say so in the closing report.
 
 ## Shape of the round
 

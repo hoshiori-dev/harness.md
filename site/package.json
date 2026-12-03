@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && pagefind --site dist",
+    "build": "astro build",
     "check": "astro check && biome check .",
     "preview": "astro preview"
   },
@@ -16,8 +16,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@biomejs/biome": "2.6.8",
-    "pagefind": "1.6.0",
+    "@biomejs/biome": "2.6.9",
     "typescript": "6.0.3"
   }
 }

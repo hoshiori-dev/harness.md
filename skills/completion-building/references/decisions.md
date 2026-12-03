@@ -14,23 +14,57 @@ What this layer is at each thickness:
 | medium | A specification contract in the knowledge base and a specification tool or per-change documents, with both approvals given in the conversation and kept by convention. |
 | thick | The same contract, with approval recorded on the pull or merge request: a label a person adds and a check that blocks the merge until the record is frozen. |
 
-Conditions that push it thinner: the project will be thrown away
+Conditions that push it thinner: the goal of a change cannot be stated
+before work starts, or is only roughly known; the project will be thrown away
 within about a quarter; one person is in the conversation for every task;
 a wrong change is cheap; no change outlasts one session.
 Conditions that push it thicker: the project is maintained past one release;
 several committers or outside contributors; agents work with no one
 in the conversation; a wrong change is costly;
-a specification tool is already in use (never below medium while it stays).
+a specification tool is already in use (never below medium while it stays,
+except as row 1 below returns it).
 
-Recommend exactly one, first match wins, and give the conditions as the reason:
+Recommend one only when a row below selects it, first match wins,
+and give the conditions as the reason.
+Whether the goal of a change can be stated before work starts
+comes from the handover and is read first:
 
-1. Thrown away within about a quarter, one person in the conversation
+1. It cannot be stated (feasibility is being explored): omitted.
+   Give the unstated goal as the reason, name the two events that reopen
+   the decision (the result is kept; the goal can be stated),
+   and mark the recommendation as leaving the layer out.
+   When agents work with no one in the conversation, or there are
+   several committers or outside contributors, name that condition
+   beside the recommendation and say what is given up:
+   no agreement before such work starts.
+   When a specification tool is in use,
+   recommend nothing: return the thickness open,
+   with keeping the tool and leaving the layer out as the options.
+2. It is roughly known (the direction is clear, details settle on the way)
+   and no specification tool is in use: light.
+   When agents work with no one in the conversation, or there are
+   several committers or outside contributors, name that condition
+   beside the recommendation: the agreement then waits for a person.
+3. Thrown away within about a quarter, one person in the conversation
    for every task, and a wrong change cheap: omitted.
-2. Several committers, outside contributors,
+4. Several committers, outside contributors,
    or agents working with no one in the conversation: thick.
-3. One person in the conversation for every task, no specification tool in use,
+5. One person in the conversation for every task, no specification tool in use,
    and no change that outlasts one session: light.
-4. Anything else: medium.
+6. Maintained past one release, a costly wrong change,
+   or a specification tool already in use: medium.
+7. No row matches: settle nothing. Return the thickness open,
+   with light and medium as the options, what each costs and buys,
+   and which you would offer first and why.
+   Never fall back to a contract and a tool because nothing else matched.
+   The decisions each option would leave are a preview:
+   the layer comes back in decide mode once its thickness is confirmed.
+
+Every recommendation is the user's to confirm: neither an answer about
+the goal nor a person watching every turn settles the thickness.
+When the handover does not say whether the goal can be stated,
+read the rows from row 3 on, and say beside the result
+that this condition was not given and which answer would change it.
 
 When the handover carries a settled thickness, return the decisions that
 thickness leaves and do not re-decide it;
@@ -46,7 +80,7 @@ the reason follows "because" or is the condition itself.
 | # | Decision | Recommendation, and the condition that selects it |
 |---|---|---|
 | 1 | How long a spec lives | Maintained past one release: specs stay the living description of the system and every change updates them, because the next change starts from them. Otherwise a spec builds one change and is archived with it. |
-| 2 | The specification tool | First match wins. A tool already in use: keep it. One maintainer and a small repository: a `SPEC.md`/`PLAN.md` committed with each change, plan mode for a one-file change. Existing code: OpenSpec. An application built from zero feature by feature: Spec-Kit. Anything else: OpenSpec. |
+| 2 | The specification tool | First match wins. A tool already in use: keep it. One maintainer and a small repository: a `SPEC.md`/`PLAN.md` committed with each change, plan mode for a one-file change. Existing code: OpenSpec. An application built from zero feature by feature: Spec-Kit. No match: open, with the three as options. |
 | 3 | The two approvals | Always two, never one per step: the spec (and its design when one is warranted) before any task list is written; the finished work before the record is frozen. Each has a named owner, a role or a person. |
 | 4 | How approval is recorded | In the conversation when one committer or a pair reviews there and agents never work alone. On the pull or merge request (a label a person adds, removed when the spec changes, and a check that blocks the merge until the record is frozen) when there are several committers, outside contributors, or agents working with no one in the conversation. |
 | 5 | Changes that carry no spec | Changes to the project's own harness, tooling, checks, workflows, and documents. |
@@ -63,9 +97,9 @@ Read [approval-gates.md](approval-gates.md) when stating decisions 3 and 4 or wh
 
 - **Settled**, with its evidence, when the repository or the handover
   settles it (a tool directory the inventory lists, a check command
-  that exists, a condition the handover states) or when the evidence
-  makes one option clearly better. The evidence is a path, a command's output,
-  or the condition quoted.
+  that exists, a condition the handover states) or when established
+  practice points clearly one way. The evidence is a path, a command's output,
+  the condition quoted, or the practice named.
 - **Open** otherwise: the options with the recommended one first,
   the reason, and the decisions it depends on.
   Decision 2 depends on the thickness and on decision 1;
@@ -95,3 +129,21 @@ the four answers and four rules every spec carries;
 the two check commands by name; where handoff notes go;
 and what was deliberately left out (for example "no job archives a spec;
 a person does").
+
+## Decisions shown on their own
+
+Mark each returned decision, settled or open, that does one of these;
+the entry shows a marked decision to the user on its own.
+Keeping what the project already uses carries no mark.
+
+| Mark | In this layer |
+|---|---|
+| leaves the layer out | a recommended thickness of omitted |
+| new workflow | agreeing a change before work where the project has no such step, at any thickness: the entrypoint entry, the specification contract with its two approvals (decisions 1, 3), approval recorded on the pull or merge request with its label and blocking check (4) |
+| new tool | a specification tool the project does not use (2) |
+
+A decision this table does not list is marked all the same
+when the user would take part in, wait for, or have to keep running
+something they do not today, or when it needs a program installed,
+configured, or learned. A step an agent takes by itself inside a task
+carries no mark.

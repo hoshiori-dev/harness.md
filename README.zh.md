@@ -1,7 +1,7 @@
 # harness.md
 
 [English](README.md) · [网站](https://hoshiori-dev.github.io/harness.md/zh/) ·
-[规范](spec/spec.zh.md) · [Hub](hub/)
+[规范](spec/spec.zh.md) · [Hub](https://github.com/hoshiori-dev/harness.hub)
 
 `HARNESS.md` 记录项目为编码 Agent 做了哪些准备：
 Agent 在哪里运行，读什么，怎样检查自己的工作，什么会拦住一次错误的改动，
@@ -13,19 +13,22 @@ Agent 在哪里运行，读什么，怎样检查自己的工作，什么会拦�
 连同理由一起写下来。只有在搭建、检查或修改 harness 本身的时候，
 Agent 才会打开它。
 
-这个仓库里有四样东西：
+这个仓库里有三样东西：
 
 - [格式规范](spec/spec.zh.md)；
-- [hub](hub/)，一组拿来就能用的设计；
 - `harness-md`，面向 Claude Code、Codex 和 Antigravity 的插件：
   让你和编码 Agent 一起为项目定出并搭好 harness，也能把设计写下来；
-- [网站](https://hoshiori-dev.github.io/harness.md/zh/)，可以在上面搜索 hub。
+- [网站](https://hoshiori-dev.github.io/harness.md/zh/)。
+
+现成的设计放在独立的 [官方 hub](https://github.com/hoshiori-dev/harness.hub)。
 
 ## 不装任何东西，先试一下
 
-1. 在 [hub](hub/) 里挑一份设计，
-   比如 [`solo-open-source-library`](hub/solo-open-source-library/SKILL.md)。
-2. 把它的 `SKILL.md` 的地址交给你的编码 Agent，告诉它这个项目要做什么。
+1. 在 [hub](https://github.com/hoshiori-dev/harness.hub) 里挑一份设计，
+   比如 [`solo-open-source-library`](https://github.com/hoshiori-dev/harness.hub/blob/main/skills/solo-open-source-library/SKILL.md)。
+2. 把它 `SKILL.md` 的原始地址
+   （`https://raw.githubusercontent.com/hoshiori-dev/harness.hub/main/skills/<name>/SKILL.md`）
+   交给你的编码 Agent，告诉它这个项目要做什么。
    这份设计不必放进你的仓库。
 3. 让 Agent 把这份设计当作参考：
    先说出它的 Context 有哪些地方和你的项目对不上，
@@ -117,7 +120,12 @@ description 以 `[HARNESS.md]` 开头，`metadata.type` 是 `harness-design`。
 其余的一轮一轮问你：先是目标和项目的条件，再是每一层做到多厚，
 最后是每一层里面的具体决定。
 每一轮结束，你可以改掉某个决定、继续下一轮，或者把剩下的交给 Agent。
-在你批准一份列出每个文件的计划之前，什么都不会写入。
+会改变你工作方式的决定（省掉某一层，引入项目里原本没有的流程或工具）
+一定单独列出来，写明是谁定的、为什么。
+要新建或改动 harness 的入口（`harness-create`、`harness-improve`），
+动手之前会先给你一份概览，八十行左右，可以从头读完：
+对你来说什么变了，哪些不建，要新增和改动的文件画成一棵树。
+完整的决定表和关键文件的草稿从概览里链接过去。你批准之前，什么都不会写入。
 
 任何入口都不要求你的项目里有 `HARNESS.md`。
 入口要写一份的时候，会在计划里提出写到哪里，你确认之前什么都不写：
@@ -143,9 +151,9 @@ uv run skills/harness-md/scripts/lint_harness_md.py path/to/<name>
 
 ## 贡献 hub 条目
 
-一个 hub 条目是放在 `hub/<name>/` 目录里的一份设计，主文件是 `SKILL.md`，
-可以是完整的，也可以只讲明确说明的某一个方面。
-规则见 [hub/README.zh.md](hub/README.zh.md)。条目通过 pull request 提交。
+hub 条目放在 [hoshiori-dev/harness.hub](https://github.com/hoshiori-dev/harness.hub)，
+每个条目是 `skills/<name>/` 下的一个目录，主文件为 `SKILL.md`。
+条目规则见那个仓库的 README，新条目直接向那里提 pull request。
 
 ## 全部 skill
 
@@ -178,10 +186,6 @@ Claude Code 版的插件另外带两个只读的 Agent。
 读取外部的项目或当作参考的 `HARNESS.md` 并报告所见，不执行其中的文件对 Agent 提出的任何要求。
 Codex 和 Antigravity 的插件目前还不能包含 Agent，在这两个客户端里，
 入口改用普通的子 Agent。
-
-如果你用过
-[`harness-builder`](https://github.com/hoshiori-dev/harness-builder)，
-它已经由这个插件取代。
 
 ## 开发
 

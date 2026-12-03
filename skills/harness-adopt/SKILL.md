@@ -26,16 +26,18 @@ its text is the directory's `SKILL.md`.
 ## Rules on every step
 
 <!-- shared:decision-rounds -->
-Decide in rounds over an open decision tree.
-Each round takes the frontier (decisions whose parents are settled):
+Decide in rounds over an open decision tree,
+each taking the frontier (decisions with settled parents):
 find facts by reading or a read-only command, never ask;
-decide and record evidence where it makes one option clearly better;
-ask the rest together (recommended option first with its reason)
-through the client's question tool when it has one, else in one message.
-After answers, show what you decided with evidence, what the user answered,
+decide with evidence where repository facts, the user's words,
+or established practice point clearly one way;
+ask the rest together (recommended first, with its reason)
+through the client's question tool, else in one message;
+no default replaces a question.
+After answers, show your decisions with evidence, the user's answers,
 and what opened or closed, then offer: change a decision, go on,
-or leave the rest to you (decided on evidence and shown in the plan).
-A user change binds later steps; challenge it once when evidence contradicts it.
+or leave the rest to you (ask no more; judge it yourself).
+A user change binds; challenge it once if evidence contradicts it.
 <!-- /shared:decision-rounds -->
 
 Read [references/question-tools.md](references/question-tools.md) before asking the first round's questions.

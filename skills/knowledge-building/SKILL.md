@@ -11,33 +11,31 @@ license: Apache-2.0
 # Knowledge Building
 
 The entrypoint is the one file every agent session reads,
-so it is the discovery root: a knowledge file nothing routes to is invisible,
+so a knowledge file nothing routes to is invisible,
 and a line only some tasks need is paid for by every task.
-Context files that restate what the code shows do not raise task success and add
-about a fifth to its cost; only non-standard,
-project-specific practice earns its lines.
 This skill returns the decisions on where each piece of project knowledge lives,
 and builds the entrypoint, the knowledge files, and the routes between them
-from the decisions the user agreed to.
+from the agreed decisions.
 
 ## Rules on every step
 
 <!-- shared:layer-modes -->
-Four modes, named by the entry or inferred from the request.
-**decide**: return a recommended thickness with reasons and this layer's decisions,
-settled (with evidence) or open (options, recommended first, reason, dependencies);
+Four modes, named by the entry or inferred.
+**decide**: return a recommended thickness with reasons (open when
+no condition selects one) and this layer's decisions,
+settled (with evidence) or open (options, recommended first, reason, dependencies),
+marking any that omits the layer or adds a workflow or tool the project lacks;
 write nothing, and ask nothing under an entry.
 **describe**: return present state as prose for `HARNESS.md`,
 inferred intent marked; write nothing.
 **build**: realise agreed decisions in the plan's files for this layer;
 "plan only" stops after step 1 returning files to create, change, or delete.
 **audit**: report findings; write nothing.
-Never re-ask what a handover carries
-(goal, non-goals, conditions, all thicknesses, agreed decisions, planned files,
-go-aheads given for this layer's deletions, wider permissions, remote changes).
-Run directly, show what evidence settles,
-ask the rest through the client's question tool when it has one,
-and write only after user acceptance.
+Never re-ask what a handover carries (goal, non-goals, conditions,
+thicknesses, agreed decisions, planned files, go-aheads for
+this layer's deletions, wider permissions, remote changes).
+Run directly, show what evidence settles, ask the rest
+(by the client's question tool if any), and write only after user acceptance.
 <!-- /shared:layer-modes -->
 
 | Mode | Steps |
@@ -94,15 +92,15 @@ Severities: **high** (safety boundary or always-on rule missing or contradicted)
 
 <!-- shared:nothing-lands-before-agreement -->
 Nothing lands before agreement. Create or change no file in the target
-project until the user has approved the plan that names it; an inspection
-step reads and reports, it never writes.
+project until the user approved the plan that names it or covers it
+by an entry's placeholder; an inspection step only reads and reports.
 <!-- /shared:nothing-lands-before-agreement -->
 
 <!-- shared:plan-is-not-approval -->
-An approved plan authorises only the files it names.
+An approved plan authorises only the files it names or an entry's placeholder covers.
 Publishing outside the repository, changing a remote setting, deleting work,
-and widening agent autonomy each require an explicit user decision when reached,
-even if remaining decisions were left to you.
+and widening agent autonomy each need the user's decision when reached,
+even if the rest was left to you.
 <!-- /shared:plan-is-not-approval -->
 
 <!-- shared:pending-decisions -->
@@ -136,7 +134,6 @@ The path of the project's own design document may be named.
 - **Without a handover**, run steps 1 and 2 for the part the request touches
   before writing a file, and name each move
   when showing what the evidence settled.
-  Create no `HARNESS.md`.
 - **The four questions.** Every file other than the entrypoint has to answer:
   (1) when, and through what mechanism,
   does an agent realise it needs this file (a routing row naming a situation,
@@ -230,7 +227,7 @@ it holds this layer's thickness table and all seven decisions.
 Recommend one thickness with the conditions that selected it.
 Then return each decision as **settled**, with its evidence,
 when the repository or the handover settles it
-or the evidence makes one option clearly better;
+or established practice points clearly one way;
 otherwise as **open**, with its options (the recommendation first),
 the reason, and the decisions it depends on.
 A fact the repository cannot show (which clients the
@@ -239,7 +236,7 @@ contributors run) makes its decision open.
 State the decisions so the layer can be built from them alone,
 with every item the reference lists under "What the decisions state".
 
-Done when: the recommended thickness has its reasons,
+Done when: the thickness is recommended with its reasons or returned open,
 every candidate from step 1 and the handover has one carrier,
 every decision is settled with evidence or open with options,
 and nothing was written to the project.
@@ -268,12 +265,12 @@ each by path with one line on its shape; write nothing.
 Otherwise write only those files; resolve every `# CONFIGURE:`
 line of an asset and remove its comment.
 A file step 1 found that neither the decisions nor the plan mention
-(an unrouted agent doc) stays in place and is reported as a deviation.
+stays in place and is reported as a deviation.
 A template or script a `HARNESS.md` carries is used only when the plan
 names it, and then adapted; otherwise take nothing from it
 and name it in the hand back as left out.
 
-1. `AGENTS.md`, reworked line by line from [assets/agents-md.md](assets/agents-md.md) when the entrypoint is created or restructured, in this order: purpose, Always (ending with the directory map when the decisions keep one), When To Read What, Validation. Validation rows name recipes read from the task runner, never raw commands. Only when the handover says the Entropy layer's thickness is not omitted, end with `## Keep In Sync` holding only the marker `<!-- harness: keep-in-sync -->`; the layer that owns Entropy fills it. Otherwise write no such section and no marker; a sync section the project already has is left as it is.
+1. `AGENTS.md`, reworked line by line from [assets/agents-md.md](assets/agents-md.md) when the entrypoint is created or restructured, in this order: purpose, Always (ending with the directory map when the decisions keep one), Premises, When To Read What, Validation. Validation rows name recipes read from the task runner, never raw commands. Only when the handover says the Entropy layer's thickness is not omitted, end with `## Keep In Sync` holding only the marker `<!-- harness: keep-in-sync -->`; the layer that owns Entropy fills it. Otherwise write no such section and no marker; a sync section the project already has is left as it is.
 2. The design document line of the Always block,
    with the confirmed path of the anchor document's `SKILL.md`,
    only when the decisions say the project adopted an anchor document;
@@ -293,13 +290,17 @@ and name it in the hand back as left out.
    Add its routing row only once its name is known; until then record the
    row as a follow-up.
 8. Scripts and recipes the decisions name, under `references/scripts.md`.
+9. The premises record, when the handover carries the project's conditions;
+   without them, invent none.
+   Read [references/premises.md](references/premises.md) before planning, writing, verifying, or auditing it.
 
-Budget: count with `wc -l`; never drop a rule for budget.
+Budget: count with `wc -l` (blank lines, table rows, and code fences count);
+never drop a rule for budget.
 Read [references/entrypoint.md](references/entrypoint.md) when the count is over the budget.
 
 A departure a fact forced (a recipe that does not exist,
 a folder already in use) is reported as a deviation
-with the decision it departs from, for the user to decide.
+with the decision it departs from.
 
 Done when: every file the plan lists exists
 or is on the pending decisions list,
@@ -328,9 +329,9 @@ Record the output of each check:
   step 1 found prints nothing, and the build created no `HARNESS.md`.
 - The keep-in-sync marker is present exactly when the handover says
   the Entropy layer is not omitted.
+- A premises record passes the Verify list of premises.md.
 
-Reading the files back as an agent that never saw this build
-is the entry's job, in a clean context.
+Reading the files back in a clean context is the entry's job.
 Without a handover, say that the layer still awaits
 that read-back and list the files; never re-read them here as a substitute.
 
@@ -344,6 +345,7 @@ Otherwise compare with what the recommendations of step 2
 call for under the project's conditions,
 and mark each finding "no recorded design to compare with".
 Read [references/audit-findings.md](references/audit-findings.md) when classifying findings or choosing their dispositions.
+Read [references/premises.md](references/premises.md) when auditing the premises record.
 
 Done when: every agent-facing file, and every sentence of the anchor
 document's text for this layer when there is one,
@@ -367,6 +369,7 @@ is matched to evidence or to a finding, and no file has changed.
   when the project has an anchor document, the sentence to reconcile there;
   skill handoffs made, by role;
   the sync position left for the layer that owns Entropy;
+  the premises record, or why none was written;
   the pending decisions list; the ownership notice for delivered scripts;
   without a handover, the files that await a read-back in a clean context.
 - **audit**: one row per finding: class, severity, evidence as `path:line`,
@@ -383,8 +386,6 @@ Done when: every item for the mode is in the hand back and it names no skill.
   a Windows checkout without `core.symlinks` gets a text file instead.
   Return the folders decision as open
   when the repository shows Windows contributors.
-- Count lines with `wc -l` on the written file:
-  blank lines, table rows, and code fences count toward the budget.
 - A marked document is the anchor document
   only when the entrypoint or the handover names it, wherever it sits.
   Any other one is a reference: never route to it, name it, or build from it.

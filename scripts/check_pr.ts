@@ -4,9 +4,8 @@
 // heading of .github/pull_request_template.md.
 // A pull request opened by Dependabot is checked only on the form of its
 // title: the bot writes its own body and cannot keep the template, and it
-// builds the title from the package, the versions, and the directory.
-// Only grouping updates in .github/dependabot.yml would shorten that title;
-// the project keeps one pull request per dependency instead.
+// builds the title from the package, the versions, and the directory,
+// so its length is not the bot's to shorten.
 //
 //   check_pr.ts --title "<title>" --body-file <path> [--author <login>]
 //   PR_TITLE=... PR_BODY=... [PR_AUTHOR=...] check_pr.ts

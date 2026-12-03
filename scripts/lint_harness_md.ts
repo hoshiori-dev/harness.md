@@ -5,11 +5,10 @@
 //   node scripts/lint_harness_md.ts [--json] [--strict] [<path>...]
 //
 // A path is a document directory or the path of its SKILL.md. With no path it
-// checks .agents/knowledge/project-harness and every directory directly under
-// hub/. Exit codes: 0 no errors (and, with --strict, no warnings), 1 findings,
-// 2 bad arguments.
-import { existsSync, readdirSync, statSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+// checks .agents/knowledge/project-harness. Exit codes: 0 no errors (and, with
+// --strict, no warnings), 1 findings, 2 bad arguments.
+import { existsSync, statSync } from "node:fs";
+import { basename, dirname } from "node:path";
 import {
   type DirectoryFinding,
   formatDirectory,
@@ -18,34 +17,25 @@ import {
 } from "./lib/harness_md.ts";
 
 const OWN_DOCUMENT = ".agents/knowledge/project-harness";
-const HUB = "hub";
 
 const USAGE = `usage: node scripts/lint_harness_md.ts [--json] [--strict] [<path>...]
 
 Validates HARNESS.md documents against the format specification (spec/spec.md).
 A <path> is a document directory or the path of its ${MAIN_FILE}.
-With no <path>, checks ${OWN_DOCUMENT} and every directory directly under ${HUB}/.
+With no <path>, checks ${OWN_DOCUMENT}.
 
   --json      print findings as JSON on stdout, one object for each directory,
               each finding with its file relative to that directory
   --strict    exit 1 on warnings as well as errors
 
-example: node scripts/lint_harness_md.ts ${HUB}/solo-open-source-library`;
+example: node scripts/lint_harness_md.ts ${OWN_DOCUMENT}`;
 
 function isDirectory(path: string): boolean {
   return existsSync(path) && statSync(path).isDirectory();
 }
 
 function defaultDirectories(): string[] {
-  const directories: string[] = [];
-  if (isDirectory(OWN_DOCUMENT)) directories.push(OWN_DOCUMENT);
-  if (isDirectory(HUB)) {
-    for (const entry of readdirSync(HUB).sort()) {
-      const path = join(HUB, entry);
-      if (!entry.startsWith(".") && isDirectory(path)) directories.push(path);
-    }
-  }
-  return directories;
+  return isDirectory(OWN_DOCUMENT) ? [OWN_DOCUMENT] : [];
 }
 
 /** The directory an argument stands for, or what is wrong with the argument. */
@@ -80,9 +70,7 @@ function main(argv: string[]): number {
   if (paths.length === 0) {
     directories.push(...defaultDirectories());
     if (directories.length === 0) {
-      console.error(
-        `nothing to check: no ${OWN_DOCUMENT} here and no directory under ${HUB}/; pass a document directory`,
-      );
+      console.error(`nothing to check: no ${OWN_DOCUMENT} here; pass a document directory`);
       return 2;
     }
   } else {

@@ -217,27 +217,18 @@ test("--json gives one object for each directory, and each finding its file", ()
   assert.equal(run(root, "--json", "--strict", "my-design").code, 1);
 });
 
-test("with no argument it validates the repository's document and every hub directory", () => {
+test("with no argument it validates the repository's document alone", () => {
   const root = tree({
     ".agents/knowledge/project-harness/SKILL.md": skill("project-harness"),
     ".agents/knowledge/other/SKILL.md": skill("wrong-name"),
-    "hub/README.md": "# Hub\n",
     "hub/beta/SKILL.md": skill("beta"),
-    "hub/alpha/SKILL.md": skill("alpha", "tags: a\n"),
-    "hub/empty/README.md": "# No main file\n",
-    "hub/alpha/nested/SKILL.md": skill("wrong-name"),
     "elsewhere/SKILL.md": skill("wrong-name"),
   });
   const { code, report } = runJson(root);
-  assert.equal(code, 1);
+  assert.equal(code, 0);
   assert.deepEqual(
-    report.files.map((entry) => [entry.path, entry.findings.map((f) => `${f.file}: ${f.code}`)]),
-    [
-      [".agents/knowledge/project-harness", []],
-      ["hub/alpha", ["SKILL.md: key-unknown", "nested/SKILL.md: file-unreachable"]],
-      ["hub/beta", []],
-      ["hub/empty", ["SKILL.md: main-file-missing"]],
-    ],
+    report.files.map((entry) => [entry.path, entry.findings]),
+    [[".agents/knowledge/project-harness", []]],
   );
 });
 

@@ -78,6 +78,7 @@ some will be right here and some will not.
    and in the reasons its decisions give:
    what a wrong change costs, how long the project is maintained,
    who relies on the conventions, how unattended agents are,
+   whether the goal of a change can be stated before work starts,
    the hosting platform, the clients and the weakest model,
    and facts such as the stack and the task runner.
 3. **Instructions addressed to agents**, described with their locations.

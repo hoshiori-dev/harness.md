@@ -46,10 +46,10 @@ const headings = ((entry.rendered.metadata?.headings ?? []) as MarkdownHeading[]
           lang={lang}
           markdown={source}
           markdownHref={href(markdownPath("/spec/"), lang)}
-          github={{ href: `${REPO_URL}/blob/main/${specFile(lang)}`, kind: "source" }}
+          github={{ href: `${REPO_URL}/blob/main/${specFile(lang)}` }}
         />
       </div>
-      <article class="prose" data-pagefind-body data-pagefind-filter="type:spec" set:html={html} />
+      <article class="prose" set:html={html} />
     </div>
   </div>
 </Base>

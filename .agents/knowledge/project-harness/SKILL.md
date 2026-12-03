@@ -3,7 +3,7 @@ name: project-harness
 description: >-
   [HARNESS.md] The agent harness of the harness.md repository itself: a public,
   long-lived, single-maintainer repository that holds a format
-  specification, a hub of reusable designs, a cross-client agent plugin of
+  specification, a cross-client agent plugin of
   Markdown skills with Python scripts, TypeScript management code, and a
   static website. Suits a documentation-and-tooling repository where agents
   work task by task under review and outside contributors arrive with
@@ -26,7 +26,7 @@ An agent can take an issue to a pull request
 that is ready for review without help,
 because the rules it needs are in the repository
 and the checks tell it when it is wrong.
-The four products of the repository (the format specification, the hub,
+The three products of the repository (the format specification,
 the plugin, the website) cannot silently disagree with each other,
 because every pair that must agree has a check or a named owner.
 And the maintainer reviews at two points only,
@@ -34,16 +34,14 @@ when a specification is approved and when a pull request is merged,
 instead of on every command.
 
 It does not police the quality of prose (a specification paragraph,
-a hub entry's design, a page of the website): those are reviewed by a person.
+a page of the website): those are reviewed by a person.
 It does not police visual taste on the website.
 It does not test whether a skill behaves well in a real client:
 those tests are run by hand.
 
 Always with a human: approving a specification, merging, tagging and releasing,
 changing any setting on GitHub,
-and anything that touches another repository
-(including deprecating `hoshiori-dev/harness-builder`,
-the plugin this one replaces).
+and anything that touches another repository.
 
 The repository's first implementation was written in one pass,
 before these rules existed. The rules below apply to every change after it.
@@ -52,15 +50,14 @@ before these rules existed. The rules below apply to every change after it.
 
 - **Cost of a wrong change: medium.**
   Nothing here runs in production and no user data is held.
-  But the format specification, the validator,
-  and the hub entries are copied into other people's projects,
+  But the format specification and the validator
+  are copied into other people's projects,
   so a wrong rule or a bad default spreads and cannot be recalled;
   and a broken skill misleads every agent that loads it.
 - **Horizon: long.** The format is at version `1.0.0` and is expected to evolve
-  for years, with the hub growing entry by entry.
+  for years.
 - **Who relies on the conventions:** one maintainer,
-  plus outside contributors
-  (mostly proposing hub entries and fixes) and their agents.
+  plus outside contributors and their agents.
 - **How unattended agents are:** checkpointed.
   An agent works a task through on its own and the maintainer reviews
   between tasks. No agent runs on a trigger without a person starting it.
@@ -68,7 +65,7 @@ before these rules existed. The rules below apply to every change after it.
   The plugin's skills are read by an agent on a person's own machine,
   for that person's own project, at their request.
   The assets a skill deposits run in projects this repository cannot see.
-  The format, the validators, and the hub entries are copied by others.
+  The format and the validators are copied by others.
   The workflows take pull requests and issues from anyone.
   The website is a static build of text held here.
 - **Hosting:** GitHub, public repository `hoshiori-dev/harness.md`;
@@ -85,7 +82,7 @@ before these rules existed. The rules below apply to every change after it.
 ## Invariants
 
 1. **English first, mirrors in the same change.**
-   `README.zh.md`, `spec/spec.zh.md`, `hub/README.zh.md`,
+   `README.zh.md`, `spec/spec.zh.md`,
    and the Chinese pages of the site are updated in the change
    that edits their English source.
    Enforced by `just harness-check` for structure; a reviewer for meaning.
@@ -100,7 +97,7 @@ before these rules existed. The rules below apply to every change after it.
 3. **A shipped skill or agent changes only through an approved specification.**
    The change starts as an OpenSpec change and waits
    for the `spec:approved` label. Harness files, scripts, CI, documentation,
-   hub entries, and the site are changed without one.
+   and the site are changed without one.
    Enforced by the pull request workflow and the maintainer.
 4. **Generated files are never edited by hand:**
    `.claude-plugin/*` and `.agents/plugins/marketplace.json`
@@ -121,9 +118,8 @@ before these rules existed. The rules below apply to every change after it.
    in the specification or in a skill asset;
    a skeleton holds headings and questions only.
    A worked example anchors every later design to itself. Enforced by review.
-   (Hub entries are complete designs by nature and live only under `hub/`.)
 9. **Text for people is written as text for people.**
-   Specification prose, READMEs, hub READMEs,
+   Specification prose, READMEs,
    and site copy are drafted and reviewed with the `human-writing` skill;
    text for agents (skills, knowledge files,
    this file) follows `.agents/knowledge/skill-quality.md`. Enforced by review.
@@ -170,7 +166,6 @@ a `SKILL.md` under about 500 lines with detail in `references/`.
 AGENTS.md                      the agent entrypoint (at most 120 lines)
 README.md  README.zh.md        for people; Chinese mirrors English
 spec/spec.md  spec/spec.zh.md  the format specification, prose; English is authoritative
-hub/<name>/SKILL.md            hub entries; hub/README.md and its mirror hold the entry rules
 plugin.json                    the portable plugin manifest (Agent Plugins 1.0.0)
 skills/<name>/                 shipped skills: SKILL.md, references/, assets/, scripts/
 com.anthropic.claude-code/     Claude Code's hand-written files: agents/*.md
@@ -180,7 +175,7 @@ com.anthropic.claude-code/     Claude Code's hand-written files: agents/*.md
 openspec/specs/<domain>/…      long-lived specs: format, cli, skill, agent, hub, site
 openspec/changes/              changes in flight and the archive
 scripts/  scripts/lib/         management code (TypeScript) and its tests
-site/                          the website (Astro, Pagefind); its own package
+site/                          the website (Astro); its own package
 DESIGN.md                      the website's visual design: tokens and guidance (DESIGN.md format)
 .agents/knowledge/             knowledge files the entrypoint routes to
 .agents/knowledge/project-harness/SKILL.md  this design; opened only to check or change the harness
@@ -190,7 +185,7 @@ DESIGN.md                      the website's visual design: tokens and guidance 
 justfile                       every documented command
 ```
 
-`site/` reads `spec/` and `hub/` at build time and holds no copy of either.
+`site/` reads `spec/` at build time and holds no copy of it.
 `DESIGN.md` plays for the website's look the role this file plays
 for the harness: intent is read from it,
 and the values in force from the site's stylesheet.
@@ -254,7 +249,6 @@ each opening with the situation in which to read it:
 | `skill-quality.md` | writing or editing anything under `skills/` |
 | `shared-blocks.md` | editing a `<!-- shared:… -->` block in a skill |
 | `format-changes.md` | changing the format, the prose specification, or a validator |
-| `hub.md` | adding or reviewing a hub entry |
 | `site.md` | editing `site/` or its workflow; it sends visual changes to `DESIGN.md` first |
 | `client-matrix.md`, `compatibility-watch.md` | a client does not load something; a client or OpenSpec was upgraded |
 | `spec-workflow.md` | proposing, implementing, or archiving an OpenSpec change |
@@ -282,7 +276,7 @@ An agent verifies its own work with recipes, in this order of cost:
 
 | Recipe | Covers | Budget |
 |---|---|---|
-| the single recipe for what it touched (`just lint`, `just test`, `just skills-check`, `just harness-md-lint`, `just hub-check`, `just harness-check`, `just validate`, `just spec-check`) | one concern | seconds |
+| the single recipe for what it touched (`just lint`, `just test`, `just skills-check`, `just harness-md-lint`, `just harness-check`, `just validate`, `just spec-check`) | one concern | seconds |
 | `just check-fast` | everything that needs no network beyond the package caches | about a minute |
 | `just check` | everything CI runs, including the site build and the secret scan | a few minutes |
 
@@ -339,8 +333,7 @@ What the gates enforce, by concern:
 - formatting, lint, and types of the management code (Biome, `tsc`),
   and of shipped Python (Ruff);
 - unit tests of the scripts and of shipped Python;
-- the repository's own `HARNESS.md` and every hub entry conform
-  (`just harness-md-lint`, `just hub-check`);
+- the repository's own `HARNESS.md` conforms (`just harness-md-lint`);
 - skills meet the mechanical rules: names, description budgets, layer ownership,
   fixed builder steps, shared blocks, links, script hygiene,
   the specification copy (`just skills-check`);
@@ -355,7 +348,7 @@ What the gates enforce, by concern:
   with git-ignored build output excluded in `.betterleaks.toml`;
   the commits themselves are scanned in CI).
 
-Deliberately not gated: prose quality, the substance of a hub entry,
+Deliberately not gated: prose quality,
 visual design, and skill behaviour in a client. They are judged in review.
 
 ## Authority
@@ -462,10 +455,10 @@ Releases are cut by the maintainer:
 a version bump in `plugin.json` on `main`, then a `v*` tag,
 which triggers the release workflow.
 
-Labels are `type:*`, `area:*` (`format`, `plugin`, `hub`, `site`, `harness`),
+Labels are `type:*`, `area:*` (`format`, `plugin`, `site`, `harness`),
 and `spec:*` (the state of a pull request's OpenSpec change);
 they are defined in `.github/labels.json` and synchronised by a workflow.
-Issue forms exist for bugs, features, tasks, and hub entries;
+Issue forms exist for bugs, features, and tasks;
 there is one pull request template.
 There are no project boards and no milestones:
 they would repeat state the issues and pull requests already hold.
@@ -479,13 +472,13 @@ for that one action, and then read back.
 ## Completion
 
 The goal of a change is agreed before work starts.
-For a change to the format, a shipped skill, an agent, the hub's entry rules,
+For a change to the format, a shipped skill, an agent,
 or the site's behaviour, the carrier is an OpenSpec change in the pull request:
 proposal, spec deltas, and design first.
 The maintainer approves by adding `spec:approved` to the pull request;
 approval is always that recorded label, never a sentence in a conversation.
 The task list is written and the implementation starts only after it.
-Everything else (harness, scripts, CI, documentation, a hub entry,
+Everything else (harness, scripts, CI, documentation,
 site styling and copy) goes straight to a pull request,
 with a plan in the issue or the conversation.
 
@@ -512,6 +505,13 @@ Assets a skill deposits are held to the strict standard,
 because the project they land in is unknown.
 Without this basis a reviewing agent widens the model by itself,
 and each fix makes the text longer and the next round no shorter.
+The reader a review assumes is a developer with common sense
+who follows the text in good faith:
+possibly less capable, never an adversary hunting for a loophole.
+A finding that needs a perverse or hyper-literal reading,
+or that argues the limit case of a rule, is not one,
+because rounds spent on such findings circle in detail without ending.
+Outside actors a component's row names stay hostile.
 
 The review that admits a pull request
 (the maintainer's decision of 2026-12-01) is done by subagents with clean context,
@@ -616,5 +616,3 @@ the artifact is fixed or this file is changed first, in its own pull request.
   <https://www.thoughtworks.com/radar/techniques/agent-instruction-bloat>
 - Anthropic, "Claude Code sandboxing", for isolation over prompts:
   <https://www.anthropic.com/engineering/claude-code-sandboxing>
-- `hoshiori-dev/harness-builder`, the predecessor plugin whose practice the
-  skills here carry forward: <https://github.com/hoshiori-dev/harness-builder>

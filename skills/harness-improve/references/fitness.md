@@ -19,6 +19,15 @@ Find each condition in the repository; where the repository does not
 show it, record "not shown" and leave it for the first decision round.
 Never guess a condition and never take a label
 ("prototype", "production") as one.
+Whether the goal of a change can be stated first is never inferred:
+take it from the entrypoint's recorded premises where there is one,
+and confirm it in the first decision round when the request
+or the repository suggests it moved
+("we are keeping this and building it out");
+with no record, ask it in that round, three answers
+(yes; roughly, the direction is clear; no, feasibility is being explored),
+with what the repository suggests offered first.
+When it moved, propose deciding the Completion layer again.
 
 | Condition | Where it shows | Signs it has moved |
 | --- | --- | --- |
@@ -26,8 +35,53 @@ Never guess a condition and never take a label
 | How long the project is maintained | age of the history, release tags | a prototype still alive past its stated life; a product being retired |
 | Who relies on its conventions | authors in the history, a CONTRIBUTING file, outside requests | new authors, outside contributors |
 | How unattended agents are | workflows that start agents on issues or schedules | longer sessions between human checks |
+| Whether the goal of a change can be stated before work starts | only the entrypoint's recorded premises, or the user | a prototype that is being kept; work that turned exploratory |
 | Hosting platform | the remote | the remote changed |
 | Clients and the weakest model | client configuration files | configuration for a client nothing else names |
+
+Where the entrypoint records the premises the harness was designed for
+(a short block of conditions and of parts left out on purpose,
+often with a conditions file behind a route),
+compare each recorded premise and each left-out part with today:
+
+- one that no longer holds is a **stale** finding, severity medium,
+  high when it moved toward more risk; name the layers whose decisions
+  rested on it, and decide those layers again in the rounds;
+- when every one still holds, say so in one line of the report
+  and raise no finding on the record;
+- when the work changes a premise or a layer left out,
+  the plan brings the record up to date in the same work,
+  through the Knowledge layer's builder: the Knowledge layer then counts
+  as touched, whatever else the work does to it,
+  and so does the Entropy layer where a periodic review
+  repeats the record's lines as its questions;
+- an entrypoint with no such record gets the one low finding the
+  Knowledge layer's builder returns for it and no second one here:
+  settle the conditions as usual, and have the plan propose the record
+  among its changes, again through that builder.
+  For that new record, the conditions likely to change are, as a rule,
+  who relies on the conventions, how unattended agents are,
+  whether the goal of a change can be stated first,
+  and how long the project is maintained.
+  A layer that is absent and that the work does not touch is listed
+  as left out only after the user said that it was left out on purpose,
+  why, and when to decide again
+  (recorded in general words: no person's name, no employer or client,
+  nothing the user gave as private). Ask that in the round that confirms
+  thicknesses: it is the one question asked about an untouched layer.
+  Invent no reason and no event:
+  without that answer the record lists no such layer
+  and the report says which absent layers it does not explain.
+  A layer the work itself leaves out needs its event too:
+  where its builder returned none, propose one with the layer's row
+  in that round, and the user confirms it with the row.
+
+A project with no entrypoint records nothing:
+say so in the closing report.
+
+Where the record and an anchor document's context disagree,
+that is one contradictory finding; the anchor document stays
+the source of design intent.
 
 With an anchor document, compare each condition with what its context says:
 a condition that moved is a finding against the document,
