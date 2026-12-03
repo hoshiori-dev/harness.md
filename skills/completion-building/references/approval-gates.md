@@ -21,8 +21,8 @@ once on what will be built, once on what was built.
   it is committed, so it carries no secret.
 - The draft pull or merge request opens when the spec (and design) are complete;
   the agent that published it stops until the first gate closes.
-- The request is marked ready when the last task is verified,
-  with the record still open. The second review runs on that.
+- After the last task is verified, follow the contract's handoff rule.
+  The request is marked ready with the record open for human review.
 - The freeze happens inside the request, after the second review closes:
   the record is archived (or merged into the living spec, or,
   for a tool without archiving, declared frozen at a named commit).
@@ -94,10 +94,8 @@ removed automatically when either changes".
 **Project workflow skill, finish step**:
 
 ```markdown
-When the last task is verified, mark the pull request ready with the
-record still open. After <gate owner> closes the review (<in conversation | and
-the approval is recorded>), freeze the record on this branch and push. A
-commit after the freeze reopens the review: say so and ask again.
+When the last task is verified, follow the handoff and freeze rules
+in `<contract path>`.
 ```
 
 **Platform knowledge file**:

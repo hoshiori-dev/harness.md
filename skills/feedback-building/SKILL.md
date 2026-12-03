@@ -17,7 +17,7 @@ or audits the Feedback layer of a project's agent harness:
 one fast and one full check behind a single task-runner entry,
 output an agent can act on, a way to start, drive,
 and observe the system under development, tests an agent can trust,
-a review pass by a reader that did not write the change,
+the evidence a finished task carries,
 and a plain list of what only a human can verify.
 
 ## Rules on every step
@@ -156,13 +156,19 @@ The path of the project's own design document may be named.
   Nothing this layer builds stops a commit or a merge.
   A check that must block is described in the hand back for the layer
   that owns Gates.
+- **No reviewer here.** This layer builds no reviewer, no reviewer
+  instructions, and no review procedure, at any thickness.
+  A review among the decisions handed over is built as nothing
+  and returned, in its own words, in the hand back for the layer
+  that owns Completion; a self-check step agreed beside it is still built.
 - **Handoffs by role.** Registering a tool or MCP server,
   installing a browser or a runtime,
   and credentials go to the layer that owns Environment;
   which commands run without asking to the layer that owns Authority;
   hooks, CI jobs, and the rule against weakening checks to the layer
-  that owns Gates; what counts as done for a task to the layer
-  that owns Completion. Describe the work; never name a skill.
+  that owns Gates; what counts as done for a task,
+  and how another reader reviews a finished change,
+  to the layer that owns Completion. Describe the work; never name a skill.
   When the handover gives the owning layer as omitted,
   say in the hand back that the item has no owner.
 
@@ -194,9 +200,9 @@ Read, record, write nothing. Collect:
   a health endpoint, traces or metrics,
   a browser or device driving tool registered with the client;
 - fixtures, seed scripts, golden or snapshot files and how they are updated;
-- a reviewer subagent, a review command,
-  or a self-check step in the knowledge files;
-  whether the client supports subagents;
+- a self-check step in the knowledge files;
+  a reviewer or a review command, recorded only to be named
+  in the hand back for the layer that owns Completion;
 - knowledge files that already say how to verify work.
 
 Done when: every item is recorded as observed, absent, or "ask",
@@ -234,7 +240,7 @@ with ports and required services;
 each observation tool and what it is used to verify;
 where fixtures and seed data live and how they are reset;
 how golden files are updated; what evidence a finished task carries;
-whether a review pass exists, who runs it, and what it is asked;
+each self-check step, its place, and its questions;
 and what is left to a human, with the reason.
 A missing tool or runtime is a question for the layer
 that owns Environment, never a decision here.
@@ -280,7 +286,7 @@ that verifies something real in this project.
 A tool that is missing is not installed here:
 list it in the hand back for the layer that owns Environment.
 
-**Review pass.** Read [references/review-pass.md](references/review-pass.md) when the decisions include a review pass, and build what it describes.
+**Evidence and self-check steps.** Read [references/review-pass.md](references/review-pass.md) when the decisions include a self-check step or say where evidence goes, and build what it describes.
 
 **Light Feedback.** Name the fast and full commands in the entrypoint
 with one sentence on what a human verifies. Use the planned entrypoint
@@ -354,10 +360,12 @@ was run or inspected, and no file has changed.
   worded so the entry can put it to the user;
   tools the layer that owns Environment must provide; findings on existing code;
   routes owed; the pending decisions list;
+  a review among the agreed decisions, for the layer that owns Completion;
   each fitting asset of a reference left unused
   because the approved plan does not name it.
   For the plan only: the files and nothing written.
-- **audit**: the findings table and nothing else changed.
+- **audit**: the findings table and nothing else changed;
+  a reviewer or review procedure found, for the layer that owns Completion.
 
 No hand back names a skill.
 
@@ -373,9 +381,6 @@ No hand back names a skill.
   native dialogs and some rendering faults stay invisible.
   They belong in the human verification list,
   not in a claim that the page was checked.
-- A reviewer told to find problems always finds some.
-  Its prompt names what to check and says to skip style,
-  and its findings are weighed, not obeyed.
 - A fixed sample of a slow suite must be the same sample
   on every run of one agent, or a regression looks like noise.
 - "Thick" never means blocking here:

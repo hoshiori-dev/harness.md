@@ -3,7 +3,8 @@
 Read when reworking the contract asset
 into the project's specification workflow knowledge file,
 when an agreed decision changes one value a deposited contract records,
-and when a later run fills an item the contract left pending.
+when a later run fills an item the contract left pending,
+and when verifying a built contract.
 
 The contract is the agreed decisions turned into the file agents read
 before a behaviour change. The decisions say what was chosen and why;
@@ -97,6 +98,21 @@ When an observed fact settles an item the contract left pending
 write it into its part (Scope, Checks) as the first deposit would have,
 refresh any marker block it affects, and drop it from the pending list.
 Ask nothing.
+
+## Checks on a built contract
+
+- `grep -n '{{' <contract>` returns nothing.
+- The contract contains no specification-tool command, no path into a skill
+  directory, none of the words this skill keeps to itself, and no bare
+  "request".
+- The contract states: the tool; how long a spec lives; both approvals with
+  owner and how each is recorded; who freezes; which changes carry no spec;
+  the four answers and four rules; both check commands; worktree cleanup;
+  the handoff location.
+- The entrypoint points at the contract with a read condition, or the route
+  is handed back as owed, and the entrypoint restates none of the contract.
+- A second marker fill on the unchanged contract produces no diff.
+- `git status` shows no changed file outside the list of files to write.
 
 ## Read-back questions
 
