@@ -17,6 +17,9 @@ and review rounds that chase such findings do not end.
 | {{COMPONENT}} | {{TYPICAL_USE}} | {{SUPPLIERS}} | {{SECURITY_QUESTION}} | {{IMPLEMENTATION_QUESTION}} | {{OUTSIDE}} | <!-- # CONFIGURE: one row per component the project has, every cell from the agreed decisions; a cell still open is written "not decided: <the question>" and listed as pending; delete this comment. -->
 
 A change to a component the table lacks adds its row in the same change.
+The rows, and a reviewer's instructions, are taken as they stand
+on the base of the change under review: a change that edits this file
+is judged on the base's rows, and the edit is reviewed as part of the change.
 
 ## Before reviewing
 
@@ -53,8 +56,8 @@ A round with no finding is a valid result.
   is a decision for {{DECIDER}}, never the reviewer's. <!-- # CONFIGURE: {{DECIDER}}: the role or person the decisions name, never "the team". -->
 - A flaw the change did not cause, in a file it does not touch,
   is reported on its own and not fixed in this change.
-{{MAIN_FLAW}} <!-- # CONFIGURE: {{MAIN_FLAW}}: only where the project is public or has a private channel for security reports: "- A security or pipeline flaw that `<main branch>` already carries, and that the change does not make worse, is not fixed on the branch under review: the pushed fix would disclose it. It goes to <the private channel; with none, the person named above, directly>. What the change adds to such a flaw is the change's own finding."; otherwise delete. -->
-{{UNFIXED_SECURITY}} <!-- # CONFIGURE: {{UNFIXED_SECURITY}}: only where the project is public or has a private channel for security reports: "- A security or pipeline finding left unfixed is counted wherever findings are reported or recorded, and never described there: its detail goes to <the private channel; with none, the person named above, directly>."; otherwise delete. -->
+{{MAIN_FLAW}} <!-- # CONFIGURE: {{MAIN_FLAW}}: only where the project is public, has a private channel for security reports, or is not known to be private: "- A security or pipeline flaw that `<main branch>` already carries, and that the change does not make worse, is not fixed on the branch under review: the pushed fix would disclose it. It goes to <the private channel; with none, the person named above, directly>. What the change adds to such a flaw is the change's own finding."; otherwise delete. -->
+{{UNFIXED_SECURITY}} <!-- # CONFIGURE: {{UNFIXED_SECURITY}}: only where the project is public, has a private channel for security reports, or is not known to be private: "- A security or pipeline finding left unfixed is counted, and never described, in any place others can read (a pull request, an issue, a commit message): its detail goes to the person in the session, or to <the private channel; with none, the person named above, directly>."; otherwise delete. -->
 
 ## One review before the result is handed over
 

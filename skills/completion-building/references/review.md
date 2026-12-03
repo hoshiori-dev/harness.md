@@ -252,9 +252,10 @@ or has a private channel for security reports
 (a security policy file, a private reporting feature the platform offers,
 an address the handover gives):
 
-- A security or pipeline finding left unfixed is counted wherever findings
-  are reported or recorded, in every shape, and never described there;
-  its detail goes through the private channel,
+- A security or pipeline finding left unfixed is counted, and never described,
+  in any place others can read (a pull or merge request, an issue,
+  a commit message), in every shape; its detail goes to the person
+  in the session, or through the private channel,
   or with none directly to the person the decisions name.
 - A security or pipeline flaw the main branch already carries,
   and the change does not make worse, is not fixed on the branch under review:
@@ -289,9 +290,11 @@ Deposit what the agreed shape lists and nothing more.
    A row copied from another project describes that project.
 2. With a reviewer agreed, rework the brief skeleton
    into the reviewer's instructions, in the form "The reviewer" gives.
-   A reviewer and instructions an earlier build left are kept:
-   point the procedure at them when they are read-only,
-   and change them only where the plan lists them.
+   A reviewer and instructions an earlier build left are kept
+   and changed only where the plan lists them.
+   Point the procedure at them when the reviewer is read-only
+   and its instructions carry the two forms of a finding;
+   otherwise report that as a deviation and point at nothing.
 3. Name only checks that were run in this session
    or that the handover names as CI checks.
    When a reviewer was agreed and no check that runs is agreed or found,

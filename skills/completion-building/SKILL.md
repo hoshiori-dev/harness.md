@@ -206,7 +206,7 @@ Then read in full:
 - `.gitignore`, for a handoff or scratch directory.
 - How approval is recorded today: labels on recent pull or merge requests,
   a check that blocks on an unarchived spec, or nothing.
-- How agents review changes today: read [references/review.md](references/review.md) when the mode is decide or audit, or a review was agreed.
+- How agents review changes today: read [references/review.md](references/review.md) when not building, or a review was agreed.
 - When specs exist: each requirement against the code it names. Read
   [references/spec-drift.md](references/spec-drift.md) when one disagrees
   with the code or with another spec.
