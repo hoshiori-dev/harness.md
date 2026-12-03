@@ -79,6 +79,11 @@ on text that is not yet in the repository;
 the behavioural tests of the skills need an agent and run by hand
 (`.agents/knowledge/spec-workflow.md`, Validation).
 
+In CI but not in `just check`: `just version-check`,
+which needs the base commit and the `v*` tags
+that a shallow or detached checkout lacks;
+run it yourself before pushing a version bump.
+
 Every `uses:` is pinned to a commit SHA with the version tag
 in a trailing comment, and every checkout sets `persist-credentials: false`;
 Dependabot (`.github/dependabot.yml`) bumps SHA and comment together.

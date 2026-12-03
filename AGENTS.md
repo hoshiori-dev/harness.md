@@ -80,7 +80,7 @@ person's own login. Never store a credential in the repository.
 
 | Check | Command |
 |---|---|
-| Everything CI runs | `just check` |
+| Everything CI runs, except the version gate | `just check` |
 | The fast subset (no openspec, site build, or secret scan) | `just check-fast` |
 | Format, lint, types; unit tests | `just lint`; `just test` |
 | Generated client files are current | `just gen --check` (regenerate: `just gen`) |

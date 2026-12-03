@@ -278,7 +278,7 @@ An agent verifies its own work with recipes, in this order of cost:
 |---|---|---|
 | the single recipe for what it touched (`just lint`, `just test`, `just skills-check`, `just harness-md-lint`, `just harness-check`, `just validate`, `just spec-check`) | one concern | seconds |
 | `just check-fast` | everything that needs no network beyond the package caches | about a minute |
-| `just check` | everything CI runs, including the site build and the secret scan | a few minutes |
+| `just check` | everything CI runs but the version gate, including the site build and the secret scan | a few minutes |
 
 Checks print nothing but a summary when they pass,
 and on failure one line per finding that names the file, the line,
@@ -311,7 +311,8 @@ Before a push and before any issue, pull request, or comment:
 `just publish-check`, the publishing gate described under Authority.
 
 In CI: on a pull request the `checks` workflow runs the same recipes
-as `just check`, split into jobs (lint, test, plugin, format, spec, site),
+as `just check`, plus `just version-check` against the base,
+split into jobs (lint, test, plugin, format, spec, site),
 and one summary job, `checks / gate`, reports for all of them,
 so adding a job never needs a change to the branch rule.
 Three more statuses sit beside the gate:

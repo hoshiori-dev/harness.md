@@ -1,7 +1,8 @@
 # The full quality suite, on pull requests and on pushes to main. A pull
 # request runs it on the merge result of its latest commit; a new push cancels
 # the run in progress. Every job runs justfile recipes that also run locally
-# (`just check` is the union). Job names are what rulesets require, so keep
+# (`just check` is the union, except `just version-check`, which needs the
+# base commit and the release tags). Job names are what rulesets require, so keep
 # them unique across workflows. Secret scanning (secret.yml), the fast
 # per-push subset (push.yml), and the website deployment (site.yml) are
 # separate workflows.
