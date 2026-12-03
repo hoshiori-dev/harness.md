@@ -74,3 +74,7 @@
   available before review, covers actual inputs and new components,
   uses a trusted context, and stops when a reviewer fails twice.
   A completed round with no findings can pass.
+- [x] 5.2 Keep review checks on the current commit and review records
+  within their approved audience. Check the actual scope a reviewer receives.
+  Verify: cases for fixes requiring CI, checks on untrusted changes,
+  a record with a restricted audience, updated input scope, and dynamic briefs.

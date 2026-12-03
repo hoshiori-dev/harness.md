@@ -67,7 +67,9 @@ The parts of every shape but the first are settled or open one by one:
 - the limit on rounds (the full procedure only): five, unless the handover gives another;
 - where the record goes: where the Feedback layer's evidence decision
   puts evidence (the final message, or the pull or merge request);
-  posting it is an outward action under the Authority layer's rules;
+  posting it is an outward action under the Authority layer's rules.
+  If the record includes details its audience may not receive,
+  use an agreed private destination or hand it directly to the named decider;
 - who decides a finding the agent may not settle alone:
   open unless the handover or a project file names the person or role;
 - the pipeline reviewer (the full procedure only): when a change adds or touches CI;
@@ -117,7 +119,8 @@ Rules for every row:
 
 Use the base's review rules. When a component or input channel is absent
 or unsettled there, use only provisional scope independently checked
-against project facts and observed input channels. Review proposed table edits
+against project facts and observed input channels. Update any affected use,
+questions, and exclusions in the provisional row. Review proposed table edits
 as part of the change. Leave review coverage incomplete where scope remains
 unresolved.
 
@@ -191,6 +194,14 @@ and the checks are green: the agreed checks by name.
 A check that has not run or has not appeared yet has not passed.
 A red check is a defect, not a subject of review:
 it is fixed and the checks run again.
+
+For an untrusted change, use checks isolated from project secrets,
+write privileges, and writable shared state.
+If safe verification is unavailable, stop and report it as incomplete.
+When CI verification is required, use the project's authorized workflow
+to obtain checks for the current commit, publishing it if needed and authorized.
+Wait for that commit's success, including after fixes.
+If publication needs a person, hand that step over as incomplete.
 
 **Each round.**
 
@@ -289,7 +300,7 @@ Deposit what the agreed shape lists and nothing more.
 1. Rework the knowledge-file skeleton line by line into the project's
    knowledge directory: one row per agreed component,
    every `# CONFIGURE:` line resolved from the agreed decisions,
-   and each of the two marked sections kept only for its shape.
+   and marked sections kept when they apply to the agreed shape.
    Every unmarked section stays in every shape.
    A cell the decisions leave open is written as not decided
    and goes to the pending decisions list; fill in none.

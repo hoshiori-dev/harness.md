@@ -48,14 +48,14 @@ and no file tells one to: a missing basis is then no finding.
   by what the last round's fixes changed, and a limit on rounds);
 - rounds with no limit, or no rule for when another round is needed:
   **missing**, **medium**;
-- a review that may start before the project's checks are green:
+- a review that may start before its pre-review checks are green:
   **contradictory**, **medium** (cite both steps;
   disposition: the review starts on green checks);
 - a reviewer that can change files: **contradictory**, **high**;
 - a basis with a row for a component the project lacks,
   or naming a party who cannot supply input here: **stale**, **medium**;
-- a brief or reviewer instructions that do not carry the basis
-  the project has: **invisible**, **medium** (the fix is the brief).
+- a reviewer whose standing instructions and per-run brief together
+  omit the applicable rows: **invisible**, **medium** (fix the handoff).
 
 ## Form and disposition
 

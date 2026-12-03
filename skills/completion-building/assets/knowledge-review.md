@@ -21,8 +21,9 @@ Use the base version of this file.
 Start reviewers with trusted project instructions and tooling from the base.
 Review edits to them as part of the change.
 For a missing row, or a changed or unsettled input channel,
-the agent briefing the reviewer supplies a provisional row or cell
+the agent briefing the reviewer supplies a provisional row
 from independently checked project facts and the component's input channels.
+Update the use, questions, and exclusions affected by the change.
 Review any proposed table edit separately.
 When those facts leave coverage unresolved, record it as incomplete
 and hand the decision to a person before recording a pass.
@@ -65,6 +66,21 @@ A round with no finding is a valid result.
   is reported on its own and not fixed in this change.
 {{MAIN_FLAW}} <!-- # CONFIGURE: {{MAIN_FLAW}}: only where the project is public, has a private channel for security reports, or is not known to be private: "- A security or pipeline flaw that `<main branch>` already carries, and that the change does not make worse, is not fixed on the branch under review: the pushed fix would disclose it. It goes to <the private channel; with none, the person named above, directly>. What the change adds to such a flaw is the change's own finding."; otherwise delete. -->
 {{UNFIXED_SECURITY}} <!-- # CONFIGURE: {{UNFIXED_SECURITY}}: only where the project is public, has a private channel for security reports, or is not known to be private: "- A security or pipeline finding left unfixed is counted, and never described, in any place others can read (a pull request, an issue, a commit message): its detail goes to the person in the session, or to <the private channel; with none, the person named above, directly>."; otherwise delete. -->
+
+## Verification and records
+
+<!-- # CONFIGURE: keep this section when a review procedure is agreed; otherwise delete it; delete this line. -->
+
+For an untrusted change, use checks isolated from project secrets,
+write privileges, and writable shared state.
+If safe verification is unavailable, stop and report it as incomplete.
+When CI verification is required, use the project's authorized workflow
+to obtain checks for the current commit, publishing it if needed and authorized.
+Wait for that commit's success, including after fixes.
+If publication needs a person, hand that step over as incomplete.
+Share review records only with readers authorized to receive their contents.
+If a record contains details its audience may not receive, use an agreed
+private destination or send it directly to the named decider.
 
 ## One review before the result is handed over
 
