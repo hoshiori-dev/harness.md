@@ -91,5 +91,6 @@ When adding an action, resolve the tag
 with `gh api repos/<owner>/<repo>/git/ref/tags/<tag>` and pin the same way.
 
 Toolchain versions for CI live in `.github/actions/setup-tools/action.yml`;
-the dev container pins its own in `.devcontainer/devcontainer.json`.
-When one changes, check the other.
+the dev container pins its own in `.devcontainer/devcontainer.json`;
+cloud environments pin theirs in `.agents/environment.json`.
+When one changes, check the others.
