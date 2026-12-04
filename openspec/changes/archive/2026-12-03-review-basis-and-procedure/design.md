@@ -103,8 +103,16 @@ A disposable prototype with heavy agent review, and a ten-year library
 where a person reads every diff, would both get the wrong amount.
 Rejected: a new condition in the entries ("does an agent review code").
 The entries already settle how unattended agents are;
-where that does not answer the question the builder returns the decision open
-and the entry asks, which is the existing mechanism.
+where that does not answer the question,
+the builder returns the decision open,
+and the entry asks on any layer whose confirmed thickness is not omitted,
+which is the existing mechanism.
+When the layer is proposed and confirmed as omitted
+(a watched throwaway project, or work whose goal cannot be stated first,
+with nothing showing whether an agent reviews code),
+the entries drop the layer's decisions and do not ask the review question;
+such a project gets review rules only if the user keeps the layer
+when confirming thicknesses, or invokes `completion-building` directly.
 
 ### The rows of a basis are observed, and open where they are not
 
