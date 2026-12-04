@@ -21,7 +21,7 @@ the recipe is the source of truth and this table is the map.
 | `labels / pr` | `pr-labels`: pull request opened, reopened, synchronized, labeled, unlabeled (`pull_request_target`), or dispatch | `just pr-labels <n>` prints the same decision without writing | the decided state label and the label writes; never a required check |
 | `labels / sync` | `labels`: push to `main` touching `.github/labels.json`, or dispatch | `just labels --apply` | the applied changes, or that labels are in sync; holds `issues: write` and never runs on a pull-request event |
 | `release / check` | `release`: push to `main` touching `plugin.json`, or dispatch on `main` | `just release-plan` | decides whether `HEAD` advanced to an untagged version and should release |
-| `release / publish` | `release`, after `release / check` when version advanced | `just check`, `just dist --tag` | a published release (with `--prerelease` when applicable) and archive attached |
+| `release / publish` | `release`, after `release / check` when version advanced | `just release-plan`, `just check`, `just dist --tag` | re-checks tag order, then publishes the release (with `--prerelease` when applicable) and archive attached |
 | `site / build`, `site / deploy` | `site`: push to `main` touching `site/`, `spec/`, or the build inputs, or dispatch | `just site-build` | the static output is uploaded and deployed to Pages; never a required check, and it never runs on a pull request (`checks / site` covers those) |
 
 ## Workflows
