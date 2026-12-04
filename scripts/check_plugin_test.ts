@@ -323,3 +323,22 @@ test("check_plugin rejects partial, mixed, fenced, empty, archived, unretired, a
     rmSync(outside, { recursive: true, force: true });
   }
 });
+
+test("check_plugin requires a valid SemVer version in plugin.json", () => {
+  const root = makeTree(fixturePlugin());
+  const missing = structuredClone(MANIFEST) as Record<string, unknown>;
+  delete missing.version;
+  writeTree(root, { "plugin.json": `${JSON.stringify(missing, null, 2)}\n` });
+  const missingRes = runScript("check_plugin.ts", [], root);
+  assert.equal(missingRes.code, 1);
+  assertIncludes(missingRes.output, ["plugin.json: version-semver"]);
+
+  for (const bad of ["v1.2.3", "1.2", "01.2.3", "1.2.3+build"]) {
+    const invalid = structuredClone(MANIFEST) as Record<string, unknown>;
+    invalid.version = bad;
+    writeTree(root, { "plugin.json": `${JSON.stringify(invalid, null, 2)}\n` });
+    const res = runScript("check_plugin.ts", [], root);
+    assert.equal(res.code, 1, `expected "${bad}" to fail`);
+    assertIncludes(res.output, ["plugin.json: version-semver"]);
+  }
+});

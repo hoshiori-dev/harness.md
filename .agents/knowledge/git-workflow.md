@@ -69,8 +69,13 @@ is the pull request's title and body.
 
 `vX.Y.Z` equals the `version` in `plugin.json`;
 `just dist --tag` refuses a mismatch.
-Bump the version in a normal pull request, merge,
-then the maintainer tags `main` and pushes the tag,
-which runs the release workflow. The specification's own version (`1.0.0`, Semantic Versioning)
+Ordinary pull requests leave `plugin.json#version` unchanged;
+`just version-check` runs in CI to block version downgrades
+and collisions with or regressions below existing `v*` release tags.
+To cut a release, open a dedicated version-bump pull request
+(`plugin.json` plus `just gen`) and let the maintainer merge it into `main`,
+which triggers the release workflow to tag `v<version>`
+and publish the release automatically.
+The specification's own version (`1.0.0`, Semantic Versioning)
 is independent of the plugin's and changes only through a format change
 (`.agents/knowledge/format-changes.md`).

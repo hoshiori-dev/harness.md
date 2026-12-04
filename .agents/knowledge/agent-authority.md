@@ -182,7 +182,7 @@ instead of implying it was.
 | Proposal approval | the maintainer adds `spec:approved` to the pull request; the `pr-labels` workflow records the approved commit | maintainer |
 | Review admission | the checks are green and the independent review passes; the draft becomes ready | agent |
 | Integration | squash merge into `main` | maintainer |
-| Release | tag `vX.Y.Z` pushed | maintainer |
+| Release | version-bump pull request merged into `main` (or `workflow_dispatch` on `main`) | maintainer |
 
 The `pr-labels` workflow accepts `spec:approved` only from an account
 with write permission and withdraws it when the approved package changes.

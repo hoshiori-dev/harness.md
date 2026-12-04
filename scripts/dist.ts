@@ -12,6 +12,7 @@ import { join } from "node:path";
 import { CLIENTS } from "./lib/clients.ts";
 import { exists, fail, listDir, run } from "./lib/findings.ts";
 import { loadManifest } from "./lib/plugin.ts";
+import { parseSemver } from "./lib/semver.ts";
 
 const root = process.cwd();
 const args = process.argv.slice(2);
@@ -20,12 +21,19 @@ if (errors.length > 0) {
   fail(`plugin.json violates the Agent Plugins schema:\n  ${errors.join("\n  ")}`);
 }
 if (manifest.version === undefined) fail("plugin.json has no version; a release needs one.");
+if (parseSemver(manifest.version) === null) {
+  fail(
+    `plugin.json version "${manifest.version}" is not valid SemVer (X.Y.Z or X.Y.Z-prerelease).`,
+  );
+}
 
 const tagIndex = args.indexOf("--tag");
 if (tagIndex !== -1) {
   const tag = args[tagIndex + 1];
-  if (!tag || !/^v\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(tag)) {
-    fail(`tag "${tag ?? ""}" is not vX.Y.Z. Fix: tag releases as v<plugin.json version>.`);
+  if (!tag?.startsWith("v") || parseSemver(tag.slice(1)) === null) {
+    fail(
+      `tag "${tag ?? ""}" is not vX.Y.Z or vX.Y.Z-prerelease. Fix: tag releases as v<plugin.json version>.`,
+    );
   }
   if (tag.slice(1) !== manifest.version) {
     fail(

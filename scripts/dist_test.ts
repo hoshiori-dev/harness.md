@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { test } from "node:test";
-import { fixturePlugin, makeTree, runScript } from "./lib/testing.ts";
+import { fixturePlugin, MANIFEST, makeTree, runScript } from "./lib/testing.ts";
 
 function git(root: string, ...args: string[]) {
   const r = spawnSync(
@@ -61,5 +61,18 @@ test("dist rejects a tag that does not match the manifest version", () => {
   assert.match(mismatch.output, /does not match plugin\.json version 1\.2\.3/);
   const malformed = runScript("dist.ts", ["--tag", "1.2.3"], root);
   assert.equal(malformed.code, 2);
-  assert.match(malformed.output, /is not vX\.Y\.Z/);
+  assert.match(malformed.output, /is not vX\.Y\.Z or vX\.Y\.Z-prerelease/);
+});
+
+test("dist packages prerelease tags when plugin.json version matches", () => {
+  const files = fixturePlugin();
+  files["plugin.json"] = `${JSON.stringify({ ...MANIFEST, version: "1.2.3-rc.1" }, null, 2)}\n`;
+  const root = makeTree(files);
+  assert.equal(runScript("gen.ts", [], root).code, 0);
+  git(root, "init", "-q");
+  git(root, "add", "-A");
+  git(root, "commit", "-q", "-m", "fixture");
+  const result = runScript("dist.ts", ["--tag", "v1.2.3-rc.1"], root);
+  assert.equal(result.code, 0, result.output);
+  assert.match(result.output, /dist\/fixture-plugin-1\.2\.3-rc\.1\.zip/);
 });

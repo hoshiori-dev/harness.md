@@ -1,7 +1,8 @@
 # The full quality suite, on pull requests and on pushes to main. A pull
 # request runs it on the merge result of its latest commit; a new push cancels
 # the run in progress. Every job runs justfile recipes that also run locally
-# (`just check` is the union). Job names are what rulesets require, so keep
+# (`just check` is the union, except `just version-check`, which needs the
+# base commit and the release tags). Job names are what rulesets require, so keep
 # them unique across workflows. Secret scanning (secret.yml), the fast
 # per-push subset (push.yml), and the website deployment (site.yml) are
 # separate workflows.
@@ -57,6 +58,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
+          fetch-tags: true
       - uses: ./.github/actions/setup-tools
         with:
           node-deps: root
@@ -67,6 +70,10 @@ jobs:
       - run: just validate
       - run: just skills-check
       - run: just harness-check
+      - name: Check plugin version monotonicity
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: just version-check "$BASE_REF"
   format:
     name: checks / format
     runs-on: ubuntu-latest

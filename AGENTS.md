@@ -80,11 +80,12 @@ person's own login. Never store a credential in the repository.
 
 | Check | Command |
 |---|---|
-| Everything CI runs | `just check` |
+| Everything CI runs, except the version gate | `just check` |
 | The fast subset (no openspec, site build, or secret scan) | `just check-fast` |
 | Format, lint, types; unit tests | `just lint`; `just test` |
 | Generated client files are current | `just gen --check` (regenerate: `just gen`) |
 | Plugin layout, wiring, one spec per shipped entry | `just validate` |
+| Plugin version is valid SemVer and did not decrease | `just version-check` |
 | Skill rules: budgets, layers, steps, shared blocks, links, spec copy | `just skills-check` |
 | Harness links, recipes, budget, symlinks, mirrors | `just harness-check` |
 | `project-harness` conforms | `just harness-md-lint` |
@@ -98,7 +99,7 @@ person's own login. Never store a credential in the repository.
 Issue → `gh issue develop` branch → draft pull request (with its OpenSpec change,
 if any) → maintainer adds `spec:approved` → task commits with `just check` green →
 behavioural tests for a skill change → independent review, ready → maintainer reviews →
-archive on the branch → maintainer squash-merges → version bump, `v*` tag release.
+archive on the branch → maintainer squash-merges → version-bump pull request merged to `main` auto-releases.
 
 ## Keep In Sync
 

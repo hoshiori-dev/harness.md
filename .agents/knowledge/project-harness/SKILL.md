@@ -278,7 +278,7 @@ An agent verifies its own work with recipes, in this order of cost:
 |---|---|---|
 | the single recipe for what it touched (`just lint`, `just test`, `just skills-check`, `just harness-md-lint`, `just harness-check`, `just validate`, `just spec-check`) | one concern | seconds |
 | `just check-fast` | everything that needs no network beyond the package caches | about a minute |
-| `just check` | everything CI runs, including the site build and the secret scan | a few minutes |
+| `just check` | everything CI runs but the version gate, including the site build and the secret scan | a few minutes |
 
 Checks print nothing but a summary when they pass,
 and on failure one line per finding that names the file, the line,
@@ -311,7 +311,8 @@ Before a push and before any issue, pull request, or comment:
 `just publish-check`, the publishing gate described under Authority.
 
 In CI: on a pull request the `checks` workflow runs the same recipes
-as `just check`, split into jobs (lint, test, plugin, format, spec, site),
+as `just check`, plus `just version-check` against the base,
+split into jobs (lint, test, plugin, format, spec, site),
 and one summary job, `checks / gate`, reports for all of them,
 so adding a job never needs a change to the branch rule.
 Three more statuses sit beside the gate:
@@ -340,6 +341,9 @@ What the gates enforce, by concern:
 - the plugin package and client wiring are consistent
   and every shipped entry has exactly one spec (`just validate`,
   `just gen --check`);
+- `plugin.json#version` is valid SemVer, does not decrease against the base branch,
+  and does not collide with or fall below an existing release tag
+  (`just version-check`, leaving unchanged versions passing);
 - the harness is true to the repository:
   links, recipes, budgets, symlinks, mirrors (`just harness-check`);
 - specs are valid in strict mode (`just spec-check`);
@@ -451,9 +455,12 @@ Squash is the only merge method.
 under Gates, on a branch that is up to date with `main`,
 and forbids direct pushes. Only the maintainer merges.
 
-Releases are cut by the maintainer:
-a version bump in `plugin.json` on `main`, then a `v*` tag,
-which triggers the release workflow.
+Releases are cut by the maintainer through `main`:
+ordinary pull requests leave `plugin.json#version` unchanged,
+and merging a dedicated version-bump pull request into `main`
+triggers the release workflow to tag `v<version>`
+and publish the archive automatically
+(`workflow_dispatch` on `main` handles an initial or manual cut).
 
 Labels are `type:*`, `area:*` (`format`, `plugin`, `site`, `harness`),
 and `spec:*` (the state of a pull request's OpenSpec change);

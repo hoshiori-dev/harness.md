@@ -50,6 +50,14 @@ test:
 validate:
     node scripts/check_plugin.ts
 
+# Check that plugin.json#version is valid SemVer, did not decrease against base, and does not collide with an existing release tag.
+version-check base="origin/main":
+    node scripts/check_version.ts --base "$1"
+
+# Decide whether HEAD should publish a release (`--before <sha>` or `--dispatch`).
+release-plan *flags:
+    node scripts/release_plan.ts "$@"
+
 # Shipped skills: description budgets, structure, links, reachability, script hygiene, shared blocks, layer ownership, the specification copy.
 skills-check:
     node scripts/check_skills.ts
@@ -120,7 +128,7 @@ site-check:
 # The checks that need neither openspec, the website build, nor betterleaks; the push workflow runs them on every branch but main.
 check-fast: (gen "--check") lint validate skills-check harness-check harness-md-lint test
 
-# Everything CI runs.
+# Everything CI runs except version-check, which needs the base commit and the release tags.
 check: check-fast spec-check site-check site-build secrets
 
 # Validate the package with the installed client CLIs (local only; CI has no clients). Antigravity installs from the unpacked release archive: it copies the whole directory it is given, and the working tree holds node_modules and the website.
