@@ -10,12 +10,12 @@
 
 ## 3. Companion assets, harness references, and description budget headroom
 
-- [ ] 3.1 Update `skills/entropy-building/assets/sync-skill.md` and `skills/entropy-building/assets/reclamation-skill.md` (adding `Not for` sibling partition clauses and checkable `Done when:` criteria, verifying resolved temporary copies pass `lint_skill.py` clean), update `skills/harness-improve/references/symptoms.md`, `skills/harness-architecture/references/placement.md`, `.agents/knowledge/skill-quality.md`, and `.agents/skills/plugin-development/SKILL.md` to match the revised authoring rules, and compress redundant filler non-behaviourally in near-ceiling 700-character descriptions (`skills/harness-md/SKILL.md`, `skills/harness-architecture/SKILL.md`, `skills/openspec-workflow/SKILL.md`, `skills/lightweight-spec-workflow/SKILL.md`, `skills/spec-kit-workflow/SKILL.md`, `skills/spec-driven-development/SKILL.md`) to keep comfortable headroom under 8,000 characters without altering any trigger branch or exclusion. Verify: `just skills-check`, `just harness-check`, and `just check` exit 0.
+- [x] 3.1 Update `skills/entropy-building/assets/sync-skill.md` and `skills/entropy-building/assets/reclamation-skill.md` (adding `Not for` sibling partition clauses and checkable `Done when:` criteria, verifying resolved temporary copies pass `lint_skill.py` clean), update `skills/harness-improve/references/symptoms.md`, `skills/harness-architecture/references/placement.md`, `.agents/knowledge/skill-quality.md`, and `.agents/skills/plugin-development/SKILL.md` to match the revised authoring rules, and compress redundant filler non-behaviourally in near-ceiling 700-character descriptions (`skills/harness-md/SKILL.md`, `skills/harness-architecture/SKILL.md`, `skills/openspec-workflow/SKILL.md`, `skills/lightweight-spec-workflow/SKILL.md`, `skills/spec-kit-workflow/SKILL.md`, `skills/spec-driven-development/SKILL.md`) to keep comfortable headroom under 8,000 characters without altering any trigger branch or exclusion. Verify: `just skills-check`, `just harness-check`, and `just check` exit 0.
 
 ## 4. Acceptance
 
-- [ ] 4.1 Run `just gen` and verify `just gen --check` produces no diff (`just gen --check` exits 0).
-- [ ] 4.2 Run `just skills-check` and verify all 19 descriptions and bodies are within budget (`just skills-check` exits 0).
-- [ ] 4.3 Run `just check` and verify it exits 0.
+- [x] 4.1 Run `just gen` and verify `just gen --check` produces no diff (`just gen --check` exits 0).
+- [x] 4.2 Run `just skills-check` and verify all 19 descriptions and bodies are within budget (`just skills-check` exits 0).
+- [x] 4.3 Run `just check` and verify it exits 0.
 - [ ] 4.4 Run clean-context subagent behavioural tests on the floor tier (plus strong-tier rigidity spot-check and trigger spot-checks on any shifted compressed 700-char description) covering the updated scenarios of `knowledge-building` and `project-skill-building`, and record every scenario result in the pull request. Verify: every scenario passes and is recorded.
 - [ ] 4.5 Run `just clients-validate` and verify it exits 0.

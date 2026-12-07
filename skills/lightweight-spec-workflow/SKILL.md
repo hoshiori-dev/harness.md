@@ -1,15 +1,14 @@
 ---
 name: lightweight-spec-workflow
 description: >-
-  Lightweight specification carrier — aligns one change before coding with
-  plan mode or a per-change SPEC.md and PLAN.md in a project without a spec
-  framework. Use when the user wants to agree on what a change will do
-  before code is touched and no spec tool is in use; asks to draft, review,
-  or plan from a SPEC.md or PLAN.md; asks whether a small fix needs a
-  written spec; or when a reviewed change's SPEC.md must be folded or
-  deleted before its request is marked ready. Not for OpenSpec or Spec-Kit
-  projects, whether to adopt spec-driven development, recording the spec
-  contract, or API specifications (OpenAPI).
+  Lightweight specification carrier — aligns one change via plan mode or
+  per-change SPEC.md and PLAN.md without a framework. Use when the user wants
+  to agree on what a change will do before coding with no spec tool in use;
+  asks to draft, review, or plan from a SPEC.md or PLAN.md; asks whether a
+  small fix needs a written spec; or when a reviewed change's SPEC.md must be
+  folded or deleted before marking a request ready. Not for OpenSpec or
+  Spec-Kit projects, adopting spec-driven development, recording the spec
+  contract, or API specs (OpenAPI).
 license: Apache-2.0
 ---
 

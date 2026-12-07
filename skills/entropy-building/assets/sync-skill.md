@@ -1,10 +1,11 @@
 ---
 name: sync-commands  # CONFIGURE: sync-<concern>, the concern this skill owns.
-description: >-  # CONFIGURE: the document, its source of truth, and the concrete changes that trigger an update.
+description: >-  # CONFIGURE: the document, its source of truth, the concrete changes that trigger an update, and neighbouring tasks to exclude.
   Keeps the commands section of AGENTS.md true to the justfile. Use when a
   change adds, renames, or removes a justfile recipe or changes what one
   does; when a CI job starts or stops calling a recipe; or when asked to
-  edit the commands section of AGENTS.md.
+  edit the commands section of AGENTS.md. Not for full-harness reclamation
+  audits, changing recipes in the justfile itself, or running releases.
 ---
 
 # Sync Commands
@@ -33,7 +34,5 @@ not only the one that prompted the edit:
 - Each named recipe runs and does what its line says.
 - No line spells out flags the recipe already holds.
 
-## Done when
-
-The section names only existing recipes, each description matches the
-recipe's behaviour, and `just harness-check` reports no finding. <!-- # CONFIGURE: the completion criterion and the self-check recipe, or drop the recipe when the project has no self-check. -->
+Done when: the section names only existing recipes, every description matches
+the recipe's behaviour, and `just harness-check` exits 0. <!-- # CONFIGURE: the completion criterion and the self-check recipe, or drop the recipe when the project has no self-check. -->

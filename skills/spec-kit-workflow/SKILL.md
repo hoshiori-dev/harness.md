@@ -1,15 +1,13 @@
 ---
 name: spec-kit-workflow
 description: >-
-  Spec-Kit carrier — runs Spec-Kit features through pull or merge requests
-  and installs their check and progress-label jobs on GitHub or GitLab. Use
-  when a Spec-Kit project asks whether plan.md is approved before tasks.md;
-  whether a request can be marked ready while a `specs/NNN-name` feature
-  has unticked tasks; how to archive, lock, or validate a feature; whether
-  approval holds after spec.md or plan.md changed; what a `spec:` label
-  means; or to add the feature check and labels to CI. Not for the kit's
-  own create or implement commands, choosing a spec tool, or OpenSpec
-  projects.
+  Spec-Kit carrier — gates Spec-Kit features in pull or merge requests and
+  GitHub or GitLab CI. Use when a Spec-Kit project asks whether plan.md is
+  approved before tasks.md; whether a request is ready while a `specs/NNN-name`
+  feature has unticked tasks; how to archive, lock, or validate a feature;
+  whether approval holds after spec.md or plan.md changed; what a `spec:`
+  label means; or to add feature checks and labels to CI. Not for the kit's
+  own create or implement commands, choosing a spec tool, or OpenSpec projects.
 license: Apache-2.0
 compatibility: Scripts need Python 3.10+ and git; uv optional.
 ---

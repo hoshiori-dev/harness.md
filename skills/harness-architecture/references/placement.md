@@ -35,7 +35,7 @@ A rule a machine can enforce does not belong in prose.
 | A constraint the code can express | A type, a schema, an assertion |
 | A fact the code already states (layout, command flags, an interface) | Nowhere else; point at the code or the task-runner recipe |
 | A local "why we did this" | A comment beside the code |
-| A long command with argument assembly or output filtering | A task-runner recipe or script that prints a summary |
+| A long command with argument assembly, fragile mechanical steps, or output filtering | A task-runner recipe or bundled skill `scripts/` (stateless single-skill helpers at zero inactive session cost); reserve MCP for cross-task typed tools, persistent state, or host-managed auth |
 
 ## Placement by content
 
@@ -48,11 +48,22 @@ A rule a machine can enforce does not belong in prose.
 - Information or architecture needed for one class of task:
   a knowledge file with a routing line that says when to read it.
 - A recurring, non-obvious procedure that is fragile, ordered, or branching:
-  a project skill; when a miss causes harm,
+  a project skill (using bundled `scripts/` for stateless single-skill helpers
+  and fragile local commands, and reserving MCP for cross-task typed tools,
+  persistent state, or host-managed authentication);
+  when a miss causes harm,
   the entrypoint routes to it by situation ("when about to do X, use Y").
+- A reserved contract filename (`DESIGN.md`, `HARNESS.md`, etc.):
+  never repurpose as casual notes or invent schemas without its format
+  specification; store ordinary notes in a named knowledge file behind a
+  routing row.
 - Something needed only when editing one directory,
   in a team on one client confirmed to load it:
   a subdirectory entrypoint, supplementary only.
+- A host entry file (`CLAUDE.md`, `GEMINI.md`, etc.):
+  consolidate shared rules into `AGENTS.md` so each host entry file points to
+  `AGENTS.md` or carries only host-specific deltas, never duplicating shared
+  rules.
 - A sync rule ("when X changes, update Y"):
   a line in the root entrypoint that names its trigger;
   a hook or a sync skill only when the project has many such rules.
@@ -71,6 +82,9 @@ Before any split into a new file, four questions:
 how does the agent know it needs the file; what does it gain;
 how much irrelevant content rides along;
 is the extra read cheaper than inlining?
+Merge small files that always load together,
+and split out only what most tasks skip when pointer load and jump cost
+justify a file.
 
 ## Client caveats
 
@@ -114,3 +128,8 @@ a miss equals not having the skill, so the entrypoint names it by situation.
 The test: if the honest answer to "how does the agent know it needs this?"
 is "we hope the description matches", and a miss causes harm,
 route it explicitly.
+Likewise, never split sequential phases of one workflow into hidden
+auto-chained helper skills relying on mid-turn description matching:
+tighten `Done when:` gates first, dispatch a subagent with single-agent
+fallback if isolation is still needed, and split into a separate skill only
+at distinct external user intents.

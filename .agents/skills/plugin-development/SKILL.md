@@ -36,9 +36,15 @@ as the entry's behavioural tests.
 ## Workflow
 
 1. **Define.** Write down the task the skill covers (one coherent unit of work),
-   its kind, its triggers including indirect phrasings,
-   what the agent lacks without it,
-   and its invocation mode (user-invoked only for the four entries and the tool).
+   its kind, its triggers anchored to concrete artifacts, objects, or symptoms,
+   what the floor tier lacks without it,
+   its invocation mode (user-invoked only for the four entries and the tool),
+   and its execution surface (inline instructions, bundled `scripts/` for
+   stateless single-skill helpers or fragile local mechanical commands, or MCP
+   for cross-task typed tools, persistent state, or host auth).
+   Calibrate specificity to fragility: reserve prescriptive ordered steps
+   for fragile or order-sensitive work, and state constraints with `why` where
+   judgment remains.
    If a bare agent already does the task well, stop: the skill adds nothing.
    A new layer is a format change first (`.agents/knowledge/format-changes.md`);
    a new builder without a new layer cannot exist,
@@ -55,15 +61,22 @@ as the entry's behavioural tests.
    as scenarios: at least three prompts that should load the skill
    and three near misses that should not,
    and at least two outcome tasks with a result a reader
-   can judge without the skill. State which clients the entry ships to.
+   can judge without the skill (scaled in Phase 2 by risk tier: full suite
+   for new entries, trigger rewrites, restructures, or lowered floors;
+   targeted regression for localized edits; mechanical-only skip for typos
+   or metadata). State which clients the entry ships to.
    Stop until the pull request carries `spec:approved`.
 4. **Implement by kind** (read `.agents/knowledge/client-matrix.md`):
    - *any skill*: `skills/<name>/SKILL.md`
-     in the body order of `skill-quality.md`;
+     using the fitting body shape of `skill-quality.md` (numbered steps,
+     `## Route by task`, or flat rule checklist bound by checkable `Done when:`);
+     paired anti-prior guardrails with exact positive replacements;
+     pure payload `assets/` without wrapped how-to-use prose;
      shared paragraphs copied byte for byte
      from `.agents/knowledge/shared-blocks.md`;
-     scripts and script assets in Python with PEP 723 metadata
-     and a `_test.py` each.
+     scripts and script assets in Python with PEP 723 metadata,
+     a `_test.py` each, and isolated CLI checks (`--help`, success,
+     idempotence, bad arguments exiting 2).
    - *layer builder*: one sentence of description containing
      `Owns the <Layer> layer` with a name from `scripts/lib/layers.ts`;
      the four modes (decide, describe, build, audit);
@@ -83,18 +96,26 @@ as the entry's behavioural tests.
      `just validate` rejects an `agents/` directory under their namespaces);
      read-only tools unless the spec justifies writes.
 5. **Prune.** Three passes over everything written:
-   deduplicate, drop what no longer bears on the skill,
-   delete every sentence that would not change behaviour
-   on the weakest supported model.
+   deduplicate across `SKILL.md`, `references/`, and live `--help`/schemas,
+   drop stale or off-scope sediment,
+   delete default-known filler whole on the weakest supported model
+   while preserving explicit low-frequency safety and edge-case guardrails
+   (no per-sentence deletion ledger required).
 6. **Generate and check.**
    `just gen` after any change to `plugin.json` or the agents directory;
    `just skills-check`; `just check`.
 7. **Behavioural tests.**
-   Run the spec's trigger prompts and outcome tasks
-   through clean-context subagents on the least capable model tier available;
-   trigger prompts never name the skill.
-   Record pass or fail per scenario in the pull request's Verification section;
-   record the degradation when no subagent
+   Run the risk-tiered spec scenarios (including bare/prior baseline where
+   applicable and a strong-tier rigidity spot-check when heavy prescriptive
+   steps were added) through clean-context subagents on the least capable
+   model tier available; trigger prompts never name the skill.
+   Observe loading in strict confidence order (telemetry/traces,
+   unmodified turn-1 + follow-up query, or `SKILLS_LOADED:` last-resort
+   fallback noting observer-bias risk).
+   Always run isolated CLI checks on added or changed scripts even when
+   subagents are unavailable.
+   Record pass or fail per scenario and observation tier in the pull request's
+   Verification section; record the degradation when no subagent
    is available and the prompts ran in a fresh session instead.
 8. **Verify in clients.** `just clients-validate`,
    then load the entry by hand in at least one client (`claude --plugin-dir .`,
