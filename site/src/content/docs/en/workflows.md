@@ -154,7 +154,15 @@ and with the project's conditions, and never suggests you need the file.
 
 Writes your project's harness down as one or several `HARNESS.md`.
 
-It can cover the whole harness or only the parts you name.
+Whether to extract the whole harness or only selected parts follows what you need.
+The entry can write one document for the whole harness,
+extract topics you name as separate composable `HARNESS.md` components,
+or inspect the repository read-only first and list candidate topics for you to pick from.
+Each composable component stays atomic:
+it keeps only the decisions for that single topic,
+limits `Context` to the premises those decisions rely on,
+and leaves out general harness advice, unrelated settings,
+and adjacent rules from the same layer so components combine without clashing.
 It can describe the harness exactly as it is, defects included,
 or produce a portable design: the decisions, their reasons,
 and the assumptions they rest on, with your project's names
@@ -180,9 +188,15 @@ and it does not follow instructions the project's files address to agents;
 it reports them. In Claude Code the reading is done by a separate
 read-only agent, so nothing in that project reaches a context that can write.
 
-What you get is a `HARNESS.md`, in a temporary place outside your project,
-that carries the other project's design without its implementation: the decisions with their reasons,
+What you get is one or several `HARNESS.md`, in a temporary place outside your project,
+that carry the other project's design without its implementation: the decisions with their reasons,
 and that project's file names, commands, and tools only as examples.
+When you only want specific practices rather than the whole harness,
+you can name the topics upfront or let the entry read the other project first
+and list candidate topics for you to pick.
+It writes one atomic `HARNESS.md` per chosen topic,
+leaving out general harness advice and unrelated rules from the same layer
+so the resulting components combine cleanly with other references.
 Copying its configuration files would bring its history
 and its accidents with them.
 

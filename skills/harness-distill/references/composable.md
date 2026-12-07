@@ -30,7 +30,7 @@ Every sentence in a composable component must earn its place for the chosen topi
 |---|---|
 | Decisions, reasons, and premises that directly implement the chosen topic | General harness best practices outside the topic (entrypoint budgets, progressive disclosure, container setup, permission defaults) |
 | Examples or approved assets belonging to that topic | Adjacent rules from the same layer (for example: omit branch protection and release rules when the topic is commit messages; omit CI type-checks when the topic is a pre-commit secret scan) |
-| Unrequested global sections? Never | `Invariants`, `Style`, `File Structure`, and untouched layers (write no "nothing found" section for layers outside the topic) |
+| Neutral assumptions where the topic relies on another layer | `Invariants`, `Style`, `File Structure`, and untouched layers (write no "nothing found" section for layers outside the topic) |
 | Premises that at least one decision in this component rests on | Unrelated project conditions, clients, hosting platforms, maintenance horizons, or language stacks |
 
 A decision with no visible reason still follows the marking rule

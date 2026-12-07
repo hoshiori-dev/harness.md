@@ -1,6 +1,7 @@
 # Writing each section
 
-Read when writing or revising any section of a `HARNESS.md`.
+Read when writing or revising any section of a `HARNESS.md`,
+or when writing or revising a single-topic composable component.
 The standard is the same everywhere:
 a reader with only this file can build what the section describes, knows why,
 and knows what was left out on purpose.
@@ -260,3 +261,31 @@ Remove an item when it is decided; the decision moves into its section.
 Outside material the design drew on,
 each with a link and a phrase saying what was taken from it.
 List only what was actually read.
+
+## Composable components
+
+Write a single-topic composable `HARNESS.md` so it combines cleanly
+with other `HARNESS.md` references without colliding:
+
+- **One topic only.** Include only decisions, reasons, premises,
+  and examples that serve the chosen topic.
+  Omit general harness best practices, unrelated settings,
+  adjacent rules from the same layer,
+  and unrequested sections (`Invariants`, `Style`, `File Structure`,
+  or any layer outside the topic).
+- **Topic-scoped Context.** State only the conditions that decisions
+  in this component rely on;
+  omit unrelated stack, client, or platform settings.
+- **Neutral dependencies.** When the topic relies on another part
+  of a harness (a test command, a hook runner, a platform check),
+  state that reliance as a neutral assumption
+  rather than prescribing how that other part is built.
+- **Explicit boundary.** In both `description` (after `[HARNESS.md]`)
+  and the introduction, state the single topic covered,
+  that the document is a composable component,
+  and that everything outside the topic is left out and undecided.
+- **Revising an overloaded component.** When asked to tighten a composable
+  component that bundles unrelated sections or settings,
+  strip the unrelated material, narrow `Context` to the topic's premises,
+  and tighten `description` and the introduction.
+  Treat these rules as writing guidance, never as validator findings.

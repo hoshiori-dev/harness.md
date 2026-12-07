@@ -10,7 +10,7 @@
 
 ## 3. `harness-md` composable guidance and documentation
 
-- [ ] 3.1 Add single-topic composable component writing and revising guidance to `skills/harness-md/SKILL.md` and `skills/harness-md/references/writing.md`, and update workflow summaries in `README.md`, `README.zh.md`, `site/src/content/docs/en/workflows.md`, and `site/src/content/docs/zh/workflows.md`. Closes the `harness-md` scenarios of "Composable component writing guidance". Verify: `just skills-check`, `just harness-check`, `just site-check`, and `just check` pass.
+- [x] 3.1 Add single-topic composable component writing and revising guidance to `skills/harness-md/SKILL.md` and `skills/harness-md/references/writing.md`, and update workflow summaries in `README.md`, `README.zh.md`, `site/src/content/docs/en/workflows.md`, and `site/src/content/docs/zh/workflows.md`. Closes the `harness-md` scenarios of "Composable component writing guidance". Verify: `just skills-check`, `just harness-check`, `just site-check`, and `just check` pass.
 
 ## 4. Acceptance
 
