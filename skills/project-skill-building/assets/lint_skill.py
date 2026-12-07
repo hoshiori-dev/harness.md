@@ -44,6 +44,16 @@ MD_LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 FENCE_RE = re.compile(r"^(```|~~~)")
 LIST_ITEM_RE = re.compile(r"(?:[-*+]|\d+\.)\s")
 CONDITION_WORDS = ("when", "if", "before", "after", "unless", "only")
+UNCONDITIONAL_LEAD_RE = re.compile(
+    r"\b(?:always|unconditionally)\s+(?:read|load|open|consult)\b.*?\breferences/"
+)
+UNCONDITIONAL_TRAIL_RE = re.compile(
+    r"\b(?:read|load|open|consult)\b.*?\breferences/"
+    r".*?\b(?:on\s+every\s+(?:run|call|invocation|turn|task)|every\s+(?:run|time)|unconditionally)\b"
+)
+NEGATED_DIRECTIVE_RE = re.compile(
+    r"\b(?:never|not|don't|do\s+not|avoid)\b.*?\b(?:always|unconditionally|read|load|open|consult)\b"
+)
 USE_WHEN_RE = re.compile(r"\buse\b(?:\s+\w+){0,2}\s+when\b")
 NOT_FOR_RE = re.compile(r"\bnot\s+for\b")
 FILLER_OPENERS = ("this ", "a ", "an ", "helps ", "allows ", "provides ")
@@ -716,6 +726,19 @@ def check_links(skill_dir: Path, skill_body: str) -> list[dict]:
     return issues
 
 
+def _has_unconditional_ref(unit: str) -> bool:
+    """True when prose instructs loading a references/ file on every run."""
+    cleaned = INLINE_CODE_RE.sub("", unit).lower()
+    for clause in re.split(r"[.;!?]+(?=\s|$)", cleaned):
+        if "references/" not in clause or NEGATED_DIRECTIVE_RE.search(clause):
+            continue
+        if UNCONDITIONAL_LEAD_RE.search(clause) or UNCONDITIONAL_TRAIL_RE.search(
+            clause
+        ):
+            return True
+    return False
+
+
 def check_reachability(skill_dir: Path, skill_body: str) -> list[dict]:
     """Every bundled file is mentioned by SKILL.md or by a markdown file
     SKILL.md links (one hop), and every reference pointer carries a condition."""
@@ -744,10 +767,23 @@ def check_reachability(skill_dir: Path, skill_body: str) -> list[dict]:
                     )
                 )
     for unit in split_prose_units(body_no_code):
-        if "references/" not in unit or not MD_LINK_RE.search(unit):
+        if "references/" not in unit:
+            continue
+        snippet = unit if len(unit) <= 100 else unit[:97] + "..."
+        if _has_unconditional_ref(unit):
+            issues.append(
+                issue(
+                    f"{rel(skill_dir / 'SKILL.md')}:pointer",
+                    "warning",
+                    f"Reference pointer instructs unconditional loading on every run: {snippet!r}.",
+                    "Disclose behind a branch condition ('Read references/<file>.md when <condition>.') "
+                    "or inline the material into SKILL.md.",
+                )
+            )
+            continue
+        if not MD_LINK_RE.search(unit):
             continue
         if not any(word in unit.lower() for word in CONDITION_WORDS):
-            snippet = unit if len(unit) <= 100 else unit[:97] + "..."
             issues.append(
                 issue(
                     f"{rel(skill_dir / 'SKILL.md')}:pointer",

@@ -273,6 +273,56 @@ def test_pointer_without_condition_warns(tmp_path: Path) -> None:
     assert any("without a load condition" in r for r in reasons)
 
 
+@pytest.mark.parametrize(
+    "line",
+    [
+        "Always read [references/checks.md](references/checks.md) before starting.",
+        "Read [references/checks.md](references/checks.md) on every run.",
+        "Always load references/checks.md.",
+    ],
+)
+def test_unconditional_reference_pointer_warns_without_failing(
+    tmp_path: Path, line: str
+) -> None:
+    skill_dir = write_skill(
+        tmp_path,
+        body=(
+            "# T\n\n"
+            f"1. {line}\n"
+            "2. Keep [references/checks.md](references/checks.md) linked when checking.\n"
+        ),
+        files={"references/checks.md": "checks\n"},
+    )
+    result = run("--skill", str(skill_dir), "--json")
+    assert result.returncode == 0
+    found = json.loads(result.stdout)
+    assert any(
+        f["level"] == "warning" and "unconditional loading" in f["reason"]
+        for f in found
+    )
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "Read [references/checks.md](references/checks.md) when a check always fails.",
+        "Read [references/checks.md](references/checks.md) when failing; always check stderr.",
+        'Never write `"always read references/checks.md"` in a skill.',
+    ],
+)
+def test_conditional_reference_pointer_does_not_false_positive(
+    tmp_path: Path, line: str
+) -> None:
+    skill_dir = write_skill(
+        tmp_path,
+        body=f"# T\n\n1. {line}\n",
+        files={"references/checks.md": "checks\n"},
+    )
+    result = run("--skill", str(skill_dir), "--json")
+    assert result.returncode == 0
+    assert json.loads(result.stdout) == []
+
+
 def test_unreworked_template_is_an_error(tmp_path: Path) -> None:
     template = SCRIPT.with_name("skill-template.md").read_text(encoding="utf-8")
     skill_dir = tmp_path / "skill-name"

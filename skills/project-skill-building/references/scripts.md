@@ -1,6 +1,6 @@
 # Bundled scripts
 
-Read when writing or reviewing any script bundled with a project skill,
+Read when writing, testing, or reviewing any script bundled with a project skill,
 or when choosing its language.
 
 ## Output noise
@@ -19,9 +19,10 @@ not three hundred lines of PASSED.
   two runs over the same input give the same output and change nothing twice.
 - Error messages say what is wrong and how to fix it.
 - Dependency versions pinned.
-- Output above about 10,000 characters summarised by default,
-  full output behind `--full` or `--output FILE`;
+- Output above about 10,000 characters summarised by default when output can
+  grow unboundedly, with full output behind `--full` or `--output FILE`;
   hosts truncate stdout silently.
+  Skip `--full` and `--output` for scripts whose output is strictly bounded.
 - A `compatibility` frontmatter line
   in `SKILL.md` naming the runtime the scripts need;
   a `SKILL.md`-only skill has no such line.
@@ -30,23 +31,35 @@ not three hundred lines of PASSED.
 
 ## Choosing the language
 
-Recommend Python with PEP 723 inline metadata, standard library first,
-so the script runs on plain `python3` and through `uv run` alike.
+Respect the project's existing runtime and language idiom.
 Name the alternative in one sentence and confirm with the user before writing:
 
-- Project in a non-TypeScript ecosystem (Go, Rust, Java, Python, …):
-  Python is the recommendation;
-  the project's own language is the alternative when the team would rather read
-  that.
+- Portable scripts, unsettled runtime, or Python/non-TypeScript ecosystem:
+  recommend Python with PEP 723 inline metadata, standard library first and
+  runnable on plain `python3` (and `uv run` alike); name the project's own
+  language as the alternative when the team would rather read that.
 - Project whose community language is TypeScript:
-  recommend Deno when a Deno runtime is already present, for its explicit,
-  scoped permissions;
-  otherwise the project's existing TypeScript runtime idiom
-  (Node or Bun as found). Name the other as the alternative.
-  Ask before adding any runtime to the agent environment.
+  prefer the project's existing TypeScript runtime idiom (Node or Bun as found)
+  unless Deno is already present; when Deno is present, recommend it for its
+  explicit scoped permissions and name the project's TS idiom as the
+  alternative. Confirm with the user before adding any runtime to the agent
+  environment.
 
 The user's choice binds;
 a language the user cannot read is never chosen for them.
+
+## Mandatory isolated CLI verification
+
+Verify every added or changed script in an isolated environment, even when
+clean-context subagents are unavailable:
+
+- `--help` prints a usage example and exits `0`.
+- Representative input succeeds (`0` or `1` as designed) with structured stdout
+  and clean stderr.
+- Repeated runs on the same input are idempotent (identical output, no extra
+  side effects, no interactive prompt).
+- Bad arguments exit `2` with usage diagnostics on stderr.
+- Run any sibling `<name>_test.py` (pytest) when present.
 
 ## Python with PEP 723
 
