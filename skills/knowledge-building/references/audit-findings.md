@@ -8,9 +8,12 @@ or choosing its disposition.
 - an invariant or Always rule the source calls for
   that the entrypoint lacks: **missing**, **high**;
 - a `CLAUDE.md` that exists without importing `AGENTS.md`
-  (Claude Code sees none of the entrypoint's rules): **invisible**, **high**;
-  a `CLAUDE.md` stating rules that differ from `AGENTS.md`:
+  (Claude Code sees none of the entrypoint's rules), or a non-Claude host entry file
+  (`GEMINI.md`, etc.) that ignores `AGENTS.md`: **invisible**, **high**;
+  a host entry file stating rules that differ from `AGENTS.md`:
   **contradictory**, **high**;
+  shared rules duplicated across `AGENTS.md` and another host entry file:
+  **duplicated**, **medium**;
 - a knowledge file no route reaches: **invisible**, **medium**;
 - a marked directory in the knowledge folder
   whose `SKILL.md` the entrypoint does not name: **invisible**, **medium**,

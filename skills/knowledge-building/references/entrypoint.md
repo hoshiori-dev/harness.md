@@ -71,28 +71,35 @@ The budget exists to force the inline-or-route choice for every other paragraph
 (question 4 of the four questions).
 
 Over budget through routable content:
-move the longest one-situation block behind a row the decisions allow,
+on a direct fast-path single-row addition, report the overrun for the user to decide
+rather than silently splitting `AGENTS.md`.
+Otherwise move the longest one-situation block behind a row the decisions allow,
 or report the overrun as a deviation.
 Over budget through Always rules alone: keep every rule and report it.
 
-## Readability
+## Readability and guardrails
 
 People review the entrypoint to confirm what agents will do.
 Write plain sentences; never compress with private abbreviations or symbols.
+Calibrate non-obvious traps and checkable boundaries to the weakest supported model tier
+without micro-choreographing steps that make stronger models rigid.
+State routine targets positively, pair any anti-prior or hazard prohibition
+with the exact positive replacement action, and keep `why` where judgment remains.
 
-## CLAUDE.md
+## CLAUDE.md and other host entry files
 
 Claude Code reads `AGENTS.md` by itself,
-but only when the directory has no `CLAUDE.md`. So:
+but only when the directory has no `CLAUDE.md`.
+Non-Claude host entry files (`GEMINI.md`, etc.) pose the same duplication risk. So:
 
 | Situation | Result |
 |---|---|
 | No `CLAUDE.md` | create none |
-| An existing `CLAUDE.md` holds only rules for all agents | move each rule to Always or a routing row by the task-type test; then remove the file, once an agreed decision names the removal and the user gives the go-ahead at that step |
-| An existing `CLAUDE.md` holds content for Claude Code alone | first line `@AGENTS.md`, then only that content; everything else moves to `AGENTS.md` |
+| Existing `CLAUDE.md` or host entry file holds only shared rules | move each rule to Always or a routing row by the task-type test; then remove the file (or reduce to an `AGENTS.md` pointer) once agreed and confirmed |
+| Existing `CLAUDE.md` or host entry file holds client-only content | point to `AGENTS.md` first (`@AGENTS.md` as first line of `CLAUDE.md`), then only that client's deltas; move all shared rules to `AGENTS.md` |
 
 Claude Code expands the `@AGENTS.md` import, so both files read as one source.
-Never copy a rule into both files.
+Never copy a rule into two host entry files.
 
 ## Subdirectory entry files
 

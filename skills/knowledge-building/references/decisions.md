@@ -38,14 +38,17 @@ and return only the decisions that exist at that thickness.
 1. **Entrypoint.** Recommend `AGENTS.md` as the only rule-bearing file,
    for every project: each client reads it or can be pointed at it.
    No subdirectory entry files: clients disagree on when they load one.
-2. **`CLAUDE.md`.** Create none: Claude Code reads `AGENTS.md`
-   by itself when no `CLAUDE.md` exists, and a second file is a second copy.
-   An existing `CLAUDE.md` holding only rules for all agents:
-   move each rule to `AGENTS.md` and name the removal of the file.
-   Keep an existing one, with `@AGENTS.md` as its first line,
-   only when it has content meant for Claude Code alone;
-   that content stays below the import,
-   and every rule for all agents moves to `AGENTS.md`.
+2. **`CLAUDE.md` and other host entry files.** Create no extra host file unasked:
+   Claude Code reads `AGENTS.md` by itself when no `CLAUDE.md` exists,
+   and a second file is a second copy.
+   An existing `CLAUDE.md` or non-Claude host entry file (`GEMINI.md`, etc.)
+   holding only rules for all agents:
+   move each rule to `AGENTS.md` and name the removal of the file (or reduce a required host entry file to a pointer to `AGENTS.md`).
+   Keep an existing host entry file, with `@AGENTS.md` as the first line of `CLAUDE.md`
+   or a pointer to `AGENTS.md` in other host files,
+   only when it has content meant for that client alone;
+   that content stays below the pointer,
+   and every rule for all agents moves to `AGENTS.md`. Never duplicate shared rules across host entry files.
 3. **Shape and budget.** Depends on the thickness.
    A project one person maintains for a short time: a single-file harness,
    `AGENTS.md` alone, about 200 lines, no knowledge folder,
@@ -70,10 +73,14 @@ and return only the decisions that exist at that thickness.
      commit and publish limits, language,
      the check to run before handing work back).
    - **Routing row and knowledge file**: one kind of task needs it.
-     The decision names the file, its "Read this when" situation,
-     what it holds, and its answers to the four questions.
-   - **Nothing**: the code states it (leaf directories, the recipe list,
-     signatures).
+     The decision names the file (never repurposing a reserved contract filename
+     such as `DESIGN.md` or `HARNESS.md`), its "Read this when" situation,
+     what it holds, and its answers to the four questions
+     (merge co-loaded files; split only what most tasks skip).
+   - **Nothing**: the code, `--help`, or standard language/tool knowledge states it
+     (leaf directories, the recipe list, CLI flags, signatures).
+     Cache environment facts only when live lookup is prohibitively slow or noisy,
+     with the authoritative source named.
    - **Type, signature, or code comment**:
      read [inline-vs-document.md](inline-vs-document.md) when a candidate is a constraint,
      an invariant of one function, or a workaround.
@@ -116,7 +123,7 @@ or the statement that they are the assigned invariants one line each;
 every knowledge file by path with its "Read this when" situation
 and what it holds; every project skill by the procedure it carries,
 the conditions of the bar it passed, and whether a row routes to it;
-the folders; the `CLAUDE.md` decision with its reason;
+the folders; the `CLAUDE.md` and host entry files decision with its reason;
 each move and removal of an existing file;
 and what is deliberately left undocumented (the directory tree,
 the recipe list) with the reason.
