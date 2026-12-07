@@ -14,8 +14,8 @@
 
 ## 4. Acceptance
 
-- [ ] 4.1 Run `just gen` and verify no generated file changes (`just gen --check` exits 0).
-- [ ] 4.2 Run `just skills-check` and verify it exits 0 with all descriptions and bodies within budget.
-- [ ] 4.3 Run `just check` and verify it exits 0.
-- [ ] 4.4 Run the behavioural tests of every new or changed scenario of `harness-distill`, `harness-adopt`, and `harness-md` through clean-context subagents on the least capable model tier available, and record each scenario's pass or fail in the pull request. Verify: every scenario passes and is recorded.
-- [ ] 4.5 Run `just clients-validate` and verify it exits 0.
+- [x] 4.1 Run `just gen` and verify no generated file changes (`just gen --check` exits 0).
+- [x] 4.2 Run `just skills-check` and verify it exits 0 with all descriptions and bodies within budget.
+- [x] 4.3 Run `just check` and verify it exits 0.
+- [x] 4.4 Run the behavioural tests of every new or changed scenario of `harness-distill`, `harness-adopt`, and `harness-md` through clean-context subagents on the least capable model tier available, and record each scenario's pass or fail in the pull request. Verify: every scenario passes and is recorded.
+- [x] 4.5 Run `just clients-validate` and verify it exits 0.
