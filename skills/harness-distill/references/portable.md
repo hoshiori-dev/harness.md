@@ -37,6 +37,9 @@ Both go into the closing message.
    agents are checked between tasks; hosted on a platform
    with required checks".
    Every condition a later decision names as its premise has to be there.
+   For a composable component covering one topic,
+   include only conditions that topic's decisions rest on
+   and omit unrelated project conditions.
    A file that covers only parts and has no Context section
    states the conditions in its introduction.
 2. **Rewrite the introduction** for that kind of project.
@@ -95,7 +98,8 @@ Both go into the closing message.
 - Every decision has a reason and a premise,
   and every premise appears among the stated conditions.
 - Context, or the introduction of a partial file,
-  states conditions, not one project's facts.
+  states conditions, not one project's facts
+  (for a composable component, only conditions the topic depends on).
 - Every file name, command, and tool reads as an example
   or carries the reason it is required.
 - No credential value, and no mention of where the source keeps one.

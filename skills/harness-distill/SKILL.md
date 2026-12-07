@@ -83,6 +83,24 @@ The path of the project's own design document may be named.
 
 That rule holds for every file this skill writes, wherever it is written.
 
+<!-- shared:composable-component -->
+A composable component is atomic:
+one `HARNESS.md` for one chosen topic,
+built to combine with other `HARNESS.md` references without colliding.
+Include only decisions that serve that topic;
+omit general harness best practices,
+unrelated settings,
+adjacent rules from the same layer,
+and unrequested global sections (`Invariants`, `Style`, `File Structure`).
+Keep `Context` to the premises that topic's decisions rest on;
+state any reliance on another part of a harness as a neutral assumption,
+never prescribing how that other part works;
+and state in both `description` and the introduction which topic the component covers,
+and that every other part of a harness is left out and undecided.
+<!-- /shared:composable-component -->
+
+Read [references/composable.md](references/composable.md) when the user wants composable topic components or wants to survey topics before choosing.
+
 - **Describe, never improve.** Write what the harness is,
   including what is wrong with it.
   A stale rule, a contradiction, or a layer with nothing in it
@@ -109,48 +127,32 @@ That rule holds for every file this skill writes, wherever it is written.
   so that a reader with only the document understands this harness.
   Never write "see the repository" in place of content.
   The document has no length limit.
-- **Where each document goes.** A document is written as
-  `<location>/<name>/SKILL.md`. Settle the name with the user
-  before the location, because the directory takes the name.
-  Propose the location in the plan and write only after the user confirmed it:
-  - a document kept as the project's design:
-    the project's knowledge folder where one exists;
-    where none exists, ask the user for the location;
-  - every other document, a portable design included:
-    a temporary place outside the project
-    (the client's own temporary location when the client offers one,
-    the system's otherwise), so that the project is not left
-    with a marked document its entrypoint does not name.
-
-  Never propose a skills directory. When the user names one,
-  say once that the client will then list the document's description
-  in every session and that an ordinary skill check will report
-  findings on the document, then follow the choice.
-  Report the full path of every document written.
-  A location inside the project is written only after the user's go-ahead
-  on the list of files; a directory of that name already at the location,
-  inside the project or not, is replaced only by the user's decision on it.
+- **Where each document goes.** Write `<location>/<name>/SKILL.md`
+  (settle `name` before location):
+  for the project's design, the project's knowledge folder (with none, ask);
+  for any other document, a portable design included,
+  a temporary place outside the project
+  (the client's own if offered, else the system's).
+  Never propose a skills directory; if the user names one,
+  say once that the client lists its description in every session
+  and an ordinary skill check reports findings on it, then follow the choice.
+  Write inside the project only after the user's go-ahead on the file list,
+  and report every full path written.
 - **The project's design is the marked document its entrypoint names.**
   Recognise a `HARNESS.md` by its two markers,
-  and look for candidates by reading the frontmatter of each `SKILL.md`
-  and nothing else.
-  A file named `HARNESS.md` without the markers is ordinary Markdown:
-  ask nothing about it, and never replace or convert it.
+  reading only each `SKILL.md`'s frontmatter to find candidates.
+  An unmarked `HARNESS.md` file is ordinary Markdown:
+  ask nothing about it, never replace or convert it.
 - **One entrypoint line, and nothing else changes.**
-  Only for a document the user wants kept as the project's design:
-  the plan lists the one line to add to the entrypoint, and after approval
-  you add it yourself. The line gives the path of the document's `SKILL.md`
-  and says that it is opened only to design, check, or change the harness,
-  never for an ordinary task.
-  Create, edit, and delete no other file in the project.
-  Commit nothing unless asked.
+  Only for a document kept as the project's design:
+  the plan lists the one line to add to the entrypoint
+  (naming the document's `SKILL.md` as opened only to design, check, or change the harness),
+  and you add it after approval.
+  Change no other file in the project; commit nothing unless asked.
 - **One `SKILL.md`; assets only by plan.**
-  Write each document as one `SKILL.md`. Move sections into other files
-  of its directory only when the user asks,
-  each reached by a relative link from `SKILL.md`.
-  Write an asset (a script, a template, a configuration sample)
-  only when the approved plan names it; with none named,
-  the text names such a script as an example of a decision.
+  Write one `SKILL.md` unless the user asks to split sections into linked files.
+  Write an asset only when the approved plan names it;
+  otherwise name such a script only as an example.
 
 ## Workflow
 
@@ -166,34 +168,36 @@ and the clients from their configuration files.
 Then settle these decisions in rounds.
 What the invocation states is decided: show it, do not ask it again.
 
-- **Coverage.** The whole harness (recommended:
-  a partial document cannot show how the layers rely on each other)
-  or named parts.
-  Map each named part to the layers it falls under and show the mapping:
-  "how we gate changes and what agents may do alone" is Gates and Authority;
-  "push rules" is one part of Authority.
-- **Documents.** One document (recommended) or several,
-  what each one covers, and each one's `name`:
-  lowercase letters, digits, and single hyphens, at most 64 characters.
-- **Kind.** A description of the harness as it is (recommended),
-  or a portable design.
-  A request for something reusable, shareable,
-  or for another team to start from states the portable design.
-- **Kept as the project's design.** Whether the result is to be
-  the project's design document (recommended: no).
-  When the user wants a partial or a portable document kept so,
-  say once that the project's intent for what the document leaves out
-  will then be written nowhere, and follow the answer.
-- **Assets.** None (recommended), or the ones the user names.
-  Read [references/assets.md](references/assets.md) when the user wants an asset carried with a document, before putting it into the plan.
-- **Where.** The location of each document, under the rule above,
-  after its name is settled. A location the user names replaces the proposal.
+- **Extraction scope.** When unstated, ask what the user needs
+  across three paths rather than committing to whole-harness extraction unasked:
+  1. **Whole harness** (offered first when no topic hint was given:
+     keeps cross-layer dependencies in one record);
+  2. **Named composable topic(s)** (atomic components for named topics;
+     map each topic to the layer(s) it touches while keeping the topic as boundary);
+  3. **Survey the project first, then pick composable topic(s)**
+     (run step 2's read-only inventory first,
+     read [references/composable.md](references/composable.md) when listing candidate topics,
+     then settle the chosen topic(s), names, and locations).
+- **Documents.** One document (recommended for the whole harness),
+  or **one atomic document per topic** (recommended for composable components;
+  combine only on explicit request),
+  each with its coverage and `name` (`[a-z0-9-]`, max 64 chars).
+- **Kind.** As-is description (recommended for whole harness)
+  or portable design (recommended for composable components,
+  or when asked for something reusable/shareable).
+- **Kept as the project's design.** Yes or no (recommended: no).
+  If yes for a partial or portable document, say once that intent for omitted parts
+  will stay unwritten, and follow the answer.
+- **Assets.** None (recommended), or ones named by the user;
+  read [references/assets.md](references/assets.md) before putting any asset in the plan.
+- **Where.** Settle each location after its `name`; a user-named path replaces the proposal.
 
 Ask in the same rounds the conditions the repository cannot show:
 what a wrong change costs, how long the project will be maintained,
 and how unattended agents are.
 "Not known" is an answer; the document then says the condition is not recorded.
-Skip these three only when every document is an as-is description
+For composable components, ask only the conditions a chosen topic depends on;
+skip these three when every document is an as-is description
 of named parts.
 
 When marked documents exist and the entrypoint names none of them,
@@ -215,7 +219,9 @@ the user chose to go on or left the rest to you; and nothing was written.
 ### 2. Inventory the harness
 
 Read [references/where-to-look.md](references/where-to-look.md) before opening the first artifact, and walk every location it lists.
-For a partial scope, walk the locations of the covered layers
+In survey-first mode, walk all locations to list candidate topics
+for the user to select before step 3;
+for a partial or named-topic scope, walk the locations of the covered topics
 and the entrypoints.
 For each artifact found, record how an agent finds it, when it loads,
 which file or tool owns the facts it states, and what keeps it current.
@@ -246,8 +252,10 @@ Take back prose with inferred intent marked.
   it says that nothing was found and lists what was looked for,
   worded as an observation ("no permission file or written policy was
   found"), never as the project's decision ("the project chose not to").
-- When only a part of a layer is covered,
-  keep the sentences on that part and drop the rest.
+- When only a part of a layer or a composable topic is covered,
+  keep only the sentences serving that topic,
+  drop adjacent rules from the same layer,
+  and write no "nothing found" text for layers or mechanisms outside the topic.
 - When no installed skill claims a layer,
   write its text yourself from the inventory rows,
   under the same rules, and record the gap for the closing message.
@@ -263,15 +271,15 @@ Read [references/sections.md](references/sections.md) before writing the first d
   that starts with `[HARNESS.md]`, and `metadata.type: harness-design`,
   each written as that reference says.
 - **Title and introduction.** The introduction has no heading of its own.
-- **A partial document** says in its `description` and in its introduction
-  which parts it covers and which it leaves out,
-  and that a part left out is not described here,
-  which is not the same as absent from the project.
-- **Sections.** Add each recommended section that has something to say,
-  under its exact English heading and in the recommended order.
-  A whole description has Context, the seven layers, and Open Questions.
-  Every contradiction from step 2 goes into Open Questions
-  with both locations and no chosen winner.
+- **A partial or composable document** follows [references/composable.md](references/composable.md) when building composable components,
+  states its covered topic(s) and exclusions in `description` and introduction,
+  keeps `Context` to premises the topic depends on,
+  and states cross-layer reliance as neutral assumptions.
+- **Sections.** Add recommended sections that have content, in order.
+  A whole description has Context, the seven layers, and Open Questions
+  (each step 2 contradiction with both locations and no chosen winner);
+  a composable component omits unrequested global sections
+  (`Invariants`, `Style`, `File Structure`) and injects no general best practices.
 - With several documents, write each one to be read without the others:
   repeat the conditions a document's decisions rest on in that document.
 - Write each asset the plan names as [references/assets.md](references/assets.md) says, when the plan names one.
@@ -285,15 +293,6 @@ and each partial document states its coverage twice.
 Read [references/portable.md](references/portable.md) when the user chose a portable design, and follow its procedure on a copy of each draft.
 The portable document replaces the as-is draft as the result;
 write both only when the user asked for both.
-
-In short: each decision stands with its reason and the premise it rests on;
-the project's facts become the kind of project the design suits;
-file names, commands, and tools appear as examples of a decision;
-no project, person, or host name remains;
-no sentence stays marked as inferred or "reason not recorded":
-each is confirmed by the user, restated as a premise, or left out;
-defects of the source harness are not carried
-and are listed in the closing message.
 
 Done when: the user chose the as-is description,
 or every portable draft passes the checks at the end of that reference.
@@ -310,7 +309,9 @@ Read each draft as a reader who has only that document. Check that:
 - no credential value appears: search the draft for each one seen;
 - none of the words omitted, light, medium, or thick
   grades a layer without a definition beside it;
-- nothing names this plugin, a skill, or an agent.
+- nothing names this plugin, a skill, or an agent;
+- when checking a composable component, run the atomicity review in [references/composable.md](references/composable.md) so no unrelated rule,
+  general best practice, unrequested section, or unused condition remains.
 
 Then validate. Stage each draft as a directory whose name equals
 its `name`, holding `SKILL.md` and every other file the plan names:
@@ -334,31 +335,17 @@ with that fact noted for the closing message.
 A document staged at its confirmed location is already there.
 For every other document, in this order:
 
-1. Only for a document kept as the project's design,
-   when the entrypoint already names a marked document:
-   show how the draft differs from that document,
-   and ask whether to replace it, to write the result as a reference
-   with no entrypoint line (its location is then settled again), or to stop.
-   Replace: the new document is written and the entrypoint's existing line
-   is changed to name it, with no second line added;
-   both go into the list of step 3.
-   The old directory stays where it is unless it is the one written over:
-   it is now a reference, and the report says so.
-   Removing it is the user's own step.
-2. When a directory of that name already exists at the location,
-   inside the project or not, show how the draft differs from it,
-   and ask whether to replace it, write under another name, or stop.
-   Another name changes the draft's `name` with it
-   and is checked the same way. The directory is unchanged until answered.
-3. When anything is written inside the project, list it:
-   each file by path, as new or replacing an existing one,
-   and the entrypoint line with the entrypoint's path;
-   for a document kept as the project's design, show the full draft too.
-   Wait for the go-ahead. One go-ahead covers the list.
-   Having left the rest to you does not give it.
-4. Write each directory at its location, validate it on disk,
-   and correct and validate again until no error is reported.
-   Then add the listed entrypoint line.
+1. For a document kept as the project's design when the entrypoint already names one:
+   show how it differs and ask whether to replace it,
+   write as a reference without an entrypoint line (settle location again), or stop.
+   Replace updates that single entrypoint line (no second line added) and leaves the old directory as a reference.
+2. When a directory of that `name` already exists at the target location,
+   show the diff and ask whether to replace it, use another `name` (checked the same way), or stop.
+3. For any write inside the project, list every file by path (new or replacing)
+   and the entrypoint line (plus the full draft if kept as the project's design),
+   and wait for go-ahead (having left the rest to you does not give it).
+4. Write each directory at its confirmed location, validate on disk until error-free,
+   and add the listed entrypoint line.
 
 Stopping, or a list that gets no go-ahead,
 leaves the draft in its staging directory and the project unchanged.

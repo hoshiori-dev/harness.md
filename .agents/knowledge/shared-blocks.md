@@ -198,3 +198,21 @@ plugin's skill directories, and no term only this plugin defines is used
 there without being defined.
 The path of the project's own design document may be named.
 <!-- /shared:deposited-files-stand-alone -->
+
+## composable-component
+
+<!-- shared:composable-component -->
+A composable component is atomic:
+one `HARNESS.md` for one chosen topic,
+built to combine with other `HARNESS.md` references without colliding.
+Include only decisions that serve that topic;
+omit general harness best practices,
+unrelated settings,
+adjacent rules from the same layer,
+and unrequested global sections (`Invariants`, `Style`, `File Structure`).
+Keep `Context` to the premises that topic's decisions rest on;
+state any reliance on another part of a harness as a neutral assumption,
+never prescribing how that other part works;
+and state in both `description` and the introduction which topic the component covers,
+and that every other part of a harness is left out and undecided.
+<!-- /shared:composable-component -->

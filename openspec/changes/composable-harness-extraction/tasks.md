@@ -2,7 +2,7 @@
 
 ## 1. Shared block and `harness-distill` composable extraction
 
-- [ ] 1.1 Add the `composable-component` shared block to `.agents/knowledge/shared-blocks.md` and implement need-based extraction scope (whole harness, named composable topics, survey-first topic selection) and atomic composable component rules in `skills/harness-distill/SKILL.md`, `skills/harness-distill/references/composable.md`, `skills/harness-distill/references/portable.md`, and `skills/harness-distill/references/sections.md`. Closes the `harness-distill` scenarios of "Scope is settled before reading", "Composable components are atomic", and "Outcomes" ("Composable topic component, atomic"). Verify: `just skills-check` and `just check` pass with no warnings on skill files.
+- [x] 1.1 Add the `composable-component` shared block to `.agents/knowledge/shared-blocks.md` and implement need-based extraction scope (whole harness, named composable topics, survey-first topic selection) and atomic composable component rules in `skills/harness-distill/SKILL.md`, `skills/harness-distill/references/composable.md`, `skills/harness-distill/references/portable.md`, and `skills/harness-distill/references/sections.md`. Closes the `harness-distill` scenarios of "Scope is settled before reading", "Composable components are atomic", and "Outcomes" ("Composable topic component, atomic"). Verify: `just skills-check` and `just check` pass with no warnings on skill files.
 
 ## 2. `harness-adopt` composable extraction
 
