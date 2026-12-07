@@ -203,16 +203,16 @@ The path of the project's own design document may be named.
 
 <!-- shared:composable-component -->
 A composable component is atomic:
-one `HARNESS.md` for one chosen topic,
+one `HARNESS.md` per chosen topic (unless the user asked to combine named topics),
 built to combine with other `HARNESS.md` references without colliding.
-Include only decisions that serve that topic;
+Include only decisions serving the chosen topic(s);
 omit general harness best practices,
 unrelated settings,
-adjacent rules from the same layer,
+adjacent rules outside the topic(s),
 and unrequested global sections (`Invariants`, `Style`, `File Structure`).
-Keep `Context` to the premises that topic's decisions rest on;
+Keep `Context` to premises those decisions rest on;
 state any reliance on another part of a harness as a neutral assumption,
-never prescribing how that other part works;
-and state in both `description` and the introduction which topic the component covers,
+never prescribing how that part works;
+and state in both `description` and the introduction which topic(s) the document covers,
 and that every other part of a harness is left out and undecided.
 <!-- /shared:composable-component -->

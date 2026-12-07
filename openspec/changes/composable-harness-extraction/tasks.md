@@ -23,3 +23,4 @@
 ## 5. Review follow-up
 
 - [x] 5.1 Scope step 6 defect checks and survey-first `Done when:` in `harness-distill`, judge composable review checklists by topic boundary across touched layers in `harness-distill` and `harness-adopt`, and align `Triggering` ("Invoked by name with no argument") in `specs/skill/harness-distill/spec.md`. Verify: `just skills-check`, `just spec-check`, and `just check` pass with no warnings.
+- [x] 5.2 Align `composable-component` shared block and `harness-distill` `Triggering` ("Invoked by name for one aspect") for explicit topic combining, move `harness-adopt` survey-first topic derivation after read-only git convention and licence checks, and align `harness-distill` "Composable topic component, atomic" assumption phrasing. Verify: `just skills-check`, `just spec-check`, `just check`, and `openspec instructions apply --change "composable-harness-extraction" --json` pass.

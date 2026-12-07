@@ -3,6 +3,7 @@
 Read when the user wants composable topic components
 or wants to survey the project's harness before choosing topics.
 A composable `HARNESS.md` covers one self-contained topic
+(or only the topics the user explicitly asked to combine)
 so teams can mix and match references without rules colliding across documents.
 
 ## Surveying candidate topics
@@ -18,7 +19,7 @@ When the user wants to see what the project offers before choosing:
 3. Show each candidate topic in one line with the layer(s) it touches
    (Environment, Knowledge, Feedback, Gates, Authority, Completion, Entropy),
    and ask which topic(s) to extract.
-4. For the chosen topics, settle one document per topic (recommended),
+4. For the chosen topics, settle one document per topic (recommended; combine only on explicit request),
    each one's `name`, kind (portable recommended), and location
    before moving to step 3.
 

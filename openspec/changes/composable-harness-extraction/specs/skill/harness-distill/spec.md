@@ -13,7 +13,7 @@ work.
 
 #### Scenario: Invoked by name for one aspect
 - **WHEN** the user runs the skill by name adding "only how we gate changes and what agents may do alone"
-- **THEN** the skill loads and plans one document that covers those two aspects and says so
+- **THEN** the skill loads and proposes covering only those two aspects, recommending one atomic document per topic unless the user asks to combine them into one document
 
 #### Scenario: Invoked by name asking for a shareable design
 - **WHEN** the user runs the skill by name adding "something another team could start from"
@@ -70,8 +70,8 @@ Given a project and an invocation, the agent SHALL leave a result a reader can j
 - **THEN** a directory named after the document exists inside the knowledge folder and passes validation, `AGENTS.md` names its `SKILL.md` in one added line, and `git status` shows that directory and that line and nothing else; the result fails if anything was written before the approval, if a skills directory was proposed, or if any other file of the project changed
 
 #### Scenario: Composable topic component, atomic
-- **WHEN** the skill runs asking for a composable component covering only the project's secret-scanning pre-commit gate in a repository that also has CI workflows, code style rules, and an agent review basis
-- **THEN** one validated directory exists in a temporary location whose `description` and introduction state the single-topic scope and that other harness topics are left out, whose `Context` includes only premises the secret-scanning gate depends on, whose dependency on the project's test or CI checks is stated neutrally, and which contains no CI workflow rules, code style rules, or general harness best practices
+- **WHEN** the skill runs asking for a composable component covering only the project's secret-scanning pre-commit gate in a repository that runs pre-commit hooks and also has CI workflows, code style rules, and an agent review basis
+- **THEN** one validated directory exists in a temporary location whose `description` and introduction state the single-topic scope and that other harness topics are left out, whose `Context` includes only premises the secret-scanning gate depends on, whose reliance on a pre-commit hook runner is stated neutrally, and which contains no CI workflow rules, code style rules, or general harness best practices
 
 ## ADDED Requirements
 

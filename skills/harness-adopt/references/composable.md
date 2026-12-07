@@ -3,25 +3,30 @@
 Read when the user wants composable topic components
 or wants to survey the source project before choosing topics.
 A composable `HARNESS.md` extracted from another project covers one self-contained topic
+(or only the topics the user explicitly asked to combine)
 so it can combine with other `HARNESS.md` references without colliding.
 
-## Surveying candidate topics from the reader's report
+## Surveying candidate topics
 
 When the user wants to inspect what the source project has before choosing:
 
 1. In step 1, settle only **Which project** and obtain the copy (step 2).
-2. In step 3, dispatch the reader across all seven layers.
+2. In step 3, dispatch the reader across all seven layers,
+   run the read-only git commands for the commit and recent conventions,
+   and record the licence.
    Never open files of the source project yourself
    when the reader can be dispatched.
-3. Group the working mechanisms reported by the reader into distinct,
-   self-contained topics a team could adopt independently:
+3. Group the working mechanisms reported by the reader and the conventions shown by git
+   into distinct, self-contained topics a team could adopt independently:
    for example, knowledge routing, pre-commit secret scanning,
    commit conventions, CI merge gates, review basis and procedure,
    or specification approval flow.
 4. Show each candidate topic in one line with the layer(s) it touches
    and any defect or instruction found on it,
    and ask in rounds which topic(s) to adopt,
-   recommending one atomic document per topic, with each `name` and location,
+   recommending one atomic document per topic
+   (combining named topics only on explicit request),
+   with each `name` and location,
    before moving to step 4.
 
 ## What stays in and what stays out
