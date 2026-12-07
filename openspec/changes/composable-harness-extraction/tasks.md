@@ -19,3 +19,7 @@
 - [x] 4.3 Run `just check` and verify it exits 0.
 - [x] 4.4 Run the behavioural tests of every new or changed scenario of `harness-distill`, `harness-adopt`, and `harness-md` through clean-context subagents on the least capable model tier available, and record each scenario's pass or fail in the pull request. Verify: every scenario passes and is recorded.
 - [x] 4.5 Run `just clients-validate` and verify it exits 0.
+
+## 5. Review follow-up
+
+- [x] 5.1 Scope step 6 defect checks and survey-first `Done when:` in `harness-distill`, judge composable review checklists by topic boundary across touched layers in `harness-distill` and `harness-adopt`, and align `Triggering` ("Invoked by name with no argument") in `specs/skill/harness-distill/spec.md`. Verify: `just skills-check`, `just spec-check`, and `just check` pass with no warnings.

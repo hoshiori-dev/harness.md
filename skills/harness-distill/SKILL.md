@@ -211,16 +211,16 @@ and no asset of any document is run.
 
 The summary of the last round is the plan.
 
-Done when: the last round showed every document to be written
-with its name, coverage, kind, assets, and location, and,
-for one kept as the project's design, the entrypoint line;
-the user chose to go on or left the rest to you; and nothing was written.
+Done when: either survey-first mode handed off to step 2's inventory first,
+or the last round showed every document's name, coverage, kind, assets, and location
+(plus the entrypoint line if kept as the project's design),
+the user chose to go on or left the rest to you, and nothing was written.
 
 ### 2. Inventory the harness
 
 Read [references/where-to-look.md](references/where-to-look.md) before opening the first artifact, and walk every location it lists.
-In survey-first mode, walk all locations to list candidate topics
-for the user to select before step 3;
+In survey-first mode, walk all locations,
+then return to step 1 to list candidate topics and settle the plan before step 3;
 for a partial or named-topic scope, walk the locations of the covered topics
 and the entrypoints.
 For each artifact found, record how an agent finds it, when it loads,
@@ -304,8 +304,8 @@ Read each draft as a reader who has only that document. Check that:
 - every decision carries a stated reason with its location,
   an inference mark with its evidence, or "reason not recorded"
   (an as-is description), or a reason and a premise (a portable design);
-- nothing was corrected on the way: each defect from step 2 is in the document
-  (as-is) or in the list for the closing message (portable);
+- nothing was corrected on the way: each defect from step 2 within the document's scope
+  is in the document (as-is) or in the closing message's list (portable);
 - no credential value appears: search the draft for each one seen;
 - none of the words omitted, light, medium, or thick
   grades a layer without a definition beside it;

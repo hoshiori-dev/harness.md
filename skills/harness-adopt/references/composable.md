@@ -66,8 +66,8 @@ State the single-topic boundary in two places:
 
 Check every draft of a composable component sentence by sentence:
 
-- No decision or rule belongs to an adjacent mechanism in the same layer
-  or to another layer.
+- No decision or rule falls outside the chosen topic
+  (whether an adjacent mechanism in a touched layer, or an untouched layer).
 - No general harness best practice was injected.
 - `Invariants`, `Style`, and `File Structure` are absent
   unless the chosen topic specifically requires one.

@@ -2,6 +2,35 @@
 
 ## MODIFIED Requirements
 
+### Requirement: Triggering
+The skill SHALL load only when the user invokes it by name and SHALL NOT
+load from a description match, however closely a request resembles its
+work.
+
+#### Scenario: Invoked by name with no argument
+- **WHEN** the user runs the skill by name in a repository with an `AGENTS.md`, hooks, and CI
+- **THEN** the skill loads and asks in its first round what extraction scope the user needs, offering whole-harness extraction first alongside composable topic options
+
+#### Scenario: Invoked by name for one aspect
+- **WHEN** the user runs the skill by name adding "only how we gate changes and what agents may do alone"
+- **THEN** the skill loads and plans one document that covers those two aspects and says so
+
+#### Scenario: Invoked by name asking for a shareable design
+- **WHEN** the user runs the skill by name adding "something another team could start from"
+- **THEN** the skill loads and plans a portable design
+
+#### Scenario: Documentation request without invocation
+- **WHEN** the user types "document how our agent setup works" without invoking the skill
+- **THEN** the skill does not load
+
+#### Scenario: Format question without invocation
+- **WHEN** the user asks "which sections does a HARNESS.md usually have?" without invoking the skill
+- **THEN** the skill does not load
+
+#### Scenario: Review request without invocation
+- **WHEN** the user asks "what is wrong with our AGENTS.md?" without invoking the skill
+- **THEN** the skill does not load
+
 ### Requirement: Scope is settled before reading
 The agent SHALL settle extraction scope from the user's need in rounds: whole harness, named composable topic(s), or surveying the project first to select composable topic(s). It SHALL settle document count (one atomic document per topic recommended for composable components), coverage, names, kind (portable recommended for composable components), anchor status, assets, and locations, taking stated choices as decided.
 
