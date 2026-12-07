@@ -1,0 +1,21 @@
+# Tasks
+
+## 1. Shared block and `harness-distill` composable extraction
+
+- [ ] 1.1 Add the `composable-component` shared block to `.agents/knowledge/shared-blocks.md` and implement need-based extraction scope (whole harness, named composable topics, survey-first topic selection) and atomic composable component rules in `skills/harness-distill/SKILL.md`, `skills/harness-distill/references/composable.md`, `skills/harness-distill/references/portable.md`, and `skills/harness-distill/references/sections.md`. Closes the `harness-distill` scenarios of "Scope is settled before reading", "Composable components are atomic", and "Outcomes" ("Composable topic component, atomic"). Verify: `just skills-check` and `just check` pass with no warnings on skill files.
+
+## 2. `harness-adopt` composable extraction
+
+- [ ] 2.1 Add the `composable-component` shared block and implement need-based extraction scope (whole harness, named composable topics, survey-first topic discovery through the read-only reader) and atomic composable component rules in `skills/harness-adopt/SKILL.md`, `skills/harness-adopt/references/composable.md`, `skills/harness-adopt/references/portable.md`, and `skills/harness-adopt/references/sections.md`. Closes the `harness-adopt` scenarios of "Scope and output", "Composable components are atomic", and "Outcomes" ("Public repository, composable topic component"). Verify: `just skills-check` and `just check` pass with no warnings on skill files.
+
+## 3. `harness-md` composable guidance and documentation
+
+- [ ] 3.1 Add single-topic composable component writing and revising guidance to `skills/harness-md/SKILL.md` and `skills/harness-md/references/writing.md`, and update workflow summaries in `README.md`, `README.zh.md`, `site/src/content/docs/en/workflows.md`, and `site/src/content/docs/zh/workflows.md`. Closes the `harness-md` scenarios of "Composable component writing guidance". Verify: `just skills-check`, `just harness-check`, `just site-check`, and `just check` pass.
+
+## 4. Acceptance
+
+- [ ] 4.1 Run `just gen` and verify no generated file changes (`just gen --check` exits 0).
+- [ ] 4.2 Run `just skills-check` and verify it exits 0 with all descriptions and bodies within budget.
+- [ ] 4.3 Run `just check` and verify it exits 0.
+- [ ] 4.4 Run the behavioural tests of every new or changed scenario of `harness-distill`, `harness-adopt`, and `harness-md` through clean-context subagents on the least capable model tier available, and record each scenario's pass or fail in the pull request. Verify: every scenario passes and is recorded.
+- [ ] 4.5 Run `just clients-validate` and verify it exits 0.
