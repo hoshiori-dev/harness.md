@@ -38,7 +38,8 @@ the hosting platform, the clients and the weakest model;
 then the facts the design must fit, such as the stack and the task runner.
 Each condition has its evidence or "not observable".
 A reader decides from this section whether the design fits their project,
-so every condition a decision depends on has to be here.
+so every condition a decision depends on has to be here;
+in a composable component, omit conditions that no decision in the file depends on.
 It holds no decision.
 
 ## Invariants
@@ -49,9 +50,12 @@ or denied by a permission file.
 Typical ones: secret handling, the validation that must pass before work
 is called done, commit discipline, what is never done without a go-ahead.
 A rule for one kind of task belongs to its layer.
-Leave the section out when the layers say everything.
+Leave the section out when the layers say everything,
+or when writing a composable topic component unless the topic requires it.
 
 ## Style
+
+Omit in a composable topic component unless code style is the chosen topic.
 
 The shape the code has so that agents can work in it:
 how modules are bounded; which constraints live in types, schemas,
@@ -63,6 +67,8 @@ Formatting and naming rules are not listed:
 say that a formatter and a linter hold them, with the source project's as examples.
 
 ## File Structure
+
+Omit in a composable topic component unless file layout is the chosen topic.
 
 The layout the design depends on:
 which kinds of path have to exist and what each holds

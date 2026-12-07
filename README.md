@@ -182,8 +182,8 @@ Read that repository's README for the entry rules and open a pull request there.
 | [`harness-md`](skills/harness-md/SKILL.md) | Model-invoked | Reads, writes, and validates a `HARNESS.md`; ships the validator script. |
 | [`harness-create`](skills/harness-create/SKILL.md) | User-invoked | Gives a project its harness: reads the repository, settles the design with you in rounds, takes references, and builds layer by layer from an approved plan. |
 | [`harness-improve`](skills/harness-improve/SKILL.md) | User-invoked | Inventories and analyses an existing harness, reports what it finds, then repairs, hardens, thins, or migrates it with you. Can stop at the report. |
-| [`harness-distill`](skills/harness-distill/SKILL.md) | User-invoked | Writes all or part of your project's harness as one or several `HARNESS.md`, as it is or as a portable design. |
-| [`harness-adopt`](skills/harness-adopt/SKILL.md) | User-invoked | Reads a project you want to imitate, without running anything from it, and writes its design as a reference for the other entries. |
+| [`harness-distill`](skills/harness-distill/SKILL.md) | User-invoked | Writes all or part of your project's harness as one or several `HARNESS.md`: a full record or atomic composable components for chosen topics, as-is or portable. |
+| [`harness-adopt`](skills/harness-adopt/SKILL.md) | User-invoked | Reads a project you want to imitate, without running anything from it, and writes its whole design or atomic composable topic components as references. |
 | [`harness-md-clean`](skills/harness-md-clean/SKILL.md) | User-invoked | Lists the `HARNESS.md` directories a project holds and removes the ones you choose, with the pointers to them, after you have confirmed what will be deleted. |
 | [`harness-architecture`](skills/harness-architecture/SKILL.md) | Model-invoked | The methodology: why each layer exists, where a rule belongs, how a project's context decides how much each layer does. |
 | [`environment-building`](skills/environment-building/SKILL.md) | Model-invoked | The Environment layer: isolation, credentials, tools, and what the agent can reach. |

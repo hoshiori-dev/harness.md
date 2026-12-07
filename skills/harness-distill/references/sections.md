@@ -84,6 +84,8 @@ who relies on its conventions, how unattended agents are,
 the hosting platform, the clients in use.
 Add the observed facts the harness fits: the stack, the task runner.
 A condition nobody could give is "not recorded".
+For a composable component covering one topic,
+include only conditions that topic's decisions depend on.
 Context holds no decision.
 
 ## Invariants
@@ -95,6 +97,8 @@ For each, how it is upheld: a check enforces it,
 the entrypoint states it, or a permission file denies the opposite.
 "Stated only, nothing enforces it" is a finding worth writing.
 A rule for one kind of task belongs in its layer.
+Omit `Invariants`, `Style`, and `File Structure` from a composable component
+unless the chosen topic specifically requires one.
 
 ## Style
 

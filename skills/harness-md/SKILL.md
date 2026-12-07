@@ -76,24 +76,17 @@ and the recommended headings are plain English words.
   a document's standing, and that the entry which gives a project its harness
   adapts an asset into the project's own code under an approved plan.
 - **Propose where a document is written, and write after the user confirmed.**
-  Settle the name first, because it is the directory's name;
-  then propose the location and wait.
-  Write `<location>/<name>/SKILL.md` and report the full path.
-  For the project's own design, propose the project's knowledge folder
-  (where none exists, ask the user for the location and propose none),
-  together with the one line to add to the entrypoint:
-  the path of the document's `SKILL.md`,
-  and that it is opened only to design, check, or change the harness.
-  Add that line in the same confirmed write.
-  For any other document, propose a temporary place outside the project
-  (the client's own when it offers one, the system's otherwise),
-  so that the project is not left with a marked document
-  its entrypoint does not name.
-  Never propose a skills directory.
-  When the user names one, say once, before writing,
-  that the client will list the document's description in every session
-  and that an ordinary skill check will report findings on it,
-  then write it there.
+  Settle `name` first, then propose the location and write `<location>/<name>/SKILL.md`,
+  reporting the full path:
+  - for the project's own design: propose the knowledge folder
+    (with none, ask and propose none) plus the one entrypoint line
+    (naming `SKILL.md` as opened only to design, check, or change the harness),
+    and add that line in the same confirmed write;
+  - for any other document: propose a temporary place outside the project
+    (the client's own if offered, else the system's).
+  Never propose a skills directory; if the user names one,
+  say once before writing that the client lists its description in every session
+  and an ordinary skill check reports findings on it, then write there.
 - **For an adopted anchor document,
   design intent comes from the document and facts from the code.**
   When an artifact disagrees with it,
@@ -126,12 +119,10 @@ and the recommended headings are plain English words.
   ask the user what string it should become before changing it.
 - **Write an asset only when the user supplies it.**
   Hold a supplied one to guidance no validator checks:
-  about the document's topic, independent of one project's content, stable;
-  where project information cannot be avoided,
-  `SKILL.md` says what to replace and how.
-  Asked for a script, template, or configuration file nobody supplied,
-  write prose only, and say that this skill includes an asset the user supplies
-  and that the entry which writes a project's harness down
+  about the topic, project-independent, stable,
+  with `SKILL.md` saying what to replace where project details cannot be avoided.
+  Without a supplied asset, write prose only and say that this skill includes
+  user-supplied assets while the entry that writes a project's harness down
   can write assets from the project.
 
 ## The format
@@ -264,7 +255,11 @@ say which sentence and which artifact, then answer by the document's use:
 
 ### 3. Write or revise
 
-Write Context before any layer, because every later decision is justified by it.
+Write Context before any layer, because every later decision is justified by it;
+for a single-topic composable component, keep `Context` to premises that topic relies on,
+omit unrelated settings, unrequested sections, and general best practices,
+state reliance on other harness parts neutrally,
+and state the single-topic boundary in `description` and the introduction.
 Then write each section to this standard:
 
 - **Buildable from the document alone.** A reader with only this directory,
@@ -280,12 +275,9 @@ Then write each section to this standard:
   do not pad it either.
 
 Read [references/writing.md](references/writing.md) when writing or revising any section,
-a description, a file beside `SKILL.md`, or an asset:
-it lists, section by section,
-what the prose has to settle and where content
-that seems to fit two sections goes,
-and holds the guidance on descriptions, linked files,
-and assets that nothing validates.
+a composable component, a description, a file beside `SKILL.md`, or an asset:
+it holds section guidance, single-topic atomicity rules,
+and advice that nothing validates (never report those rules as validator findings).
 
 A new document:
 
