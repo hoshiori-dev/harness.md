@@ -1,10 +1,10 @@
 ---
 name: knowledge-building
 description: >-
-  Owns the Knowledge layer (AGENTS.md, knowledge files, routing); use when a
-  harness entry hands it over or to write, route, prune, repair, or audit an
-  agent-facing project doc, or fix a missing, bloated, ignored, or stale
-  entrypoint.
+  Owns the Knowledge layer (AGENTS.md, CLAUDE.md, GEMINI.md). Use when writing,
+  trimming, or auditing an agent doc or knowledge file; when docs/agents go
+  unseen or unlinked; on a missing, bloated, ignored, or stale entrypoint; or
+  handed over.
 license: Apache-2.0
 ---
 

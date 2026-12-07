@@ -1,13 +1,13 @@
 ---
 name: project-skill-building
 description: >-
-  Project skills — writes and repairs the skills a project keeps for its own
-  agents. Use when a recurring procedure should become something the agent
-  loads by itself ("turn our release steps into a skill"); when a project
-  skill never loads, loads on the wrong task, skips or rushes a step,
-  ignores its references, or has grown long; when asked to review, prune,
-  or diagnose a SKILL.md; or when the Knowledge layer hands over a skill
-  definition. Not for AGENTS.md, CLAUDE.md, knowledge files, human
+  Project skills — writes and repairs a project's own agent skills. Use when
+  a recurring procedure should become an auto-loaded skill ("turn our release
+  steps into a skill"); when a project skill or SOP under .agents/skills or
+  .claude/skills never picks up or loads, loads on the wrong task, skips or
+  rushes a step, ignores its references, or has grown long; when asked to
+  review, prune, or diagnose a SKILL.md; or when Knowledge hands over a
+  skill definition. Not for AGENTS.md, CLAUDE.md, knowledge files, human
   documentation, application features called skills, or the skills this
   plugin ships.
 license: Apache-2.0
