@@ -6,7 +6,7 @@
 
 ## 2. `harness-adopt` composable extraction
 
-- [ ] 2.1 Add the `composable-component` shared block and implement need-based extraction scope (whole harness, named composable topics, survey-first topic discovery through the read-only reader) and atomic composable component rules in `skills/harness-adopt/SKILL.md`, `skills/harness-adopt/references/composable.md`, `skills/harness-adopt/references/portable.md`, and `skills/harness-adopt/references/sections.md`. Closes the `harness-adopt` scenarios of "Scope and output", "Composable components are atomic", and "Outcomes" ("Public repository, composable topic component"). Verify: `just skills-check` and `just check` pass with no warnings on skill files.
+- [x] 2.1 Add the `composable-component` shared block and implement need-based extraction scope (whole harness, named composable topics, survey-first topic discovery through the read-only reader) and atomic composable component rules in `skills/harness-adopt/SKILL.md`, `skills/harness-adopt/references/composable.md`, `skills/harness-adopt/references/portable.md`, and `skills/harness-adopt/references/sections.md`. Closes the `harness-adopt` scenarios of "Scope and output", "Composable components are atomic", and "Outcomes" ("Public repository, composable topic component"). Verify: `just skills-check` and `just check` pass with no warnings on skill files.
 
 ## 3. `harness-md` composable guidance and documentation
 

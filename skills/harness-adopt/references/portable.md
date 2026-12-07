@@ -79,6 +79,9 @@ followed by any inference and its evidence.
 
 Add the facts the design must fit: the stack, the task runner,
 an isolated environment, where these explain a decision.
+For a composable component covering one topic,
+include only conditions that topic's decisions depend on
+and omit unrelated source conditions.
 Context holds no decision.
 
 ## What stays out of the file
@@ -143,12 +146,13 @@ Context holds no decision.
 
 ## Several documents
 
-One document, in its own directory, per aspect or group the user chose.
+One document, in its own directory, per topic, aspect, or group the user chose.
 Each stands alone:
-its own `name` and `description`, an introduction that says which part
-of the harness it covers and that the rest was not written here,
-a Context with the conditions its own decisions rest on,
-and the source. Do not make one document refer to another for a premise.
+its own `name` and `description`, an introduction that says which topic or part
+of the harness it covers and that everything else was omitted and is undecided,
+a Context with only the conditions its own decisions rest on,
+and the source. Do not make one document refer to another for a premise,
+and do not inject general harness best practices.
 
 ## Checks before the review
 
