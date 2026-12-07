@@ -7,6 +7,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -321,6 +322,26 @@ def test_conditional_reference_pointer_does_not_false_positive(
     result = run("--skill", str(skill_dir), "--json")
     assert result.returncode == 0
     assert json.loads(result.stdout) == []
+
+
+@pytest.mark.parametrize(
+    ("unit", "expected"),
+    [
+        ("read " * 500 + "references/ " * 500, False),
+        ("always read " * 500, False),
+        ("never " + "always " * 500 + "references/ ", False),
+        ("read " * 500 + "references/checks.md on every run.", True),
+    ],
+)
+def test_unconditional_reference_check_is_linear_time(
+    unit: str, expected: bool
+) -> None:
+    sys.path.insert(0, str(SCRIPT.parent))
+    import lint_skill
+
+    started = time.monotonic()
+    assert lint_skill._has_unconditional_ref(unit) is expected
+    assert time.monotonic() - started < 0.5
 
 
 def test_unreworked_template_is_an_error(tmp_path: Path) -> None:

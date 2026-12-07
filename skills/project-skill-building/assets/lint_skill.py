@@ -44,16 +44,16 @@ MD_LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 FENCE_RE = re.compile(r"^(```|~~~)")
 LIST_ITEM_RE = re.compile(r"(?:[-*+]|\d+\.)\s")
 CONDITION_WORDS = ("when", "if", "before", "after", "unless", "only")
-UNCONDITIONAL_LEAD_RE = re.compile(
-    r"\b(?:always|unconditionally)\s+(?:read|load|open|consult)\b.*?\breferences/"
+LEAD_VERB_RE = re.compile(
+    r"\b(?:always|unconditionally)\s+(?:read|load|open|consult)\b"
 )
-UNCONDITIONAL_TRAIL_RE = re.compile(
-    r"\b(?:read|load|open|consult)\b.*?\breferences/"
-    r".*?\b(?:on\s+every\s+(?:run|call|invocation|turn|task)|every\s+(?:run|time)|unconditionally)\b"
+VERB_RE = re.compile(r"\b(?:read|load|open|consult)\b")
+REF_TOKEN_RE = re.compile(r"\breferences/")
+TRAIL_FREQ_RE = re.compile(
+    r"\b(?:on\s+every\s+(?:run|call|invocation|turn|task)|every\s+(?:run|time)|unconditionally)\b"
 )
-NEGATED_DIRECTIVE_RE = re.compile(
-    r"\b(?:never|not|don't|do\s+not|avoid)\b.*?\b(?:always|unconditionally|read|load|open|consult)\b"
-)
+NEG_PREFIX_RE = re.compile(r"\b(?:never|not|don't|do\s+not|avoid)\b")
+NEG_TARGET_RE = re.compile(r"\b(?:always|unconditionally|read|load|open|consult)\b")
 USE_WHEN_RE = re.compile(r"\buse\b(?:\s+\w+){0,2}\s+when\b")
 NOT_FOR_RE = re.compile(r"\bnot\s+for\b")
 FILLER_OPENERS = ("this ", "a ", "an ", "helps ", "allows ", "provides ")
@@ -726,14 +726,27 @@ def check_links(skill_dir: Path, skill_body: str) -> list[dict]:
     return issues
 
 
+def _match_in_order(clause: str, *patterns: re.Pattern[str]) -> bool:
+    """Match patterns left-to-right without regex backtracking."""
+    pos = 0
+    for pattern in patterns:
+        match = pattern.search(clause, pos)
+        if match is None:
+            return False
+        pos = match.end()
+    return True
+
+
 def _has_unconditional_ref(unit: str) -> bool:
     """True when prose instructs loading a references/ file on every run."""
     cleaned = INLINE_CODE_RE.sub("", unit).lower()
     for clause in re.split(r"[.;!?]+(?=\s|$)", cleaned):
-        if "references/" not in clause or NEGATED_DIRECTIVE_RE.search(clause):
+        if "references/" not in clause:
             continue
-        if UNCONDITIONAL_LEAD_RE.search(clause) or UNCONDITIONAL_TRAIL_RE.search(
-            clause
+        if _match_in_order(clause, NEG_PREFIX_RE, NEG_TARGET_RE):
+            continue
+        if _match_in_order(clause, LEAD_VERB_RE, REF_TOKEN_RE) or _match_in_order(
+            clause, VERB_RE, REF_TOKEN_RE, TRAIL_FREQ_RE
         ):
             return True
     return False
