@@ -17,5 +17,5 @@
 - [x] 4.1 Run `just gen` and verify `just gen --check` produces no diff (`just gen --check` exits 0).
 - [x] 4.2 Run `just skills-check` and verify all 19 descriptions and bodies are within budget (`just skills-check` exits 0).
 - [x] 4.3 Run `just check` and verify it exits 0.
-- [ ] 4.4 Run clean-context subagent behavioural tests on the floor tier (plus strong-tier rigidity spot-check and trigger spot-checks on any shifted compressed 700-char description) covering the updated scenarios of `knowledge-building` and `project-skill-building`, and record every scenario result in the pull request. Verify: every scenario passes and is recorded.
-- [ ] 4.5 Run `just clients-validate` and verify it exits 0.
+- [x] 4.4 Run clean-context subagent behavioural tests on the floor tier (plus strong-tier rigidity spot-check and trigger spot-checks on any shifted compressed 700-char description) covering the updated scenarios of `knowledge-building` and `project-skill-building`, and record every scenario result in the pull request. Verify: every scenario passes and is recorded.
+- [x] 4.5 Run `just clients-validate` and verify it exits 0.
