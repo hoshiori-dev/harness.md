@@ -210,13 +210,13 @@ Done when: every planned file exists or is on pending decisions, and no outside 
 ### 5. Verify
 
 Record each check's output:
-- `wc -l AGENTS.md` within budget; zero `{{` or `# CONFIGURE:` left; all Validation recipes exist in the task runner.
-- Every routing row path exists; each knowledge file's first line matches its row; zero unrouted knowledge files; every handed-over invariant is an Always line.
-- `CLAUDE.md` and other host entry files are absent or point to `AGENTS.md` (`@AGENTS.md` first line) with zero duplicated shared rules.
+- `wc -l AGENTS.md` within budget; zero `{{` or `# CONFIGURE:` left; every named task-runner recipe (in Validation or edited text) exists in the task runner.
+- Every routing row and edited file path exists; each knowledge file's first line matches its row; zero unrouted knowledge files; every handed-over invariant is an Always line.
+- `CLAUDE.md` and other host entry files are absent or point to `AGENTS.md` (`@AGENTS.md` first line in `CLAUDE.md`) with zero duplicated shared rules.
 - Run the project's harness self-check recipe/script when present and record exit status.
 - Shared skills link (when built): `test -L .claude/skills && test -d .claude/skills` and `readlink .claude/skills` is `../.agents/skills`.
 - Design docs: zero rows point to a marked directory or file inside; `grep -n -F` for the anchor `SKILL.md` path prints its one Always line (or nothing if uncreated/unadopted, and no `HARNESS.md` was created).
-- `<!-- harness: keep-in-sync -->` present iff Entropy is not omitted; premises record passes `references/premises.md` Verify.
+- When creating/restructuring with a handover, `<!-- harness: keep-in-sync -->` is present iff Entropy is not omitted (keep existing populated sync sections intact); premises record passes `references/premises.md` Verify when present.
 
 Without a handover, list the files awaiting clean-context read-back rather than re-reading them here.
 Done when: every check is recorded as passed or failed and fixed.
