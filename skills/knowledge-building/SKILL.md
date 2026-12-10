@@ -211,7 +211,7 @@ Done when: every planned file exists or is on pending decisions, and no outside 
 
 Record each check's output:
 - `wc -l AGENTS.md` within budget; zero `{{` or `# CONFIGURE:` left; every named task-runner recipe (in Validation or edited text) exists in the task runner.
-- Every routing row and edited file path exists; each knowledge file's first line matches its row; zero unrouted knowledge files; every handed-over invariant is an Always line.
+- Every routing row path and every path named in edited text exists; each knowledge file's first line matches its row; zero unrouted knowledge files; every handed-over invariant is an Always line.
 - `CLAUDE.md` and other host entry files are absent or point to `AGENTS.md` (`@AGENTS.md` first line in `CLAUDE.md`) with zero duplicated shared rules.
 - Run the project's harness self-check recipe/script when present and record exit status.
 - Shared skills link (when built): `test -L .claude/skills && test -d .claude/skills` and `readlink .claude/skills` is `../.agents/skills`.
