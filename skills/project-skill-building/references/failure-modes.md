@@ -93,8 +93,12 @@ Apply every item; report each as pass or fail with the offending line.
 - Body shape fits the task (ordered steps, `Route by task`, or flat rule set);
   prescriptive steps reserved for fragile/order-sensitive work, with constraints
   and `why` where judgment remains.
-- Steps or rule sets needing boundaries carry a checkable, exhaustive
-  `Done when:`; absent where it would change nothing.
+- `Done when:` criteria are omitted by default on obvious atomic actions
+  (reading a file, single edits, running one command, committing) and appear
+  with checkable, exhaustive evidence only on steps or rule sets prone to
+  premature exit, shallow sweeps, or non-obvious failure; flag redundant
+  restatement `Done when:` lines as FAIL, and never flag their absence on
+  atomic steps.
 - Every decision gives one default (1-sentence alternative) for clear procedural
   best practices or explicit selection criteria (`choose A when X; B when Y; ask when Z is unknown`)
   for context-dependent choices.

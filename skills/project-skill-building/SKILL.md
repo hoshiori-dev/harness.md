@@ -130,16 +130,14 @@ Before the first edit, set the evaluation tier from change risk:
 - **Mechanical only** (typos, metadata, or a user-confirmed low-risk internal fast path):
   skip subagent behavioral cases, record the skip reason,
   and run `lint_skill.py` plus isolated script CLI verification.
-No prompt names the skill.
+No prompt names the skill. Record the risk tier, required test cases with
+expected results (or skip reason), and subagent availability in writing.
 Read [references/testing.md](references/testing.md) when writing these cases,
 choosing the observation tier, or preparing a clean-context subagent run.
 When clean-context subagents are unavailable, record that degradation for the
 final report: cases are written, not run, the skill is never called tested,
 and the authoring agent never grades its own output; isolated script CLI checks
 still run.
-
-Done when: the risk tier, required test cases with expected results (or skip reason),
-and subagent availability are recorded in writing.
 
 ### 3. Present and get approval
 
@@ -189,19 +187,16 @@ artifacts, objects, or symptoms (no bare generic verbs);
 partition sibling skills via a "Not for …" clause; restate nothing from the body.
 Read [references/description.md](references/description.md) when drafting or rewriting a description.
 
-Done when: a reviewer reading only the description can tell
-which concrete requests load the skill and which adjacent ones do not,
-every trigger is anchored to an artifact, object, or symptom,
-and no sentence of it recurs in the body.
-
 ### 6. Write the body
 
 Choose the body shape that fits the task: ordered steps,
 `## Route by task` dispatch for multi-branch skills,
 or a flat checklist or review rule set.
-Bind thoroughness-critical steps or rule sets with checkable, exhaustive `Done when:`
-criteria grounded in observable evidence, never relying on emphatic adjectives;
-omit `Done when:` where it would change nothing.
+Omit `Done when:` by default; add checkable, exhaustive `Done when:` grounded
+in observable evidence (never emphatic adjectives) only on steps or rule sets
+prone to premature exit, shallow sweeps, or non-obvious failure—never on obvious
+atomic actions (reading a file, editing one field, running one command,
+committing) or merely to restate the step.
 Put rules every branch needs inline; disclose branch-only detail into `references/`
 files, each linked at first mention as `Read references/x.md when <condition>`,
 never "see references/" or an unconditional load directive.
@@ -220,11 +215,6 @@ Read [references/hierarchy.md](references/hierarchy.md) when organising sections
 framing decisions, or writing `Done when:` criteria, and read
 [references/value.md](references/value.md) when choosing between body shapes,
 calibrating specificity, or deciding whether to split a workflow.
-
-Done when: the body shape fits the branches, every `Done when:` is checkable from
-observable evidence, every reference pointer states a load condition,
-every decision uses a single default or explicit selection criteria,
-every prohibition has a positive replacement, and `assets/` holds pure payloads.
 
 ### 7. Bundle scripts
 
@@ -249,12 +239,6 @@ and any sibling `_test.py`.
 Read [references/scripts.md](references/scripts.md) when writing, testing,
 or reviewing any bundled script, or when choosing its language.
 
-Done when: each added or changed script passes the isolated CLI checks and any
-sibling `_test.py`, answers `--help` with an example, exits 2 with stderr usage on
-bad arguments, exits 0 or 1 otherwise with stdout data and stderr diagnostics,
-is idempotent with no interactive prompt, pins dependencies, summarises unbounded
-output above ~10,000 characters, and `SKILL.md` declares its runtime in `compatibility`.
-
 ### 8. Prune
 
 Three passes over everything written or touched, description included, in order:
@@ -267,10 +251,6 @@ No per-sentence draft deletion ledger is required.
 Read [references/pruning.md](references/pruning.md) when running the passes
 or weighing whether a guardrail protects a rare edge case.
 
-Done when: all three passes have run in order over every touched file and the
-description, live tool output is not duplicated, stale lines are removed,
-and default-known filler is deleted while rare-branch safety guardrails stay intact.
-
 ### 9. Lint
 
 Run the linter shipped with this skill,
@@ -281,8 +261,6 @@ Run the linter shipped with this skill,
 `<this-skill>` is the directory this `SKILL.md` was loaded from.
 Fix every error and re-run until it exits 0.
 For each warning, apply it or write down why it does not apply.
-
-Done when: the linter exits 0 and every remaining warning has a stated reason.
 
 ### 10. Test
 
@@ -351,10 +329,6 @@ apply the smallest general fix (never splitting sequential phases into hidden
 auto-chained skills), and run steps 8 to 11.
 When the cause is in the description, the fix is in the description:
 the body changes only by what step 8 removes, and gains no line.
-
-Done when: the symptom names one cause in the skill's text,
-the fix is the smallest change that addresses that cause,
-and steps 8 to 11 have run on it.
 
 ## Gotchas
 

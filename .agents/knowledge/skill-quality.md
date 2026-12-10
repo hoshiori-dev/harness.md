@@ -90,9 +90,11 @@ do not turn rigid.
 - Order: `# Title`, one purpose paragraph, `## Rules on every step`,
   body matching the task (`## Workflow` with numbered steps, `## Route by task`
   dispatch, or a flat checklist/review rule set), `## Gotchas`.
-  Bind thoroughness-critical steps or rule sets with checkable, exhaustive
-  `Done when:` criteria grounded in observable evidence, never relying on
-  emphatic adjectives; omit `Done when:` where it changes nothing.
+  Omit `Done when:` by default—never attach one to an obvious atomic action
+  (reading a file, running one command, committing) or restate the step;
+  add checkable, exhaustive `Done when:` criteria grounded in observable
+  evidence (never relying on emphatic adjectives) only where premature exit,
+  shallow sweeps, or a non-obvious gate would otherwise break the step.
 - A layer builder's workflow steps are fixed: `### 1. Observe`,
   `### 2. Decide`, `### 3. Describe`, `### 4. Build`, `### 5. Verify`,
   `### 6. Audit`, `### 7. Hand back`.

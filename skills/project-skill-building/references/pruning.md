@@ -34,8 +34,11 @@ does this sentence change behaviour versus what the least capable model
 the skill carries would do unprompted?
 
 Delete default-known filler whole rather than rewording it softer,
-while preserving explicit low-frequency safety and edge-case guardrails
-that a floor-tier model could miss under context pressure.
+including `Done when:` lines on obvious atomic actions (reading a file,
+running a single command, committing) that merely restate the step;
+preserve `Done when:` only on steps with premature-exit risk, exhaustive
+sweeps, or non-obvious boundaries, alongside explicit low-frequency safety and
+edge-case guardrails that a floor-tier model could miss under context pressure.
 No per-sentence draft deletion ledger is required.
 
 The verdict is model-relative, not reader-relative.

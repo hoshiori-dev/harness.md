@@ -81,17 +81,16 @@ and restating no body content;
 - **THEN** the agent anchors the trigger to concrete artifacts, objects, or symptoms using consistent codebase and prompt terminology
 
 ### Requirement: Behavior: Body follows the information hierarchy
-The delivered body SHALL use ordered steps, `Route by task` dispatch,
-or a flat rule checklist bound by checkable, exhaustive `Done when:` criteria
-without emphatic adjectives;
-disclose branch-only detail to `references/` with conditional pointers;
-and give one default (alternative in one sentence) for procedural best practices,
-or explicit selection criteria (`choose A when X; B when Y; ask when Z is unknown`)
-for context-dependent choices.
+The delivered body SHALL use ordered steps, `Route by task`, or a flat checklist;
+omit `Done when:` by default and add checkable, exhaustive `Done when:`
+(no emphatic adjectives) only where premature exit or thoroughness needs a gate;
+disclose branch detail to `references/` with conditional pointers;
+and give one procedural default (1-sentence alternative) or explicit selection
+criteria (`choose A when X; B when Y; ask when Z is unknown`).
 
 #### Scenario: Completion criteria checked
-- **WHEN** a reviewer reads every `Done when:` in the delivered skill
-- **THEN** each can be judged done or not done from observable evidence, thoroughness-critical steps are exhaustive without relying on emphatic adjectives such as "relentless", and steps with no meaningful boundary carry none
+- **WHEN** a reviewer reads the delivered skill
+- **THEN** `Done when:` appears only on steps or rule sets prone to premature exit, shallow sweeps, or non-obvious failure (never restating obvious atomic actions), each criterion is judgeable from observable evidence without emphatic adjectives, and thoroughness-critical steps are exhaustive
 
 #### Scenario: Reference pointer wording
 - **WHEN** the delivered skill links a reference file

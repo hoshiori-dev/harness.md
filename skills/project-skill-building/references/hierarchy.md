@@ -29,20 +29,31 @@ and caveats under one heading, not scattered through the file.
 
 ## Completion criteria
 
-A `Done when:` marks the boundary of a step.
-Add one when the step is prone to premature completion,
-when thoroughness matters,
-or when the result has an observable success condition;
-omit it when it would not change how the agent executes or judges the step.
+Default to **no** `Done when:` on a step.
+Most 4–6 step workflows need only 0–2 `Done when:` gates—never one per step.
+Add `Done when:` only when a step is prone to premature completion,
+requires an exhaustive sweep, or has a non-obvious success boundary;
+omit it on obvious atomic actions (reading a file, editing a single field,
+running one command whose failure already stops the step, or `git add`/`git commit`).
 
-Two properties make it a lever:
+Two properties make a needed `Done when:` work:
 
 - **Clarity**: the agent can tell done from not done from evidence.
   "Every call site listed with file and line", not "understanding reached".
 - **Demand**: how much it requires.
   "Every modified model accounted for" forces a sweep
-  where "produce a change list" does not. Demand also binds flat reference:
-  "every rule applied" drives coverage of a rule list.
+  where "produce a change list" does not. Demand also binds flat rule lists:
+  "every rule applied" drives coverage of a rule set.
+
+Keep vs delete:
+
+- **Add `Done when:`**: after sweeping `git log <tag>..HEAD` into a changelog
+  ("every commit in `<tag>..HEAD` inspected and every user-facing PR listed once"),
+  or before staging across multiple checks ("`pnpm check` exits 0 and no unrelated
+  files are modified").
+- **Delete on sight**: `Done when: package.json is read` after "Read `package.json`",
+  `Done when: <command> exits 0` after a plain single-command step,
+  or `Done when: git commit exits 0` after "Commit the files".
 
 These buy more the weaker the model:
 a strong model intuits the done-ness a vague bound leaves unstated;

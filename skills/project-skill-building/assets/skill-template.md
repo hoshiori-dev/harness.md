@@ -22,14 +22,12 @@ get wrong without it.>
 ## Workflow
 <!-- Or replace with `## Route by task` dispatch for multi-branch skills, or a flat rule checklist. -->
 
-1. <First action, imperative, with the input it reads.>
-2. <Action with a meaningful boundary.>
-   Done when: <observable criterion; exhaustive where thoroughness matters,
-   e.g. "every call site listed with file and line">.
+1. <Atomic setup or read action, imperative, with the input it reads; omit Done when.>
+2. <Sweep or thoroughness-critical action prone to stopping early.>
+   Done when: <observable, exhaustive criterion; e.g. "every call site listed with file and line">.
    Read `references/<topic>.md` when <the precise condition only some runs
    meet>.
-3. <Verification action.>
-   Done when: <command> exits 0 and <the evidence a reviewer can see>.
+3. <Final verification or commit action; add Done when only if a non-obvious gate applies.>
 
 ## Gotchas
 

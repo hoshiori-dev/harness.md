@@ -71,7 +71,8 @@ as the entry's behavioural tests.
 4. **Implement by kind** (read `.agents/knowledge/client-matrix.md`):
    - *any skill*: `skills/<name>/SKILL.md`
      using the fitting body shape of `skill-quality.md` (numbered steps,
-     `## Route by task`, or flat rule checklist bound by checkable `Done when:`);
+     `## Route by task`, or flat rule checklist, adding `Done when:` only on
+     steps or rule sets that need a checkable gate);
      paired anti-prior guardrails with exact positive replacements;
      pure payload `assets/` without wrapped how-to-use prose;
      shared paragraphs copied byte for byte
