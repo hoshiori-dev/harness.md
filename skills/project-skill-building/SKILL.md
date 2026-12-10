@@ -201,10 +201,15 @@ Put rules every branch needs inline; disclose branch-only detail into `reference
 files, each linked at first mention as `Read references/x.md when <condition>`,
 never "see references/" or an unconditional load directive.
 Pair every anti-prior prohibition with its exact positive replacement action.
-Never split a sequential workflow into hidden auto-chained helper skills relying
-on mid-turn description matching: tighten `Done when:` gates first, then dispatch
-a subagent with single-agent fallback if isolation is still needed,
-splitting into a new skill only at distinct external user intents.
+Never split one sequential workflow into hidden auto-chained helper skills relying
+on mid-turn description matching, and never wrap a trivial 1–2 command check in an
+atomic helper skill: tighten `Done when:` gates first, then dispatch a subagent
+with single-agent fallback if isolation is still needed. Extract a separate skill
+only at a distinct external user intent, or when multiple independent workflows
+reuse a non-trivial, multi-step judgment procedure via explicit handoff or explicit
+load—putting shared deterministic checks in a project CLI or task-runner recipe
+and static facts in a knowledge file rather than copy-pasting procedures across
+skills.
 Keep `assets/` strictly for fixed or stable-pattern payloads with explicit caller
 placeholders and expected value formats, never wrapping copied payloads in
 how-to-use prose.

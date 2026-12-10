@@ -39,10 +39,14 @@ do not turn rigid.
   for cross-task local tools, and host-registered MCP servers (Environment
   layer, never in `scripts/`) only when no CLI fits: persistent state or
   connections, host-managed auth, or non-shell/tool-gated external access.
-- Never split a sequential workflow into hidden auto-chained helper skills
-  relying on mid-turn description matching: tighten `Done when:` gates
-  first, then dispatch a subagent with single-agent fallback if isolation
-  is needed, splitting into a new skill only at distinct external user intents.
+- Never split one sequential workflow into hidden auto-chained helper skills
+  relying on mid-turn description matching, and never wrap a trivial 1–2 command
+  check in an atomic skill: tighten `Done when:` gates first, then dispatch a
+  subagent with single-agent fallback if isolation is needed. Extract a separate
+  skill only at distinct external user intents, or when independent workflows
+  reuse a non-trivial multi-step judgment procedure via explicit handoff/load
+  (shared deterministic checks use a project CLI/recipe; static facts use a
+  knowledge file; small repeated policy prose uses `shared-blocks.md`).
 - A skill is self-contained: no link leaves its directory,
   and no other skill library or install command is named.
   Repeated paragraphs are shared blocks (`.agents/knowledge/shared-blocks.md`).
@@ -184,5 +188,5 @@ stops a step early, works shallowly, or turns rigid → tighten checkable
 `Done when:` boundaries or replace over-choreography with constraints and `why`;
 never opens a reference → sharpen pointer condition (inline if always needed);
 hard to edit or self-contradicting → deduplicate and pair prohibitions with replacements;
-long but every line looks legitimate → sprawl, disclose or split at distinct user intents.
+long but every line looks legitimate → sprawl, disclose or split at distinct user intents or explicit-handoff shared judgment procedures.
 Apply the smallest general fix, then prune and re-run `just skills-check`.

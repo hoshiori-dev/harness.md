@@ -82,9 +82,21 @@ Each split spends one of two loads:
 another model-invoked skill adds a description to every turn (context load);
 another user-invoked skill adds something the human must remember to call
 (cognitive load).
-Never split a sequential workflow into hidden auto-chained helper skills
-relying on mid-turn description matching:
-first tighten `Done when:` gates so one skill finishes each phase reliably;
-if a real context boundary is still needed, dispatch a subagent with a
-single-agent fallback; split into a separate skill only at distinct external
-user intents or when another workflow genuinely needs to reach it independently.
+
+- **Do not over-split:** never split one sequential workflow into hidden
+  auto-chained helper skills relying on mid-turn description matching (first
+  tighten `Done when:` gates, then dispatch a subagent with single-agent
+  fallback if isolation is still needed), and never wrap a trivial 1–2 command
+  check in an atomic helper skill.
+- **Do not copy-paste shared capabilities across workflows:** when multiple
+  independent workflows rely on the same capability, pick the lightest
+  non-duplicating home by what is shared:
+  - deterministic local checks or commands → a project CLI or task-runner recipe;
+  - static facts, thresholds, or policy → a shared knowledge file;
+  - a non-trivial, multi-step judgmental sub-procedure → a dedicated reusable
+    skill invoked by callers via **explicit handoff or explicit load** (never
+    probabilistic mid-turn description matching).
+
+Split into a separate skill only at a distinct external user intent, or when
+multiple independent workflows reuse a non-trivial multi-step judgment procedure
+via explicit handoff.

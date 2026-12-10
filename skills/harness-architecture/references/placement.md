@@ -132,7 +132,13 @@ The test: if the honest answer to "how does the agent know it needs this?"
 is "we hope the description matches", and a miss causes harm,
 route it explicitly.
 Likewise, never split sequential phases of one workflow into hidden
-auto-chained helper skills relying on mid-turn description matching:
-tighten `Done when:` gates first, dispatch a subagent with single-agent
-fallback if isolation is still needed, and split into a separate skill only
-at distinct external user intents.
+auto-chained helper skills relying on mid-turn description matching,
+and never wrap a trivial 1–2 command check in an atomic skill:
+tighten `Done when:` gates first, then dispatch a subagent with single-agent
+fallback if isolation is still needed.
+Extract a separate skill only at distinct external user intents,
+or when multiple independent workflows reuse a non-trivial multi-step judgment
+procedure via explicit handoff or load—never copy-pasting the procedure across
+skills or stuffing a multi-step workflow into a knowledge file
+(put shared deterministic checks in a project CLI or task-runner recipe,
+and shared static policy or thresholds in a knowledge file).

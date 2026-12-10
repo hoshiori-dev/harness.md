@@ -44,9 +44,11 @@ Fix, in this order:
    and line". Where thoroughness matters, make it exhaustive.
 2. Dispatch a subagent with single-agent fallback only when the criterion
    is irreducibly fuzzy and the rush was observed:
-   never split a sequential workflow into hidden auto-chained helper skills
-   relying on mid-turn description matching; split into a second skill only at
-   a distinct external user intent.
+   never split one sequential workflow into hidden auto-chained helper skills
+   relying on mid-turn description matching, and never wrap a trivial 1–2 command
+   check in an atomic helper skill; extract a separate skill only at a distinct
+   external user intent or for a non-trivial multi-step judgment procedure
+   reused across independent workflows via explicit handoff.
 
 ## Thin legwork
 
@@ -74,8 +76,10 @@ Read `pruning.md` in this directory when running that pass.
 Too long even when every line is live and unique. In order of preference:
 disclose branch-specific reference behind conditional pointers;
 split by branch when two invocation cases share little;
-split by sequence at the point where the remaining steps
-can run in a fresh context.
+extract shared deterministic checks to a project CLI/recipe and shared
+multi-step judgment sub-procedures to an explicit-handoff reusable skill;
+split a single sequence only at a distinct user intent or explicit handoff
+boundary where remaining steps can run in a fresh context.
 
 ## Review checklist
 

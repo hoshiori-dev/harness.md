@@ -303,13 +303,13 @@ host-managed auth, or non-shell/tool-gated access.
 - **THEN** the agent notes a host-registered MCP server owned by the Environment layer rather than placing it in `scripts/` or wrapping credentials inside a skill script
 
 ### Requirement: Behavior: Guardrails pair positive actions and forbid hidden auto-chaining
-Where an instruction forbids an agent anti-prior,
-the agent SHALL pair it with the exact positive replacement action.
-It SHALL NOT split a sequential workflow into hidden auto-chained helper skills
-relying on mid-turn description matching;
-when isolation is needed, it SHALL tighten `Done when:` gates first,
-then dispatch a subagent with single-agent fallback,
-splitting only at distinct external user intents.
+Anti-prior prohibitions SHALL pair with the exact positive replacement action.
+The agent SHALL NOT split one workflow into hidden auto-chained skills
+or wrap trivial 1–2 command checks in atomic skills
+(tighten `Done when:` first, then subagent with fallback);
+extract a skill only at a distinct user intent
+or for a non-trivial multi-step judgment procedure reused across workflows
+via explicit handoff (shared checks use a CLI or recipe).
 
 #### Scenario: Prohibition without replacement
 - **WHEN** a draft instruction warns against an agent default such as silent fallback or deleting tests without naming what to do instead
@@ -317,7 +317,15 @@ splitting only at distinct external user intents.
 
 #### Scenario: Sequence split tempted
 - **WHEN** a multi-step skill tempts early jumping across phases
-- **THEN** the agent tightens `Done when:` gates first, uses subagent dispatch with single-agent fallback if a boundary is still needed, and creates a separate skill only for a distinct external user intent
+- **THEN** the agent tightens `Done when:` gates first, uses subagent dispatch with single-agent fallback if a boundary is still needed, and creates a separate skill only for a distinct external user intent or an explicit-handoff shared judgment procedure
+
+#### Scenario: Shared judgment procedure across workflows
+- **WHEN** multiple independent workflows reuse the same non-trivial, multi-step judgment procedure
+- **THEN** the agent extracts deterministic checks to a project CLI or task-runner recipe and static facts to a knowledge file, and extracts the reusable multi-step judgment procedure into a dedicated skill invoked by explicit handoff or load rather than copy-pasting it across skills
+
+#### Scenario: Trivial shared check across workflows
+- **WHEN** multiple skills share a trivial one- or two-command deterministic check
+- **THEN** the agent puts it in a task-runner recipe or project CLI (or keeps it inline) instead of wrapping it in an atomic helper skill
 
 ### Requirement: Behavior: Assets hold pure payloads with explicit caller inputs
 Files under `assets/` SHALL hold only fixed or stable-pattern payloads
