@@ -17,7 +17,7 @@ and the tests.
 | Never opens a reference it needed | Weak pointer wording | State the precise condition; inline only if that fails |
 | Behaves differently run to run on the same task | Any of the above | Work the whole index |
 | Hard to edit; instructions contradict | Duplication or sediment | Single source of truth; relevance pass |
-| Long, every line legitimate | Sprawl | Disclose, then split by branch or sequence |
+| Long, every line legitimate | Sprawl | Disclose, extract shared tools/procedures, or split at distinct user intents |
 | A sentence visibly changes nothing | No-op | Delete it whole |
 
 ## Wrong or missing triggers
@@ -75,11 +75,11 @@ Read `pruning.md` in this directory when running that pass.
 
 Too long even when every line is live and unique. In order of preference:
 disclose branch-specific reference behind conditional pointers;
-split by branch when two invocation cases share little;
 extract shared deterministic checks to a project CLI/recipe and shared
 multi-step judgment sub-procedures to an explicit-handoff reusable skill;
-split a single sequence only at a distinct user intent or explicit handoff
-boundary where remaining steps can run in a fresh context.
+split into separate skills only at distinct external user intents
+(for fresh-context isolation within one workflow, dispatch a subagent with
+single-agent fallback rather than splitting a single sequence into chained skills).
 
 ## Review checklist
 

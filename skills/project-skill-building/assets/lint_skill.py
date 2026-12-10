@@ -554,7 +554,8 @@ def check_body_size(base: str, body: str) -> list[dict]:
                 "warning",
                 f"Body is {lines} lines (>{BODY_WARN_LINES_STRONG}); attention thins across the excess.",
                 "This is sprawl: disclose branch-specific content into references/ behind "
-                "conditional pointers, or split the skill by branch or sequence.",
+                "conditional pointers, extract shared checks/sub-procedures, or split at "
+                "distinct user intents.",
             )
         ]
     if lines > BODY_WARN_LINES or est_tokens > BODY_WARN_TOKENS:
