@@ -33,10 +33,12 @@ do not turn rigid.
 - A **layer builder** states `Owns the <Layer> layer` once in its description,
   with a name from `scripts/lib/layers.ts`.
   Entries route by that phrase and name no builder.
-- Execution surface: keep stateless single-skill helpers and fragile local
-  mechanical commands in bundled `scripts/` (zero inactive session cost),
-  reserving MCP servers for cross-task typed tools, persistent state or
-  connections, or host-managed authentication.
+- Execution surface: pick the lightest fit—inline instructions for judgment,
+  bundled `scripts/` for stateless single-skill helpers and fragile local
+  commands (zero inactive session cost), project CLIs or task-runner recipes
+  for cross-task local tools, and host-registered MCP servers (Environment
+  layer, never in `scripts/`) only when no CLI fits: persistent state or
+  connections, host-managed auth, or non-shell/tool-gated external access.
 - Never split a sequential workflow into hidden auto-chained helper skills
   relying on mid-turn description matching: tighten `Done when:` gates
   first, then dispatch a subagent with single-agent fallback if isolation

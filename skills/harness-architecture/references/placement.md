@@ -35,7 +35,8 @@ A rule a machine can enforce does not belong in prose.
 | A constraint the code can express | A type, a schema, an assertion |
 | A fact the code already states (layout, command flags, an interface) | Nowhere else; point at the code or the task-runner recipe |
 | A local "why we did this" | A comment beside the code |
-| A long command with argument assembly, fragile mechanical steps, or output filtering | A task-runner recipe or bundled skill `scripts/` (stateless single-skill helpers at zero inactive session cost); reserve MCP for cross-task typed tools, persistent state, or host-managed auth |
+| A long command with argument assembly, fragile mechanical steps, or output filtering | Bundled skill `scripts/` (stateless single-skill helpers at zero inactive session cost), or a project CLI / task-runner recipe (cross-task local tools) |
+| A capability no CLI gives (persistent session/state, host-managed auth, or non-shell/tool-gated external access) | A host-registered MCP server in client configuration (owned by Environment, gated by Authority; never inside a skill's `scripts/`) |
 
 ## Placement by content
 
@@ -48,9 +49,11 @@ A rule a machine can enforce does not belong in prose.
 - Information or architecture needed for one class of task:
   a knowledge file with a routing line that says when to read it.
 - A recurring, non-obvious procedure that is fragile, ordered, or branching:
-  a project skill (using bundled `scripts/` for stateless single-skill helpers
-  and fragile local commands, and reserving MCP for cross-task typed tools,
-  persistent state, or host-managed authentication);
+  a project skill (using bundled `scripts/` for single-skill stateless helpers
+  and fragile local commands; cross-task local tools belong in project CLIs or
+  task-runner recipes, and host-registered MCP servers belong in Environment's
+  client configuration—never in `scripts/`—only when no CLI fits: persistent
+  state, host-managed auth, or non-shell/tool-gated access);
   when a miss causes harm,
   the entrypoint routes to it by situation ("when about to do X, use Y").
 - A reserved contract filename (`DESIGN.md`, `HARNESS.md`, etc.):

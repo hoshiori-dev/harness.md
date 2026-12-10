@@ -283,19 +283,25 @@ and warn when a `references/` pointer directs unconditional loading on every run
 ## ADDED Requirements
 
 ### Requirement: Behavior: Execution surface fits the workload
-The agent SHALL select between inline instructions, bundled `scripts/`, and MCP servers by workload:
-stateless single-skill helpers and fragile local mechanical commands SHALL stay in `scripts/`
-at zero inactive session cost,
-reserving MCP for cross-task typed tools, persistent state or connections,
-or host-managed authentication.
+The agent SHALL pick the lightest execution surface:
+inline instructions for judgment or short variable commands;
+skill `scripts/` for stateless single-skill helpers and fragile local commands;
+project CLIs or task-runner recipes for cross-task local tools;
+and host-registered MCP servers (Environment layer, never in `scripts/`)
+only when no CLI fits: persistent state or connections,
+host-managed auth, or non-shell/tool-gated access.
 
 #### Scenario: Single-skill local helper
 - **WHEN** a skill needs deterministic parsing or long flag assembly used only by that skill with no persistent state or host-managed authentication
-- **THEN** the agent chooses a bundled script under `scripts/` rather than proposing an MCP server
+- **THEN** the agent chooses a bundled script under `scripts/` rather than proposing a project CLI or an MCP server
 
-#### Scenario: Cross-task stateful service
-- **WHEN** the capability requires persistent connections, host-managed authentication, or typed tools shared across unrelated tasks
-- **THEN** the agent notes MCP as the fitting execution surface rather than wrapping credentials inside a skill script
+#### Scenario: Cross-task local tool
+- **WHEN** a local tool or JSON-emitting helper is needed across unrelated tasks and needs no persistent connection, host-managed authentication, or non-shell client access
+- **THEN** the agent recommends a project CLI or task-runner recipe rather than a skill-private script or an MCP server
+
+#### Scenario: Stateful or host-authenticated external service
+- **WHEN** the capability requires persistent connections, host-managed authentication, or non-shell/tool-gated external access that no CLI provides
+- **THEN** the agent notes a host-registered MCP server owned by the Environment layer rather than placing it in `scripts/` or wrapping credentials inside a skill script
 
 ### Requirement: Behavior: Guardrails pair positive actions and forbid hidden auto-chaining
 Where an instruction forbids an agent anti-prior,

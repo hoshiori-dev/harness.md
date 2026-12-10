@@ -86,8 +86,10 @@ Apply every item; report each as pass or fail with the offending line.
   verbs), indirect phrasings covered, "Not for" partition present, no body
   identity restated.
 - Execution surface fits the workload (stateless single-skill helpers and fragile
-  local commands in `scripts/`, MCP reserved for cross-task typed tools,
-  persistent state, or host auth) and invocation mode matches use.
+  local commands in `scripts/`, cross-task local tools in project CLIs or
+  task-runner recipes, and host-registered MCP in client configuration—never in
+  `scripts/`—only when no CLI fits: persistent state, host-managed auth, or
+  non-shell/tool-gated access) and invocation mode matches use.
 - Body shape fits the task (ordered steps, `Route by task`, or flat rule set);
   prescriptive steps reserved for fragile/order-sensitive work, with constraints
   and `why` where judgment remains.

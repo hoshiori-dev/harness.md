@@ -88,10 +88,15 @@ too narrow collides with neighbours, too broad triggers unreliably);
 the trigger list, including indirect phrasings anchored to concrete artifacts,
 objects, or symptoms; what the floor tier lacks that makes the skill necessary;
 the invocation mode; the least capable model tier the skill must carry;
-and the execution surface (inline instructions, bundled `scripts/`, or MCP server).
+and the execution surface (inline instructions, bundled `scripts/`,
+project CLI or task-runner recipe, or host-registered MCP server).
 Keep stateless single-skill helpers and fragile local mechanical commands in
-`scripts/` at zero inactive session cost; reserve MCP for cross-task typed tools,
-persistent state or connections, or host-managed authentication.
+`scripts/` at zero inactive session cost,
+and put cross-task local tools in project CLIs or task-runner recipes;
+reserve host-registered MCP servers to the layer that owns Environment
+(never inside `scripts/`), and only when no CLI fits:
+persistent state or connections, host-managed authentication,
+or non-shell/tool-gated external access.
 Calibrate specificity to fragility: write prescriptive steps only for fragile
 or order-sensitive operations, and state constraints with `why` where judgment
 remains so stronger models do not turn rigid.

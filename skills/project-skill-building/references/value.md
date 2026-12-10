@@ -37,15 +37,20 @@ Write for agents: directive, no pleasantries.
 
 ## Execution surface
 
-Choose among three execution surfaces by workload:
+Choose the lightest execution surface that fits the workload:
 
 - **Inline instructions**: reasoning, context, judgment, and one- or two-line
   commands that vary with task context.
 - **Bundled `scripts/`**: stateless single-skill helpers, deterministic
   parsers/validators/formatters, and fragile local mechanical commands or long
   flag assembly—kept at zero inactive session cost until the skill loads.
-- **MCP servers**: cross-task typed tools, persistent state or connections,
-  or host-managed authentication shared outside one skill.
+- **Project CLI or task-runner recipe**: local tools and JSON-emitting helpers
+  shared across unrelated tasks, composable in the shell with zero inactive
+  context cost.
+- **Host-registered MCP servers**: configured in client settings by the layer
+  that owns Environment and gated by Authority (never placed inside `scripts/`),
+  and reserved for cases where no CLI suffices—persistent state or connections,
+  host-managed authentication, or non-shell/tool-gated external access.
 
 ## Instruction patterns
 

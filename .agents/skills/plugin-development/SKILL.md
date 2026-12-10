@@ -40,8 +40,10 @@ as the entry's behavioural tests.
    what the floor tier lacks without it,
    its invocation mode (user-invoked only for the four entries and the tool),
    and its execution surface (inline instructions, bundled `scripts/` for
-   stateless single-skill helpers or fragile local mechanical commands, or MCP
-   for cross-task typed tools, persistent state, or host auth).
+   stateless single-skill helpers or fragile local mechanical commands,
+   project CLIs or task-runner recipes for cross-task local tools, or
+   host-registered MCP in Environment—never in `scripts/`—only when no CLI
+   fits: persistent state, host auth, or non-shell/tool-gated access).
    Calibrate specificity to fragility: reserve prescriptive ordered steps
    for fragile or order-sensitive work, and state constraints with `why` where
    judgment remains.
