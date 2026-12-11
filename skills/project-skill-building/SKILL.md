@@ -256,8 +256,8 @@ strengthen the instruction or ask the user to raise the tier;
 never escalate the solver silently.
 
 Done when: every case in the risk tier has a result (or recorded skip or
-degradation reason), isolated script CLI checks have passed for any bundled
-script, and the test report names prompts, tier, observation method,
+degradation reason), isolated script CLI checks have passed for any added or
+changed script, and the test report names prompts, tier, observation method,
 baseline or rigidity checks when run, and scores against the rubric.
 
 ### 11. Deliver and report
