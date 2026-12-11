@@ -38,14 +38,18 @@ and return only the decisions that exist at that thickness.
 1. **Entrypoint.** Recommend `AGENTS.md` as the only rule-bearing file,
    for every project: each client reads it or can be pointed at it.
    No subdirectory entry files: clients disagree on when they load one.
-2. **`CLAUDE.md`.** Create none: Claude Code reads `AGENTS.md`
-   by itself when no `CLAUDE.md` exists, and a second file is a second copy.
-   An existing `CLAUDE.md` holding only rules for all agents:
-   move each rule to `AGENTS.md` and name the removal of the file.
-   Keep an existing one, with `@AGENTS.md` as its first line,
-   only when it has content meant for Claude Code alone;
-   that content stays below the import,
-   and every rule for all agents moves to `AGENTS.md`.
+2. **`CLAUDE.md` and other host entry files.** Create no extra host file unasked:
+   Claude Code, Codex, Antigravity, OpenCode, and Pi all read `AGENTS.md` natively,
+   and a second file is a second copy.
+   An existing tracked `CLAUDE.md`, `.claude/CLAUDE.md`, or non-Claude host entry file (`GEMINI.md`, etc.)
+   holding only rules for all agents:
+   move each rule to `AGENTS.md` and name the removal of the file (reserving a minimal pointer only for a client that does not load `AGENTS.md` natively).
+   Keep an existing tracked host entry file only when it has content meant for that client alone:
+   move every shared rule to `AGENTS.md`, keep only that client's deltas,
+   and put `@AGENTS.md` as the first line of `CLAUDE.md` / `.claude/CLAUDE.md` (or a pointer where a client lacks native `AGENTS.md` loading)
+   only where the host file shadows `AGENTS.md`; additive host files (`GEMINI.md`) need no pointer stub.
+   Leave gitignored personal `CLAUDE.local.md` files undeleted and keep personal local overrides out of git-tracked `AGENTS.md`,
+   noting only `@AGENTS.md` as line 1 if it shadows `AGENTS.md` without importing it. Never duplicate shared rules across host entry files.
 3. **Shape and budget.** Depends on the thickness.
    A project one person maintains for a short time: a single-file harness,
    `AGENTS.md` alone, about 200 lines, no knowledge folder,
@@ -70,10 +74,18 @@ and return only the decisions that exist at that thickness.
      commit and publish limits, language,
      the check to run before handing work back).
    - **Routing row and knowledge file**: one kind of task needs it.
-     The decision names the file, its "Read this when" situation,
-     what it holds, and its answers to the four questions.
-   - **Nothing**: the code states it (leaf directories, the recipe list,
-     signatures).
+     The decision names the file (never repurposing a reserved contract filename
+     such as `DESIGN.md`), its "Read this when" situation,
+     what it holds, and its answers to the four questions
+     (merge co-loaded files; split only what most tasks skip).
+   - **Nothing**: the code, `--help`, or standard language/tool knowledge states it
+     (leaf directories, the recipe list, CLI flags, signatures),
+     or it is machine-local or ephemeral state
+     (local CPU/GPU/RAM, host OS, local paths, local container limits — leave to
+     client local memory, a gitignored local file, or live probing instead).
+     Cache only shared, repo-scoped environment facts (such as remote platform settings
+     or shared infrastructure not stated in repo config) when live lookup is prohibitively
+     slow or noisy, with the authoritative source named.
    - **Type, signature, or code comment**:
      read [inline-vs-document.md](inline-vs-document.md) when a candidate is a constraint,
      an invariant of one function, or a workaround.
@@ -116,7 +128,7 @@ or the statement that they are the assigned invariants one line each;
 every knowledge file by path with its "Read this when" situation
 and what it holds; every project skill by the procedure it carries,
 the conditions of the bar it passed, and whether a row routes to it;
-the folders; the `CLAUDE.md` decision with its reason;
+the folders; the `CLAUDE.md` and host entry files decision with its reason;
 each move and removal of an existing file;
 and what is deliberately left undocumented (the directory tree,
 the recipe list) with the reason.

@@ -1,15 +1,14 @@
 ---
 name: spec-driven-development
 description: >-
-  Spec-driven development — writes the specification before the code and
-  runs each change through the specify-to-freeze loop. Use when the user
-  wants a feature done spec-first; asks whether specs first are worth it
-  or at which level; asks where approval sits or what a specification must
-  answer; says what shipped no longer matches the spec; or wants a
-  prototype or existing codebase brought under specs without a rewrite.
-  Not for setting up a project's spec workflow, tool, contract, or CI
-  check; for a spec tool's own commands; or for issue forms, request
-  templates, or labels.
+  Spec-driven development — drives changes spec-first through the
+  specify-to-freeze loop. Use when the user wants a feature done spec-first;
+  asks whether specs first are worth it or at which level; asks where approval
+  sits or what a spec must answer; says what shipped no longer matches the
+  spec; or wants a prototype or existing codebase brought under specs without
+  a rewrite. Not for setting up a project's spec workflow, tool, contract, or
+  CI check; a spec tool's commands; or issue forms, request templates, or
+  labels.
 license: Apache-2.0
 ---
 

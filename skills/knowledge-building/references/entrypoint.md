@@ -71,28 +71,37 @@ The budget exists to force the inline-or-route choice for every other paragraph
 (question 4 of the four questions).
 
 Over budget through routable content:
-move the longest one-situation block behind a row the decisions allow,
+on a direct fast-path single-row addition, report the overrun for the user to decide
+rather than silently splitting `AGENTS.md`.
+Otherwise move the longest one-situation block behind a row the decisions allow,
 or report the overrun as a deviation.
 Over budget through Always rules alone: keep every rule and report it.
 
-## Readability
+## Readability and guardrails
 
 People review the entrypoint to confirm what agents will do.
 Write plain sentences; never compress with private abbreviations or symbols.
+Calibrate non-obvious traps and checkable boundaries to the weakest supported model tier
+without micro-choreographing steps that make stronger models rigid.
+State routine targets positively, pair any anti-prior or hazard prohibition
+with the exact positive replacement action, and keep `why` where judgment remains.
 
-## CLAUDE.md
+## CLAUDE.md and other host entry files
 
 Claude Code reads `AGENTS.md` by itself,
-but only when the directory has no `CLAUDE.md`. So:
+but only when the directory and its ancestors have no `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md`.
+Additive host entry files (`GEMINI.md`, etc.) load alongside `AGENTS.md` rather than hiding it,
+so they pose a duplication and drift risk rather than a shadowing risk. So:
 
 | Situation | Result |
 |---|---|
-| No `CLAUDE.md` | create none |
-| An existing `CLAUDE.md` holds only rules for all agents | move each rule to Always or a routing row by the task-type test; then remove the file, once an agreed decision names the removal and the user gives the go-ahead at that step |
-| An existing `CLAUDE.md` holds content for Claude Code alone | first line `@AGENTS.md`, then only that content; everything else moves to `AGENTS.md` |
+| No extra host entry file | create none |
+| Existing tracked `CLAUDE.md`, `.claude/CLAUDE.md`, or host entry file (`GEMINI.md`, etc.) holds only shared rules | move each rule to Always or a routing row by the task-type test; then remove the file once agreed and confirmed (keep a minimal pointer only for a client that does not load `AGENTS.md` natively) |
+| Existing tracked host entry file holds client-only content | move all shared rules to `AGENTS.md` and keep only that client's deltas; put `@AGENTS.md` as the first line of `CLAUDE.md` / `.claude/CLAUDE.md` (or a pointer where a client lacks native `AGENTS.md` loading) so shadowing files do not hide `AGENTS.md` — add no pointer stub to additive files such as `GEMINI.md` |
+| Gitignored personal `CLAUDE.local.md` | leave it undeleted and keep personal local overrides out of git-tracked `AGENTS.md`; add `@AGENTS.md` on line 1 (or warn the user) only when it shadows `AGENTS.md` without importing it |
 
-Claude Code expands the `@AGENTS.md` import, so both files read as one source.
-Never copy a rule into both files.
+Claude Code expands the `@AGENTS.md` import, so both files read as one source without duplicate injection.
+Never copy a rule into two host entry files, and never move personal local overrides into git-tracked `AGENTS.md`.
 
 ## Subdirectory entry files
 

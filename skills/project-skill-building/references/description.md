@@ -5,24 +5,25 @@ Read when drafting or rewriting a description.
 The description is the only text the agent reads before activating,
 and it is loaded on every turn. It does two jobs:
 name the capability and list the triggers. The trigger clause is the payload;
-the capability is a short third-person lead-in (action verb or domain concept,
-then what the skill makes predictable), never a feature list.
+the capability is a short third-person lead-in (consistent domain term from the
+codebase or prompts, then what the skill makes predictable), never a feature list.
 Features are identity, and identity lives in the body.
 Prune the description harder than the body.
 
 ## Shape
 
 ```text
-<Leading word> <capability clause, third person>. Use when <trigger>;
-when <trigger>; when <trigger>. Not for <neighbour> (<who handles it>).
+<Domain term> <capability clause, third person>. Use when <concrete artifact,
+object, or symptom trigger>; when <trigger>. Not for <neighbour> (<who handles it>).
 ```
 
-- Open on the leading word. Never "This skill helps …", "A tool for …".
-- "Use when" holds most of the length. Each trigger is one branch;
-  a synonym for a branch already listed is duplication.
-- "Not for" names the adjacent tasks that share vocabulary
-  and must not fire the skill, and where each belongs.
-  A near miss the tests will exercise appears here.
+- Open on a consistent domain term shared with the codebase and user prompts.
+  Never open with filler such as "This skill helps …" or "A tool for …".
+- "Use when" holds most of the length. Anchor every trigger phrase to concrete
+  artifacts, objects, or symptoms (no bare generic verbs such as "reviewing
+  files"); each trigger is one branch, and synonym triggers are duplication.
+- "Not for" partitions sibling skills and adjacent tasks that share vocabulary,
+  naming where each belongs. Every near miss the tests exercise appears here.
 - Nothing the body also says. If a sentence lives in both,
   keep the copy where the hierarchy ranks it
   (usually the body) and delete the other.
@@ -45,9 +46,9 @@ Walk every signal type asking "should this fire the skill?":
 - Questions about the domain.
 - Exclusions: the adjacent tasks that must not fire it.
 
-Word triggers with the leading words the project actually uses in its prompts,
-docs, and code; the agent links shared language to the skill
-and fires it more reliably.
+Word triggers with the domain terms the project actually uses in its codebase,
+prompts, and docs; consistent terminology connects requests to the skill
+more reliably than invented jargon.
 
 ## Invocation mode
 

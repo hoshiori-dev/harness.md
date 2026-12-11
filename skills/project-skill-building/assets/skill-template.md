@@ -1,11 +1,11 @@
 ---
 name: skill-name
 description: >
-  <Leading word first, third person: what this skill makes predictable, in
-  one clause.> Use when <the direct request>; when <an indirect phrasing that
-  never names the domain>; when <the agent behaviour this skill corrects, or
-  the lifecycle event that calls for it>. Not for <the adjacent task that
-  shares vocabulary, and where it belongs instead>.
+  <Consistent domain term first, third person: what this skill makes
+  predictable, in one clause.> Use when <concrete artifact, object, or
+  symptom trigger>; when <indirect phrasing>; when <observed agent failure or
+  lifecycle event>. Not for <sibling skill or adjacent task, and where it
+  belongs instead>.
 license: <the project's licence identifier, or omit the line>
 # compatibility: <only when the skill ships scripts, e.g. "Scripts need Python 3.10+; uv optional.">
 ---
@@ -20,15 +20,14 @@ get wrong without it.>
 - <A rule every branch needs, stated once here and nowhere else.>
 
 ## Workflow
+<!-- Or replace with `## Route by task` dispatch for multi-branch skills, or a flat rule checklist. -->
 
-1. <First action, imperative, with the input it reads.>
-2. <Action with a meaningful boundary.>
-   Done when: <observable criterion; exhaustive where thoroughness matters,
-   e.g. "every call site listed with file and line">.
+1. <Atomic setup or read action, imperative, with the input it reads; omit Done when.>
+2. <Sweep or thoroughness-critical action prone to stopping early.>
+   Done when: <observable, exhaustive criterion; e.g. "every call site listed with file and line">.
    Read `references/<topic>.md` when <the precise condition only some runs
-   meet>.
-3. <Verification action.>
-   Done when: <command> exits 0 and <the evidence a reviewer can see>.
+   meet>. <!-- Use a relative Markdown link when adding a reference. -->
+3. <Final verification or commit action; add Done when only if a non-obvious gate applies.>
 
 ## Gotchas
 

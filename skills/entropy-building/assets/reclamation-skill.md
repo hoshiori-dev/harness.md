@@ -1,11 +1,12 @@
 ---
 name: harness-reclamation  # CONFIGURE: the skill name the user confirms.
-description: >-  # CONFIGURE: the confirmed anchor event and cadence in the trigger sentence.
+description: >-  # CONFIGURE: the confirmed anchor event, cadence, and neighbouring tasks to exclude.
   Sweeps the agent harness for entropy: stale paths, dead commands,
   contradicted or duplicated rules, unreachable content, triggers that
-  cannot fire, and constraints thicker than the project still needs. Use at
-  every monthly release before tagging, or when asked to audit, reclaim, or
-  clean up the harness.
+  cannot fire, and constraints thicker than the project still needs. Use when
+  running the monthly release before tagging, or when asked to audit, reclaim, or
+  clean up the harness. Not for single-concern document sync, authoring
+  project skills, or editing application code.
 ---
 
 # Harness Reclamation
