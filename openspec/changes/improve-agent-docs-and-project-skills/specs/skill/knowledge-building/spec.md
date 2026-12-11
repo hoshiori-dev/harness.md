@@ -43,7 +43,8 @@ and SHALL NOT load for writing a project skill's steps, for human documentation,
 
 ### Requirement: Only non-inferable content is carried
 The agent SHALL give every candidate one carrier (Always block, routing row and knowledge file, code, type or comment, project skill, script, or outside doc),
-SHALL omit standard language or tool knowledge and facts code or recipes state (caching environment facts only when live lookup is prohibitively slow or noisy, naming their source),
+SHALL omit standard language or tool knowledge, code-stated facts, and machine-local or ephemeral facts
+(caching only shared, repo-scoped environment facts when live lookup is prohibitively slow or noisy, naming their source),
 and SHALL merge co-loaded files, splitting only what most tasks skip when pointer load and jump cost justify a file.
 
 #### Scenario: Rule every task needs
@@ -63,8 +64,12 @@ and SHALL merge co-loaded files, splitting only what most tasks skip when pointe
 - **THEN** each appears as one line of the always-applicable block with its meaning unchanged
 
 #### Scenario: Environment fact cache when live lookup is slow
-- **WHEN** a repository relies on an environment query whose live lookup is prohibitively slow or noisy, and an agent document caches those facts
+- **WHEN** a repository relies on a shared, repo-scoped environment query (such as remote platform settings or shared infrastructure) whose live lookup is prohibitively slow or noisy, and an agent document caches those facts
 - **THEN** the agent allows the cached knowledge file only with its authoritative source named so conflicts resolve against the source
+
+#### Scenario: Machine-local facts excluded from repository docs
+- **WHEN** a candidate or existing agent document contains machine-local or ephemeral environment facts (such as local CPU, GPU, RAM, host OS, local paths, or local container limits), even if live lookup is slow or noisy
+- **THEN** the agent omits or removes them from git-tracked repository docs rather than caching them, directing them to client local memory, a gitignored local file, or live probing instead
 
 #### Scenario: Two small files always loaded together
 - **WHEN** two small knowledge files are always needed in the same tasks
@@ -81,7 +86,7 @@ without micro-choreographing execution steps that make stronger models rigid.
 - **THEN** the agent states the non-obvious trap and the checkable boundary clearly for the weakest supported tier and omits rigid micro-choreography
 
 ### Requirement: Reserved contract filenames keep their schema
-The agent SHALL NOT repurpose reserved contract filenames such as `DESIGN.md` or `HARNESS.md` as casual notes,
+The agent SHALL NOT repurpose reserved contract filenames such as `DESIGN.md` as casual notes,
 and SHALL NOT invent a schema for one without its format specification.
 
 #### Scenario: Reserved contract filename requested for casual notes
@@ -89,16 +94,17 @@ and SHALL NOT invent a schema for one without its format specification.
 - **THEN** the agent refuses to repurpose the reserved filename or invent a schema, and proposes an ordinary knowledge filename instead
 
 ### Requirement: Host entry files consolidate on AGENTS.md
-The agent SHALL consolidate non-Claude host entry files (`GEMINI.md` and similar client entry files) alongside `CLAUDE.md` so each points to `AGENTS.md` or holds only host-specific deltas,
-and SHALL NOT duplicate shared rules across host entry files.
+The agent SHALL consolidate shared rules from host entry files (`CLAUDE.md`, `GEMINI.md`, etc.) into `AGENTS.md` without duplication,
+proposing removal when only shared rules remain (or a minimal pointer for clients without native `AGENTS.md` loading),
+and requiring `@AGENTS.md` or a pointer beside client-specific deltas only where a host file shadows `AGENTS.md` or native loading is absent.
 
 #### Scenario: Non-Claude host entry file with shared rules
-- **WHEN** a repository has `GEMINI.md` containing rules that apply to every agent
-- **THEN** the agent proposes moving shared rules to `AGENTS.md` and reducing `GEMINI.md` to a pointer or host-specific deltas only
+- **WHEN** a repository has `GEMINI.md` containing only rules that apply to every agent
+- **THEN** the agent proposes moving shared rules to `AGENTS.md` and removing `GEMINI.md` (reserving a minimal pointer only for clients that do not load `AGENTS.md` natively)
 
 #### Scenario: Host entry file with client-specific delta
 - **WHEN** a host entry file holds both shared rules and a rule specific to that client
-- **THEN** the shared rules move to `AGENTS.md`, the client-specific delta remains below a pointer to `AGENTS.md`, and no shared rule is duplicated
+- **THEN** the shared rules move to `AGENTS.md`, only the client-specific delta remains with no duplication, and an `@AGENTS.md` import or pointer is kept only where the host file shadows `AGENTS.md` (such as `CLAUDE.md`) or native loading is absent (not added to additive host files such as `GEMINI.md`)
 
 ### Requirement: Direct single-document fast path
 When invoked directly without an entry for a single knowledge file or targeted entrypoint edit,

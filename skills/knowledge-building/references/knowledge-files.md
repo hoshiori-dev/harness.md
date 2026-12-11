@@ -39,10 +39,13 @@ write none of these rules into it, and apply none to a file inside it.
 - **Only what code cannot state**: why, and when to read what.
   Omit standard language/tool knowledge and facts shown by code, `--help`, or task-runner recipes:
   point at the task runner for recipes and record only the why and when.
-  Allow an environment fact cache only when live lookup is prohibitively slow or noisy,
-  and name its authoritative source so conflicts resolve against it.
-- **Reserved contract filenames**: never repurpose format-governed filenames
-  (`DESIGN.md`, `HARNESS.md`, etc.) as casual notes or invent a schema for one without its specification;
+  Allow an environment fact cache only for shared, repo-scoped facts
+  (such as remote platform settings, shared infrastructure, or externally managed runner/image facts not stated in repo config)
+  when live lookup is prohibitively slow or noisy, and name its authoritative source so conflicts resolve against it.
+  Never cache machine-local or ephemeral facts (local CPU, GPU, RAM, host OS, local paths, local container limits) in git-tracked docs;
+  leave them to client local memory, a gitignored local file, or live probing instead.
+- **Reserved contract filenames**: never repurpose reserved format-governed filenames
+  (`DESIGN.md`, etc.) as casual notes or invent a schema for one without its specification;
   propose an ordinary knowledge filename instead.
 - **Model-floor calibration**: state non-obvious project traps and checkable boundaries
   clearly for the weakest supported model tier,

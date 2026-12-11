@@ -39,16 +39,15 @@ and return only the decisions that exist at that thickness.
    for every project: each client reads it or can be pointed at it.
    No subdirectory entry files: clients disagree on when they load one.
 2. **`CLAUDE.md` and other host entry files.** Create no extra host file unasked:
-   Claude Code reads `AGENTS.md` by itself when no `CLAUDE.md` exists,
+   Claude Code, Codex, Antigravity, OpenCode, and Pi all read `AGENTS.md` natively,
    and a second file is a second copy.
-   An existing `CLAUDE.md` or non-Claude host entry file (`GEMINI.md`, etc.)
+   An existing `CLAUDE.md`, `.claude/CLAUDE.md`, `CLAUDE.local.md`, or non-Claude host entry file (`GEMINI.md`, etc.)
    holding only rules for all agents:
-   move each rule to `AGENTS.md` and name the removal of the file (or reduce a required host entry file to a pointer to `AGENTS.md`).
-   Keep an existing host entry file, with `@AGENTS.md` as the first line of `CLAUDE.md`
-   or a pointer to `AGENTS.md` in other host files,
-   only when it has content meant for that client alone;
-   that content stays below the pointer,
-   and every rule for all agents moves to `AGENTS.md`. Never duplicate shared rules across host entry files.
+   move each rule to `AGENTS.md` and name the removal of the file (reserving a minimal pointer only for a client that does not load `AGENTS.md` natively).
+   Keep an existing host entry file only when it has content meant for that client alone:
+   move every shared rule to `AGENTS.md`, keep only that client's deltas,
+   and put `@AGENTS.md` as the first line of `CLAUDE.md` (or a pointer where a client lacks native `AGENTS.md` loading)
+   only where the host file shadows `AGENTS.md`; additive host files (`GEMINI.md`) need no pointer stub. Never duplicate shared rules across host entry files.
 3. **Shape and budget.** Depends on the thickness.
    A project one person maintains for a short time: a single-file harness,
    `AGENTS.md` alone, about 200 lines, no knowledge folder,
@@ -74,13 +73,17 @@ and return only the decisions that exist at that thickness.
      the check to run before handing work back).
    - **Routing row and knowledge file**: one kind of task needs it.
      The decision names the file (never repurposing a reserved contract filename
-     such as `DESIGN.md` or `HARNESS.md`), its "Read this when" situation,
+     such as `DESIGN.md`), its "Read this when" situation,
      what it holds, and its answers to the four questions
      (merge co-loaded files; split only what most tasks skip).
    - **Nothing**: the code, `--help`, or standard language/tool knowledge states it
-     (leaf directories, the recipe list, CLI flags, signatures).
-     Cache environment facts only when live lookup is prohibitively slow or noisy,
-     with the authoritative source named.
+     (leaf directories, the recipe list, CLI flags, signatures),
+     or it is machine-local or ephemeral state
+     (local CPU/GPU/RAM, host OS, local paths, local container limits — leave to
+     client local memory, a gitignored local file, or live probing instead).
+     Cache only shared, repo-scoped environment facts (such as remote platform settings
+     or shared infrastructure not stated in repo config) when live lookup is prohibitively
+     slow or noisy, with the authoritative source named.
    - **Type, signature, or code comment**:
      read [inline-vs-document.md](inline-vs-document.md) when a candidate is a constraint,
      an invariant of one function, or a workaround.

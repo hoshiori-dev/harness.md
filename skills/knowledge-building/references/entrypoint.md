@@ -89,16 +89,17 @@ with the exact positive replacement action, and keep `why` where judgment remain
 ## CLAUDE.md and other host entry files
 
 Claude Code reads `AGENTS.md` by itself,
-but only when the directory has no `CLAUDE.md`.
-Non-Claude host entry files (`GEMINI.md`, etc.) pose the same duplication risk. So:
+but only when the directory and its ancestors have no `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md`.
+Additive host entry files (`GEMINI.md`, etc.) load alongside `AGENTS.md` rather than hiding it,
+so they pose a duplication and drift risk rather than a shadowing risk. So:
 
 | Situation | Result |
 |---|---|
-| No `CLAUDE.md` | create none |
-| Existing `CLAUDE.md` or host entry file holds only shared rules | move each rule to Always or a routing row by the task-type test; then remove the file (or reduce to an `AGENTS.md` pointer) once agreed and confirmed |
-| Existing `CLAUDE.md` or host entry file holds client-only content | point to `AGENTS.md` first (`@AGENTS.md` as first line of `CLAUDE.md`), then only that client's deltas; move all shared rules to `AGENTS.md` |
+| No extra host entry file | create none |
+| Existing `CLAUDE.md`, `.claude/CLAUDE.md`, `CLAUDE.local.md`, or host entry file holds only shared rules | move each rule to Always or a routing row by the task-type test; then remove the file once agreed and confirmed (keep a minimal pointer only for a client that does not load `AGENTS.md` natively) |
+| Existing host entry file holds client-only content | move all shared rules to `AGENTS.md` and keep only that client's deltas; put `@AGENTS.md` as the first line of `CLAUDE.md` (or a pointer where a client lacks native `AGENTS.md` loading) so shadowing files do not hide `AGENTS.md` — add no pointer stub to additive files such as `GEMINI.md` |
 
-Claude Code expands the `@AGENTS.md` import, so both files read as one source.
+Claude Code expands the `@AGENTS.md` import, so both files read as one source without duplicate injection.
 Never copy a rule into two host entry files.
 
 ## Subdirectory entry files

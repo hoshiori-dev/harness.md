@@ -143,11 +143,12 @@ The path of the project's own design document may be named.
   merge small files that always load together and split out only what most tasks skip, weighing pointer load against a tool-call hop.
 - **Code describes itself.** Layout lives in the tree, commands in the task runner, CLI flags in `--help`, contracts in types.
   Docs carry only why and when to read what; never copy code facts.
-  Cache environment facts only when live lookup is prohibitively slow or noisy, naming their authoritative source.
+  Cache only shared, repo-scoped environment facts when live lookup is prohibitively slow or noisy, naming their authoritative source;
+  omit machine-local or ephemeral facts (local CPU, GPU, RAM, host OS, local paths, local container limits) from git-tracked docs — leave them to client local memory, a gitignored local file, or live probing.
 - **Only non-inferable content, calibrated to the floor.** Omit standard language/tool knowledge and repo-stated facts.
   Calibrate project traps and checkable boundaries to the weakest supported model tier without micro-choreographing steps that make stronger models rigid.
   Answer "document everything" with what passes this rule plus what was left to code.
-- **Reserved contract filenames.** Never repurpose reserved format-governed filenames (`DESIGN.md`, `HARNESS.md`, etc.) as casual notes or invent schemas without their format specification; propose an ordinary knowledge filename instead.
+- **Reserved contract filenames.** Never repurpose reserved format-governed filenames (`DESIGN.md`, etc.) as casual notes or invent schemas without their format specification; propose an ordinary knowledge filename instead.
 - **`HARNESS.md` is never task reading** and a marked directory in the knowledge folder is one unit in every mode:
   no routing row points to it or a file inside it; files inside get no first line, lose no frontmatter, and are never reported unrouted or invisible (leave internals to the format validator).
   Name its `SKILL.md` in one Always line only when adopted as the anchor document; otherwise leave unmarked or unchosen marked docs unmentioned and never create one.
@@ -160,7 +161,7 @@ The path of the project's own design document may be named.
 ### 1. Observe
 
 Read, record, write nothing. Collect:
-- entrypoints: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` or other host entry files, and subdirectory copies (`wc -l`); for non-`AGENTS.md` host files, rules absent from `AGENTS.md` and whether they are client-only;
+- entrypoints: `AGENTS.md`, `CLAUDE.md` (plus `.claude/CLAUDE.md` and `CLAUDE.local.md`), `GEMINI.md` or other host entry files, and subdirectory copies (`wc -l`); for non-`AGENTS.md` host files, rules absent from `AGENTS.md` and whether they are client-only;
 - knowledge: `.agents/knowledge/` or other agent doc dirs (`docs/agents/`, `.github/instructions/`), each file's first line (none inside marked dirs), and the entrypoint row reaching it;
 - project skills: `.agents/skills/`, `.claude/skills/` (real dir or symlink target), skill names and descriptions;
 - task runner recipe names and management-script dir; clients in use (`.claude/`, `.codex/`, etc.); architecture and human docs (`README`, `CONTRIBUTING`);
@@ -194,7 +195,7 @@ Leave unlisted existing files in place as deviations; adapt `HARNESS.md` templat
 
 1. `AGENTS.md`, from [assets/agents-md.md](assets/agents-md.md) when created/restructured (purpose, Always + optional directory map, Premises, When To Read What, Validation naming task-runner recipes, never raw commands): include `## Keep In Sync` holding only `<!-- harness: keep-in-sync -->` when Entropy is not omitted (keep existing sync sections intact).
 2. Anchor `SKILL.md` Always line: keep confirmed path only when adopted; omit while uncreated or when no anchor exists.
-3. `CLAUDE.md` and other host entry files (`GEMINI.md`, etc.): remove (after rules move to `AGENTS.md`) or point to `AGENTS.md` (`@AGENTS.md` first line in `CLAUDE.md` from [assets/claude-md.md](assets/claude-md.md)) with only host-specific deltas; never duplicate shared rules.
+3. `CLAUDE.md` and other host entry files (`GEMINI.md`, etc.): remove when only shared rules remain (after moving rules to `AGENTS.md`; keep a minimal pointer only for a client lacking native `AGENTS.md` loading); when client-specific deltas exist, move shared rules to `AGENTS.md` and keep only deltas (with `@AGENTS.md` first line in `CLAUDE.md` from [assets/claude-md.md](assets/claude-md.md) where shadowing `AGENTS.md`; no redundant pointer stub on additive files like `GEMINI.md`); never duplicate shared rules.
 4. Knowledge files, from [assets/knowledge-file.md](assets/knowledge-file.md) (or fast-path edit): first line `Read this when …` matching its routing row, one concern, facts first; on the fast path in a project with `AGENTS.md`, add the matching 1-line routing row.
 5. Routing rows owed by other layers, worded as given.
 6. Skills folder: read [references/knowledge-files.md](references/knowledge-files.md) when building the shared layout.
@@ -212,7 +213,7 @@ Done when: every planned file exists or is on pending decisions, and no outside 
 Record each check's output:
 - `wc -l AGENTS.md` within budget; zero `{{` or `# CONFIGURE:` left; every named task-runner recipe (in Validation or edited text) exists in the task runner.
 - Every routing row path and every path named in edited text exists; each knowledge file's first line matches its row; zero unrouted knowledge files; every handed-over invariant is an Always line.
-- `CLAUDE.md` and other host entry files are absent or point to `AGENTS.md` (`@AGENTS.md` first line in `CLAUDE.md`) with zero duplicated shared rules.
+- `CLAUDE.md` (plus `.claude/CLAUDE.md`, `CLAUDE.local.md`) and other host entry files are absent, or hold only non-duplicated client-specific deltas (with `@AGENTS.md` first line where shadowing `AGENTS.md`, or a pointer where native `AGENTS.md` loading is absent; no pointer stub on additive files like `GEMINI.md`).
 - Run the project's harness self-check recipe/script when present and record exit status.
 - Shared skills link (when built): `test -L .claude/skills && test -d .claude/skills` and `readlink .claude/skills` is `../.agents/skills`.
 - Design docs: zero rows point to a marked directory or file inside; `grep -n -F` for the anchor `SKILL.md` path prints its one Always line (or nothing if uncreated/unadopted, and no `HARNESS.md` was created).
@@ -239,6 +240,6 @@ Done when: every item for the mode is in the hand back and it names no skill.
 
 ## Gotchas
 
-- A `CLAUDE.md` stops Claude Code reading `AGENTS.md` unless `@AGENTS.md` is first; other host entry files (`GEMINI.md`, etc.) copying rules instead of pointing to `AGENTS.md` drift the same way.
+- `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` stops Claude Code reading `AGENTS.md` unless `@AGENTS.md` is imported first; additive host entry files (`GEMINI.md`, etc.) load beside `AGENTS.md` without hiding it, so they cause drift and conflict when copying shared rules rather than needing a pointer stub.
 - `.claude/skills` is a git symlink (Windows without `core.symlinks` gets a text file; leave folders open if Windows contributors appear).
-- Marked docs are anchors only when named by the entrypoint or handover; treat others as references. Reserved filenames (`DESIGN.md`, `HARNESS.md`) never serve as casual notes or ad-hoc schemas.
+- Marked docs are anchors only when named by the entrypoint or handover; treat others as references. Reserved filenames (`DESIGN.md`, etc.) never serve as casual notes or ad-hoc schemas.

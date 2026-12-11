@@ -56,7 +56,7 @@ A rule a machine can enforce does not belong in prose.
   state, host-managed auth, or non-shell/tool-gated access);
   when a miss causes harm,
   the entrypoint routes to it by situation ("when about to do X, use Y").
-- A reserved contract filename (`DESIGN.md`, `HARNESS.md`, etc.):
+- A reserved contract filename (`DESIGN.md`, etc.):
   never repurpose as casual notes or invent schemas without its format
   specification; store ordinary notes in a named knowledge file behind a
   routing row.
@@ -64,9 +64,11 @@ A rule a machine can enforce does not belong in prose.
   in a team on one client confirmed to load it:
   a subdirectory entrypoint, supplementary only.
 - A host entry file (`CLAUDE.md`, `GEMINI.md`, etc.):
-  consolidate shared rules into `AGENTS.md` so each host entry file points to
-  `AGENTS.md` or carries only host-specific deltas, never duplicating shared
-  rules.
+  consolidate shared rules into `AGENTS.md`, remove host entry files carrying
+  only shared rules (reserving a minimal pointer only where a client lacks
+  native `AGENTS.md` loading), or keep only host-specific deltas (with
+  `@AGENTS.md` where the host file shadows `AGENTS.md`, as in `CLAUDE.md`),
+  never duplicating shared rules.
 - A sync rule ("when X changes, update Y"):
   a line in the root entrypoint that names its trigger;
   a hook or a sync skill only when the project has many such rules.
