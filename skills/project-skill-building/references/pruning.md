@@ -11,8 +11,8 @@ keep the copy ranked correctly on the information hierarchy
 (the description keeps triggers; the body keeps shared rules;
 a reference keeps branch detail) and delete or pointer-ise the rest.
 Do not duplicate flags, options, or schemas already shown reliably by live
-`--help` or schema inspection; cache only expensive or error-prone external
-traps, naming the trap.
+`--help` or schema inspection; cache only shared, expensive or error-prone
+external traps, naming the trap.
 In descriptions, synonym triggers for one branch are duplication.
 Distinguish duplication from consistent domain terminology:
 reusing a codebase term aligns triggers and rules; repeating a meaning by

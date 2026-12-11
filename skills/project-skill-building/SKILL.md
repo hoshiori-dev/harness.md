@@ -83,23 +83,14 @@ which routes back into the sequence.
 
 ### 1. Define
 
-Write down: the task unit the skill covers (one coherent unit;
-too narrow collides with neighbours, too broad triggers unreliably);
-the trigger list, including indirect phrasings anchored to concrete artifacts,
-objects, or symptoms; what the floor tier lacks that makes the skill necessary;
-the invocation mode; the least capable model tier the skill must carry;
+Write down: the task unit (one coherent unit; too narrow collides,
+too broad triggers unreliably);
+the trigger list anchored to concrete artifacts, objects, or symptoms;
+what the floor tier lacks; the invocation mode; the floor model tier;
 and the execution surface (inline instructions, bundled `scripts/`,
-project CLI or task-runner recipe, or host-registered MCP server).
-Keep stateless single-skill helpers and fragile local mechanical commands in
-`scripts/` at zero inactive session cost,
-and put cross-task local tools in project CLIs or task-runner recipes;
-reserve host-registered MCP servers to the layer that owns Environment
-(never inside `scripts/`), and only when no CLI fits:
-persistent state or connections, host-managed authentication,
-or non-shell/tool-gated external access.
+project CLI or task-runner recipe, or host-registered MCP server owned by Environment when no CLI fits).
 Calibrate specificity to fragility: write prescriptive steps only for fragile
-or order-sensitive operations, and state constraints with `why` where judgment
-remains so stronger models do not turn rigid.
+or order-sensitive operations, and state constraints with `why` where judgment remains.
 When nothing in the repository names the model tier,
 ask before judging what the skill must spell out;
 when nothing shows whether the process runs on every matching task
@@ -117,23 +108,17 @@ when one did) with no skill written.
 
 ### 2. Fix the tests
 
-Before the first edit, set the evaluation tier from change risk:
-- **Full suite** (new high-reach skills, trigger-boundary rewrites,
-  workflow restructures, or lower model floors): record at least three prompts
-  that must load the skill and three near misses sharing vocabulary that must not,
-  each with its expected load decision; at least two outcome tasks with a rubric
-  of observable requirements; the critical failures; the passing threshold;
-  plus bare-model or prior-version baseline comparison where applicable,
-  and a strong-tier rigidity spot-check when heavy prescriptive steps were added.
+Before the first edit, set the evaluation tier from change risk and record the tier,
+required cases with expected results (no prompt names the skill), or skip reason,
+and subagent availability in writing:
+- **Full suite** (new high-reach skills, trigger rewrites, restructures, or lower model floors):
+  3+ triggers, 3+ near misses, 2+ outcome tasks with rubric, critical failures, and passing threshold.
 - **Targeted regression** (localized instruction or `references/` edits):
-  record targeted trigger and outcome cases covering the edited behaviour.
-- **Mechanical only** (typos, metadata, or a user-confirmed low-risk internal fast path):
-  skip subagent behavioral cases, record the skip reason,
-  and run `lint_skill.py` plus isolated script CLI verification.
-No prompt names the skill. Record the risk tier, required test cases with
-expected results (or skip reason), and subagent availability in writing.
-Read [references/testing.md](references/testing.md) when writing these cases,
-choosing the observation tier, or preparing a clean-context subagent run.
+  targeted trigger and outcome cases covering the edited behaviour.
+- **Mechanical only** (typos, metadata, or confirmed low-risk internal fast paths):
+  skip subagent cases; run `lint_skill.py` and isolated script CLI verification.
+Read [references/testing.md](references/testing.md) when writing cases,
+choosing baselines/rigidity checks or observation tier, or preparing a subagent run.
 When clean-context subagents are unavailable, record that degradation for the
 final report: cases are written, not run, the skill is never called tested,
 and the authoring agent never grades its own output; isolated script CLI checks
@@ -190,65 +175,51 @@ Read [references/description.md](references/description.md) when drafting or rew
 ### 6. Write the body
 
 Choose the body shape that fits the task: ordered steps,
-`## Route by task` dispatch for multi-branch skills,
-or a flat checklist or review rule set.
-Omit `Done when:` by default; add checkable, exhaustive `Done when:` grounded
-in observable evidence (never emphatic adjectives) only on steps or rule sets
-prone to premature exit, shallow sweeps, or non-obvious failure—never on obvious
-atomic actions (reading a file, editing one field, running one command,
-committing) or merely to restate the step.
-Put rules every branch needs inline; disclose branch-only detail into `references/`
+`## Route by task` dispatch for multi-branch skills, or a flat checklist/rule set.
+Omit `Done when:` by default (never on obvious atomic actions or step restatements);
+add checkable, exhaustive `Done when:` grounded in observable evidence
+(no emphatic adjectives) only where premature exit, shallow sweeps,
+or non-obvious failure warrants a gate.
+Put rules every branch needs inline; disclose branch detail into `references/`
 files, each linked at first mention as `Read references/x.md when <condition>`,
 never "see references/" or an unconditional load directive.
 Pair every anti-prior prohibition with its exact positive replacement action.
-Never split one sequential workflow into hidden auto-chained helper skills relying
-on mid-turn description matching, and never wrap a trivial 1–2 command check in an
-atomic helper skill: tighten `Done when:` gates first, then dispatch a subagent
-with single-agent fallback if isolation is still needed. Extract a separate skill
-only at a distinct external user intent, or when multiple independent workflows
-reuse a non-trivial, multi-step judgment procedure via explicit handoff or explicit
-load—putting shared deterministic checks in a project CLI or task-runner recipe
-and static facts in a knowledge file rather than copy-pasting procedures across
-skills.
-Keep `assets/` strictly for fixed or stable-pattern payloads with explicit caller
-placeholders and expected value formats, never wrapping copied payloads in
-how-to-use prose.
-Give one default (alternative in one sentence) for procedural choices with a clear
-best practice, and explicit selection criteria (`choose A when X; B when Y; ask when Z is unknown`)
-for context-dependent diagnostic or multi-stack choices.
+Never split one sequential workflow into hidden auto-chained helper skills
+or wrap 1–2 command checks in atomic skills
+(tighten `Done when:` gates first, then dispatch a subagent with single-agent fallback);
+extract a skill only at a distinct user intent or an explicit-handoff shared judgment procedure.
+Keep `assets/` strictly for fixed/stable payloads with explicit caller placeholders
+and expected value formats, never wrapped in how-to-use prose.
+Give one procedural default (1-sentence alternative) where best practice is clear,
+and explicit selection criteria (`choose A when X; B when Y; ask when Z is unknown`)
+on context-dependent diagnostic or multi-stack forks.
 Read [references/hierarchy.md](references/hierarchy.md) when organising sections,
 framing decisions, or writing `Done when:` criteria, and read
-[references/value.md](references/value.md) when choosing between body shapes,
-calibrating specificity, or deciding whether to split a workflow.
+[references/value.md](references/value.md) when choosing body shapes,
+calibrating specificity, or deciding split/reuse boundaries.
 
 ### 7. Bundle scripts
 
-Bundle a script only when the same logic would be regenerated identically
-on every run (a validator, a parser, a formatter),
-when a step needs fragile local mechanical command or flag assembly,
-or when output filtering would otherwise be rebuilt by trial.
-A one- or two-line command stays inline in the step;
-logic that differs from run to run is an inline instruction.
-Respect the project's existing runtime and language idiom:
-recommend Python with PEP 723 inline metadata, standard library first and
-runnable on plain `python3`, when portable or unsettled;
-in TypeScript projects, prefer the project's existing TypeScript runtime idiom
-unless Deno is already present, confirming with the user before adding any runtime;
-confirm the language before writing.
-Summarise output above ~10,000 characters behind `--full` or `--output` when output
-can grow unboundedly.
-Verify every added or changed script in an isolated environment even when
-clean-context subagents are unavailable: `--help` with example, representative
-success, repeated-run idempotence, bad arguments exiting 2 with usage on stderr,
-and any sibling `_test.py`.
-Read [references/scripts.md](references/scripts.md) when writing, testing,
-or reviewing any bundled script, or when choosing its language.
+Bundle a script only when identical deterministic logic repeats across runs,
+a step needs fragile local mechanical commands/flags, or output needs filtering
+(1–2 line or run-varying commands stay inline).
+Respect the project's runtime idiom: recommend Python with PEP 723 metadata
+(stdlib first, plain `python3`) when portable or unsettled, or the project's
+TypeScript runtime unless Deno is already present; confirm before adding any
+runtime or writing.
+Summarise output above ~10,000 characters behind `--full` or `--output` only
+when output can grow unboundedly.
+Verify every added or changed script in an isolated CLI environment
+(`--help`, representative success, repeated-run idempotence, bad args exiting 2,
+and any sibling `_test.py`) even when clean-context subagents are unavailable.
+Read [references/scripts.md](references/scripts.md) when choosing script language
+or writing, testing, or reviewing any bundled script.
 
 ### 8. Prune
 
 Three passes over everything written or touched, description included, in order:
 deduplicate across `SKILL.md`, `references/`, and live `--help` or schemas
-(caching only expensive or error-prone external traps);
+(caching only shared, expensive or error-prone external traps);
 relevance (delete stale or irrelevant lines);
 no-op hunt (delete default-known filler whole on the floor tier while preserving
 explicit low-frequency safety and edge-case guardrails; never reword filler softer).
@@ -269,20 +240,14 @@ For each warning, apply it or write down why it does not apply.
 
 ### 10. Test
 
-Run [references/testing.md](references/testing.md) when running clean-context subagents
-for full-suite or targeted regression evaluations;
-for mechanical-only changes, confirm lint and isolated script CLI verification
-passed and record the skip reason.
-When clean-context subagents exist, run trigger cases at least twice and outcome
-tasks once on the floor tier in an isolated worktree with the candidate exposed
-to skill discovery, adding bare-model or prior-version baselines where applicable
-and a strong-tier rigidity spot-check when heavy prescriptive steps were added.
-Observe loading in strict confidence order:
-(1) host telemetry or tool-call/file-read traces;
-(2) an unmodified turn-1 prompt plus a turn-2 loading query;
-(3) a `SKILLS_LOADED:` prompt suffix only as last-resort fallback,
-recording observer-bias risk.
-Grade outputs with a subagent that produced none of them.
+Run [references/testing.md](references/testing.md) when executing full-suite
+or targeted regression subagent evaluations; for mechanical-only changes,
+verify lint and isolated script CLI checks and record the skip reason.
+With subagents, run triggers at least twice and outcome tasks once on the floor
+tier in an isolated worktree with the candidate exposed (adding baselines and
+strong-tier rigidity spot-checks per risk tier), observing loading in order:
+host traces, turn-1 prompt plus follow-up query, or last-resort `SKILLS_LOADED:`
+(noting observer-bias risk). Grade outputs via an uninvolved subagent.
 On a failure, revise the instruction, never the prompt,
 then repeat steps 8 to 10 for the affected cases.
 A floor-tier solver that cannot complete the task with the skill loaded

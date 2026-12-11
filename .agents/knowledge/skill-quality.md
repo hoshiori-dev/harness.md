@@ -104,9 +104,9 @@ do not turn rigid.
   `### 6. Audit`, `### 7. Hand back`.
   Modes use them so: decide 1, 2, 7; describe 1, 3, 7; build 1, 4, 5, 7;
   audit 1, 6, 7.
-- Every pointer to a reference states its load condition: "Read
-  `references/x.md` when …", never "see references/" or an unconditional
-  directive ("always read references/…").
+- Every pointer to a reference is a relative Markdown link that states its
+  load condition: "Read `references/x.md` when …", never "see references/" or
+  an unconditional directive ("always read references/…").
 - Inline what every branch needs; disclose into `references/` what only some
   branches reach. Co-locate a concept's definition, rules, and caveats.
 - State routine targets positively, pair any anti-prior or hazard prohibition
@@ -151,7 +151,7 @@ applies, with `BLE001` and `S110` as errors: no bare `except`, no silent `pass`.
 
 Three passes over anything written or touched, description included:
 deduplicate across `SKILL.md`, `references/`, and live `--help` or schemas
-(caching only expensive or error-prone external traps with their source named);
+(caching only shared, expensive or error-prone external traps with their source named);
 relevance (delete stale or off-scope sediment);
 no-op hunt (delete default-known filler whole on the weakest supported model
 while preserving explicit low-frequency safety and edge-case guardrails).
@@ -170,7 +170,7 @@ floor-tier outcome rubric plus bare/prior baseline where applicable,
 and a strong-tier rigidity spot-check when heavy prescriptive steps were added)
 for new entries, trigger-boundary rewrites, workflow restructures, or lowered floors;
 targeted regression for localized edits;
-mechanical-only (`lint_skill.py` plus isolated script CLI checks, recording
+mechanical-only (`just skills-check` plus isolated script CLI checks, recording
 the skip reason) for typos, metadata, or confirmed low-risk fast paths.
 Observe loading in strict confidence order:
 (1) host telemetry or tool-call/file-read traces,

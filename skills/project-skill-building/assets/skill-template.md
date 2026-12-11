@@ -26,7 +26,7 @@ get wrong without it.>
 2. <Sweep or thoroughness-critical action prone to stopping early.>
    Done when: <observable, exhaustive criterion; e.g. "every call site listed with file and line">.
    Read `references/<topic>.md` when <the precise condition only some runs
-   meet>.
+   meet>. <!-- Use a relative Markdown link when adding a reference. -->
 3. <Final verification or commit action; add Done when only if a non-obvious gate applies.>
 
 ## Gotchas

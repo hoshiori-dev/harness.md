@@ -280,6 +280,10 @@ def test_pointer_without_condition_warns(tmp_path: Path) -> None:
         "Always read [references/checks.md](references/checks.md) before starting.",
         "Read [references/checks.md](references/checks.md) on every run.",
         "Always load references/checks.md.",
+        "Always read `references/checks.md` before starting.",
+        "Read `references/checks.md` on every run.",
+        "Do not guess the schema, always read [references/checks.md](references/checks.md).",
+        "Avoid hardcoding paths, and read references/checks.md on every run.",
     ],
 )
 def test_unconditional_reference_pointer_warns_without_failing(
@@ -309,6 +313,11 @@ def test_unconditional_reference_pointer_warns_without_failing(
         "Read [references/checks.md](references/checks.md) when a check always fails.",
         "Read [references/checks.md](references/checks.md) when failing; always check stderr.",
         'Never write `"always read references/checks.md"` in a skill.',
+        "Never write `always read references/checks.md` in a skill.",
+        (
+            "Never unconditionally read references/checks.md; "
+            "read [references/checks.md](references/checks.md) when checking."
+        ),
     ],
 )
 def test_conditional_reference_pointer_does_not_false_positive(
@@ -331,6 +340,8 @@ def test_conditional_reference_pointer_does_not_false_positive(
         ("always read " * 500, False),
         ("never " + "always " * 500 + "references/ ", False),
         ("read " * 500 + "references/checks.md on every run.", True),
+        ("`" + " " * 5000, False),
+        ("`" + " " * 5000 + "references/checks.md", False),
     ],
 )
 def test_unconditional_reference_check_is_linear_time(

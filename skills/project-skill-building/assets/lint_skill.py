@@ -740,8 +740,11 @@ def _match_in_order(clause: str, *patterns: re.Pattern[str]) -> bool:
 
 def _has_unconditional_ref(unit: str) -> bool:
     """True when prose instructs loading a references/ file on every run."""
-    cleaned = INLINE_CODE_RE.sub("", unit).lower()
-    for clause in re.split(r"[.;!?]+(?=\s|$)", cleaned):
+    cleaned = INLINE_CODE_RE.sub(
+        lambda m: "" if any(ch.isspace() for ch in m.group(0)) else m.group(0)[1:-1],
+        unit,
+    ).lower()
+    for clause in re.split(r"[,.;!?]+(?=\s|$)", cleaned):
         if "references/" not in clause:
             continue
         if _match_in_order(clause, NEG_PREFIX_RE, NEG_TARGET_RE):
