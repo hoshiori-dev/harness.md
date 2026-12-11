@@ -111,7 +111,7 @@ when one did) with no skill written.
 Before the first edit, set the evaluation tier from change risk and record the tier,
 required cases with expected results (no prompt names the skill), or skip reason,
 and subagent availability in writing:
-- **Full suite** (new high-reach skills, trigger rewrites, restructures, or lower model floors):
+- **Full suite** (new skills, trigger rewrites, restructures, or lower model floors):
   3+ triggers, 3+ near misses, 2+ outcome tasks with rubric, critical failures, and passing threshold.
 - **Targeted regression** (localized instruction or `references/` edits):
   targeted trigger and outcome cases covering the edited behaviour.

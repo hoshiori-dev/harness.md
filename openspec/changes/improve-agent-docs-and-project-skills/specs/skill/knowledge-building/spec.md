@@ -94,17 +94,22 @@ and SHALL NOT invent a schema for one without its format specification.
 - **THEN** the agent refuses to repurpose the reserved filename or invent a schema, and proposes an ordinary knowledge filename instead
 
 ### Requirement: Host entry files consolidate on AGENTS.md
-The agent SHALL consolidate shared rules from host entry files (`CLAUDE.md`, `GEMINI.md`, etc.) into `AGENTS.md` without duplication,
-proposing removal when only shared rules remain (or a minimal pointer for clients without native `AGENTS.md` loading),
-and requiring `@AGENTS.md` or a pointer beside client-specific deltas only where a host file shadows `AGENTS.md` or native loading is absent.
+The agent SHALL move shared rules from tracked host entry files (`CLAUDE.md`, `.claude/CLAUDE.md`, `GEMINI.md`, etc.) to `AGENTS.md` without duplication,
+proposing removal when only shared rules remain (or a minimal pointer without native loading),
+requiring `@AGENTS.md` or a pointer beside client deltas only for shadowing files or clients without native loading,
+and leaving gitignored `CLAUDE.local.md` undeleted and out of git while flagging missing `@AGENTS.md` shadowing.
 
 #### Scenario: Non-Claude host entry file with shared rules
 - **WHEN** a repository has `GEMINI.md` containing only rules that apply to every agent
 - **THEN** the agent proposes moving shared rules to `AGENTS.md` and removing `GEMINI.md` (reserving a minimal pointer only for clients that do not load `AGENTS.md` natively)
 
 #### Scenario: Host entry file with client-specific delta
-- **WHEN** a host entry file holds both shared rules and a rule specific to that client
+- **WHEN** a tracked host entry file holds both shared rules and a rule specific to that client
 - **THEN** the shared rules move to `AGENTS.md`, only the client-specific delta remains with no duplication, and an `@AGENTS.md` import or pointer is kept only where the host file shadows `AGENTS.md` (such as `CLAUDE.md`) or native loading is absent (not added to additive host files such as `GEMINI.md`)
+
+#### Scenario: Personal CLAUDE.local.md stays out of git
+- **WHEN** a developer checkout has a gitignored `CLAUDE.local.md` holding personal local overrides without `@AGENTS.md`
+- **THEN** the agent flags that `CLAUDE.local.md` shadows `AGENTS.md` and proposes only prepending `@AGENTS.md` locally, without migrating personal local rules into git-tracked `AGENTS.md` or deleting `CLAUDE.local.md`
 
 ### Requirement: Direct single-document fast path
 When invoked directly without an entry for a single knowledge file or targeted entrypoint edit,

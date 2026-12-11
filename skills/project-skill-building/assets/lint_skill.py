@@ -44,6 +44,7 @@ MD_LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 FENCE_RE = re.compile(r"^(```|~~~)")
 LIST_ITEM_RE = re.compile(r"(?:[-*+]|\d+\.)\s")
 CONDITION_WORDS = ("when", "if", "before", "after", "unless", "only")
+CLAUSE_SPLIT_RE = re.compile(r"(?<![,.;!?])[,.;!?]+(?=\s|$)")
 LEAD_VERB_RE = re.compile(
     r"\b(?:always|unconditionally)\s+(?:read|load|open|consult)\b"
 )
@@ -744,7 +745,7 @@ def _has_unconditional_ref(unit: str) -> bool:
         lambda m: "" if any(ch.isspace() for ch in m.group(0)) else m.group(0)[1:-1],
         unit,
     ).lower()
-    for clause in re.split(r"[,.;!?]+(?=\s|$)", cleaned):
+    for clause in CLAUSE_SPLIT_RE.split(cleaned):
         if "references/" not in clause:
             continue
         if _match_in_order(clause, NEG_PREFIX_RE, NEG_TARGET_RE):

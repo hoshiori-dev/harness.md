@@ -37,13 +37,13 @@ Before the first edit,
 the agent SHALL scale evaluation scope to change risk:
 a full suite (at least three trigger prompts, three near misses,
 and two outcome tasks with rubric, critical failures, and threshold)
-for new high-reach skills, trigger rewrites, restructures, or lower model floors;
+for new skills, trigger rewrites, restructures, or lower model floors;
 targeted regression cases for localized edits;
 and skip subagent cases for typos, metadata, or user-confirmed low-risk fast paths.
 Without subagents, it SHALL record the degradation.
 
 #### Scenario: Tests recorded
-- **WHEN** the agent moves from definition to presenting its plan for a high-reach skill or workflow restructure
+- **WHEN** the agent moves from definition to presenting its plan for a new skill or workflow restructure
 - **THEN** the trigger prompts, near misses, outcome tasks, rubric, critical failures, and threshold exist in writing, and no prompt names the skill
 
 #### Scenario: No subagent available
@@ -160,7 +160,7 @@ and confirm the language choice before writing.
 After writing or editing any part of a skill, description included,
 the agent SHALL run three pruning passes:
 deduplicate across `SKILL.md`, `references/`, and live `--help` or schemas
-(caching only expensive or error-prone external traps);
+(caching only shared, expensive or error-prone external traps);
 delete stale or irrelevant lines;
 and delete default-known filler whole on the floor tier
 while preserving explicit low-frequency safety and edge-case guardrails,
@@ -180,7 +180,7 @@ without requiring a per-sentence deletion ledger.
 
 #### Scenario: Live tool output duplicated
 - **WHEN** a draft reproduces flags or schemas already shown by reliable `--help` output
-- **THEN** the agent deletes the duplicated reference text and keeps only expensive or error-prone external traps
+- **THEN** the agent deletes the duplicated reference text and keeps only shared, expensive or error-prone external traps
 
 ### Requirement: Behavior: Behavioural tests run in clean contexts at the floor tier
 When clean-context subagents exist,

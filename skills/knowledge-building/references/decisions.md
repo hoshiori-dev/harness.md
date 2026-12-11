@@ -41,13 +41,15 @@ and return only the decisions that exist at that thickness.
 2. **`CLAUDE.md` and other host entry files.** Create no extra host file unasked:
    Claude Code, Codex, Antigravity, OpenCode, and Pi all read `AGENTS.md` natively,
    and a second file is a second copy.
-   An existing `CLAUDE.md`, `.claude/CLAUDE.md`, `CLAUDE.local.md`, or non-Claude host entry file (`GEMINI.md`, etc.)
+   An existing tracked `CLAUDE.md`, `.claude/CLAUDE.md`, or non-Claude host entry file (`GEMINI.md`, etc.)
    holding only rules for all agents:
    move each rule to `AGENTS.md` and name the removal of the file (reserving a minimal pointer only for a client that does not load `AGENTS.md` natively).
-   Keep an existing host entry file only when it has content meant for that client alone:
+   Keep an existing tracked host entry file only when it has content meant for that client alone:
    move every shared rule to `AGENTS.md`, keep only that client's deltas,
-   and put `@AGENTS.md` as the first line of `CLAUDE.md` (or a pointer where a client lacks native `AGENTS.md` loading)
-   only where the host file shadows `AGENTS.md`; additive host files (`GEMINI.md`) need no pointer stub. Never duplicate shared rules across host entry files.
+   and put `@AGENTS.md` as the first line of `CLAUDE.md` / `.claude/CLAUDE.md` (or a pointer where a client lacks native `AGENTS.md` loading)
+   only where the host file shadows `AGENTS.md`; additive host files (`GEMINI.md`) need no pointer stub.
+   Leave gitignored personal `CLAUDE.local.md` files undeleted and keep personal local overrides out of git-tracked `AGENTS.md`,
+   noting only `@AGENTS.md` as line 1 if it shadows `AGENTS.md` without importing it. Never duplicate shared rules across host entry files.
 3. **Shape and budget.** Depends on the thickness.
    A project one person maintains for a short time: a single-file harness,
    `AGENTS.md` alone, about 200 lines, no knowledge folder,

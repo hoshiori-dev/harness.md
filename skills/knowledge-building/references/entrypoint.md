@@ -96,11 +96,12 @@ so they pose a duplication and drift risk rather than a shadowing risk. So:
 | Situation | Result |
 |---|---|
 | No extra host entry file | create none |
-| Existing `CLAUDE.md`, `.claude/CLAUDE.md`, `CLAUDE.local.md`, or host entry file holds only shared rules | move each rule to Always or a routing row by the task-type test; then remove the file once agreed and confirmed (keep a minimal pointer only for a client that does not load `AGENTS.md` natively) |
-| Existing host entry file holds client-only content | move all shared rules to `AGENTS.md` and keep only that client's deltas; put `@AGENTS.md` as the first line of `CLAUDE.md` (or a pointer where a client lacks native `AGENTS.md` loading) so shadowing files do not hide `AGENTS.md` — add no pointer stub to additive files such as `GEMINI.md` |
+| Existing tracked `CLAUDE.md`, `.claude/CLAUDE.md`, or host entry file (`GEMINI.md`, etc.) holds only shared rules | move each rule to Always or a routing row by the task-type test; then remove the file once agreed and confirmed (keep a minimal pointer only for a client that does not load `AGENTS.md` natively) |
+| Existing tracked host entry file holds client-only content | move all shared rules to `AGENTS.md` and keep only that client's deltas; put `@AGENTS.md` as the first line of `CLAUDE.md` / `.claude/CLAUDE.md` (or a pointer where a client lacks native `AGENTS.md` loading) so shadowing files do not hide `AGENTS.md` — add no pointer stub to additive files such as `GEMINI.md` |
+| Gitignored personal `CLAUDE.local.md` | leave it undeleted and keep personal local overrides out of git-tracked `AGENTS.md`; add `@AGENTS.md` on line 1 (or warn the user) only when it shadows `AGENTS.md` without importing it |
 
 Claude Code expands the `@AGENTS.md` import, so both files read as one source without duplicate injection.
-Never copy a rule into two host entry files.
+Never copy a rule into two host entry files, and never move personal local overrides into git-tracked `AGENTS.md`.
 
 ## Subdirectory entry files
 

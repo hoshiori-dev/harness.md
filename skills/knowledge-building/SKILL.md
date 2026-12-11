@@ -132,7 +132,7 @@ The path of the project's own design document may be named.
 <!-- /shared:deposited-files-stand-alone -->
 
 - **Without a handover**:
-  - **Fast path** (single knowledge file or targeted entrypoint edit): inspect repo facts and entrypoint budget,
+  - **Fast path** (single knowledge file or targeted entrypoint edit): inspect repo facts and entrypoint budget (repo limit if stated, else ~100 lines, max 120, with knowledge files or ~200 single-file),
     show the concise proposed change (plus a matching 1-line `AGENTS.md` routing row for a new on-demand doc;
     report any budget overrun rather than silently splitting `AGENTS.md`), write only after user acceptance, and verify in step 5.
   - **Broader restructuring** (e.g., splitting an oversized entrypoint): run steps 1–2 for the touched scope before writing, naming each move settled by evidence.
@@ -161,7 +161,7 @@ The path of the project's own design document may be named.
 ### 1. Observe
 
 Read, record, write nothing. Collect:
-- entrypoints: `AGENTS.md`, `CLAUDE.md` (plus `.claude/CLAUDE.md` and `CLAUDE.local.md`), `GEMINI.md` or other host entry files, and subdirectory copies (`wc -l`); for non-`AGENTS.md` host files, rules absent from `AGENTS.md` and whether they are client-only;
+- entrypoints: `AGENTS.md`, tracked host entry files (`CLAUDE.md`, `.claude/CLAUDE.md`, `GEMINI.md`, etc.), and subdirectory copies (`wc -l`), plus any gitignored personal `CLAUDE.local.md` (checked only for `@AGENTS.md` shadowing); for tracked non-`AGENTS.md` host files, record shared rules absent from `AGENTS.md` and whether client-only rules exist;
 - knowledge: `.agents/knowledge/` or other agent doc dirs (`docs/agents/`, `.github/instructions/`), each file's first line (none inside marked dirs), and the entrypoint row reaching it;
 - project skills: `.agents/skills/`, `.claude/skills/` (real dir or symlink target), skill names and descriptions;
 - task runner recipe names and management-script dir; clients in use (`.claude/`, `.codex/`, etc.); architecture and human docs (`README`, `CONTRIBUTING`);
@@ -195,32 +195,32 @@ Leave unlisted existing files in place as deviations; adapt `HARNESS.md` templat
 
 1. `AGENTS.md`, from [assets/agents-md.md](assets/agents-md.md) when created/restructured (purpose, Always + optional directory map, Premises, When To Read What, Validation naming task-runner recipes, never raw commands): include `## Keep In Sync` holding only `<!-- harness: keep-in-sync -->` when Entropy is not omitted (keep existing sync sections intact).
 2. Anchor `SKILL.md` Always line: keep confirmed path only when adopted; omit while uncreated or when no anchor exists.
-3. `CLAUDE.md` and other host entry files (`GEMINI.md`, etc.): remove when only shared rules remain (after moving rules to `AGENTS.md`; keep a minimal pointer only for a client lacking native `AGENTS.md` loading); when client-specific deltas exist, move shared rules to `AGENTS.md` and keep only deltas (with `@AGENTS.md` first line in `CLAUDE.md` from [assets/claude-md.md](assets/claude-md.md) where shadowing `AGENTS.md`; no redundant pointer stub on additive files like `GEMINI.md`); never duplicate shared rules.
+3. Tracked host entry files (`CLAUDE.md`, `.claude/CLAUDE.md`, `GEMINI.md`, etc.): remove when only shared rules remain (after moving rules to `AGENTS.md`; keep a minimal pointer only for a client lacking native `AGENTS.md` loading); when client-specific deltas exist, move shared rules to `AGENTS.md` and keep only deltas (with `@AGENTS.md` first line in `CLAUDE.md` / `.claude/CLAUDE.md` from [assets/claude-md.md](assets/claude-md.md) where shadowing `AGENTS.md`; no redundant pointer stub on additive files like `GEMINI.md`); never duplicate shared rules. Leave gitignored personal `CLAUDE.local.md` undeleted and keep personal local overrides out of git-tracked `AGENTS.md` (only note or prepend `@AGENTS.md` on line 1 when agreed if it shadows `AGENTS.md`).
 4. Knowledge files, from [assets/knowledge-file.md](assets/knowledge-file.md) (or fast-path edit): first line `Read this when …` matching its routing row, one concern, facts first; on the fast path in a project with `AGENTS.md`, add the matching 1-line routing row.
 5. Routing rows owed by other layers, worded as given.
 6. Skills folder: read [references/knowledge-files.md](references/knowledge-files.md) when building the shared layout.
-7. Project skill handoffs: read `references/project-skill-warrant.md` when a procedure passes the skill bar (hand off by role; add routing rows once names are known or record follow-ups).
-8. Scripts and recipes: read `references/scripts.md` when deciding or writing scripts or recipes.
+7. Project skill handoffs: read [references/project-skill-warrant.md](references/project-skill-warrant.md) when a procedure passes the skill bar (hand off by role; add routing rows once names are known or record follow-ups).
+8. Scripts and recipes: read [references/scripts.md](references/scripts.md) when deciding or writing scripts or recipes.
 9. Premises record when handover carries conditions (invent none without them); read [references/premises.md](references/premises.md) before planning, writing, verifying, or auditing it.
 
 Style and pruning for any authored/edited doc: state routine targets positively, pair any negative prohibition (anti-prior or hazard guardrail) with the exact positive replacement action rather than leaving a dead-end prohibition, and keep concise `why` where judgment remains. Run three pruning passes before finishing: (a) deduplicate against code, recipes, and `--help`; (b) drop stale/off-scope sediment; (c) delete default-known filler whole while preserving low-frequency safety and edge-case guardrails.
 
-Budget: count with `wc -l`; never drop a rule for budget. Report fast-path overruns rather than silently splitting `AGENTS.md`; otherwise read [references/entrypoint.md](references/entrypoint.md) when over budget. Report fact-forced departures as deviations.
+Budget: count with `wc -l` (against any repo limit, else ~100 lines, max 120, with knowledge files or ~200 single-file); never drop a rule for budget. Report fast-path overruns rather than silently splitting `AGENTS.md`; otherwise read [references/entrypoint.md](references/entrypoint.md) when over budget. Report fact-forced departures as deviations.
 Done when: every planned file exists or is on pending decisions, and no outside file was touched.
 
 ### 5. Verify
 
 Record each check's output:
-- `wc -l AGENTS.md` within budget; zero `{{` or `# CONFIGURE:` left; every named task-runner recipe (in Validation or edited text) exists in the task runner.
-- Every routing row path and every path named in edited text exists; each knowledge file's first line matches its row; zero unrouted knowledge files; every handed-over invariant is an Always line.
-- `CLAUDE.md` (plus `.claude/CLAUDE.md`, `CLAUDE.local.md`) and other host entry files are absent, or hold only non-duplicated client-specific deltas (with `@AGENTS.md` first line where shadowing `AGENTS.md`, or a pointer where native `AGENTS.md` loading is absent; no pointer stub on additive files like `GEMINI.md`).
+- `wc -l AGENTS.md` within budget (repo limit if stated, else ~100 lines, max 120, with knowledge files or ~200 single-file); zero `{{` or `# CONFIGURE:` left; every named task-runner recipe (in Validation or edited text) exists in the task runner.
+- Every routing row path and every path named in edited text exists; for built or edited files, each knowledge file's first line matches its row and zero knowledge files are unrouted (report pre-existing out-of-scope unrouted files without touching them); every handed-over invariant is an Always line.
+- For decided or touched host entry files, tracked `CLAUDE.md` / `.claude/CLAUDE.md` and other tracked host entry files (`GEMINI.md`, etc.) are absent or hold only non-duplicated client-specific deltas (with `@AGENTS.md` first line where shadowing `AGENTS.md`, or a pointer where native `AGENTS.md` loading is absent; no pointer stub on additive files like `GEMINI.md`); confirm gitignored `CLAUDE.local.md` stays out of git and undeleted (report pre-existing out-of-scope host entry files or a shadowing `CLAUDE.local.md` without modifying them unagreed).
 - Run the project's harness self-check recipe/script when present and record exit status.
 - Shared skills link (when built): `test -L .claude/skills && test -d .claude/skills` and `readlink .claude/skills` is `../.agents/skills`.
 - Design docs: zero rows point to a marked directory or file inside; `grep -n -F` for the anchor `SKILL.md` path prints its one Always line (or nothing if uncreated/unadopted, and no `HARNESS.md` was created).
 - When creating/restructuring with a handover, `<!-- harness: keep-in-sync -->` is present iff Entropy is not omitted (keep existing populated sync sections intact); premises record passes `references/premises.md` Verify when present.
 
 Without a handover, list the files awaiting clean-context read-back rather than re-reading them here.
-Done when: every check is recorded as passed or failed and fixed.
+Done when: every check is recorded as passed, fixed within agreed scope, or reported as pre-existing out-of-scope.
 
 ### 6. Audit
 
@@ -240,6 +240,6 @@ Done when: every item for the mode is in the hand back and it names no skill.
 
 ## Gotchas
 
-- `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` stops Claude Code reading `AGENTS.md` unless `@AGENTS.md` is imported first; additive host entry files (`GEMINI.md`, etc.) load beside `AGENTS.md` without hiding it, so they cause drift and conflict when copying shared rules rather than needing a pointer stub.
+- `CLAUDE.md`, `.claude/CLAUDE.md`, or gitignored personal `CLAUDE.local.md` stops Claude Code reading `AGENTS.md` unless `@AGENTS.md` is imported first — keep personal local overrides in `CLAUDE.local.md` out of git rather than merging them into `AGENTS.md` or deleting it. Additive host entry files (`GEMINI.md`, etc.) load beside `AGENTS.md` without hiding it, so they cause drift and conflict when copying shared rules rather than needing a pointer stub.
 - `.claude/skills` is a git symlink (Windows without `core.symlinks` gets a text file; leave folders open if Windows contributors appear).
 - Marked docs are anchors only when named by the entrypoint or handover; treat others as references. Reserved filenames (`DESIGN.md`, etc.) never serve as casual notes or ad-hoc schemas.

@@ -342,6 +342,9 @@ def test_conditional_reference_pointer_does_not_false_positive(
         ("read " * 500 + "references/checks.md on every run.", True),
         ("`" + " " * 5000, False),
         ("`" + " " * 5000 + "references/checks.md", False),
+        ("." * 20000 + "x references/checks.md", False),
+        (".,;!?" * 4000 + "x references/checks.md", False),
+        ("always read references/checks.md" + "." * 20000 + "x", True),
     ],
 )
 def test_unconditional_reference_check_is_linear_time(

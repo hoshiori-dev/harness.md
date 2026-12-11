@@ -7,7 +7,7 @@ selecting a loading observation method, or running clean-context subagent tests.
 
 Scale subagent evaluation to change risk:
 
-- **Full suite** (new high-reach skills, trigger-boundary rewrites, workflow
+- **Full suite** (new skills, trigger-boundary rewrites, workflow
   restructures, or lowered model floors): at least three trigger prompts mixing
   direct and indirect phrasing, three near misses sharing vocabulary, and two
   outcome tasks with an observable rubric, critical failures, and passing

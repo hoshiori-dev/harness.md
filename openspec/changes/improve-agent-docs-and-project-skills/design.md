@@ -31,7 +31,7 @@ Current state of the affected skills, assets, and shared budgets:
 
 - Adding a 20th skill (such as a separate `project-doc-writing` skill), adding an agent, or modifying `plugin.json` or generated client manifests.
 - Changing the `HARNESS.md` format, `spec/spec.md`, `spec/spec.zh.md`, or either `HARNESS.md` validator (`scripts/lint_harness_md.ts`, `skills/harness-md/scripts/lint_harness_md.py`).
-- Modifying the four entry skills, `harness-md-clean`, `harness-reader`, `harness-verifier`, or the remaining layer builders beyond the two `entropy-building` asset templates.
+- Modifying the four entry skills' workflows (`SKILL.md`), `harness-md-clean`, `harness-reader`, `harness-verifier`, or the remaining layer builders beyond the two `entropy-building` asset templates (only `skills/harness-create/references/final-review.md` lines aligning with additive host entrypoints change).
 - Adding third-party runtime dependencies to `lint_skill.py` or requiring network access during linting.
 
 ## Decisions
@@ -39,7 +39,7 @@ Current state of the affected skills, assets, and shared budgets:
 ### 1. Direct single-doc fast path inside `knowledge-building` vs adding a 20th skill
 
 Add an explicit direct single-document fast path inside `knowledge-building` and expand its `227`-character description (within the `240`-character builder limit, preserving `Owns the Knowledge layer`) to match everyday requests to write, route, prune, or repair one agent-facing document.
-The fast path inspects repository facts and entrypoint budget, presents the concise proposed change (including the matching 1-line `AGENTS.md` routing pointer when creating an on-demand document in a project with an entrypoint, reporting any budget overrun instead of silently splitting the entrypoint), writes only after user acceptance, and runs deterministic checks (line count, route/first-line match, zero placeholders, existing paths/recipes, and the project's harness self-check when present).
+The fast path inspects repository facts and entrypoint budget (repo limit if stated, else ~100 lines / max 120 with knowledge files or ~200 single-file), presents the concise proposed change (including the matching 1-line `AGENTS.md` routing pointer when creating an on-demand document in a project with an entrypoint, reporting any budget overrun instead of silently splitting the entrypoint), writes only after user acceptance, and runs deterministic checks (line count, route/first-line match, zero placeholders, existing paths/recipes, and the project's harness self-check when present).
 
 *Rejected:* Adding a 20th `project-doc-writing` daily skill.
 A new model-invoked skill permanently consumes description context across every session against a tight `7,816 / 8,000`-character budget, splits knowledge-file authoring away from entrypoint budget and routing ownership, and creates overlap with `knowledge-building` on every document request.
@@ -70,7 +70,7 @@ Over-choreographed prose degrades strong models on judgment tasks, forced defaul
 
 Scale clean-context behavioural testing to change risk:
 
-- **Full suite** (triggers, sibling near-misses, floor-tier outcome rubric plus bare-model or prior-version baseline where applicable, and a strong-tier rigidity spot-check when heavy prescriptive steps were added) for new high-reach skills, trigger-boundary rewrites, workflow restructures, or lower model floors.
+- **Full suite** (triggers, sibling near-misses, floor-tier outcome rubric plus bare-model or prior-version baseline where applicable, and a strong-tier rigidity spot-check when heavy prescriptive steps were added) for new skills, trigger-boundary rewrites, workflow restructures, or lower model floors.
 - **Targeted regression** for localized instruction or `references/` edits.
 - **Mechanical-only** (`lint_skill.py` plus isolated script CLI verification, recording the skip reason) for typos, metadata edits, or user-confirmed low-risk internal fast paths.
 
@@ -82,7 +82,7 @@ Mandate isolated CLI verification (`--help` with example, representative success
 ### 5. Zero-dependency `lint_skill.py`, unconditional-reference warning, and companion alignment
 
 Keep `skills/project-skill-building/assets/lint_skill.py` strictly zero-dependency on plain `python3` (stdlib with optional PyYAML) and add a warning (not an error) when a `references/` pointer instructs unconditional loading on every run (e.g., `"always read references/..."`), covered by unit tests in `lint_skill_test.py`.
-Consolidate non-Claude host entrypoints (`GEMINI.md`, etc.) alongside `CLAUDE.md` (removing shared-only host files and requiring `@AGENTS.md` imports or pointers only where a host file shadows `AGENTS.md` or lacks native loading), tighten `Premises` in `skills/knowledge-building/assets/agents-md.md`, align `skills/entropy-building/assets/sync-skill.md` and `reclamation-skill.md` with `Not for` descriptions and checkable `Done when:` boundaries, and update `symptoms.md`, `.agents/knowledge/skill-quality.md`, and `.agents/skills/plugin-development/SKILL.md` to match.
+Consolidate tracked non-Claude host entrypoints (`GEMINI.md`, etc.) alongside `CLAUDE.md` and `.claude/CLAUDE.md` (removing shared-only tracked host files, requiring `@AGENTS.md` imports or pointers only where a host file shadows `AGENTS.md` or lacks native loading, and keeping gitignored personal `CLAUDE.local.md` undeleted and out of git while flagging missing `@AGENTS.md` shadowing), tighten `Premises` in `skills/knowledge-building/assets/agents-md.md`, align `skills/entropy-building/assets/sync-skill.md` and `reclamation-skill.md` with `Not for` descriptions and checkable `Done when:` boundaries, and update `skills/harness-create/references/final-review.md`, `symptoms.md`, `.agents/knowledge/skill-quality.md`, and `.agents/skills/plugin-development/SKILL.md` to match.
 
 *Rejected:* Making unconditional-reference phrasing a hard exit-1 error (too prone to false positives on valid commentary), adding third-party Python packages to `lint_skill.py`, or leaving shipped `entropy-building` skill skeletons violating `project-skill-building`'s own checks.
 
@@ -99,7 +99,7 @@ Planned edits after `spec:approved`:
 - `skills/knowledge-building/`: `SKILL.md`, `references/*`, and `assets/agents-md.md`.
 - `skills/project-skill-building/`: `SKILL.md`, `references/*`, `assets/lint_skill.py`, and `assets/lint_skill_test.py`.
 - `skills/entropy-building/assets/sync-skill.md` and `skills/entropy-building/assets/reclamation-skill.md`.
-- `skills/harness-improve/references/symptoms.md` and `skills/harness-architecture/references/placement.md`.
+- `skills/harness-improve/references/symptoms.md`, `skills/harness-architecture/references/placement.md`, and `skills/harness-create/references/final-review.md`.
 - `.agents/knowledge/skill-quality.md` and `.agents/skills/plugin-development/SKILL.md`.
 - Non-behavioural description edits in near-ceiling 700-character `skills/*/SKILL.md` files (`harness-md`, `harness-architecture`, `openspec-workflow`, `lightweight-spec-workflow`, `spec-kit-workflow`, `spec-driven-development`) as needed for global budget headroom.
 - No files under `.claude-plugin/`, `.agents/plugins/`, or `com.anthropic.claude-code/` change, and `just gen` produces no diff.

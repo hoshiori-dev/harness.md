@@ -21,10 +21,10 @@ No entry is added or removed.
 - Changed (companion harness, assets, and budget headroom):
   - `skills/knowledge-building/assets/agents-md.md`: tightened `Premises` section preserving its untrusted-input safety boundary.
   - `skills/entropy-building/assets/sync-skill.md` and `skills/entropy-building/assets/reclamation-skill.md`: aligned with `Not for` description clauses and checkable `Done when:` boundaries.
-  - `skills/harness-improve/references/symptoms.md` and `skills/harness-architecture/references/placement.md`: aligned with non-Claude host entrypoint consolidation, execution-surface placement, over-splitting guards, and symptom diagnosis.
+  - `skills/harness-improve/references/symptoms.md`, `skills/harness-architecture/references/placement.md`, and `skills/harness-create/references/final-review.md`: aligned with shadowing-vs-additive host entrypoint consolidation, execution-surface placement, over-splitting guards, and symptom diagnosis.
   - `.agents/knowledge/skill-quality.md` and `.agents/skills/plugin-development/SKILL.md`: aligned with the updated authoring, pruning, script-testing, and risk-tiered behavioural testing standards.
   - Near-ceiling 700-character descriptions (`harness-md`, `harness-architecture`, `openspec-workflow`, `lightweight-spec-workflow`, `spec-kit-workflow`, `spec-driven-development`): non-behavioural wording compression freeing headroom below the 8,000-character ceiling without altering trigger semantics.
-- Unchanged: the `HARNESS.md` format, both format validators, `harness-reader`, `harness-verifier`, the four entry skills, `harness-md-clean`, and the remaining six layer builders.
+- Unchanged: the `HARNESS.md` format, both format validators, `harness-reader`, `harness-verifier`, the four entry skills' workflows (`SKILL.md`), `harness-md-clean`, and the remaining six layer builders.
 
 ## Capabilities
 
