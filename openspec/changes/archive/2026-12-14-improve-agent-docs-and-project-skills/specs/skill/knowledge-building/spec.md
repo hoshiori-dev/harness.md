@@ -45,7 +45,7 @@ and SHALL NOT load for writing a project skill's steps, for human documentation,
 The agent SHALL give every candidate one carrier (Always block, routing row and knowledge file, code, type or comment, project skill, script, or outside doc),
 SHALL omit standard language or tool knowledge, code-stated facts, and machine-local or ephemeral facts
 (caching only shared, repo-scoped environment facts when live lookup is prohibitively slow or noisy, naming their source),
-and SHALL merge co-loaded files, splitting only what most tasks skip when pointer load and jump cost justify a file.
+and SHALL merge co-loaded files, splitting only what most tasks skip when justified against pointer load.
 
 #### Scenario: Rule every task needs
 - **WHEN** the candidates include "never commit secrets" and "read the schema notes before touching the ORM"
