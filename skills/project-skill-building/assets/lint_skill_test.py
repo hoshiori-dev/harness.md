@@ -318,6 +318,10 @@ def test_unconditional_reference_pointer_warns_without_failing(
             "Never unconditionally read references/checks.md; "
             "read [references/checks.md](references/checks.md) when checking."
         ),
+        "Always read [references/checks.md](references/checks.md) when editing database migrations.",
+        "Always consult [references/checks.md](references/checks.md) if the diff touches auth.",
+        "Always read [references/checks.md](references/checks.md) after a deploy fails.",
+        "Read [references/checks.md](references/checks.md) when writing tests so every run stays deterministic.",
     ],
 )
 def test_conditional_reference_pointer_does_not_false_positive(

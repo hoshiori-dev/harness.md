@@ -97,8 +97,8 @@ when nothing shows whether the process runs on every matching task
 or only when a human asks,
 present model-invoked as the recommendation with the context cost it carries
 and wait. Read [references/value.md](references/value.md) when deciding
-whether the skill adds anything a bare agent lacks, choosing the execution surface
-or specificity level, or selecting a body shape.
+whether the skill adds anything a bare agent lacks,
+or choosing the execution surface or specificity level.
 
 Done when: all six answers are written,
 and either the value answer is non-empty or the finding "a bare agent
@@ -193,10 +193,10 @@ and expected value formats, never wrapped in how-to-use prose.
 Give one procedural default (1-sentence alternative) where best practice is clear,
 and explicit selection criteria (`choose A when X; B when Y; ask when Z is unknown`)
 on context-dependent diagnostic or multi-stack forks.
-Read [references/hierarchy.md](references/hierarchy.md) when organising sections,
-framing decisions, or writing `Done when:` criteria, and read
-[references/value.md](references/value.md) when choosing body shapes,
-calibrating specificity, or deciding split/reuse boundaries.
+Read [references/hierarchy.md](references/hierarchy.md) when choosing body shapes,
+organising sections, framing decisions, or writing `Done when:` criteria, and read
+[references/value.md](references/value.md) when calibrating specificity
+or deciding split/reuse boundaries.
 
 ### 7. Bundle scripts
 
@@ -291,7 +291,7 @@ any routing handoff, and every pending decision.
 Map the symptom to its cause in the skill's text before touching anything.
 Read [references/failure-modes.md](references/failure-modes.md) when improving,
 reviewing, pruning, or diagnosing any existing skill;
-it holds the symptom index, body-shape fixes, and ordered remediation.
+it holds the symptom index and ordered remediation.
 Read [references/value.md](references/value.md) when checking whether the skill
 earns its context cost or whether to tighten gates versus split a workflow.
 Then run step 2 (risk-tiered tests first), step 3 (approval),

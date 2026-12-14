@@ -126,9 +126,11 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-## TypeScript with Deno (Bun differences at the end)
+## TypeScript (Node, Bun, or Deno)
 
 Only when the project's community language is TypeScript and the user chose it.
+
+Deno (when already present in the project):
 
 - Imports resolve from pinned specifiers, no install step:
   `import { z } from "npm:zod@3.22.0";`, `jsr:` for JSR packages.
@@ -140,6 +142,12 @@ Only when the project's community language is TypeScript and the user chose it.
   and list the required flags in `--help`.
 - Arguments from `Deno.args` only; `prompt()` and `confirm()` hang.
 - `console.log` is stdout, `console.error` is stderr; `Deno.exit(0|1|2)`.
+
+Node: follow the project's existing TypeScript runner
+(`node` on Node 22.6+ with native type stripping, or the project's existing TS runner such as `tsx`),
+with shebang `#!/usr/bin/env node` (or the project's runner),
+`process.argv.slice(2)`, `console.log`/`console.error`, `process.exit(0|1|2)`,
+and declare the Node version or runner in `compatibility`.
 
 Bun differences: version-pinned bare specifiers (`"zod@3.22.0"`),
 auto-install only when no `node_modules` exists anywhere up the tree,

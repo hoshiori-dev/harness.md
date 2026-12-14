@@ -44,6 +44,7 @@ MD_LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 FENCE_RE = re.compile(r"^(```|~~~)")
 LIST_ITEM_RE = re.compile(r"(?:[-*+]|\d+\.)\s")
 CONDITION_WORDS = ("when", "if", "before", "after", "unless", "only")
+BRANCH_COND_RE = re.compile(r"\b(?:when|if|after|unless)\b")
 CLAUSE_SPLIT_RE = re.compile(r"(?<![,.;!?])[,.;!?]+(?=\s|$)")
 LEAD_VERB_RE = re.compile(
     r"\b(?:always|unconditionally)\s+(?:read|load|open|consult)\b"
@@ -641,7 +642,7 @@ def check_structure(skill_dir: Path) -> list[dict]:
                         loc,
                         "warning",
                         f"'{entry.name}' is plain JavaScript.",
-                        "Use TypeScript (.ts): Deno and Bun run it natively with type safety.",
+                        "Use TypeScript (.ts) with the project's TS runtime (Node, Bun, or Deno).",
                     )
                 )
             elif ext in {".sh", ".ps1"}:
@@ -650,7 +651,7 @@ def check_structure(skill_dir: Path) -> list[dict]:
                         loc,
                         "warning",
                         f"'{entry.name}' runs only where its shell exists.",
-                        "Rewrite in Python (PEP 723) or TypeScript (Deno/Bun), or name the "
+                        "Rewrite in Python (PEP 723) or TypeScript (Node/Bun/Deno), or name the "
                         "requirement in the 'compatibility' field.",
                     )
                 )
@@ -749,6 +750,8 @@ def _has_unconditional_ref(unit: str) -> bool:
         if "references/" not in clause:
             continue
         if _match_in_order(clause, NEG_PREFIX_RE, NEG_TARGET_RE):
+            continue
+        if BRANCH_COND_RE.search(clause):
             continue
         if _match_in_order(clause, LEAD_VERB_RE, REF_TOKEN_RE) or _match_in_order(
             clause, VERB_RE, REF_TOKEN_RE, TRAIL_FREQ_RE

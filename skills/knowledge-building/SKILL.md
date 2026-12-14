@@ -134,7 +134,7 @@ The path of the project's own design document may be named.
 - **Without a handover**:
   - **Fast path** (single knowledge file or targeted entrypoint edit): inspect repo facts and entrypoint budget (repo limit if stated, else ~100 lines, max 120, with knowledge files or ~200 single-file),
     show the concise proposed change (plus a matching 1-line `AGENTS.md` routing row for a new on-demand doc;
-    report any budget overrun rather than silently splitting `AGENTS.md`), write only after user acceptance, and verify in step 5.
+    report any budget overrun rather than silently splitting `AGENTS.md`), write via step 4 only after user acceptance, and verify in step 5.
   - **Broader restructuring** (e.g., splitting an oversized entrypoint): run steps 1–2 for the touched scope before writing, naming each move settled by evidence.
 - **The four questions.** Every non-entrypoint file must answer:
   (1) how an agent recognises it needs the file (routing row, skill route, or nothing);

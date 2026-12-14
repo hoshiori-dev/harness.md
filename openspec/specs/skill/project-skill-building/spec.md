@@ -290,7 +290,7 @@ For an existing skill, the agent SHALL map the observed symptom to its cause bef
 
 #### Scenario: Shallow step
 - **WHEN** the agent read one file where the step required a sweep
-- **THEN** the fix makes the completion criterion exhaustive or plants a stronger word, not an extra paragraph
+- **THEN** the fix makes the completion criterion exhaustive, not an extra paragraph
 
 ### Requirement: Behavior: Delivered linter is the project's own management code
 When the agent delivers the linter into the target project, it SHALL confirm with the user whether the shipped Python is used as is or rewritten in the project's agreed language, place it where the project keeps management scripts, tell the user that later changes to this plugin do not reach the copy, and leave wiring into the project's check or CI to the skill that owns the Entropy layer, which keeps the harness self-check.

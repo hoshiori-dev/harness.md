@@ -1,7 +1,7 @@
 # Value: what a skill adds
 
 Read when deciding whether a requested skill adds anything a bare agent lacks,
-choosing the execution surface or specificity level, selecting a body shape,
+choosing the execution surface or specificity level,
 or deciding whether to split a workflow.
 
 ## Two ways a skill earns its load
