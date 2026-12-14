@@ -144,7 +144,7 @@ Deno (when already present in the project):
 - `console.log` is stdout, `console.error` is stderr; `Deno.exit(0|1|2)`.
 
 Node: follow the project's existing TypeScript runner
-(`node` on Node 22.6+ with native type stripping, or the project's existing TS runner such as `tsx`),
+(`node` on Node 22.18+ with native type stripping, or the project's existing TS runner such as `tsx`),
 with shebang `#!/usr/bin/env node` (or the project's runner),
 `process.argv.slice(2)`, `console.log`/`console.error`, `process.exit(0|1|2)`,
 and declare the Node version or runner in `compatibility`.
