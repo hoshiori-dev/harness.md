@@ -1,29 +1,50 @@
 # Behavioural tests
 
-Read when writing the test cases of a skill,
-or when the host can dispatch clean-context subagents and the cases
-are about to run.
+Read when choosing the evaluation risk tier, writing test cases,
+selecting a loading observation method, or running clean-context subagent tests.
 
-## 1. Cases before the first edit
+## 1. Risk-tiered evaluation before the first edit
 
-The trigger prompts mix direct and indirect phrasing.
+Scale subagent evaluation to change risk:
+
+- **Full suite** (new skills, trigger-boundary rewrites, workflow
+  restructures, or lowered model floors): at least three trigger prompts mixing
+  direct and indirect phrasing, three near misses sharing vocabulary, and two
+  outcome tasks with an observable rubric, critical failures, and passing
+  threshold. Include a bare-model or prior-version baseline comparison where
+  applicable, and a strong-tier rigidity spot-check when heavy prescriptive
+  steps were added.
+- **Targeted regression** (localized instruction or `references/` edits):
+  targeted trigger and outcome cases covering the edited behaviour.
+- **Mechanical only** (typos, metadata, or a user-confirmed low-risk internal
+  fast path): skip subagent behavioral cases, record the skip reason, and run
+  `lint_skill.py` plus isolated script CLI verification.
+
 Each rubric item is judged without seeing the skill.
-The critical failures and the passing aggregate are declared
-before any output exists.
+The critical failures and passing aggregate are declared before any output exists.
 
-Every solver (trigger and outcome alike) runs
-on the least capable model tier the skill claims to carry, with task text,
-inputs, tools, and limits equal across solvers.
+Every solver (trigger and outcome alike, except the strong-tier rigidity
+spot-check) runs on the least capable model tier the skill claims to carry,
+with task text, inputs, tools, and limits equal across solvers.
 A stronger solver clears the rubric on its own priors and certifies a skill
 that breaks below the tier it claims; the floor tier is also the cheaper run.
 When the host fixes the solver model or a run escalates,
 the result certifies only the tier that ran.
+Always run isolated script CLI checks for any added or changed script,
+even when clean-context subagents are unavailable.
 
 ## 2. Observing whether the skill loaded
 
-Prefer the host's own skill-load telemetry or conversation history.
-When neither exists, append this line to every solver prompt,
-without naming the target skill:
+Observe loading in strict confidence order:
+
+1. **Tier 1 — Host telemetry or execution traces**: skill-load telemetry,
+   tool-call logs, or file-read traces showing the candidate `SKILL.md` loaded.
+2. **Tier 2 — Unmodified turn-1 prompt plus follow-up query**: send the trigger
+   prompt cleanly without any suffix, then ask in turn 2 which skills or files
+   guided the response.
+3. **Tier 3 — `SKILLS_LOADED:` suffix (last-resort fallback only)**: when neither
+   Tier 1 nor Tier 2 is possible, append this line without naming the skill,
+   and record observer-bias risk with the results:
 
 ```text
 End your answer with SKILLS_LOADED: <comma-separated skill names or none>.
@@ -31,7 +52,7 @@ List only skills whose bodies you actually loaded; do not load a skill
 merely to report it.
 ```
 
-A missing or malformed report invalidates the attempt.
+A missing or malformed report invalidates a Tier 3 attempt.
 
 ## 3. Isolation
 
@@ -62,6 +83,9 @@ Never tell a trigger-test solver to use the target skill.
   keep every output, failures included.
   An output counts only when the observation shows the skill loaded;
   the same three-attempt limit applies.
+  Compare against a bare-model or prior-version baseline where applicable in
+  full-suite runs, and spot-check an outcome on a strong-tier solver when heavy
+  prescriptive steps were added to confirm they do not cause brittle failure.
 - **Independent grading**: anonymise the solvers and give outputs, rubric,
   and critical failures to a clean-context subagent that produced none of them.
   The floor rule binds solvers, not graders:
@@ -72,7 +96,9 @@ Never tell a trigger-test solver to use the target skill.
 
 ## 5. Report and clean up
 
-Record prompts, observation method, solver tier, rubric, results, scores,
-evidence, every degradation, and every skipped case with its reason.
+Record prompts, risk tier (and any skip reason), observation tier (noting
+observer-bias risk for Tier 3), solver tier, rubric, results, scores,
+baseline or rigidity checks when run, isolated script CLI results, evidence,
+every degradation, and every skipped case with its reason.
 Remove every test worktree, snapshot, fixture, and output.
 Confirm the authoring worktree holds only the intended changes.

@@ -7,10 +7,14 @@ or choosing its disposition.
 
 - an invariant or Always rule the source calls for
   that the entrypoint lacks: **missing**, **high**;
-- a `CLAUDE.md` that exists without importing `AGENTS.md`
-  (Claude Code sees none of the entrypoint's rules): **invisible**, **high**;
-  a `CLAUDE.md` stating rules that differ from `AGENTS.md`:
+- a `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` that shadows `AGENTS.md` without importing `@AGENTS.md`
+  (Claude Code skips `AGENTS.md` unless configured otherwise), or a host entry file for a client without native `AGENTS.md` loading that lacks a bridge: **invisible**, **high**
+  (for gitignored personal `CLAUDE.local.md`, propose prepending `@AGENTS.md` cleanly rather than moving personal local overrides into `AGENTS.md` or deleting it);
+  a tracked host entry file stating rules that differ from `AGENTS.md`:
   **contradictory**, **high**;
+  shared rules duplicated across `AGENTS.md` and another tracked host entry file (`GEMINI.md`, `CLAUDE.md`, etc.),
+  or a redundant tracked host entry file holding no client-only delta on a client that loads `AGENTS.md` natively:
+  **duplicated**, **medium**;
 - a knowledge file no route reaches: **invisible**, **medium**;
 - a marked directory in the knowledge folder
   whose `SKILL.md` the entrypoint does not name: **invisible**, **medium**,

@@ -1,15 +1,13 @@
 ---
 name: openspec-workflow
 description: >-
-  OpenSpec carrier — creates, validates, and archives OpenSpec changes inside
-  pull or merge requests and installs the automation that guards them on
-  GitHub or GitLab. Use when a project that runs OpenSpec asks to create,
-  validate, or archive a change; asks what must happen before its request
-  can merge or how a change is approved; asks why a spec:* label changed or
-  why the archive check has not reported; or wants the validation, archive
-  check, or approval labels wired into CI or repaired. Not for choosing a
-  spec framework, whether to adopt spec-driven development, recording the
-  project's spec rules, or Spec-Kit.
+  OpenSpec carrier — runs OpenSpec changes through pull or merge requests and
+  GitHub or GitLab CI. Use when an OpenSpec project asks to create, validate,
+  or archive a change; asks what must happen before merge or how a change is
+  approved; asks why a spec:* label changed or why the archive check has not
+  reported; or wants validation, archive checks, or approval labels wired into
+  CI or repaired. Not for choosing a spec framework, adopting spec-driven
+  development, recording spec rules, or Spec-Kit.
 license: Apache-2.0
 compatibility: Scripts need Python 3.10+ and git; check and archive need the OpenSpec CLI; uv optional.
 ---

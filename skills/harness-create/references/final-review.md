@@ -69,8 +69,10 @@ and step 8 runs the project's checks before that commit.
 - [ ] Every rule and knowledge file is reachable from the entrypoint;
       the entrypoint is within the size the Knowledge decisions state
       (when they state none: about 100 lines, at most 120).
-      A client-specific file imports the shared entrypoint
-      and keeps only agreed client-specific instructions alongside it.
+      A shadowing client-specific file (or one whose client lacks native
+      `AGENTS.md` loading) imports or points to the shared entrypoint
+      and keeps only agreed client-specific instructions alongside it;
+      an additive client-specific file keeps only agreed client-specific instructions.
 - [ ] Every link and path in a built file resolves.
 - [ ] Every documented command resolves and the approved verification
       commands were run. Record commands that need a human to run them.

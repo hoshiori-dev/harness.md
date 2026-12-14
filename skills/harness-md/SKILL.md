@@ -1,16 +1,13 @@
 ---
 name: harness-md
 description: >-
-  HARNESS.md format — reads, writes, revises, and validates a HARNESS.md: a
-  skill directory whose SKILL.md carries the type marker (description starts
-  with "[HARNESS.md]", metadata.type is harness-design) and records all or
-  part of an agent harness design.
-  Use when such a SKILL.md or its directory is at hand, wherever it sits,
-  or is about to be created; when asked what a section must contain, where a
-  piece of harness design belongs, or why the validator reports a finding;
-  or when a pasted or downloaded HARNESS.md has to be checked before use.
-  Not for building the harness it describes, for AGENTS.md, CLAUDE.md, or
-  ordinary knowledge files, or for a SKILL.md without the marker.
+  HARNESS.md format — reads, writes, revises, and validates a HARNESS.md
+  (SKILL.md with "[HARNESS.md]" description and metadata.type
+  harness-design). Use when that SKILL.md or directory is at hand or about to
+  be created, wherever it sits; when asked what a section holds, where harness
+  design belongs, or why the validator reports a finding; or when checking a
+  pasted or downloaded HARNESS.md. Not for building the harness it describes,
+  AGENTS.md, CLAUDE.md, ordinary knowledge files, or unmarked SKILL.md files.
 license: Apache-2.0
 compatibility: The validator script needs uv (it fetches Python 3.10+ and PyYAML).
 ---

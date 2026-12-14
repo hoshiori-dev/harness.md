@@ -37,8 +37,26 @@ write none of these rules into it, and apply none to a file inside it.
 - **Facts first**: the constraint, value, or decision in the first lines;
   the reason after it; no narrative, history, or greeting.
 - **Only what code cannot state**: why, and when to read what.
-  A request to list every directory or recipe is declined:
+  Omit standard language/tool knowledge and facts shown by code, `--help`, or task-runner recipes:
   point at the task runner for recipes and record only the why and when.
+  Allow an environment fact cache only for shared, repo-scoped facts
+  (such as remote platform settings, shared infrastructure, or externally managed runner/image facts not stated in repo config)
+  when live lookup is prohibitively slow or noisy, and name its authoritative source so conflicts resolve against it.
+  Never cache machine-local or ephemeral facts (local CPU, GPU, RAM, host OS, local paths, local container limits) in git-tracked docs;
+  leave them to client local memory, a gitignored local file, or live probing instead.
+- **Reserved contract filenames**: never repurpose reserved format-governed filenames
+  (`DESIGN.md`, etc.) as casual notes or invent a schema for one without its specification;
+  propose an ordinary knowledge filename instead.
+- **Model-floor calibration**: state non-obvious project traps and checkable boundaries
+  clearly for the weakest supported model tier,
+  without micro-choreographing steps that make stronger models rigid.
+- **Actionable guardrails**: state routine targets positively,
+  pair every anti-prior or hazard prohibition with the exact positive replacement action,
+  and keep a concise `why` where judgment remains.
+- **Three pruning passes** before finishing any file:
+  (1) deduplicate against code, recipes, and `--help`;
+  (2) drop stale or off-scope sediment;
+  (3) delete default-known filler sentences whole while preserving low-frequency safety and edge-case guardrails.
 - **Source of truth**: when the file summarises something maintained elsewhere,
   name that source and say it wins on conflict.
 - **No placeholder files**:
@@ -59,6 +77,10 @@ Content earns a file when all three hold:
   a convention the linter cannot enforce, a decision that looks like a mistake);
 - getting it wrong costs more than the read;
 - some recognisable situation selects it, so a row can route to it.
+
+Avoid over-splitting: merge small files that always load together,
+and split out only what most tasks skip, weighing permanent routing-row pointer load
+against an extra tool-call hop.
 
 ## Agent docs that already exist
 

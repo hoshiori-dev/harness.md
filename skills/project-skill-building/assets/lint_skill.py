@@ -44,6 +44,18 @@ MD_LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 FENCE_RE = re.compile(r"^(```|~~~)")
 LIST_ITEM_RE = re.compile(r"(?:[-*+]|\d+\.)\s")
 CONDITION_WORDS = ("when", "if", "before", "after", "unless", "only")
+BRANCH_COND_RE = re.compile(r"\b(?:when|if|after|unless)\b")
+CLAUSE_SPLIT_RE = re.compile(r"(?<![,.;!?])[,.;!?]+(?=\s|$)")
+LEAD_VERB_RE = re.compile(
+    r"\b(?:always|unconditionally)\s+(?:read|load|open|consult)\b"
+)
+VERB_RE = re.compile(r"\b(?:read|load|open|consult)\b")
+REF_TOKEN_RE = re.compile(r"\breferences/")
+TRAIL_FREQ_RE = re.compile(
+    r"\b(?:on\s+every\s+(?:run|call|invocation|turn|task)|every\s+(?:run|time)|unconditionally)\b"
+)
+NEG_PREFIX_RE = re.compile(r"\b(?:never|not|don't|do\s+not|avoid)\b")
+NEG_TARGET_RE = re.compile(r"\b(?:always|unconditionally|read|load|open|consult)\b")
 USE_WHEN_RE = re.compile(r"\buse\b(?:\s+\w+){0,2}\s+when\b")
 NOT_FOR_RE = re.compile(r"\bnot\s+for\b")
 FILLER_OPENERS = ("this ", "a ", "an ", "helps ", "allows ", "provides ")
@@ -544,7 +556,8 @@ def check_body_size(base: str, body: str) -> list[dict]:
                 "warning",
                 f"Body is {lines} lines (>{BODY_WARN_LINES_STRONG}); attention thins across the excess.",
                 "This is sprawl: disclose branch-specific content into references/ behind "
-                "conditional pointers, or split the skill by branch or sequence.",
+                "conditional pointers, extract shared checks/sub-procedures, or split at "
+                "distinct user intents.",
             )
         ]
     if lines > BODY_WARN_LINES or est_tokens > BODY_WARN_TOKENS:
@@ -629,7 +642,7 @@ def check_structure(skill_dir: Path) -> list[dict]:
                         loc,
                         "warning",
                         f"'{entry.name}' is plain JavaScript.",
-                        "Use TypeScript (.ts): Deno and Bun run it natively with type safety.",
+                        "Use TypeScript (.ts) with the project's TS runtime (Node, Bun, or Deno).",
                     )
                 )
             elif ext in {".sh", ".ps1"}:
@@ -638,7 +651,7 @@ def check_structure(skill_dir: Path) -> list[dict]:
                         loc,
                         "warning",
                         f"'{entry.name}' runs only where its shell exists.",
-                        "Rewrite in Python (PEP 723) or TypeScript (Deno/Bun), or name the "
+                        "Rewrite in Python (PEP 723) or TypeScript (Node/Bun/Deno), or name the "
                         "requirement in the 'compatibility' field.",
                     )
                 )
@@ -716,6 +729,37 @@ def check_links(skill_dir: Path, skill_body: str) -> list[dict]:
     return issues
 
 
+def _match_in_order(clause: str, *patterns: re.Pattern[str]) -> bool:
+    """Match patterns left-to-right without regex backtracking."""
+    pos = 0
+    for pattern in patterns:
+        match = pattern.search(clause, pos)
+        if match is None:
+            return False
+        pos = match.end()
+    return True
+
+
+def _has_unconditional_ref(unit: str) -> bool:
+    """True when prose instructs loading a references/ file on every run."""
+    cleaned = INLINE_CODE_RE.sub(
+        lambda m: "" if any(ch.isspace() for ch in m.group(0)) else m.group(0)[1:-1],
+        unit,
+    ).lower()
+    for clause in CLAUSE_SPLIT_RE.split(cleaned):
+        if "references/" not in clause:
+            continue
+        if _match_in_order(clause, NEG_PREFIX_RE, NEG_TARGET_RE):
+            continue
+        if BRANCH_COND_RE.search(clause):
+            continue
+        if _match_in_order(clause, LEAD_VERB_RE, REF_TOKEN_RE) or _match_in_order(
+            clause, VERB_RE, REF_TOKEN_RE, TRAIL_FREQ_RE
+        ):
+            return True
+    return False
+
+
 def check_reachability(skill_dir: Path, skill_body: str) -> list[dict]:
     """Every bundled file is mentioned by SKILL.md or by a markdown file
     SKILL.md links (one hop), and every reference pointer carries a condition."""
@@ -744,10 +788,23 @@ def check_reachability(skill_dir: Path, skill_body: str) -> list[dict]:
                     )
                 )
     for unit in split_prose_units(body_no_code):
-        if "references/" not in unit or not MD_LINK_RE.search(unit):
+        if "references/" not in unit:
+            continue
+        snippet = unit if len(unit) <= 100 else unit[:97] + "..."
+        if _has_unconditional_ref(unit):
+            issues.append(
+                issue(
+                    f"{rel(skill_dir / 'SKILL.md')}:pointer",
+                    "warning",
+                    f"Reference pointer instructs unconditional loading on every run: {snippet!r}.",
+                    "Disclose behind a branch condition ('Read references/<file>.md when <condition>.') "
+                    "or inline the material into SKILL.md.",
+                )
+            )
+            continue
+        if not MD_LINK_RE.search(unit):
             continue
         if not any(word in unit.lower() for word in CONDITION_WORDS):
-            snippet = unit if len(unit) <= 100 else unit[:97] + "..."
             issues.append(
                 issue(
                     f"{rel(skill_dir / 'SKILL.md')}:pointer",

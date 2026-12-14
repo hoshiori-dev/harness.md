@@ -35,7 +35,8 @@ A rule a machine can enforce does not belong in prose.
 | A constraint the code can express | A type, a schema, an assertion |
 | A fact the code already states (layout, command flags, an interface) | Nowhere else; point at the code or the task-runner recipe |
 | A local "why we did this" | A comment beside the code |
-| A long command with argument assembly or output filtering | A task-runner recipe or script that prints a summary |
+| A long command with argument assembly, fragile mechanical steps, or output filtering | Bundled skill `scripts/` (stateless single-skill helpers at zero inactive session cost), or a project CLI / task-runner recipe (cross-task local tools) |
+| A capability no CLI gives (persistent session/state, host-managed auth, or non-shell/tool-gated external access) | A host-registered MCP server in client configuration (owned by Environment, gated by Authority; never inside a skill's `scripts/`) |
 
 ## Placement by content
 
@@ -48,11 +49,26 @@ A rule a machine can enforce does not belong in prose.
 - Information or architecture needed for one class of task:
   a knowledge file with a routing line that says when to read it.
 - A recurring, non-obvious procedure that is fragile, ordered, or branching:
-  a project skill; when a miss causes harm,
+  a project skill (using bundled `scripts/` for single-skill stateless helpers
+  and fragile local commands; cross-task local tools belong in project CLIs or
+  task-runner recipes, and host-registered MCP servers belong in Environment's
+  client configuration—never in `scripts/`—only when no CLI fits: persistent
+  state, host-managed auth, or non-shell/tool-gated access);
+  when a miss causes harm,
   the entrypoint routes to it by situation ("when about to do X, use Y").
+- A reserved contract filename (`DESIGN.md`, etc.):
+  never repurpose as casual notes or invent schemas without its format
+  specification; store ordinary notes in a named knowledge file behind a
+  routing row.
 - Something needed only when editing one directory,
   in a team on one client confirmed to load it:
   a subdirectory entrypoint, supplementary only.
+- A host entry file (`CLAUDE.md`, `GEMINI.md`, etc.):
+  consolidate shared rules into `AGENTS.md`, remove host entry files carrying
+  only shared rules (reserving a minimal pointer only where a client lacks
+  native `AGENTS.md` loading), or keep only host-specific deltas (with
+  `@AGENTS.md` where the host file shadows `AGENTS.md`, as in `CLAUDE.md`),
+  never duplicating shared rules.
 - A sync rule ("when X changes, update Y"):
   a line in the root entrypoint that names its trigger;
   a hook or a sync skill only when the project has many such rules.
@@ -71,6 +87,9 @@ Before any split into a new file, four questions:
 how does the agent know it needs the file; what does it gain;
 how much irrelevant content rides along;
 is the extra read cheaper than inlining?
+Merge small files that always load together,
+and split out only what most tasks skip when pointer load and jump cost
+justify a file.
 
 ## Client caveats
 
@@ -114,3 +133,14 @@ a miss equals not having the skill, so the entrypoint names it by situation.
 The test: if the honest answer to "how does the agent know it needs this?"
 is "we hope the description matches", and a miss causes harm,
 route it explicitly.
+Likewise, never split sequential phases of one workflow into hidden
+auto-chained helper skills relying on mid-turn description matching,
+and never wrap a trivial 1–2 command check in an atomic skill:
+tighten `Done when:` gates first, then dispatch a subagent with single-agent
+fallback if isolation is still needed.
+Extract a separate skill only at distinct external user intents,
+or when multiple independent workflows reuse a non-trivial multi-step judgment
+procedure via explicit handoff or load—never copy-pasting the procedure across
+skills or stuffing a multi-step workflow into a knowledge file
+(put shared deterministic checks in a project CLI or task-runner recipe,
+and shared static policy or thresholds in a knowledge file).
