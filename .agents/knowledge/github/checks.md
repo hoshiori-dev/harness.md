@@ -90,7 +90,9 @@ Dependabot (`.github/dependabot.yml`) bumps SHA and comment together.
 When adding an action, resolve the tag
 with `gh api repos/<owner>/<repo>/git/ref/tags/<tag>` and pin the same way.
 
-Toolchain versions for CI live in `.github/actions/setup-tools/action.yml`;
+Toolchain versions for CI live in `.github/actions/setup-tools/action.yml`
+and `package.json`;
 the dev container pins its own in `.devcontainer/devcontainer.json`;
-cloud environments pin theirs in `.agents/environment.json`.
+cloud environments read the CI pins from `.github/actions/setup-tools/action.yml`
+and `package.json` via `.agents/environment.json` and `.agents/setup_environment.sh`.
 When one changes, check the others.
