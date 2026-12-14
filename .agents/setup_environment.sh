@@ -138,6 +138,10 @@ ensure_node() {
       printf '%s\n' "$resolved"
     )"
   else
+    if [ -L "$NODE_LINK" ]; then
+      rm -f "$NODE_LINK"
+      hash -r
+    fi
     local active_node
     active_node="$(command -v node 2>/dev/null || true)"
     if [ "$(node_major_of "$active_node")" = "$NODE_MAJOR" ]; then
@@ -157,6 +161,8 @@ ensure_node() {
   node_prefix="$(dirname "$(dirname "$node_bin")")"
   case "$node_prefix" in
     /|/usr|/usr/local)
+      # System Node is already on PATH; symlinking system prefixes ahead of
+      # $HOME/.local/bin would let system tools shadow pinned binaries.
       return 0
       ;;
   esac
