@@ -1,21 +1,16 @@
 # harness.md
 
-Home of the `HARNESS.md` format (an Agent Skill directory that records
-a project's agent harness design), the website, and
-`harness-md`, an Agent Plugins v1.0.0 plugin that creates, improves,
-distills, and adopts harness designs with the user. The repository root is the plugin.
-This repository's own design is `.agents/knowledge/project-harness/SKILL.md`:
-open it only when the harness itself is checked or changed,
-never for an ordinary task.
+Home of the `HARNESS.md` format (an Agent Skill directory recording a harness design),
+the website, and `harness-md`, an Agent Plugins v1.0.0 plugin at the repository root.
+Harness conditions and cross-layer decisions live in `.agents/knowledge/harness-decisions.md`:
+open it only when checking or changing the harness, or when a premise moves.
 
 ## Always
 
-- English is authoritative. A Chinese mirror (`README.zh.md`,
-  `spec/spec.zh.md`, the site's `/zh/` pages) changes in
-  the same change as its English source. Talk to the user in their language.
-- A change to the format, a shipped skill, an agent,
-  or the site's behaviour starts as an OpenSpec change and waits for the
-  `spec:approved` label; harness, scripts, CI, docs, and site
+- English is authoritative; Chinese mirrors (`README.zh.md`, `spec/spec.zh.md`,
+  site `/zh/` pages) update in the same change. Talk in the user's language.
+- Format, shipped skill, agent, or site-behaviour changes start as an OpenSpec
+  change and wait for `spec:approved`; harness, scripts, CI, docs, and site
   styling or copy go straight to a pull request.
 - Never hand-edit generated files: `.claude-plugin/*`,
   `.agents/plugins/marketplace.json` (`just gen`), and
@@ -29,9 +24,8 @@ never for an ordinary task.
   waits for `spec:approved`; other outward actions are pending decisions.
 - Nothing secret or private enters the repository, an issue, or a pull
   request: `just publish-check` before every push and every `gh` write.
-- Prose for people (specification, READMEs, site copy) is drafted and
-  reviewed with the `human-writing` skill; text for agents follows
-  `.agents/knowledge/skill-quality.md`.
+- Prose for people (specification, READMEs, site copy) uses `human-writing`;
+  text for agents follows `.agents/knowledge/skill-quality.md`.
 - Break Markdown lines at punctuation, never inside a word or by width alone.
 - No filled-in example `HARNESS.md` in the specification or a skill asset.
 - Report only what you ran: never call a check passed, a page good-looking,
@@ -47,7 +41,7 @@ com.anthropic.claude-code/     <- Claude Code's hand-written agent files
 openspec/specs/<domain>/       <- long-lived specs: format, cli, skill, agent, site
 scripts/  scripts/lib/         <- management code (TypeScript on Node) and tests
 site/  DESIGN.md               <- the website (Astro; own pnpm package) and its visual design
-.agents/knowledge/  .agents/skills/  <- knowledge files, project-harness/; project skills (.claude/skills links)
+.agents/knowledge/  .agents/skills/  <- knowledge files; project skills (.claude/skills links)
 ```
 
 ## When To Read What
@@ -69,12 +63,19 @@ site/  DESIGN.md               <- the website (Astro; own pnpm package) and its 
 | Before reading or changing a remote setting | `.agents/knowledge/github/platform-settings.md` |
 | Reviewing a change, briefing a reviewer, triaging findings | `.agents/knowledge/review.md` |
 | Editing this file, a knowledge file, or a check; adding a client; every tenth merged pull request | `.agents/knowledge/maintenance.md` |
+| Checking or changing the harness, or when a premise below no longer holds | `.agents/knowledge/harness-decisions.md` |
+
+## Premises
+
+Single-maintainer public repository (`hoshiori-dev/harness.md`);
+Claude Code, Codex, and Antigravity down to Sonnet/Terra/Flash tiers;
+dev container isolation; spec-anchored on shipped format, skills, and site.
+If a premise moves, say so once without editing harness files (`.agents/knowledge/harness-decisions.md`).
 
 ## Development Environment
 
-Work in the dev container (`.devcontainer/`): node, pnpm, uv, just,
-pre-commit, betterleaks, openspec, `gh`, and the client CLIs, which use the
-person's own login. Never store a credential in the repository.
+Work in `.devcontainer/` (node, pnpm, uv, just, pre-commit, betterleaks,
+openspec, `gh`, and client CLIs with the person's login; never store credentials).
 
 ## Validation
 
@@ -88,7 +89,7 @@ person's own login. Never store a credential in the repository.
 | Plugin version is valid SemVer and did not decrease | `just version-check` |
 | Skill rules: budgets, layers, steps, shared blocks, links, spec copy | `just skills-check` |
 | Harness links, recipes, budget, symlinks, mirrors | `just harness-check` |
-| `project-harness` conforms | `just harness-md-lint` |
+| Validate a `HARNESS.md` directory | `just harness-md-lint <path>` |
 | Specs strict; no unarchived change (merge gate) | `just spec-check`; `just spec-archived` |
 | Site checks and static build | `just site-check`; `just site-build` |
 | Plugin loads in the real clients (local only) | `just clients-validate` |
@@ -96,10 +97,9 @@ person's own login. Never store a credential in the repository.
 
 ## Workflow
 
-Issue → `gh issue develop` branch → draft pull request (with its OpenSpec change,
-if any) → maintainer adds `spec:approved` → task commits with `just check` green →
-behavioural tests for a skill change → independent review, ready → maintainer reviews →
-archive on the branch → maintainer squash-merges → version-bump pull request merged to `main` auto-releases.
+Issue → `gh issue develop` branch → draft PR (OpenSpec change if any) → `spec:approved` →
+task commits (`just check` green) → behavioural tests (skills) → independent review →
+ready → maintainer review → archive → squash-merge → version-bump PR auto-releases.
 
 ## Keep In Sync
 
@@ -115,4 +115,4 @@ archive on the branch → maintainer squash-merges → version-bump pull request
 | `README.md` | `README.zh.md`, same change |
 | The site's colours, type, spacing, or components | `DESIGN.md`, same change |
 | A client's loading behaviour | `.agents/knowledge/client-matrix.md` and the watch list |
-| Harness intent (a rule here, a check, a permission) | `.agents/knowledge/project-harness/SKILL.md` first, same pull request |
+| Harness intent, conditions, or key decisions | `.agents/knowledge/harness-decisions.md`, same pull request |

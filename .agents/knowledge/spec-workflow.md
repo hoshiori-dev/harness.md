@@ -27,8 +27,8 @@ on 2026-11-11 with `openspec init --tools agents`.
 Source of truth per fact: behaviour → the spec;
 the format as outside readers see it → `spec/spec.md`,
 written from the three format specs; package metadata → `plugin.json`;
-conventions → this knowledge base; the harness design →
-`.agents/knowledge/project-harness/SKILL.md`.
+conventions → this knowledge base; harness premises and decisions →
+`.agents/knowledge/harness-decisions.md`.
 Nothing restates a spec; `AGENTS.md` and the skills point to it.
 
 ## Scope

@@ -66,7 +66,7 @@ skills-check:
 harness-check:
     node scripts/check_harness.ts
 
-# Validate HARNESS.md directories against the format specification (no path: .agents/knowledge/project-harness).
+# Validate HARNESS.md directories against the format specification.
 harness-md-lint *paths:
     node scripts/lint_harness_md.ts "$@"
 
@@ -126,7 +126,7 @@ site-check:
     pnpm --filter ./site run check
 
 # The checks that need neither openspec, the website build, nor betterleaks; the push workflow runs them on every branch but main.
-check-fast: (gen "--check") lint validate skills-check harness-check harness-md-lint test
+check-fast: (gen "--check") lint validate skills-check harness-check test
 
 # Everything CI runs except version-check, which needs the base commit and the release tags.
 check: check-fast spec-check site-check site-build secrets
