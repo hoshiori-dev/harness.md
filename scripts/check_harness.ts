@@ -16,7 +16,6 @@ import {
   readText,
   run,
 } from "./lib/findings.ts";
-import { MAIN_FILE, MARKER_PREFIX, MARKER_TYPE, parse } from "./lib/harness_md.ts";
 import { frontmatter, SKILL_NAME_RE } from "./lib/plugin.ts";
 
 const root = process.cwd();
@@ -24,8 +23,8 @@ const AGENTS_MD_LIMIT = 120;
 const README = "README.md";
 const README_MIRROR = "README.zh.md";
 const KNOWLEDGE = ".agents/knowledge/";
-/** This repository's own harness design: a HARNESS.md inside the knowledge folder. */
-const DESIGN = `${KNOWLEDGE}project-harness/${MAIN_FILE}`;
+/** This repository's harness conditions, cross-layer decisions, and omitted gates. */
+const PREMISES = `${KNOWLEDGE}premises.md`;
 const SPEC = "spec/spec.md";
 const SPEC_MIRROR = "spec/spec.zh.md";
 const LINK_RE = /\[[^\]]*\]\(([^)\s]+)\)/g;
@@ -47,29 +46,11 @@ const docs = tracked.filter(
     (p.startsWith(".agents/skills/") && p.endsWith(".md")) ||
     (p.startsWith("com.") && p.endsWith(".md")),
 );
-// A directory under the knowledge folder whose SKILL.md carries the type
-// marker (both halves) is a HARNESS.md and counts as one
-// unit: the entrypoint names its SKILL.md, and the files inside it are not
-// knowledge files. Its inside belongs to the format validator
-// (`just harness-md-lint`).
-const units = tracked
-  .filter((p) => p.startsWith(KNOWLEDGE) && p.endsWith(`/${MAIN_FILE}`))
-  .filter((p) => {
-    const found = markers(p);
-    return found.prefix && found.type;
-  })
-  .map((p) => `${dirname(p)}/`)
-  // A marked SKILL.md directly in the knowledge folder is no unit: it would
-  // take every knowledge file out of the checks.
-  .filter((unit) => unit !== KNOWLEDGE);
-const unitOf = (path: string) => units.find((unit) => path.startsWith(unit));
 // The files an agent is routed through: a path they name must exist.
-const routed = docs.filter(
-  (p) => p === "AGENTS.md" || (p.startsWith(KNOWLEDGE) && unitOf(p) === undefined),
-);
+const routed = docs.filter((p) => p === "AGENTS.md" || p.startsWith(KNOWLEDGE));
 
 checkEntrypoint();
-checkDesign();
+checkPremises();
 checkLinks();
 checkNamedPaths();
 checkRecipes();
@@ -115,53 +96,22 @@ function checkEntrypoint() {
   }
 }
 
-/** Which of the two marker halves of a HARNESS.md the file carries. */
-function markers(path: string): { prefix: boolean; type: boolean } {
-  const parsed = parse(readText(join(root, path))).frontmatter;
-  const metadata = parsed?.data.metadata;
-  const type =
-    metadata !== null && typeof metadata === "object"
-      ? (metadata as Record<string, unknown>).type
-      : undefined;
-  return {
-    prefix: parsed?.strings.description?.startsWith(MARKER_PREFIX) ?? false,
-    type: type === MARKER_TYPE,
-  };
-}
-
-function checkDesign() {
-  if (!exists(join(root, DESIGN))) {
+function checkPremises() {
+  if (!exists(join(root, PREMISES))) {
     findings.add({
-      file: DESIGN,
-      rule: "design",
+      file: PREMISES,
+      rule: "premises",
       problem: "file is missing.",
-      fix: "restore this repository's harness design; the harness is built from it and `just harness-md-lint` validates it.",
+      fix: `record this repository's harness conditions and cross-layer decisions in ${PREMISES}.`,
     });
     return;
   }
-  const found = markers(DESIGN);
-  if (!found.prefix) {
+  if (exists(join(root, "AGENTS.md")) && !readText(join(root, "AGENTS.md")).includes(PREMISES)) {
     findings.add({
-      file: DESIGN,
-      rule: "design-marker",
-      problem: `the description does not start with \`${MARKER_PREFIX}\`.`,
-      fix: "start the frontmatter description with the marker, in a block scalar; an agent recognises the document by it.",
-    });
-  }
-  if (!found.type) {
-    findings.add({
-      file: DESIGN,
-      rule: "design-marker",
-      problem: `the frontmatter lacks \`metadata.type: ${MARKER_TYPE}\`.`,
-      fix: "add the type marker; without it the directory is checked as ordinary knowledge files.",
-    });
-  }
-  if (exists(join(root, "AGENTS.md")) && !readText(join(root, "AGENTS.md")).includes(DESIGN)) {
-    findings.add({
-      file: DESIGN,
-      rule: "design-named",
-      problem: "not named in AGENTS.md.",
-      fix: `name \`${DESIGN}\` in AGENTS.md as this repository's design; the entrypoint is how an agent finds it.`,
+      file: PREMISES,
+      rule: "premises-routed",
+      problem: "not referenced from AGENTS.md.",
+      fix: `add a when-to-read row pointing at \`${PREMISES}\` so agents open it when checking or changing the harness.`,
     });
   }
 }
@@ -283,11 +233,8 @@ function checkKnowledgeReachable() {
   if (!exists(join(root, "AGENTS.md"))) return;
   const agentsMd = readText(join(root, "AGENTS.md"));
   for (const file of tracked.filter((p) => p.startsWith(KNOWLEDGE) && p.endsWith(".md"))) {
-    // The design document is checkDesign's; of a marked directory only the
-    // main file has to be named.
-    if (file === DESIGN) continue;
-    const unit = unitOf(file);
-    if (unit !== undefined && file !== `${unit}${MAIN_FILE}`) continue;
+    // Checked by checkPremises().
+    if (file === PREMISES) continue;
     if (!agentsMd.includes(file)) {
       findings.add({
         file,
