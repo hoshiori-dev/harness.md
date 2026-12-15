@@ -44,7 +44,7 @@ say the same: the document is not an entrypoint, nothing routes an ordinary
 routine coding task to it, and its body is opened only on demand to design,
 check, or audit a harness. When the user picks a skills directory, an entry
 SHALL state the cost once: its description is listed in every session and
-non-exempt skill checks may report on it.
+ordinary skill checks may report on it.
 
 #### Scenario: Question about when the design is read
 - **WHEN** the user asks whether agents read a Harness Markdown document on every task
@@ -52,7 +52,7 @@ non-exempt skill checks may report on it.
 
 #### Scenario: User picks a skills directory
 - **WHEN** the user names a skills directory as the location of a document
-- **THEN** the entry says once that the client will list the description in every session and that non-exempt skill checks may report on the document, then follows the user's choice
+- **THEN** the entry says once that the client will list the description in every session and that ordinary skill checks may report on the document, then follows the user's choice
 
 #### Scenario: Cost already stated
 - **WHEN** the user confirmed a skills directory after the cost was stated and the work continues

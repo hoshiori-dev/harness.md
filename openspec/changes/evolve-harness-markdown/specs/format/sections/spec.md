@@ -38,4 +38,4 @@
 
 ### Requirement: Sections in other files
 **Reason**: The separate `format/sections` capability is retired, and linked files are already governed as part of the directory unit.
-**Migration**: Covered by "Free-form natural-language body" and "A kind of Agent Skill" in `format/document`.
+**Migration**: Covered by "Free-form natural-language body" and "Agent Skills specification compatibility" in `format/document`.

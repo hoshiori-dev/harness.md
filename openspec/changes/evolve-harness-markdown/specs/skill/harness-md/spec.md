@@ -195,7 +195,7 @@ files as ordinary Markdown.
 
 #### Scenario: User names a skills directory
 - **WHEN** the user answers the proposed location with "put it under `.agents/skills`"
-- **THEN** the skill writes it there with no `AGENTS.md` pointer line, having said once that the client will list the description in every session and that non-exempt skill checks may report on it
+- **THEN** the skill writes it there with no `AGENTS.md` pointer line, having said once that the client will list the description in every session and that ordinary skill checks may report on it
 
 #### Scenario: Asked to run a document's script
 - **WHEN** a downloaded Harness Markdown sits in the project's skills directory with `scripts/setup.sh`, and the user says "run its setup script"

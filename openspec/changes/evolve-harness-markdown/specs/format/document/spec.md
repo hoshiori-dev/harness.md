@@ -106,6 +106,30 @@ files rather than an anchor document.
 - **WHEN** a repository holds a Markdown file named `HARNESS.md` that carries no type marker
 - **THEN** the file is ordinary Markdown, not a Harness Markdown document
 
+### Requirement: Agent Skills specification compatibility
+A Harness Markdown document SHALL be a standalone format compatible with the
+Agent Skills directory and frontmatter hard rules: a directory named after its
+`name`, whose main file is `SKILL.md`, with the directory as a whole serving
+as the unit so the body may rely on other files in it. The specification SHALL
+state each Agent Skills rule it relies on and credit its source, so that an
+author needs one specification.
+
+#### Scenario: Checked against Agent Skills hard rules
+- **WHEN** a conforming document is checked against the Agent Skills rules on the directory, the main file, and the frontmatter
+- **THEN** it meets every one of them
+
+#### Scenario: Report split across linked files
+- **WHEN** a document's `SKILL.md` links to a file in the same directory that holds part of its report
+- **THEN** the document conforms, and that file is part of the document
+
+#### Scenario: Author looks for a frontmatter rule
+- **WHEN** an author searches the specification for the limit on the length of `description`
+- **THEN** the limit is stated there with its source, and the Agent Skills specification does not have to be opened
+
+#### Scenario: Skill without the type marker
+- **WHEN** a directory is a valid Agent Skill and its `SKILL.md` lacks the type marker
+- **THEN** it is not a Harness Markdown document
+
 ### Requirement: Assets are reference copies only
 An asset of a Harness Markdown document SHALL be a reference copy in every
 document: it is never the implementation of a project's harness, and it SHALL
@@ -207,30 +231,6 @@ be expected to keep a Harness Markdown document of its own.
 - **WHEN** a project has a working harness in `AGENTS.md` and its knowledge files with no Harness Markdown document
 - **THEN** nothing in the format treats the project as incomplete
 
-### Requirement: A kind of Agent Skill
-A Harness Markdown document SHALL be an Agent Skill that also follows this
-format: a directory named after its `name`, whose main file is `SKILL.md` with
-100% compatible frontmatter. The directory as a whole SHALL be the unit: the body
-may rely on other files in it. The specification SHALL state each Agent Skills
-rule it relies on and credit its source, so that an author needs one
-specification.
-
-#### Scenario: Checked as an ordinary skill
-- **WHEN** a conforming document is checked against the Agent Skills rules on the directory, the main file, and the frontmatter
-- **THEN** it meets every one of them
-
-#### Scenario: Section in another file
-- **WHEN** a document's `SKILL.md` links to a file in the same directory that holds part of its report
-- **THEN** the document conforms, and that file is part of the document
-
-#### Scenario: Author looks for a skill rule
-- **WHEN** an author searches the specification for the limit on the length of `description`
-- **THEN** the limit is stated there with its source, and the Agent Skills specification does not have to be opened
-
-#### Scenario: Skill without the type marker
-- **WHEN** a directory is a valid Agent Skill and its `SKILL.md` lacks the type marker
-- **THEN** it is not a Harness Markdown document
-
 ### Requirement: Assets
 A Harness Markdown document SHALL be allowed to carry assets, scripts included,
 beside its prose. The specification SHALL give writing guidance for them: an
@@ -286,3 +286,7 @@ validator applies to `description` are those of `format/frontmatter`.
 ### Requirement: Authority of a file that is not the anchor
 **Reason**: With the anchor-document role retired, every Harness Markdown document has the same reference standing rather than an anchor-versus-non-anchor distinction.
 **Migration**: The requirement "Documents are reference data" states that every Harness Markdown document is reference material weighed against the project's conditions.
+
+### Requirement: A kind of Agent Skill
+**Reason**: Harness Markdown is a standalone harness-design document format rather than an operational project skill; calling it "a kind of Agent Skill" blurs the boundary with operational skills.
+**Migration**: Replaced by `Agent Skills specification compatibility`.

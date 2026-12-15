@@ -28,8 +28,8 @@ Markdown and retires the `format/sections` capability.
 - Keep all operational skills (`skills/*`, `.agents/skills/*`, and user project
   skills) strictly under 500 lines and compressed for agents while letting
   Harness Markdown adopt free-form, unlimited-length report prose.
-  Checked by `just skills-check`, `just harness-check`, and `lint_skill.py`
-  unit tests.
+  Checked by `just skills-check` and `just harness-check`, while leaving
+  `project-skill-building` and its `lint_skill.py` untouched.
 - Retire all anchor-document creation, lookup, audit, and write-back paths in
   the plugin, replacing in-repo harness intent with `AGENTS.md` +
   `.agents/knowledge/harness-decisions.md` (conditions, key cross-layer decisions with
@@ -42,8 +42,9 @@ Markdown and retires the `format/sections` capability.
   release version (releases happen in a dedicated version-bump PR).
 - Adding new top-level frontmatter keys or relaxing Agent Skills `name`,
   `description`, `compatibility`, or flat-string `metadata` rules.
-- Modifying the four unaffected daily workflow skills (`spec-driven-development`,
-  `openspec-workflow`, `spec-kit-workflow`, `lightweight-spec-workflow`).
+- Modifying the five daily skills (`project-skill-building`,
+  `spec-driven-development`, `openspec-workflow`, `spec-kit-workflow`,
+  `lightweight-spec-workflow`) or coupling `lint_skill.py` to Harness Markdown.
 - Changing external sibling repositories (`harness.hub`,
   `prototype-driven-development`, `pro-designer`), which adapt after Stage 2
   merges.
@@ -77,15 +78,16 @@ Markdown and retires the `format/sections` capability.
    Rejected: falling back to cwd in Python while failing in TypeScript, which
    would cause the two implementations of `cli/lint` to diverge.
 
-4. **Carve out Harness Markdown in `lint_skill.py` by two-half type marker.**
-   `project-skill-building`'s `lint_skill.py` keeps the `<500`-line and
-   `<5000`-token operational body-size checks for every ordinary skill, and
-   skips only body-size warnings when `SKILL.md` carries both halves of the
-   Harness Markdown marker (`[Harness Markdown]` and
-   `metadata.type: harness-markdown`), while still enforcing Agent Skills
-   frontmatter and link rules.
-   Rejected: relaxing body-size limits for all skills or maintaining two
-   separate frontmatter linters.
+4. **Keep `project-skill-building` and `lint_skill.py` uncoupled from Harness Markdown.**
+   Harness Markdown is a standalone harness-design document format compatible
+   with the Agent Skills directory and frontmatter hard rules—not an operational
+   project skill—so `project-skill-building` and its `lint_skill.py` lint
+   operational project skills only and stay untouched (while `lint_harness_md.py`
+   validates Harness Markdown, and ordinary skill linters warning on a long
+   Harness Markdown directory placed inside `.agents/skills/` is an expected cost
+   stated upfront).
+   Rejected: adding `[Harness Markdown]` + `metadata.type: harness-markdown`
+   body-size exemptions into `project-skill-building` and `lint_skill.py`.
 
 5. **Retire the `SECTIONS` constant and home-page outline together.**
    `scripts/lib/harness_md.ts`, `skills/harness-md/scripts/lint_harness_md.py`,
@@ -109,13 +111,11 @@ Markdown and retires the `format/sections` capability.
 - **Shared skill blocks & scripts**: `.agents/knowledge/shared-blocks.md`,
   `.agents/knowledge/plugin-architecture.md`, `.agents/knowledge/skill-quality.md`,
   `scripts/check_skills.ts` (and tests) where `HARNESS.md` / anchor wording or
-  marker constants appear, plus `skills/project-skill-building/scripts/lint_skill.py`
-  and its test.
+  marker constants appear.
 - **Shipped skills**: `skills/harness-md/` (`SKILL.md`, `references/writing.md`,
   `assets/SKILL.skeleton.md`), `skills/harness-create/`, `skills/harness-improve/`,
   `skills/harness-distill/`, `skills/harness-adopt/`, `skills/harness-architecture/`,
-  `skills/harness-md-clean/`, all 7 `skills/*-building/`, and
-  `skills/project-skill-building/`.
+  `skills/harness-md-clean/`, and all 7 `skills/*-building/`.
 - **Client-specific & generated files**:
   - Hand-written under `com.anthropic.claude-code/`:
     `com.anthropic.claude-code/agents/harness-reader.md` and

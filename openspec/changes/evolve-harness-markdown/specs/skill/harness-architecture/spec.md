@@ -80,7 +80,7 @@ file.
 
 #### Scenario: Document in a skills directory
 - **WHEN** the user asks whether to move a Harness Markdown document into `.claude/skills/` so that agents find it
-- **THEN** the answer says the client would list its description in every session (requiring explicit routine-task exclusion) and non-exempt skill checks could report on it, leaves the choice to the user, recommends no skills directory, and moves no file
+- **THEN** the answer says the client would list its description in every session (requiring explicit routine-task exclusion) and ordinary skill checks could report on it, leaves the choice to the user, recommends no skills directory, and moves no file
 
 ## ADDED Requirements
 
