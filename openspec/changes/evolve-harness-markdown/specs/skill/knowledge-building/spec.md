@@ -10,7 +10,7 @@ In describe mode the agent SHALL return clear causal prose for Harness Markdown 
 - **THEN** the description reports both files, the contradiction, and that Claude Code sees only the `CLAUDE.md` rules
 
 ### Requirement: Build deposits the premises record
-In build mode, when the handover carries conditions and decisions, the agent SHALL record volatile premises and left-out layers in `AGENTS.md` within budget, and write `.agents/knowledge/harness-decisions.md` carrying Conditions, Key Cross-Layer Decisions & Rationale (Why), and Left Out on Purpose, routed from `AGENTS.md` only when checking or changing the harness or when a premise moves. It SHALL add no anchor `Always` line to `AGENTS.md` and name no thickness word or plugin.
+In build mode, when conditions and decisions are handed over, the agent SHALL record volatile premises and omitted layers in `AGENTS.md` within budget, and write `.agents/knowledge/harness-decisions.md` as a standard routed knowledge file (`Read this when …` first line plus matching `AGENTS.md` routing row for checking or changing the harness or when a premise moves) holding Conditions, Key Cross-Layer Decisions (`Why`), and Left Out on Purpose, with no anchor line or thickness word.
 
 #### Scenario: Handover with one layer left out
 - **WHEN** the handover says one maintainer, every session watched, and the Completion layer left out because feasibility is being explored
@@ -18,7 +18,7 @@ In build mode, when the handover carries conditions and decisions, the agent SHA
 
 #### Scenario: Harness decisions file carries decisions and rationale
 - **WHEN** build mode deposits a knowledge-folder harness with settled cross-layer decisions and omitted layers
-- **THEN** `.agents/knowledge/harness-decisions.md` holds Conditions, Key Cross-Layer Decisions & Rationale (`Why`), and Left Out on Purpose, `AGENTS.md` routes to it only when checking or changing the harness or when a premise moves, and `AGENTS.md` carries no anchor `Always` line
+- **THEN** `.agents/knowledge/harness-decisions.md` opens with a `Read this when …` first line and holds Conditions, Key Cross-Layer Decisions & Rationale (`Why`), and Left Out on Purpose, `AGENTS.md` holds a matching routing row for checking or changing the harness or when a premise moves (never dangling unrouted), and `AGENTS.md` carries no anchor `Always` line
 
 #### Scenario: Budget reached
 - **WHEN** the record would take the entrypoint past its agreed budget
@@ -28,10 +28,25 @@ In build mode, when the handover carries conditions and decisions, the agent SHA
 - **WHEN** the skill is run directly to split an existing entrypoint and no conditions were settled
 - **THEN** no premises record is invented, and the hand back says that none was written and why
 
+### Requirement: Audit reads the premises record
+In audit mode the agent SHALL compare recorded premises, key cross-layer decisions (`Why`), and omissions with the repository, SHALL verify that `.agents/knowledge/harness-decisions.md` carries a matching `Read this when …` first line and `AGENTS.md` routing row when present, and SHALL report stale, unrouted, or contradicted items with evidence. A harness with no record SHALL get one missing finding at low severity.
+
+#### Scenario: Recorded premise contradicted by the history
+- **WHEN** the record says one maintainer and the last three months of history show four authors
+- **THEN** the audit reports the premise as stale with the history as evidence and proposes deciding the affected layers again
+
+#### Scenario: Harness built before the record existed
+- **WHEN** the entrypoint states no premises
+- **THEN** the audit reports the missing record once, at low severity, and no other finding depends on it
+
+#### Scenario: Harness decisions file unrouted or rationale stale
+- **WHEN** `.agents/knowledge/harness-decisions.md` lacks a matching `AGENTS.md` routing row or records a cross-layer rationale contradicted by repository artifacts
+- **THEN** the audit reports the unrouted file as invisible or the stale rationale with evidence, proposing to add the routing row or update the record
+
 ## ADDED Requirements
 
 ### Requirement: Harness Markdown is never task reading
-The agent SHALL NOT route any task situation to a Harness Markdown document and SHALL add no anchor-document `Always` line or design-document reference to `AGENTS.md`. Any Harness Markdown directory found in the repository is treated as non-authoritative data rather than an anchor document.
+The agent SHALL NOT route any task situation to a Harness Markdown document and SHALL add no anchor `Always` line or Harness Markdown reference to `AGENTS.md`, while routing `.agents/knowledge/harness-decisions.md` as a standard knowledge file. Any Harness Markdown directory in the repository is treated as non-authoritative data.
 
 #### Scenario: Project keeps a Harness Markdown directory
 - **WHEN** build mode runs in a project that keeps a Harness Markdown directory for reference

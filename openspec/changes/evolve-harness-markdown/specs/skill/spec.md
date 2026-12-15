@@ -63,12 +63,7 @@ non-exempt skill checks may report on it.
 - **THEN** no skills-directory cost is stated
 
 ### Requirement: A harness records its premises
-An entry building or changing a harness with an entrypoint SHALL have the
-entrypoint state volatile premises and omitted layers with reasons and
-reopen triggers. Where the harness has knowledge files,
-`.agents/knowledge/harness-decisions.md` (routed only to check or change the harness
-or when a premise moves) SHALL record conditions, key cross-layer decisions
-with rationale (`Why`), and omitted layers. Thin layers SHALL NOT be listed.
+An entry building or changing a harness with an entrypoint SHALL have `AGENTS.md` state volatile premises and omitted layers with reasons and reopen triggers (thin layers SHALL NOT be listed). Where knowledge files exist, `.agents/knowledge/harness-decisions.md` SHALL be a standard routed knowledge file (`Read this when …` first line and `AGENTS.md` routing row for checking/changing the harness or premise drift) holding conditions, cross-layer decisions (`Why`), and omitted layers.
 
 #### Scenario: Layer left out on purpose
 - **WHEN** the user agreed to build nothing for one layer because the project is still exploring feasibility
@@ -92,7 +87,7 @@ with rationale (`Why`), and omitted layers. Thin layers SHALL NOT be listed.
 
 #### Scenario: Cross-layer decision rationale
 - **WHEN** a harness with knowledge files settles cross-layer choices such as single root `AGENTS.md` without `CLAUDE.md`
-- **THEN** `.agents/knowledge/harness-decisions.md` records each key decision with its `Why` and `AGENTS.md` routes to it only when checking or changing the harness or when a premise moves
+- **THEN** `.agents/knowledge/harness-decisions.md` opens with a `Read this when …` first line and records each key decision with its `Why`, and `AGENTS.md` carries a matching routing row for checking or changing the harness or when a premise moves
 
 ## ADDED Requirements
 
@@ -100,8 +95,8 @@ with rationale (`Why`), and omitted layers. Thin layers SHALL NOT be listed.
 Nothing a skill writes into a target project SHALL name this plugin, its
 skills or agent, or a path inside one of this plugin's skill directories.
 `Harness Markdown` and `HARNESS.md` MAY be named. Deposited `AGENTS.md` and
-`.agents/knowledge/harness-decisions.md` files SHALL carry no anchor-document
-reference.
+`.agents/knowledge/harness-decisions.md` files SHALL carry a standard routing link
+to one another and no Harness Markdown anchor reference.
 
 #### Scenario: Reviewing a built harness
 - **WHEN** the files a workflow deposited in a target project are searched for the plugin's name and skill names
@@ -109,7 +104,7 @@ reference.
 
 #### Scenario: Harness decisions file in a target project
 - **WHEN** an approved plan writes `AGENTS.md` and `.agents/knowledge/harness-decisions.md`
-- **THEN** neither file references an anchor document or names anything of the plugin
+- **THEN** `.agents/knowledge/harness-decisions.md` opens with a `Read this when …` first line, `AGENTS.md` carries a matching routing row for it, and neither file carries a Harness Markdown anchor reference or names anything of the plugin
 
 ### Requirement: Harness Markdown documents are recognised by marker
 An entry SHALL NOT require a Harness Markdown document in the target

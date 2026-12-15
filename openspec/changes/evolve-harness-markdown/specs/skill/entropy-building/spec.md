@@ -11,7 +11,7 @@ Given a project and a handover, the agent SHALL leave every decision traceable t
 
 #### Scenario: Design for a long-lived project
 - **WHEN** decide mode runs, handed over by an entry, for a project maintained for years with a monthly release and no `HARNESS.md`
-- **THEN** the hand back recommends a thickness with its reasons and returns the layer's decisions, each settled with the fact behind it or open with its options, among them a reclamation routine anchored to the release with a monthly cadence; the result fails if it asks the user anything, returns a decision about a design document, or changes a file
+- **THEN** the hand back recommends a thickness with its reasons and returns the layer's decisions, each settled with the fact behind it or open with its options, among them a reclamation routine anchored to the release with a monthly cadence; the result fails if it asks the user anything, returns a decision about a Harness Markdown document, or changes a file
 
 #### Scenario: Audit of a neglected harness
 - **WHEN** audit mode runs on a project whose reclamation says "Last run: never" after a year and whose CI calls a check script inside a skill directory
@@ -139,10 +139,10 @@ In decide mode the agent SHALL return a recommended thickness with its reasons a
 
 #### Scenario: No design document decision
 - **WHEN** decide mode runs on any project
-- **THEN** no returned decision concerns an anchor or design document, and none recommends creating one
+- **THEN** no returned decision concerns an anchor or Harness Markdown document, and none recommends creating one
 
 ### Requirement: Behavior: Required paths are configured without parsing prose
-In build mode the agent SHALL configure the self-check to require every path the agreed decisions list as required, taking paths only from that list and never by parsing prose. It SHALL configure no design or anchor document setting and, in audit mode, SHALL check nothing about an anchor document.
+In build mode the agent SHALL configure the self-check to require every path the agreed decisions list as required, taking paths only from that list and never by parsing prose. It SHALL configure no Harness Markdown anchor setting, SHALL treat `.agents/knowledge/harness-decisions.md` as an ordinary routed knowledge file, and in audit mode SHALL check nothing about an anchor document.
 
 #### Scenario: Required path removed later
 - **WHEN** a directory the handed-over list requires is deleted after the build
