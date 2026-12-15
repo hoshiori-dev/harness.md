@@ -60,9 +60,7 @@ but still updates the mirror and the skill's copy in the same change.
    has no case. A case holds placeholder text, never a worked design.
    An expectation changes only because the rule changed,
    never to make an implementation pass.
-7. `.agents/knowledge/project-harness/`,
-   when the change makes it non-conforming.
-8. The layer list in `scripts/lib/layers.ts`
+7. The layer list in `scripts/lib/layers.ts`
    and `.agents/knowledge/plugin-architecture.md` when a layer section is added,
    renamed, or removed; that is also a skill catalog change.
 
@@ -70,7 +68,6 @@ but still updates the mirror and the skill's copy in the same change.
 
 `just test` (the unit tests of both validators),
 `just skills-check` (the specification copy),
-`just harness-md-lint` (`.agents/knowledge/project-harness`),
 `just harness-check` (the mirror's heading structure), then `just check`.
 
 ## Rules that bind every format change

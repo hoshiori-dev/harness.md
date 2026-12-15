@@ -190,8 +190,8 @@ Codex 和 Antigravity 的插件目前还不能包含 Agent，在这两个客户�
 ## 开发
 
 打开开发容器，运行 `just check`。这个仓库对自己用的是同一套方法：
-[HARNESS.md](.agents/knowledge/project-harness/SKILL.md) 是它的 harness 设计，
-[AGENTS.md](AGENTS.md) 是 Agent 的起点。
+[AGENTS.md](AGENTS.md) 是 Agent 的起点，
+[harness 决策](.agents/knowledge/harness-decisions.md)记下 harness 的条件与跨层决定。
 变更怎样提出和评审，见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 许可证

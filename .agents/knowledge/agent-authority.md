@@ -6,9 +6,8 @@ or changing a remote setting;
 when an action is refused;
 and whenever unsure whether an action is yours to take.
 
-The design behind this policy
-is the Authority section of
-`.agents/knowledge/project-harness/SKILL.md`
+The design rationale behind this policy lives in
+`.agents/knowledge/harness-decisions.md`
 (2026-11-11; the agent's own task end to end since 2026-11-12).
 The dev container and the scope of the `gh` token decide what an agent *can* do;
 this file decides what it *may* do, and it is the narrower of the two.
