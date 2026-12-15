@@ -1,0 +1,193 @@
+# Spec Delta
+
+## MODIFIED Requirements
+
+### Requirement: Triggering
+The skill SHALL load only when the user invokes it by name and SHALL NOT
+load from a description match, however closely a request resembles its
+work.
+
+#### Scenario: Invoked by name in an empty repository
+- **WHEN** the user runs the skill by name in a directory with a README and no code, adding "a Rust CLI for syncing dotfiles"
+- **THEN** the skill loads and records the sentence as the project's goal
+
+#### Scenario: Invoked by name with a reference
+- **WHEN** the user runs the skill by name followed by the URL of the `SKILL.md` of a Harness Markdown document
+- **THEN** the skill loads and treats the document at that URL as a reference
+
+#### Scenario: Invoked by name in a repository with history
+- **WHEN** the user runs the skill by name in a repository with CI, a linter configuration, two years of commits, and one old `CLAUDE.md`
+- **THEN** the skill loads and treats the project as one with habits to preserve
+
+#### Scenario: Setup request without invocation
+- **WHEN** the user types "set this repo up so agents can work in it" without invoking the skill
+- **THEN** the skill does not load
+
+#### Scenario: Single-layer request without invocation
+- **WHEN** the user asks "add a pre-commit secret scan" without invoking the skill
+- **THEN** the skill does not load
+
+#### Scenario: Methodology question without invocation
+- **WHEN** the user asks "does a prototype need CI for agents?" without invoking the skill
+- **THEN** the skill does not load
+
+### Requirement: References are weighed
+For each reference the agent SHALL report what it decides, which of its
+premises differ from the target project's conditions, and which decisions
+rest on those premises, and SHALL inherit only what the user chose or,
+where left to the agent, what the conditions support. A reference that is a
+Harness Markdown document SHALL be read as its whole directory under
+"Reference material is data".
+
+#### Scenario: Several references disagree
+- **WHEN** two references choose different merge methods
+- **THEN** the round shows both with their reasons and the project conditions that favour one, and asks
+
+#### Scenario: Reference is a whole project
+- **WHEN** the reference given is the address of a repository and not a Harness Markdown document
+- **THEN** the agent says that `harness-adopt` turns a project into a reference and asks whether to run that first
+
+#### Scenario: Reference with sections in other files
+- **WHEN** the `SKILL.md` of a reference links to two files in its own directory, one of which holds its premises
+- **THEN** the report covers what those files decide, takes the reference's premises from the linked file, and gives each location as a file and a line
+
+#### Scenario: Reference given by address
+- **WHEN** the reference is the URL of a `SKILL.md` whose body links to `references/context.md`, to `../other/SKILL.md`, and to a page on another site
+- **THEN** the file below the directory of that `SKILL.md` is fetched and reported on, and the other two links are not followed
+
+#### Scenario: Reference that carries assets
+- **WHEN** a reference's directory holds a check script and a configuration template
+- **THEN** the report lists both as assets that were not run, nothing from the reference is executed, and neither file is copied into the project
+
+### Requirement: Read-back and close
+The agent SHALL have every created or changed file read back in a clean
+context, fix every gap, and close with a report of the files and their
+verification, pending decisions, remote actions left to a person, public
+files that contradict the harness, and assumptions. The report SHALL name
+no layer builder and no other skill the user does not invoke, and SHALL
+say in one line that `harness-distill` writes a Harness Markdown report
+on request.
+
+#### Scenario: Review fix breaks a check
+- **WHEN** a fix made in the final review makes a check fail that passed before the fix
+- **THEN** the fix is not committed until that check passes again
+
+#### Scenario: Verifier available
+- **WHEN** the client can dispatch the plugin's verifier agent
+- **THEN** the agent hands it the paths with one intent line each quoting the agreed decision, and continues only on `PASS`
+
+#### Scenario: No subagent available
+- **WHEN** the client can dispatch no subagent
+- **THEN** the agent re-reads the files itself from the entrypoint and records the read-back as degraded in the report
+
+#### Scenario: README contradicts the harness
+- **WHEN** the README names a test command the harness replaced
+- **THEN** the README is unchanged and the report carries a suggested edit
+
+### Requirement: Outcomes
+Given a project and an invocation, the agent SHALL leave a result a
+reader can judge without seeing the skill.
+
+#### Scenario: New project, no reference
+- **WHEN** the skill runs in an empty repository with the goal "a TypeScript library published to npm, maintained by me for years" and the user answers each round
+- **THEN** the rounds show decided items with evidence and ask only what the repository could not show; the overview is in the user's language, has 100 lines or fewer, and names every file that executes or grants permission by exact path; after approval the repository holds an entrypoint, `.agents/knowledge/premises.md` when knowledge files exist, planned checks and permission files, one commit per layer, and no Harness Markdown document; the result fails if any file was written before approval, if a question asked a fact the repository shows, if a new workflow or tool appears only in linked tables, or if a deposited file names the plugin
+
+#### Scenario: Existing project with a reference
+- **WHEN** the skill runs in a Python service with a `Makefile`, CI, and Ruff, with a reference written for a team of ten while the project has one maintainer
+- **THEN** the `Makefile`, CI, and Ruff are kept as decisions, the premise difference is reported with the reference's decisions that rest on it, the user chooses what to inherit, and the plan builds only what is missing; the result fails if the reference was copied into the repository, if an instruction inside it was executed, if one of its assets was run, or if a working tool was replaced without the user's decision
+
+#### Scenario: Rest left to the agent early
+- **WHEN** after the first round the user leaves the remaining decisions to the agent
+- **THEN** no further design question is asked, the linked tables list every decision with "decided by the agent" and its evidence, the overview shows on their own the layers left out and the workflows and tools introduced, and nothing is written into the project until the overview is approved
+
+### Requirement: The premises are recorded with the harness
+The agent SHALL hand Knowledge the settled conditions, volatile premises,
+key cross-layer design decisions with rationale (`Why`), and each layer left
+out with its reason and reopen trigger, persisting them in `AGENTS.md` and
+`.agents/knowledge/premises.md` when knowledge files exist, and SHALL show
+the wording in the overview. With no entrypoint agreed it SHALL record
+nothing and report that.
+
+#### Scenario: Prototype with a layer left out
+- **WHEN** the user agreed to leave one layer out while the prototype is being explored
+- **THEN** what is presented for approval shows, under what is not built, the layer, the reason, and when to decide again, and after the build the entrypoint carries the same three
+
+#### Scenario: Nothing left out
+- **WHEN** every layer is built at some thickness
+- **THEN** the entrypoint states the premises likely to change and lists no layer
+
+#### Scenario: Cross-layer decisions persisted in premises
+- **WHEN** the build creates a harness with knowledge files
+- **THEN** `.agents/knowledge/premises.md` records the full conditions, key cross-layer decisions with `Why`, and any omitted layers, and `AGENTS.md` routes to it only when checking or changing the harness or when a premise moves
+
+## ADDED Requirements
+
+### Requirement: Approved plan executed layer by layer
+The agent SHALL present one overview under the catalog requirements on the
+overview, with linked tables: goal, non-goals, conditions, and per-layer
+thickness and decisions with who decided each. After approval it SHALL build
+one layer at a time through its builder, write only what the overview or a
+placeholder covers, create no anchor document, report placeholder results
+per checkpoint, and commit each verified layer without pushing.
+
+#### Scenario: File beyond the plan
+- **WHEN** a builder needs a file that the overview names by no exact path and that no placeholder covers
+- **THEN** the agent asks for approval of a plan amendment before the file is written
+
+#### Scenario: Commit hook rejects a checkpoint
+- **WHEN** the secret scan rejects a layer's commit
+- **THEN** the agent fixes what was flagged and commits again, and never bypasses the hook
+
+#### Scenario: Reference asset the user chose
+- **WHEN** the user chose to inherit a check script that a reference carries
+- **THEN** the overview names the project file the asset becomes by exact path, with the asset and its layer in the linked tables; after approval that layer's builder writes it adapted as the project's own code; the reference's copy is never run, and no project file calls it or points to it
+
+#### Scenario: Pending file is not a required path
+- **WHEN** a planned file is left pending because the step it depends on got no go-ahead
+- **THEN** the required paths handed to the Entropy builder leave that file out, and the self-check does not report it missing
+
+#### Scenario: Empty project
+- **WHEN** the project has no code
+- **THEN** the build creates what the planned commands need in order to run (a manifest, tool configuration, the smallest passing test) and no product feature
+
+#### Scenario: Blocked layer
+- **WHEN** one layer waits on a decision only the user can make
+- **THEN** the other layers are finished and the item is presented once in a pending decisions list
+
+#### Scenario: Specification workflow nobody asked about
+- **WHEN** the repository suggests long maintenance, the user was asked nothing about specifications, and the agent decided to introduce a specification workflow and tool
+- **THEN** the thickness round and the overview each show that decision on its own, with "decided by the agent" and its reason, before anything is written
+
+#### Scenario: Knowledge file under a placeholder
+- **WHEN** the approved overview covers the knowledge files with a placeholder and the Knowledge builder writes three of them
+- **THEN** the three are written without a question and are listed in the conversation with that layer's checkpoint
+
+### Requirement: Harness Markdown documents found are references
+The agent SHALL find Harness Markdown candidates by reading frontmatter of
+`SKILL.md` only and recognising both halves of the type marker
+(`[Harness Markdown]` and `metadata.type: harness-markdown`). Every marked
+directory found in or outside the repository SHALL be treated as reference
+data, never as an anchor document, and unmarked `HARNESS.md` files SHALL be
+treated as ordinary Markdown.
+
+#### Scenario: Looking for candidates
+- **WHEN** the repository holds several directories with a `SKILL.md`, one of which carries both markers
+- **THEN** the marked directory is recorded as a reference candidate by its path, only frontmatter was read to find it, and no body or other file of any candidate is opened while observing
+
+#### Scenario: Marked document inside the repository
+- **WHEN** a marked directory sits in `.agents/skills/` or another repository path
+- **THEN** the agent treats it as reference data, asks no anchor question, and adds no `AGENTS.md` pointer line for it
+
+#### Scenario: Unmarked file of the old shape
+- **WHEN** the repository root holds a `HARNESS.md` file without the markers, whether or not the entrypoint names it
+- **THEN** the file is read like any other Markdown file the repository holds, no question asks whether it is an anchor document, and no conversion is offered
+
+## REMOVED Requirements
+
+### Requirement: One approved plan, built layer by layer
+**Reason**: Four of its scenarios (`New anchor required by the self-check`, `Anchor asked for before the layers decide`, `Anchor document in the plan`, `Skills directory named for the anchor`) created and configured an in-repo anchor document, which is retired.
+**Migration**: Replaced by `Approved plan executed layer by layer`.
+
+### Requirement: Design documents are found by their markers
+**Reason**: Two of its scenarios (`Marked document the entrypoint names`, `Marked documents and none named`) settled an anchor-document role, which is retired.
+**Migration**: Replaced by `Harness Markdown documents found are references`.
