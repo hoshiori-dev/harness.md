@@ -90,7 +90,7 @@ reader can judge without seeing the skill.
 
 #### Scenario: New project, no reference
 - **WHEN** the skill runs in an empty repository with the goal "a TypeScript library published to npm, maintained by me for years" and the user answers each round
-- **THEN** the rounds show decided items with evidence and ask only what the repository could not show; the overview is in the user's language, has 100 lines or fewer, and names every file that executes or grants permission by exact path; after approval the repository holds an entrypoint, `.agents/knowledge/premises.md` when knowledge files exist, planned checks and permission files, one commit per layer, and no Harness Markdown document; the result fails if any file was written before approval, if a question asked a fact the repository shows, if a new workflow or tool appears only in linked tables, or if a deposited file names the plugin
+- **THEN** the rounds show decided items with evidence and ask only what the repository could not show; the overview is in the user's language, has 100 lines or fewer, and names every file that executes or grants permission by exact path; after approval the repository holds an entrypoint, `.agents/knowledge/harness-decisions.md` when knowledge files exist, planned checks and permission files, one commit per layer, and no Harness Markdown document; the result fails if any file was written before approval, if a question asked a fact the repository shows, if a new workflow or tool appears only in linked tables, or if a deposited file names the plugin
 
 #### Scenario: Existing project with a reference
 - **WHEN** the skill runs in a Python service with a `Makefile`, CI, and Ruff, with a reference written for a team of ten while the project has one maintainer
@@ -104,7 +104,7 @@ reader can judge without seeing the skill.
 The agent SHALL hand Knowledge the settled conditions, volatile premises,
 key cross-layer design decisions with rationale (`Why`), and each layer left
 out with its reason and reopen trigger, persisting them in `AGENTS.md` and
-`.agents/knowledge/premises.md` when knowledge files exist, and SHALL show
+`.agents/knowledge/harness-decisions.md` when knowledge files exist, and SHALL show
 the wording in the overview. With no entrypoint agreed it SHALL record
 nothing and report that.
 
@@ -116,9 +116,9 @@ nothing and report that.
 - **WHEN** every layer is built at some thickness
 - **THEN** the entrypoint states the premises likely to change and lists no layer
 
-#### Scenario: Cross-layer decisions persisted in premises
+#### Scenario: Cross-layer decisions persisted in harness-decisions
 - **WHEN** the build creates a harness with knowledge files
-- **THEN** `.agents/knowledge/premises.md` records the full conditions, key cross-layer decisions with `Why`, and any omitted layers, and `AGENTS.md` routes to it only when checking or changing the harness or when a premise moves
+- **THEN** `.agents/knowledge/harness-decisions.md` records the full conditions, key cross-layer decisions with `Why`, and any omitted layers, and `AGENTS.md` routes to it only when checking or changing the harness or when a premise moves
 
 ## ADDED Requirements
 

@@ -6,8 +6,8 @@
 Given a project and a handover, the agent SHALL leave every decision traceable to an agreed decision, the project's conditions, or an observed fact, and every deposited mechanism reachable from the entrypoint and owned by the project.
 
 #### Scenario: Build with a sync table and a self-check
-- **WHEN** build mode runs with agreed decisions naming a sync table, the three drift dispositions, a Python self-check under `scripts/` run by `just harness-check`, and a premises knowledge file kept in step, with the list of required paths
-- **THEN** the entrypoint holds one keep-in-sync section with the dispositions, the ruling rule, and complete rows; the script exists with every setting filled, including the required paths and the premises route; the recipe is part of the aggregate check and a CI job runs it; the first output is in the hand back; nothing deposited calls a file inside one of the plugin's skill directories or inside a Harness Markdown directory; and no file the plan does not list was written
+- **WHEN** build mode runs with agreed decisions naming a sync table, the three drift dispositions, a Python self-check under `scripts/` run by `just harness-check`, and `.agents/knowledge/harness-decisions.md` kept in step, with the list of required paths
+- **THEN** the entrypoint holds one keep-in-sync section with the dispositions, the ruling rule, and complete rows; the script exists with every setting filled, including the required paths and the `harness-decisions.md` route; the recipe is part of the aggregate check and a CI job runs it; the first output is in the hand back; nothing deposited calls a file inside one of the plugin's skill directories or inside a Harness Markdown directory; and no file the plan does not list was written
 
 #### Scenario: Design for a long-lived project
 - **WHEN** decide mode runs, handed over by an entry, for a project maintained for years with a monthly release and no `HARNESS.md`
@@ -191,4 +191,4 @@ In audit mode the agent SHALL compare what keeps the harness in step with the pr
 
 ### Requirement: Script: check_harness.py takes the design document as a directory
 **Reason**: Anchor-document and `DESIGN_DOC` special cases are retired from `check_harness.py`; the self-check takes no design-document path or validator setting and grants no directory unit exemptions.
-**Migration**: Remove `DESIGN_DOC` settings and unit exemptions from `check_harness.py`, and verify the routed premises knowledge file as an ordinary knowledge file instead.
+**Migration**: Remove `DESIGN_DOC` settings and unit exemptions from `check_harness.py`, and verify `.agents/knowledge/harness-decisions.md` as an ordinary knowledge file instead.

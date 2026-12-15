@@ -56,7 +56,7 @@ per decision, and SHALL change no file.
 
 #### Scenario: Design and artifact disagree
 - **WHEN** asked which is right when a Harness Markdown document in the repository and a permission file disagree about pushing
-- **THEN** the answer says live harness intent lives in `AGENTS.md` and `.agents/knowledge/premises.md` while facts come from code, and that any Harness Markdown document is reference data to weigh rather than an anchor document
+- **THEN** the answer says live harness intent lives in `AGENTS.md` and `.agents/knowledge/harness-decisions.md` while facts come from code, and that any Harness Markdown document is reference data to weigh rather than an anchor document
 
 #### Scenario: Label offered as a reason
 - **WHEN** the user says "it's only research code, so no checks"
@@ -86,7 +86,7 @@ file.
 
 ### Requirement: Where harness intent lives
 The agent SHALL answer that a project's live harness intent lives in
-`AGENTS.md`, `.agents/knowledge/premises.md`, and the harness artifacts;
+`AGENTS.md`, `.agents/knowledge/harness-decisions.md`, and the harness artifacts;
 that facts come from code; that every Harness Markdown document wherever it
 sits (including `.agents/skills/` or a knowledge folder) is reference data
 with no authority over the project; and that its assets are reference
@@ -98,7 +98,7 @@ copies never run in place.
 
 #### Scenario: Project without a design file
 - **WHEN** asked "we have no Harness Markdown file, is our harness incomplete?"
-- **THEN** the answer says no, explains that live intent lives in `AGENTS.md` and `.agents/knowledge/premises.md` while Harness Markdown is for portable summaries or references, and does not recommend creating one unless asked
+- **THEN** the answer says no, explains that live intent lives in `AGENTS.md` and `.agents/knowledge/harness-decisions.md` while Harness Markdown is for portable summaries or references, and does not recommend creating one unless asked
 
 #### Scenario: Document placed inside the project
 - **WHEN** asked whether a Harness Markdown document placed in `.agents/skills/` or `.agents/knowledge/` now binds the project

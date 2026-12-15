@@ -10,15 +10,15 @@ In describe mode the agent SHALL return clear causal prose for Harness Markdown 
 - **THEN** the description reports both files, the contradiction, and that Claude Code sees only the `CLAUDE.md` rules
 
 ### Requirement: Build deposits the premises record
-In build mode, when the handover carries conditions and decisions, the agent SHALL record volatile premises and left-out layers in `AGENTS.md` within budget, and write a premises knowledge file carrying Conditions, Key Cross-Layer Decisions & Rationale (Why), and Left Out on Purpose, routed from `AGENTS.md` only when checking or changing the harness or when a premise moves. It SHALL add no anchor `Always` line to `AGENTS.md` and name no thickness word or plugin.
+In build mode, when the handover carries conditions and decisions, the agent SHALL record volatile premises and left-out layers in `AGENTS.md` within budget, and write `.agents/knowledge/harness-decisions.md` carrying Conditions, Key Cross-Layer Decisions & Rationale (Why), and Left Out on Purpose, routed from `AGENTS.md` only when checking or changing the harness or when a premise moves. It SHALL add no anchor `Always` line to `AGENTS.md` and name no thickness word or plugin.
 
 #### Scenario: Handover with one layer left out
 - **WHEN** the handover says one maintainer, every session watched, and the Completion layer left out because feasibility is being explored
 - **THEN** the entrypoint states the two premises, says that agreeing a change in writing before work was left out and why, says to decide again when the prototype is kept or its goal can be stated, and tells the agent to say so first when one of these stops holding
 
-#### Scenario: Premises knowledge file carries decisions and rationale
+#### Scenario: Harness decisions file carries decisions and rationale
 - **WHEN** build mode deposits a knowledge-folder harness with settled cross-layer decisions and omitted layers
-- **THEN** the premises knowledge file holds Conditions, Key Cross-Layer Decisions & Rationale (`Why`), and Left Out on Purpose, `AGENTS.md` routes to it only when checking or changing the harness or when a premise moves, and `AGENTS.md` carries no anchor `Always` line
+- **THEN** `.agents/knowledge/harness-decisions.md` holds Conditions, Key Cross-Layer Decisions & Rationale (`Why`), and Left Out on Purpose, `AGENTS.md` routes to it only when checking or changing the harness or when a premise moves, and `AGENTS.md` carries no anchor `Always` line
 
 #### Scenario: Budget reached
 - **WHEN** the record would take the entrypoint past its agreed budget

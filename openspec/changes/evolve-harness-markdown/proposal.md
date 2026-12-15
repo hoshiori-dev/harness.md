@@ -63,9 +63,9 @@ End state:
   `link-missing`, `file-unreachable`); removes the 4 heading warning codes
   (`title-missing`, `title-multiple`, `section-duplicate`, `section-order`);
   and exits 2 when no path argument is passed.
-- **Anchor role retired; `premises.md` upgraded**: The anchor-document concept
+- **Anchor role retired; `harness-decisions.md` upgraded**: The anchor-document concept
   is removed from the format, skills, agents, and site. In-repo harness
-  intent lives in `AGENTS.md` plus on-demand `.agents/knowledge/premises.md`
+  intent lives in `AGENTS.md` plus on-demand `.agents/knowledge/harness-decisions.md`
   (recording conditions, key cross-layer decisions with rationale, and
   omissions).
 - **Website (`site`)**: The home page and `/llms.txt` present Harness Markdown
@@ -88,7 +88,7 @@ None.
 - `cli/lint`: Update marker errors, remove the 4 heading warnings, and exit 2
   when no path is passed.
 - `skill` (catalog + 15 skills): Remove anchor-document rules, upgrade
-  `premises.md` requirements, adopt Harness Markdown free-form reports, and
+  `harness-decisions.md` requirements, adopt Harness Markdown free-form reports, and
   exempt Harness Markdown bodies in `lint_skill.py` while keeping operational
   skills `<500` lines.
 - `agent` (`harness-reader`, `harness-verifier`): Update markers, free-form

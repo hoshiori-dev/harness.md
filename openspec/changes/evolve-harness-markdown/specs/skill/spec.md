@@ -66,7 +66,7 @@ non-exempt skill checks may report on it.
 An entry building or changing a harness with an entrypoint SHALL have the
 entrypoint state volatile premises and omitted layers with reasons and
 reopen triggers. Where the harness has knowledge files,
-`.agents/knowledge/premises.md` (routed only to check or change the harness
+`.agents/knowledge/harness-decisions.md` (routed only to check or change the harness
 or when a premise moves) SHALL record conditions, key cross-layer decisions
 with rationale (`Why`), and omitted layers. Thin layers SHALL NOT be listed.
 
@@ -80,7 +80,7 @@ with rationale (`Why`), and omitted layers. Thin layers SHALL NOT be listed.
 
 #### Scenario: Premise unlikely to change
 - **WHEN** the conditions include the hosting platform and the clients in use
-- **THEN** the entrypoint's premises do not repeat them, and `.agents/knowledge/premises.md` holds conditions, key cross-layer decisions with `Why`, and omitted layers
+- **THEN** the entrypoint's premises do not repeat them, and `.agents/knowledge/harness-decisions.md` holds conditions, key cross-layer decisions with `Why`, and omitted layers
 
 #### Scenario: Single-file harness
 - **WHEN** the project's harness is one entrypoint with no knowledge files
@@ -92,7 +92,7 @@ with rationale (`Why`), and omitted layers. Thin layers SHALL NOT be listed.
 
 #### Scenario: Cross-layer decision rationale
 - **WHEN** a harness with knowledge files settles cross-layer choices such as single root `AGENTS.md` without `CLAUDE.md`
-- **THEN** `.agents/knowledge/premises.md` records each key decision with its `Why` and `AGENTS.md` routes to it only when checking or changing the harness or when a premise moves
+- **THEN** `.agents/knowledge/harness-decisions.md` records each key decision with its `Why` and `AGENTS.md` routes to it only when checking or changing the harness or when a premise moves
 
 ## ADDED Requirements
 
@@ -100,15 +100,15 @@ with rationale (`Why`), and omitted layers. Thin layers SHALL NOT be listed.
 Nothing a skill writes into a target project SHALL name this plugin, its
 skills or agent, or a path inside one of this plugin's skill directories.
 `Harness Markdown` and `HARNESS.md` MAY be named. Deposited `AGENTS.md` and
-`.agents/knowledge/premises.md` files SHALL carry no anchor-document
+`.agents/knowledge/harness-decisions.md` files SHALL carry no anchor-document
 reference.
 
 #### Scenario: Reviewing a built harness
 - **WHEN** the files a workflow deposited in a target project are searched for the plugin's name and skill names
 - **THEN** nothing is found
 
-#### Scenario: Premises file in a target project
-- **WHEN** an approved plan writes `AGENTS.md` and `.agents/knowledge/premises.md`
+#### Scenario: Harness decisions file in a target project
+- **WHEN** an approved plan writes `AGENTS.md` and `.agents/knowledge/harness-decisions.md`
 - **THEN** neither file references an anchor document or names anything of the plugin
 
 ### Requirement: Harness Markdown documents are recognised by marker

@@ -280,8 +280,8 @@ validator applies to `description` are those of `format/frontmatter`.
 **Migration**: Replaced by `Assets are reference copies only`.
 
 ### Requirement: Which source prevails for an anchor document
-**Reason**: The anchor-document role is retired; in-repo harness intent lives in `AGENTS.md` and on-demand `.agents/knowledge/premises.md` rather than a `HARNESS.md` anchor file.
-**Migration**: Read in-repo harness intent from `AGENTS.md` and `.agents/knowledge/premises.md`, and read live system state from code and configuration.
+**Reason**: The anchor-document role is retired; in-repo harness intent lives in `AGENTS.md` and on-demand `.agents/knowledge/harness-decisions.md` rather than a `HARNESS.md` anchor file.
+**Migration**: Read in-repo harness intent from `AGENTS.md` and `.agents/knowledge/harness-decisions.md`, and read live system state from code and configuration.
 
 ### Requirement: Authority of a file that is not the anchor
 **Reason**: With the anchor-document role retired, every Harness Markdown document has the same reference standing rather than an anchor-versus-non-anchor distinction.

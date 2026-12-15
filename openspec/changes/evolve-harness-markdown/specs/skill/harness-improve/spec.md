@@ -65,7 +65,7 @@ layers SHALL be listed as unchanged and not asked about.
 
 ### Requirement: Recorded premises are compared with today
 Where the project records premises and key cross-layer decisions (in
-`AGENTS.md` and `.agents/knowledge/premises.md`), the agent SHALL audit
+`AGENTS.md` and `.agents/knowledge/harness-decisions.md`), the agent SHALL audit
 conditions, key cross-layer decision rationales (`Why`), and omitted layers
 against the repository today and report stale items with affected layers.
 When work changes conditions or key cross-layer decisions, the plan SHALL
@@ -84,14 +84,14 @@ update the record or propose creating it when missing.
 - **THEN** the conditions are settled as before, and the plan proposes the record among its changes
 
 #### Scenario: Cross-layer decision rationale audited
-- **WHEN** `.agents/knowledge/premises.md` records a key cross-layer decision whose underlying condition changed or whose rationale conflicts with current artifacts
-- **THEN** the report flags the stale rationale with affected layers and the approved plan updates `.agents/knowledge/premises.md`
+- **WHEN** `.agents/knowledge/harness-decisions.md` records a key cross-layer decision whose underlying condition changed or whose rationale conflicts with current artifacts
+- **THEN** the report flags the stale rationale with affected layers and the approved plan updates `.agents/knowledge/harness-decisions.md`
 
 ## ADDED Requirements
 
 ### Requirement: Analysis uses harness artifacts and premises
 The agent SHALL analyse the harness against `AGENTS.md`,
-`.agents/knowledge/premises.md` (when present), its own consistency, the
+`.agents/knowledge/harness-decisions.md` (when present), its own consistency, the
 code, and the project's conditions. It SHALL NOT require, treat as live
 authority, create, or write back to a Harness Markdown anchor document.
 
@@ -125,7 +125,7 @@ anchor document), and unmarked `HARNESS.md` files as ordinary Markdown.
 ## REMOVED Requirements
 
 ### Requirement: An anchor document is the intent
-**Reason**: The anchor-document role, anchor validation/drift comparison, and write-back are retired; live intent lives in `AGENTS.md` and `.agents/knowledge/premises.md`.
+**Reason**: The anchor-document role, anchor validation/drift comparison, and write-back are retired; live intent lives in `AGENTS.md` and `.agents/knowledge/harness-decisions.md`.
 **Migration**: Replaced by `Analysis uses harness artifacts and premises`.
 
 ### Requirement: Design documents are found by their markers

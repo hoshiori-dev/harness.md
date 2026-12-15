@@ -10,7 +10,7 @@ validators under `scripts/lib/harness_md.ts` and
 
 Stage 1 already migrates this repository's own harness off
 `.agents/knowledge/project-harness/SKILL.md` onto `AGENTS.md` and
-`.agents/knowledge/premises.md`. This Stage 2 change aligns the format
+`.agents/knowledge/harness-decisions.md`. This Stage 2 change aligns the format
 specification, validators, shipped skills, agents, and website with Harness
 Markdown and retires the `format/sections` capability.
 
@@ -32,7 +32,7 @@ Markdown and retires the `format/sections` capability.
   unit tests.
 - Retire all anchor-document creation, lookup, audit, and write-back paths in
   the plugin, replacing in-repo harness intent with `AGENTS.md` +
-  `.agents/knowledge/premises.md` (conditions, key cross-layer decisions with
+  `.agents/knowledge/harness-decisions.md` (conditions, key cross-layer decisions with
   rationale, and omissions).
   Checked by clean-context behavioural scenarios of `skill/*` and `agent/*`.
 
