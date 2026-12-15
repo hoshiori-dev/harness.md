@@ -5,10 +5,10 @@ when `AGENTS.md` passes 120 lines; when the harness contradicts the repository;
 at the reclamation anchor; and before adding or dropping a client,
 changing how strict a check is, or upgrading OpenSpec.
 
-`.agents/knowledge/premises.md` records this harness's conditions,
+`.agents/knowledge/harness-decisions.md` records this harness's conditions,
 cross-layer design decisions with their reasons, and purposefully omitted gates.
 Facts live in the code and knowledge files;
-when a premise moves or intent changes, update `.agents/knowledge/premises.md`
+when a premise moves or intent changes, update `.agents/knowledge/harness-decisions.md`
 and the affected harness files in the same pull request.
 
 ## Realtime rule
@@ -48,9 +48,9 @@ Walk every harness component and hunt:
   a shared block one skill uses, a knowledge file no task reads,
   a rule written for a problem long fixed.
   Thinning is as much reclamation as fixing;
-- `.agents/knowledge/premises.md` against the harness:
+- `.agents/knowledge/harness-decisions.md` against the harness:
   where conditions or decisions drifted,
-  update the artifact or `.agents/knowledge/premises.md` in the same pull request.
+  update the artifact or `.agents/knowledge/harness-decisions.md` in the same pull request.
 
 Walk every row of `.agents/knowledge/compatibility-watch.md`:
 run its "Re-check how" column, and when "Resolved when" holds,
@@ -89,7 +89,7 @@ a client is supported because it is registered, never because a file exists.
 3. Update `.agents/knowledge/client-matrix.md` (table and verification log),
    `openspec/specs/agent/spec.md`, both READMEs, the site's plugin pages,
    the `clients-validate` recipe, the dev container features,
-   and `.agents/knowledge/premises.md`.
+   and `.agents/knowledge/harness-decisions.md`.
 4. `just gen`, `just check`, then verify in the client and log it.
 
 ### Thicken or thin a check
@@ -104,7 +104,7 @@ a client is supported because it is registered, never because a file exists.
   keep the whole run under ten seconds so nobody bypasses it.
   Secret scanning stays.
 - Authority: `.agents/knowledge/agent-authority.md`
-  and `.agents/knowledge/premises.md`,
+  and `.agents/knowledge/harness-decisions.md`,
   with the maintainer's decision and date.
 - Spec strictness: the rules in `openspec/config.yaml`
   and the `--strict` flag of `just spec-check`.

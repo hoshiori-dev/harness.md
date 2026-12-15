@@ -35,4 +35,4 @@ Update trigger: when a setting is applied or its intended value changes,
 edit its row in the same pull request or,
 for a setting applied outside a pull request, in the next one.
 The intended values follow `.agents/knowledge/agent-authority.md` and
-`.agents/knowledge/premises.md`.
+`.agents/knowledge/harness-decisions.md`.

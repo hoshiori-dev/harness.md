@@ -24,7 +24,7 @@ const README = "README.md";
 const README_MIRROR = "README.zh.md";
 const KNOWLEDGE = ".agents/knowledge/";
 /** This repository's harness conditions, cross-layer decisions, and omitted gates. */
-const PREMISES = `${KNOWLEDGE}premises.md`;
+const HARNESS_DECISIONS = `${KNOWLEDGE}harness-decisions.md`;
 const SPEC = "spec/spec.md";
 const SPEC_MIRROR = "spec/spec.zh.md";
 const LINK_RE = /\[[^\]]*\]\(([^)\s]+)\)/g;
@@ -50,7 +50,7 @@ const docs = tracked.filter(
 const routed = docs.filter((p) => p === "AGENTS.md" || p.startsWith(KNOWLEDGE));
 
 checkEntrypoint();
-checkPremises();
+checkHarnessDecisions();
 checkLinks();
 checkNamedPaths();
 checkRecipes();
@@ -96,22 +96,25 @@ function checkEntrypoint() {
   }
 }
 
-function checkPremises() {
-  if (!exists(join(root, PREMISES))) {
+function checkHarnessDecisions() {
+  if (!exists(join(root, HARNESS_DECISIONS))) {
     findings.add({
-      file: PREMISES,
-      rule: "premises",
+      file: HARNESS_DECISIONS,
+      rule: "harness-decisions",
       problem: "file is missing.",
-      fix: `record this repository's harness conditions and cross-layer decisions in ${PREMISES}.`,
+      fix: `record this repository's harness conditions and cross-layer decisions in ${HARNESS_DECISIONS}.`,
     });
     return;
   }
-  if (exists(join(root, "AGENTS.md")) && !readText(join(root, "AGENTS.md")).includes(PREMISES)) {
+  if (
+    exists(join(root, "AGENTS.md")) &&
+    !readText(join(root, "AGENTS.md")).includes(HARNESS_DECISIONS)
+  ) {
     findings.add({
-      file: PREMISES,
-      rule: "premises-routed",
+      file: HARNESS_DECISIONS,
+      rule: "harness-decisions-routed",
       problem: "not referenced from AGENTS.md.",
-      fix: `add a when-to-read row pointing at \`${PREMISES}\` so agents open it when checking or changing the harness.`,
+      fix: `add a when-to-read row pointing at \`${HARNESS_DECISIONS}\` so agents open it when checking or changing the harness.`,
     });
   }
 }
@@ -233,8 +236,8 @@ function checkKnowledgeReachable() {
   if (!exists(join(root, "AGENTS.md"))) return;
   const agentsMd = readText(join(root, "AGENTS.md"));
   for (const file of tracked.filter((p) => p.startsWith(KNOWLEDGE) && p.endsWith(".md"))) {
-    // Checked by checkPremises().
-    if (file === PREMISES) continue;
+    // Checked by checkHarnessDecisions().
+    if (file === HARNESS_DECISIONS) continue;
     if (!agentsMd.includes(file)) {
       findings.add({
         file,

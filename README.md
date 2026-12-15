@@ -214,7 +214,7 @@ so the entries fall back to an ordinary subagent there.
 Open the dev container and run `just check`.
 The repository applies its own method:
 [AGENTS.md](AGENTS.md) is where an agent starts,
-and [premises](.agents/knowledge/premises.md) records the harness's conditions and cross-layer decisions.
+and [harness decisions](.agents/knowledge/harness-decisions.md) records the harness's conditions and cross-layer decisions.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how changes
 are proposed and reviewed.
 

@@ -28,7 +28,7 @@ Source of truth per fact: behaviour → the spec;
 the format as outside readers see it → `spec/spec.md`,
 written from the three format specs; package metadata → `plugin.json`;
 conventions → this knowledge base; harness premises and decisions →
-`.agents/knowledge/premises.md`.
+`.agents/knowledge/harness-decisions.md`.
 Nothing restates a spec; `AGENTS.md` and the skills point to it.
 
 ## Scope

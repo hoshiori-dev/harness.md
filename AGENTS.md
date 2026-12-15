@@ -2,7 +2,7 @@
 
 Home of the `HARNESS.md` format (an Agent Skill directory recording a harness design),
 the website, and `harness-md`, an Agent Plugins v1.0.0 plugin at the repository root.
-Harness conditions and cross-layer decisions live in `.agents/knowledge/premises.md`:
+Harness conditions and cross-layer decisions live in `.agents/knowledge/harness-decisions.md`:
 open it only when checking or changing the harness, or when a premise moves.
 
 ## Always
@@ -63,14 +63,14 @@ site/  DESIGN.md               <- the website (Astro; own pnpm package) and its 
 | Before reading or changing a remote setting | `.agents/knowledge/github/platform-settings.md` |
 | Reviewing a change, briefing a reviewer, triaging findings | `.agents/knowledge/review.md` |
 | Editing this file, a knowledge file, or a check; adding a client; every tenth merged pull request | `.agents/knowledge/maintenance.md` |
-| Checking or changing the harness, or when a premise below no longer holds | `.agents/knowledge/premises.md` |
+| Checking or changing the harness, or when a premise below no longer holds | `.agents/knowledge/harness-decisions.md` |
 
 ## Premises
 
 Single-maintainer public repository (`hoshiori-dev/harness.md`);
 Claude Code, Codex, and Antigravity down to Sonnet/Terra/Flash tiers;
 dev container isolation; spec-anchored on shipped format, skills, and site.
-If a premise moves, say so once without editing harness files (`.agents/knowledge/premises.md`).
+If a premise moves, say so once without editing harness files (`.agents/knowledge/harness-decisions.md`).
 
 ## Development Environment
 
@@ -115,4 +115,4 @@ ready → maintainer review → archive → squash-merge → version-bump PR aut
 | `README.md` | `README.zh.md`, same change |
 | The site's colours, type, spacing, or components | `DESIGN.md`, same change |
 | A client's loading behaviour | `.agents/knowledge/client-matrix.md` and the watch list |
-| Harness intent, conditions, or key decisions | `.agents/knowledge/premises.md`, same pull request |
+| Harness intent, conditions, or key decisions | `.agents/knowledge/harness-decisions.md`, same pull request |

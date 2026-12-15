@@ -15,12 +15,13 @@ function readme(lang: "zh" | "en", rows: string[]): string {
   return `# Fixture\n\n${other}\n\n${heading}\n\n| Skill | Purpose |\n|---|---|\n${table}\n`;
 }
 
-const PREMISES = ".agents/knowledge/premises.md";
+const HARNESS_DECISIONS = ".agents/knowledge/harness-decisions.md";
 
 function harness(): Record<string, FileSpec> {
   return {
-    "AGENTS.md": `# Fixture\n\nRead [the guide](.agents/knowledge/guide.md) and \`${PREMISES}\`. Run \`just check\`.\nScripts live in \`scripts/tool.ts\`; build output goes to \`scripts/out/\`; entries are \`scripts/<name>.ts\`.\n`,
-    [PREMISES]: "# Premises\n\nRead this when checking or changing the harness.\n",
+    "AGENTS.md": `# Fixture\n\nRead [the guide](.agents/knowledge/guide.md) and \`${HARNESS_DECISIONS}\`. Run \`just check\`.\nScripts live in \`scripts/tool.ts\`; build output goes to \`scripts/out/\`; entries are \`scripts/<name>.ts\`.\n`,
+    [HARNESS_DECISIONS]:
+      "# Harness Decisions\n\nRead this when checking or changing the harness.\n",
     justfile: "check:\n    echo ok\n",
     ".gitignore": "scripts/out/\n",
     "scripts/tool.ts": "// tool\n",
@@ -57,7 +58,7 @@ test("check_harness reports broken links, paths, recipes, unreachable knowledge,
   files[".claude/skills/helper"] = "not a link\n";
   files[".agents/skills/Bad/SKILL.md"] = "---\nname: bad\ndescription: x\n---\n";
   files.dangling = { symlink: "nowhere" };
-  delete files[PREMISES];
+  delete files[HARNESS_DECISIONS];
   const root = makeTree(files);
   gitInit(root);
   writeTree(root, { "AGENTS.md": files["AGENTS.md"] + Array(130).fill("line").join("\n") });
@@ -69,7 +70,7 @@ test("check_harness reports broken links, paths, recipes, unreachable knowledge,
     "AGENTS.md:4: doc-path: names `scripts/gone.ts`",
     "AGENTS.md: entrypoint-budget",
     "CLAUDE.md: claude-import",
-    `${PREMISES}: premises: file is missing`,
+    `${HARNESS_DECISIONS}: harness-decisions: file is missing`,
     ".agents/knowledge/orphan.md: knowledge-reachable",
     ".agents/skills/Bad/SKILL.md: skill-name",
     ".claude/skills/helper: claude-skill-link",
@@ -78,20 +79,20 @@ test("check_harness reports broken links, paths, recipes, unreachable knowledge,
   assert.equal(result.output.includes("guide.md`, which does not exist"), false, result.output);
 });
 
-test("check_harness requires premises.md to be routed from AGENTS.md and checks its links and recipes", () => {
+test("check_harness requires harness-decisions.md to be routed from AGENTS.md and checks its links and recipes", () => {
   const files = harness();
   files["AGENTS.md"] = "# Fixture\n\nRead [the guide](.agents/knowledge/guide.md).\n";
-  files[PREMISES] =
-    "# Premises\n\nRun `just nope`; see [missing](missing.md) and `scripts/gone.ts`.\n";
+  files[HARNESS_DECISIONS] =
+    "# Harness Decisions\n\nRun `just nope`; see [missing](missing.md) and `scripts/gone.ts`.\n";
   const root = makeTree(files);
   gitInit(root);
   const result = runScript("check_harness.ts", [], root);
   assert.equal(result.code, 1, result.output);
   assertIncludes(result.output, [
-    `${PREMISES}: premises-routed: not referenced from AGENTS.md`,
-    `${PREMISES}:3: doc-link: link target missing.md does not exist`,
-    `${PREMISES}:3: doc-path: names \`scripts/gone.ts\``,
-    `${PREMISES}:3: doc-recipe: mentions \`just nope\``,
+    `${HARNESS_DECISIONS}: harness-decisions-routed: not referenced from AGENTS.md`,
+    `${HARNESS_DECISIONS}:3: doc-link: link target missing.md does not exist`,
+    `${HARNESS_DECISIONS}:3: doc-path: names \`scripts/gone.ts\``,
+    `${HARNESS_DECISIONS}:3: doc-recipe: mentions \`just nope\``,
     "check_harness: 4 finding(s)",
   ]);
 });
