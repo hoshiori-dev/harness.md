@@ -43,18 +43,14 @@ WARNINGS = [
     "key-allowed-tools",
     "link-missing",
     "file-unreachable",
-    "title-missing",
-    "title-multiple",
-    "section-duplicate",
-    "section-order",
 ]
 CODES = [*ERRORS, *WARNINGS]
 
 MAIN = "SKILL.md"
 CORE = ["Context", "Environment", "Knowledge", "Feedback", "Gates", "Authority"]
 TITLE = "# Demo\n\nAn introduction.\n\n"
-DESCRIPTION = '"[HARNESS.md] A demo."'
-METADATA = "metadata:\n  type: harness-design\n"
+DESCRIPTION = '"[Harness Markdown] A demo."'
+METADATA = "metadata:\n  type: harness-markdown\n"
 LATIN1 = "café [next](b.md)\n".encode("latin-1")
 
 
@@ -152,26 +148,28 @@ CASES = [
         "metadata-keys-the-format-does-not-define",
         document(
             front(
-                metadata="metadata:\n  type: harness-design\n  version: alpha\n  tags: a, b\n"
+                metadata="metadata:\n  type: harness-markdown\n  version: alpha\n  tags: a, b\n"
                 "  owner: x\n  owner: y\n  name: other\n"
             )
         ),
     ),
     main_only(
         "metadata-version-any-wording",
-        document(front(metadata='metadata:\n  type: harness-design\n  version: "3"\n')),
+        document(
+            front(metadata='metadata:\n  type: harness-markdown\n  version: "3"\n')
+        ),
     ),
     main_only(
         "description-in-a-block-scalar",
-        document(front(description=">-\n  [HARNESS.md] A demo\n  on two lines.")),
+        document(front(description=">-\n  [Harness Markdown] A demo\n  on two lines.")),
     ),
     main_only(
         "description-at-the-limit",
-        document(front(description='"[HARNESS.md] ' + "d" * 1011 + '"')),
+        document(front(description='"[Harness Markdown] ' + "d" * 1005 + '"')),
     ),
     main_only(
         "description-of-600-chinese-characters",
-        document(front(description='"[HARNESS.md] ' + "设" * 600 + '"')),
+        document(front(description='"[Harness Markdown] ' + "设" * 600 + '"')),
     ),
     main_only(
         "compatibility-at-the-limit",
@@ -182,7 +180,6 @@ CASES = [
         "only-a-paragraph",
         "Just a paragraph of text.\n",
         "frontmatter-missing",
-        "title-missing",
     ),
     main_only(
         "frontmatter-not-on-the-first-line",
@@ -210,12 +207,12 @@ CASES = [
     ),
     main_only(
         "marker-prefix-without-quotes",
-        document(front(description="[HARNESS.md] A design")),
+        document(front(description="[Harness Markdown] A design")),
         "frontmatter-invalid",
     ),
     main_only(
         "marker-prefix-alone-without-quotes",
-        document(front(description="[HARNESS.md]")),
+        document(front(description="[Harness Markdown]")),
         "key-type",
     ),
     # --- required keys
@@ -302,7 +299,7 @@ CASES = [
     ),
     main_only(
         "description-over-the-limit",
-        document(front(description='"[HARNESS.md] ' + "d" * 1012 + '"')),
+        document(front(description='"[Harness Markdown] ' + "d" * 1006 + '"')),
         "description-length",
     ),
     main_only(
@@ -323,12 +320,17 @@ CASES = [
     ),
     main_only(
         "marker-in-lower-case",
-        document(front(description='"[harness.md] A demo."')),
+        document(front(description='"[harness markdown] A demo."')),
+        "marker-prefix",
+    ),
+    main_only(
+        "legacy-marker-prefix",
+        document(front(description='"[HARNESS.md] A demo."')),
         "marker-prefix",
     ),
     main_only(
         "marker-later-in-the-sentence",
-        document(front(description='"A demo. [HARNESS.md]"')),
+        document(front(description='"A demo. [Harness Markdown]"')),
         "marker-prefix",
     ),
     main_only("metadata-absent", document(front(metadata="")), "marker-type"),
@@ -343,8 +345,13 @@ CASES = [
         "marker-type",
     ),
     main_only(
+        "type-legacy",
+        document(front(metadata="metadata:\n  type: harness-design\n")),
+        "marker-type",
+    ),
+    main_only(
         "type-in-other-case",
-        document(front(metadata="metadata:\n  type: Harness-Design\n")),
+        document(front(metadata="metadata:\n  type: Harness-Markdown\n")),
         "marker-type",
     ),
     main_only(
@@ -356,7 +363,7 @@ CASES = [
     # --- metadata values
     main_only(
         "metadata-not-a-mapping",
-        document(front(metadata="metadata: harness-design\n")),
+        document(front(metadata="metadata: harness-markdown\n")),
         "metadata-value",
     ),
     main_only(
@@ -369,48 +376,37 @@ CASES = [
         "metadata-values-of-other-types",
         document(
             front(
-                metadata="metadata:\n  type: harness-design\n  tags: [a, b]\n  owner: {team: x}\n"
+                metadata="metadata:\n  type: harness-markdown\n  tags: [a, b]\n  owner: {team: x}\n"
                 "  version: 1.0\n  draft: true\n  note:\n"
             )
         ),
         *["metadata-value"] * 5,
     ),
-    # --- title and sections, read from the main file only
-    main_only("no-title", document(body="## Context\n\nText.\n"), "title-missing"),
-    main_only("empty-body", document(body=""), "title-missing"),
-    main_only("setext-title", document(body="Demo\n====\n\nText.\n"), "title-missing"),
+    # --- free-form body: headings and titles are never checked
+    main_only("no-title", document(body="## Context\n\nText.\n")),
+    main_only("empty-body", document(body="")),
+    main_only("setext-title", document(body="Demo\n====\n\nText.\n")),
+    main_only("title-without-space", document(body="#Demo\n\nText.\n")),
+    main_only("title-only-in-a-fence", document(body="```\n# Demo\n```\n")),
+    main_only("three-titles", document() + "# Second\n\n# Third\n"),
     main_only(
-        "title-without-space", document(body="#Demo\n\nText.\n"), "title-missing"
-    ),
-    main_only(
-        "title-only-in-a-fence", document(body="```\n# Demo\n```\n"), "title-missing"
-    ),
-    main_only("three-titles", document() + "# Second\n\n# Third\n", "title-multiple"),
-    main_only(
-        "section-three-times",
-        document(body=sections("Gates", "Gates", "Gates")),
-        "section-duplicate",
+        "section-three-times", document(body=sections("Gates", "Gates", "Gates"))
     ),
     main_only(
         "two-sections-repeated",
         document(body=sections("Context", "Gates", "Context", "Gates")),
-        "section-duplicate",
-        "section-duplicate",
     ),
     main_only(
         "sections-out-of-order",
         document(body=sections("Authority", "Environment")),
-        "section-order",
     ),
     main_only(
         "indented-section-out-of-order",
         document(body=TITLE + "## Gates\n\n   ## Context\n"),
-        "section-order",
     ),
     main_only(
         "last-section-out-of-order",
         document(body=sections(*CORE, "Invariants")),
-        "section-order",
     ),
     Case(
         "headings-in-a-linked-file",
@@ -426,7 +422,7 @@ CASES = [
             MAIN: document(body="See [the design](design.md).\n"),
             "design.md": "# Design\n",
         },
-        [("title-missing", MAIN)],
+        [],
     ),
     # --- the directory
     Case("no-main-file", {"README.md": "# Readme\n"}, [("main-file-missing", MAIN)]),
@@ -634,7 +630,7 @@ def test_severity_of_every_code():
     assert {lint_harness_md.SEVERITY[code] for code in WARNINGS} == {"warning"}
 
 
-def test_six_keys_and_thirteen_sections():
+def test_six_keys_and_no_sections_constant():
     assert lint_harness_md.KEYS == [
         "name",
         "description",
@@ -643,8 +639,7 @@ def test_six_keys_and_thirteen_sections():
         "metadata",
         "allowed-tools",
     ]
-    assert len(lint_harness_md.SECTIONS) == 13
-    assert "Overview" not in lint_harness_md.SECTIONS
+    assert not hasattr(lint_harness_md, "SECTIONS")
 
 
 def run(capsys, *args: str) -> tuple[int, str, str]:
@@ -700,17 +695,17 @@ def test_unknown_option_exits_two(capsys):
     assert run(capsys, "--fixtures", "x")[0] == 2
 
 
-def test_no_argument_checks_the_current_directory_when_it_holds_a_main_file(
+def test_no_argument_exits_two_with_usage_diagnostic_on_stderr(
     tmp_path, capsys, monkeypatch
 ):
-    monkeypatch.chdir(build(tmp_path, {MAIN: document(front(extra="tags: a\n"))}))
-    status, out, _ = run(capsys)
-    assert status == 0
-    assert out.startswith("SKILL.md:6: warning[key-unknown]:")
-    monkeypatch.chdir(build(tmp_path, {"README.md": "x\n"}, "empty"))
-    status, out, err = run(capsys)
-    assert (status, out) == (2, "")
-    assert "SKILL.md" in err
+    for files, name in [
+        ({MAIN: document()}, "with-main"),
+        ({"README.md": "x\n"}, "empty"),
+    ]:
+        monkeypatch.chdir(build(tmp_path, files, name))
+        status, out, err = run(capsys)
+        assert (status, out) == (2, "")
+        assert "missing path argument" in err and "SKILL.md" in err
 
 
 def test_help_exits_zero_with_a_usage_example(capsys):
@@ -738,7 +733,7 @@ def test_error_exits_one(tmp_path, capsys):
 
 def test_unknown_key_line_names_the_key_and_metadata(tmp_path, capsys):
     text = (
-        "---\nname: demo\ndescription: '[HARNESS.md] A demo.'\ntags: a, b\n"
+        "---\nname: demo\ndescription: '[Harness Markdown] A demo.'\ntags: a, b\n"
         + METADATA
         + "---\n\n"
         + TITLE
@@ -750,14 +745,13 @@ def test_unknown_key_line_names_the_key_and_metadata(tmp_path, capsys):
     assert "`tags`" in out and "`metadata`" in out
 
 
-def test_section_repeated_three_times_prints_one_line(tmp_path, capsys):
+def test_repeated_custom_headings_without_title_exit_zero(tmp_path, capsys):
     directory = build(
-        tmp_path, {MAIN: document(body=sections("Gates", "Gates", "Gates"))}
+        tmp_path, {MAIN: document(body="## 门禁\n\n## 门禁\n\n## 门禁\n")}
     )
-    status, out, _ = run(capsys, directory)
-    assert status == 0
-    assert out.count("warning[section-duplicate]") == 1
-    assert "`Gates`" in out
+    for args in ([directory], ["--strict", directory]):
+        status, out, _ = run(capsys, *args)
+        assert (status, out) == (0, "")
 
 
 def test_finding_in_a_file_other_than_the_main_file(tmp_path, capsys):
@@ -834,14 +828,14 @@ def test_findings_are_ordered_main_file_first_then_by_path_then_by_line(tmp_path
 
 def test_several_problems_are_reported_in_one_run_ordered_by_line(tmp_path):
     text = document(
-        front(description=None, extra="status: draft\n"), sections("Gates", "Gates")
+        front(description=None, extra="status: draft\n"), TITLE + "[gone](gone.md)\n"
     )
     directory = build(tmp_path, {MAIN: text})
     items = lint_harness_md.lint_directory(directory)
     assert sorted(item["code"] for item in items) == [
         "key-missing",
         "key-unknown",
-        "section-duplicate",
+        "link-missing",
     ]
     assert [item["line"] for item in items] == sorted(item["line"] for item in items)
 
@@ -910,11 +904,11 @@ def test_messages_say_how_to_fix(tmp_path):
             for item in lint_harness_md.lint_directory(directory)
         }
 
-    unquoted = messages(document(front(description="[HARNESS.md] A design")))
+    unquoted = messages(document(front(description="[Harness Markdown] A design")))
     assert "quote the value" in unquoted["frontmatter-invalid"]
     assert "block scalar" in unquoted["frontmatter-invalid"]
 
-    alone = messages(document(front(description="[HARNESS.md]")))
+    alone = messages(document(front(description="[Harness Markdown]")))
     assert (
         "quote the value" in alone["key-type"] and "block scalar" in alone["key-type"]
     )
@@ -928,12 +922,14 @@ def test_messages_say_how_to_fix(tmp_path):
 
     halves = messages(document(front(description="Plain.", metadata="")))
     assert "`description`" in halves["marker-prefix"]
-    assert "[HARNESS.md]" in halves["marker-prefix"]
+    assert "[Harness Markdown]" in halves["marker-prefix"]
     assert "metadata.type" in halves["marker-type"]
-    assert "harness-design" in halves["marker-type"]
+    assert "harness-markdown" in halves["marker-type"]
 
     value = messages(
-        document(front(metadata="metadata:\n  type: harness-design\n  version: 1.0\n"))
+        document(
+            front(metadata="metadata:\n  type: harness-markdown\n  version: 1.0\n")
+        )
     )
     assert "`metadata.version`" in value["metadata-value"]
 

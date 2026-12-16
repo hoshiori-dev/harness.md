@@ -3,22 +3,20 @@
 # requires-python = ">=3.10"
 # dependencies = ["pyyaml>=6.0"]
 # ///
-"""Validate HARNESS.md directories against the HARNESS.md format specification.
+"""Validate Harness Markdown directories against the format specification.
 
-A HARNESS.md is a directory named after its `name`, with `SKILL.md` as its main
-file. The validator checks the frontmatter of `SKILL.md` (the six keys, the
-limits on `name`, `description`, and `compatibility`, the two halves of the type
-marker, and that every `metadata` value is a string), its title and the order
-and repetition of its recommended section headings, the relative links of
-`SKILL.md` and of every Markdown file reached from it, and that a link reaches
-every file of the directory. It checks nothing else: no section is required,
-and prose, assets, and the directory's location are never judged.
+A Harness Markdown document is a directory named after its `name`, with `SKILL.md`
+as its main file. The validator checks the frontmatter of `SKILL.md` (the six keys,
+the limits on `name`, `description`, and `compatibility`, the two halves of the type
+marker, and that every `metadata` value is a string), the relative links of `SKILL.md`
+and of every Markdown file reached from it, and that a link reaches every file of the
+directory. It checks nothing else: no heading or section is required, and prose,
+assets, and the directory's location are never judged.
 
 Usage:
-    uv run lint_harness_md.py [--json] [--strict] [PATH ...]
+    uv run lint_harness_md.py [--json] [--strict] PATH [PATH ...]
 
-PATH is a directory or the path of its SKILL.md. With no PATH it checks the
-current directory, which must hold a SKILL.md; --help prints this usage.
+PATH is a directory or the path of its SKILL.md; --help prints this usage.
 Exit codes: 0 no errors (and, with --strict, no warnings); 1 findings;
 2 bad arguments.
 
@@ -46,21 +44,6 @@ except ModuleNotFoundError:
     )
     raise SystemExit(2) from None
 
-SECTIONS = [  # the recommended second-level sections, in specification order
-    "Context",
-    "Invariants",
-    "Style",
-    "File Structure",
-    "Environment",
-    "Knowledge",
-    "Feedback",
-    "Gates",
-    "Authority",
-    "Completion",
-    "Entropy",
-    "Open Questions",
-    "References",
-]
 KEYS = ["name", "description", "license", "compatibility", "metadata", "allowed-tools"]
 
 ERRORS = (
@@ -85,16 +68,12 @@ WARNINGS = (
     "key-allowed-tools",
     "link-missing",
     "file-unreachable",
-    "title-missing",
-    "title-multiple",
-    "section-duplicate",
-    "section-order",
 )
 SEVERITY = {**dict.fromkeys(ERRORS, "error"), **dict.fromkeys(WARNINGS, "warning")}
 
 MAIN_FILE = "SKILL.md"
-MARKER_PREFIX = "[HARNESS.md]"
-MARKER_TYPE = "harness-design"
+MARKER_PREFIX = "[Harness Markdown]"
+MARKER_TYPE = "harness-markdown"
 NAME_MAX = 64
 DESCRIPTION_MAX = 1024
 COMPATIBILITY_MAX = 500
@@ -103,10 +82,7 @@ MARKDOWN_SUFFIXES = (".md", ".markdown")
 NAME_FORMAT = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 DELIMITER = re.compile(r"^---[ \t]*$")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
-H1 = re.compile(r"^ {0,3}#(?:[ \t].*)?$")
-H2 = re.compile(r"^ {0,3}##(?!#)[ \t]+(.*)$")
-CLOSING_HASHES = re.compile(r"[ \t]+#+[ \t]*$")
-UNQUOTED_MARKER = re.compile(r"^description:[ \t]*\[HARNESS\.md\]")
+UNQUOTED_MARKER = re.compile(r"^description:[ \t]*\[Harness Markdown\]")
 
 # `](destination "title")`: the tail of an inline link or image.
 INLINE_TAIL = re.compile(
@@ -233,8 +209,8 @@ def check_frontmatter(
         (i + 1 for i in range(1, end) if UNQUOTED_MARKER.match(lines[i])), None
     )
     quote_it = (
-        "`description` starts with `[HARNESS.md]` without quotes, which YAML reads as a list; "
-        'quote the value (`description: "[HARNESS.md] ..."`) or use a block scalar '
+        f"`description` starts with `{MARKER_PREFIX}` without quotes, which YAML reads as a list; "
+        f'quote the value (`description: "{MARKER_PREFIX} ..."`) or use a block scalar '
         "(`description: >-` with the text on indented lines below)"
     )
     source = "\n".join(lines[1:end])
@@ -442,22 +418,18 @@ def outside_fences(lines: list[str], start: int) -> list[str]:
     return kept
 
 
-def find_headings(prose: list[str]) -> tuple[list[tuple[str, int]], list[int]]:
-    """Return the recommended sections found as (name, 1-based line), in file
-    order, and the lines of the first-level headings."""
-    found: list[tuple[str, int]] = []
-    titles: list[int] = []
-    for index, line in enumerate(prose):
-        if H1.match(line):
-            titles.append(index + 1)
-            continue
-        heading = H2.match(line)
-        if not heading:
-            continue
-        text = CLOSING_HASHES.sub("", heading.group(1)).strip()
-        if text in SECTIONS:
-            found.append((text, index + 1))
-    return found, titles
+def lint_main_file(
+    text: str, directory_name: str
+) -> tuple[list[dict], list[str] | None]:
+    """Return the findings of a `SKILL.md` and its prose lines: the body with
+    fenced blocks blanked, or None when the frontmatter is never closed."""
+    findings: list[dict] = []
+    lines = normalise(text)
+    body_start = check_frontmatter(lines, directory_name, findings)
+    if body_start is None:
+        # An unclosed frontmatter leaves no body to look at; say nothing about it.
+        return findings, None
+    return findings, outside_fences(lines, body_start)
 
 
 def without_code_spans(text: str) -> str:
@@ -586,72 +558,6 @@ def resolve_link(destination: str, file: str) -> str | None:
     return target
 
 
-def lint_main_file(
-    text: str, directory_name: str
-) -> tuple[list[dict], list[str] | None]:
-    """Return the findings of a `SKILL.md` and its prose lines: the body with
-    fenced blocks blanked, or None when the frontmatter is never closed."""
-    findings: list[dict] = []
-    lines = normalise(text)
-    body_start = check_frontmatter(lines, directory_name, findings)
-    if body_start is None:
-        # An unclosed frontmatter leaves no body to look at; say nothing about it.
-        return findings, None
-    prose = outside_fences(lines, body_start)
-    sections, titles = find_headings(prose)
-
-    if not titles:
-        findings.append(
-            finding(
-                "title-missing",
-                "the body has no first-level heading; start it with a `# Title` line, "
-                "followed by an introduction",
-                min(body_start + 1, len(lines)),
-            )
-        )
-    elif len(titles) > 1:
-        findings.append(
-            finding(
-                "title-multiple",
-                f"the body has {len(titles)} first-level headings (the first on line "
-                f"{titles[0]}); keep one as the title of the document",
-                titles[1],
-            )
-        )
-
-    first_line: dict[str, int] = {}
-    repeated: set[str] = set()
-    for name, line in sections:
-        if name not in first_line:
-            first_line[name] = line
-        elif name not in repeated:
-            # Once for each repeated name, however often it repeats.
-            repeated.add(name)
-            findings.append(
-                finding(
-                    "section-duplicate",
-                    f"the recommended section `{name}` appears more than once "
-                    f"(first on line {first_line[name]}); merge them",
-                    line,
-                )
-            )
-    latest: tuple[str, int] | None = None
-    for name, line in first_line.items():
-        rank = SECTIONS.index(name)
-        if latest is not None and rank < latest[1]:
-            findings.append(
-                finding(
-                    "section-order",
-                    f"`{name}` comes after `{latest[0]}`; the recommended order puts it before; "
-                    "move the section",
-                    line,
-                )
-            )
-        else:
-            latest = (name, rank)
-    return findings, prose
-
-
 def listed_files(directory: Path) -> list[str]:
     """Every file below the directory, as sorted relative paths, leaving out
     the main file and every name that starts with a dot."""
@@ -676,7 +582,7 @@ def inside(root: Path, path: Path) -> bool:
 
 
 def lint_directory(directory: Path) -> list[dict]:
-    """Return every finding for one HARNESS.md directory: those of `SKILL.md`
+    """Return every finding for one Harness Markdown directory: those of `SKILL.md`
     first, then those of the other files in path order, each by line."""
     main = directory / MAIN_FILE
     root = directory.resolve()
@@ -684,7 +590,7 @@ def lint_directory(directory: Path) -> list[dict]:
         return [
             finding(
                 "main-file-missing",
-                f"the directory has no `{MAIN_FILE}`; a HARNESS.md is a directory whose main file "
+                f"the directory has no `{MAIN_FILE}`; a Harness Markdown document is a directory whose main file "
                 f"has that name: add it, or rename the file that holds the design to `{MAIN_FILE}`",
                 1,
             )
@@ -773,15 +679,14 @@ def lint_directory(directory: Path) -> list[dict]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="lint_harness_md.py",
-        description="Validate HARNESS.md directories against the format specification.",
+        description="Validate Harness Markdown directories against the format specification.",
         epilog="example: uv run lint_harness_md.py my-design",
     )
     parser.add_argument(
         "paths",
         nargs="*",
         metavar="PATH",
-        help="a HARNESS.md directory or the path of its SKILL.md "
-        "(default: the current directory, when it holds a SKILL.md)",
+        help="a Harness Markdown directory or the path of its SKILL.md",
     )
     parser.add_argument(
         "--json", action="store_true", help="print findings as JSON on stdout"
@@ -792,15 +697,16 @@ def main(argv: list[str] | None = None) -> int:
     except SystemExit as stop:
         return 0 if stop.code == 0 else 2
 
-    if not args.paths and not Path(MAIN_FILE).is_file():
+    if not args.paths:
         print(
-            f"no path given and the current directory holds no {MAIN_FILE}; "
-            "pass a HARNESS.md directory, for example: uv run lint_harness_md.py my-design",
+            f"missing path argument; pass a Harness Markdown directory or the path of its {MAIN_FILE}, "
+            "for example: uv run lint_harness_md.py my-design",
             file=sys.stderr,
         )
+        parser.print_usage(sys.stderr)
         return 2
     directories: list[Path] = []
-    for path in [Path(p) for p in args.paths] or [Path()]:
+    for path in [Path(p) for p in args.paths]:
         if path.is_dir():
             directories.append(path)
         elif path.is_file() and path.name == MAIN_FILE:
@@ -813,7 +719,7 @@ def main(argv: list[str] | None = None) -> int:
             )
             print(
                 f"{path}: {what}; "
-                f"pass a HARNESS.md directory or the path of its {MAIN_FILE}",
+                f"pass a Harness Markdown directory or the path of its {MAIN_FILE}",
                 file=sys.stderr,
             )
             return 2

@@ -1,7 +1,7 @@
-// The HARNESS.md format validator this repository runs on its own documents
-// (its own design document and every hub entry). A HARNESS.md is a directory
-// whose main file is SKILL.md; this file implements the findings of
-// openspec/specs/cli/lint (section 7 of spec/spec.md) and nothing else.
+// The Harness Markdown format validator this repository runs on design
+// documents. A Harness Markdown document is a directory whose main file is
+// SKILL.md; this file implements the findings of openspec/specs/cli/lint
+// (spec/spec.md section 7) and nothing else.
 // A second implementation ships to users inside the format skill
 // (skills/harness-md/scripts/lint_harness_md.py). Nothing compares the two:
 // each implements the same specification and proves every finding code in its
@@ -34,10 +34,6 @@ export const CODES = {
   "key-allowed-tools": "warning",
   "link-missing": "warning",
   "file-unreachable": "warning",
-  "title-missing": "warning",
-  "title-multiple": "warning",
-  "section-duplicate": "warning",
-  "section-order": "warning",
 } as const satisfies Record<string, Severity>;
 
 export type Code = keyof typeof CODES;
@@ -64,26 +60,9 @@ export interface DirectoryFinding extends Finding {
 /** The main file of a document directory. */
 export const MAIN_FILE = "SKILL.md";
 /** The half of the type marker that starts `description`. */
-export const MARKER_PREFIX = "[HARNESS.md]";
+export const MARKER_PREFIX = "[Harness Markdown]";
 /** The half of the type marker that is the value of `metadata.type`. */
-export const MARKER_TYPE = "harness-design";
-
-/** The recommended second-level sections in specification order. */
-export const SECTIONS = [
-  "Context",
-  "Invariants",
-  "Style",
-  "File Structure",
-  "Environment",
-  "Knowledge",
-  "Feedback",
-  "Gates",
-  "Authority",
-  "Completion",
-  "Entropy",
-  "Open Questions",
-  "References",
-] as const;
+export const MARKER_TYPE = "harness-markdown";
 
 /** The top-level keys of the frontmatter, those of an Agent Skill. */
 export const KEYS = [
@@ -100,10 +79,7 @@ const DESCRIPTION_MAX = 1024;
 const COMPATIBILITY_MAX = 500;
 const NAME_FORMAT = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const DELIMITER = /^---[ \t]*$/;
-const FENCE = /^ {0,3}(`{3,}|~{3,})/;
-const H1 = /^ {0,3}#(?:[ \t].*)?$/;
-const H2 = /^ {0,3}##(?!#)[ \t]+(.*)$/;
-const UNQUOTED_MARKER = /^description:[ \t]*\[/;
+const UNQUOTED_MARKER = /^description:[ \t]*\[Harness Markdown\]/;
 const SCHEME = /^[A-Za-z][A-Za-z0-9+.-]*:/;
 const MARKDOWN_FILE = /\.(md|markdown)$/i;
 
@@ -122,10 +98,6 @@ export interface Parsed {
   findings: Finding[];
   /** Absent when the frontmatter is missing or invalid. */
   frontmatter?: Frontmatter;
-  /** Recommended sections found, in file order, with their lines. */
-  sections: { name: string; line: number }[];
-  /** Lines of the first-level headings in the body, in file order. */
-  titles: number[];
   /** Number of lines before the body: the frontmatter and its delimiters. */
   bodyStart: number;
   /** False when the frontmatter is never closed, which leaves no body. */
@@ -155,7 +127,7 @@ function checkMetadata(
       finding(
         "marker-type",
         1,
-        `the frontmatter has no \`metadata\`; add \`metadata:\` with \`type: ${MARKER_TYPE}\` under it, which marks the document as a HARNESS.md`,
+        `the frontmatter has no \`metadata\`; add \`metadata:\` with \`type: ${MARKER_TYPE}\` under it, which marks the document as Harness Markdown`,
       ),
     );
     return;
@@ -195,8 +167,8 @@ function checkMetadata(
         "marker-type",
         type?.line ?? line,
         type
-          ? `\`metadata.type\` must be exactly \`${MARKER_TYPE}\`, which marks the document as a HARNESS.md`
-          : `\`metadata\` has no \`type\`; add \`type: ${MARKER_TYPE}\` under it, which marks the document as a HARNESS.md`,
+          ? `\`metadata.type\` must be exactly \`${MARKER_TYPE}\`, which marks the document as Harness Markdown`
+          : `\`metadata\` has no \`type\`; add \`type: ${MARKER_TYPE}\` under it, which marks the document as Harness Markdown`,
       ),
     );
   }
@@ -236,7 +208,7 @@ function parseFrontmatter(
   const doc = parseDocument(source, { version: "1.1", uniqueKeys: false, lineCounter });
   const first = doc.errors[0];
   if (first) {
-    // `description: [HARNESS.md] A design` is a malformed YAML list, not a string.
+    // `description: [Harness Markdown] A design` is a malformed YAML list, not a string.
     const unquoted = lines.slice(1, end).some((line) => UNQUOTED_MARKER.test(line));
     const hint = unquoted
       ? `; a \`description\` that starts with \`${MARKER_PREFIX}\` is not a YAML string as written: quote the value or use a block scalar (\`description: >-\` with the text on the next lines, indented)`
@@ -370,7 +342,7 @@ function parseFrontmatter(
         finding(
           "marker-prefix",
           line,
-          `\`description\` must start with the exact text \`${MARKER_PREFIX}\`, which marks the document as a HARNESS.md; put it before the first word`,
+          `\`description\` must start with the exact text \`${MARKER_PREFIX}\`, which marks the document as Harness Markdown; put it before the first word`,
         ),
       );
     }
@@ -416,47 +388,9 @@ function parseFrontmatter(
   };
 }
 
-function findHeadings(
-  lines: string[],
-  bodyStart: number,
-): { sections: { name: string; line: number }[]; titles: number[] } {
-  const found: { name: string; line: number }[] = [];
-  const titles: number[] = [];
-  const defined: readonly string[] = SECTIONS;
-  let fence: { char: string; length: number } | undefined;
-  for (let index = bodyStart; index < lines.length; index++) {
-    const line = lines[index] ?? "";
-    const fenceMatch = FENCE.exec(line);
-    if (fence) {
-      const marker = fenceMatch?.[1];
-      if (
-        marker?.startsWith(fence.char) &&
-        marker.length >= fence.length &&
-        line.trim() === marker
-      ) {
-        fence = undefined;
-      }
-      continue;
-    }
-    if (fenceMatch?.[1]) {
-      fence = { char: fenceMatch[1].charAt(0), length: fenceMatch[1].length };
-      continue;
-    }
-    if (H1.test(line)) {
-      titles.push(index + 1);
-      continue;
-    }
-    const heading = H2.exec(line);
-    if (!heading) continue;
-    const text = (heading[1] ?? "").replace(/[ \t]+#+[ \t]*$/, "").trim();
-    if (defined.includes(text)) found.push({ name: text, line: index + 1 });
-  }
-  return { sections: found, titles };
-}
-
 /**
  * Parse the text of a `SKILL.md` and collect every finding that needs nothing
- * but that text: frontmatter, both marker halves, title, and sections.
+ * but that text: frontmatter and both marker halves.
  * The directory-level findings (`main-file-missing`, `name-directory`,
  * `link-missing`, `file-unreachable`) come from `readDirectory`.
  */
@@ -464,65 +398,8 @@ export function parse(text: string): Parsed {
   const findings: Finding[] = [];
   const lines = normalise(text);
   const { frontmatter, bodyStart, hasBody } = parseFrontmatter(lines, findings);
-  const { sections, titles } = findHeadings(lines, bodyStart);
-
-  // An unclosed frontmatter leaves no body to look at; say nothing about it.
-  if (hasBody) {
-    if (titles.length === 0) {
-      findings.push(
-        finding(
-          "title-missing",
-          Math.min(bodyStart + 1, lines.length),
-          "the body has no first-level heading; start it with a `# Title` line, followed by an introduction",
-        ),
-      );
-    } else if (titles.length > 1) {
-      findings.push(
-        finding(
-          "title-multiple",
-          titles[1] ?? 1,
-          `the body has ${titles.length} first-level headings (the first on line ${titles[0]}); keep one as the title of the document`,
-        ),
-      );
-    }
-  }
-
-  const firstLine = new Map<string, number>();
-  const repeated = new Set<string>();
-  for (const section of sections) {
-    if (!firstLine.has(section.name)) {
-      firstLine.set(section.name, section.line);
-    } else if (!repeated.has(section.name)) {
-      // Once for each repeated name, however often it repeats.
-      repeated.add(section.name);
-      findings.push(
-        finding(
-          "section-duplicate",
-          section.line,
-          `the recommended section \`${section.name}\` appears more than once (first on line ${firstLine.get(section.name)}); merge them`,
-        ),
-      );
-    }
-  }
-  const order: readonly string[] = SECTIONS;
-  let latest: { name: string; rank: number } | undefined;
-  for (const [name, line] of firstLine) {
-    const rank = order.indexOf(name);
-    if (latest && rank < latest.rank) {
-      findings.push(
-        finding(
-          "section-order",
-          line,
-          `\`${name}\` comes after \`${latest.name}\`; the recommended order puts it before`,
-        ),
-      );
-    } else {
-      latest = { name, rank };
-    }
-  }
-
   findings.sort((a, b) => a.line - b.line);
-  return { findings, frontmatter, sections, titles, bodyStart, hasBody };
+  return { findings, frontmatter, bodyStart, hasBody };
 }
 
 export function lint(text: string): Finding[] {
@@ -545,8 +422,6 @@ export function parseBytes(bytes: Uint8Array): Parsed {
   if (text === undefined) {
     return {
       findings: [finding("encoding-invalid", 1, ENCODING_MESSAGE)],
-      sections: [],
-      titles: [],
       bodyStart: 0,
       hasBody: false,
     };
@@ -703,7 +578,7 @@ export function readDirectory(dir: string): DirectoryResult {
           ...finding(
             "main-file-missing",
             1,
-            `the directory has no \`${MAIN_FILE}\`; a HARNESS.md is a directory whose main file has that name: add it, or rename the file that holds the design`,
+            `the directory has no \`${MAIN_FILE}\`; a Harness Markdown document is a directory whose main file has that name: add it, or rename the file that holds the design`,
           ),
           file: MAIN_FILE,
         },

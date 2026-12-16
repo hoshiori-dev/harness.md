@@ -18,7 +18,6 @@ import {
   parse,
   parseBytes,
   readDirectory,
-  SECTIONS,
 } from "./harness_md.ts";
 
 /** The finding codes of cli/lint, requirement "Errors". */
@@ -40,17 +39,8 @@ const ERRORS = [
   "metadata-value",
 ] as const;
 
-/** The finding codes of cli/lint, requirement "Warnings". */
-const WARNINGS = [
-  "key-unknown",
-  "key-allowed-tools",
-  "link-missing",
-  "file-unreachable",
-  "title-missing",
-  "title-multiple",
-  "section-duplicate",
-  "section-order",
-] as const;
+/** The finding codes of cli/lint, requirement "Validator warnings". */
+const WARNINGS = ["key-unknown", "key-allowed-tools", "link-missing", "file-unreachable"] as const;
 
 type Expected = (typeof ERRORS)[number] | (typeof WARNINGS)[number];
 
@@ -63,7 +53,7 @@ after(() => {
 });
 
 const NAME = "my-design";
-const FRONT = `name: ${NAME}\ndescription: "[HARNESS.md] A demo design."\nmetadata:\n  type: harness-design\n`;
+const FRONT = `name: ${NAME}\ndescription: "[Harness Markdown] A demo design."\nmetadata:\n  type: harness-markdown\n`;
 const BODY = "# Demo\n\nAn introduction.\n";
 
 function skill(front = FRONT, body = BODY): string {
@@ -136,7 +126,7 @@ test("the six keys of an Agent Skill are the defined keys", () => {
 });
 
 test("a block scalar carries the marker prefix", () => {
-  const front = `name: ${NAME}\ndescription: >-\n  [HARNESS.md] A demo design,\n  on two lines.\nmetadata:\n  type: harness-design\n`;
+  const front = `name: ${NAME}\ndescription: >-\n  [Harness Markdown] A demo design,\n  on two lines.\nmetadata:\n  type: harness-markdown\n`;
   expectCodes(check(skill(front)), []);
 });
 
@@ -185,7 +175,7 @@ test("a reached Markdown file that is not UTF-8 is reported, and the rest is che
 // ── Frontmatter ─────────────────────────────────────────────────────────────
 
 test("a file with no frontmatter and no headings", () => {
-  expectCodes(check("Only a paragraph of text.\n"), ["frontmatter-missing", "title-missing"]);
+  expectCodes(check("Only a paragraph of text.\n"), ["frontmatter-missing"]);
 });
 
 test("frontmatter that does not start on the first line is missing", () => {
@@ -205,7 +195,9 @@ test("frontmatter that is empty, a list, a scalar, or not YAML is invalid", () =
 
 test("a marker prefix written without quotes is invalid YAML, and the message says how to write it", () => {
   const found = check(
-    skill(`name: ${NAME}\ndescription: [HARNESS.md] A design\nmetadata:\n  type: harness-design\n`),
+    skill(
+      `name: ${NAME}\ndescription: [Harness Markdown] A design\nmetadata:\n  type: harness-markdown\n`,
+    ),
   );
   expectAt(found, [["SKILL.md", 3, "frontmatter-invalid"]]);
   assert.match(found[0]?.message ?? "", /quote the value or use a block scalar/);
@@ -215,8 +207,8 @@ test("a marker prefix written without quotes is invalid YAML, and the message sa
 });
 
 test("name or description absent, null, empty, or blank is key-missing", () => {
-  const metadata = "metadata:\n  type: harness-design\n";
-  const description = 'description: "[HARNESS.md] A demo design."\n';
+  const metadata = "metadata:\n  type: harness-markdown\n";
+  const description = 'description: "[Harness Markdown] A demo design."\n';
   for (const value of [undefined, "", '""', '"   "', "~"]) {
     const line = value === undefined ? "" : `name: ${value}\n`;
     expectCodes(check(skill(`${line}${description}${metadata}`)), ["key-missing"]);
@@ -234,13 +226,13 @@ test("a string key that holds a number, a list, or a mapping is key-type", () =>
   for (const value of ["3", "[a, b]", "{a: b}"]) {
     const name = check(
       skill(
-        `name: ${value}\ndescription: "[HARNESS.md] A demo."\nmetadata:\n  type: harness-design\n`,
+        `name: ${value}\ndescription: "[Harness Markdown] A demo."\nmetadata:\n  type: harness-markdown\n`,
       ),
     );
     expectCodes(name, ["key-type"]);
     assert.match(name[0]?.message ?? "", /`name`/);
     const description = check(
-      skill(`name: ${NAME}\ndescription: ${value}\nmetadata:\n  type: harness-design\n`),
+      skill(`name: ${NAME}\ndescription: ${value}\nmetadata:\n  type: harness-markdown\n`),
     );
     // No marker-prefix for a description that is not a string.
     expectCodes(description, ["key-type"]);
@@ -259,7 +251,7 @@ test("a repeated top-level key is an error", () => {
 test("an unknown top-level key is a warning on its own line that points to metadata", () => {
   const found = check(
     skill(
-      `name: ${NAME}\ndescription: "[HARNESS.md] A demo."\ntags: a, b\nmetadata:\n  type: harness-design\n`,
+      `name: ${NAME}\ndescription: "[Harness Markdown] A demo."\ntags: a, b\nmetadata:\n  type: harness-markdown\n`,
     ),
   );
   expectAt(found, [["SKILL.md", 4, "key-unknown"]]);
@@ -291,7 +283,7 @@ test("name outside the character rules is name-format", () => {
       directory(
         {
           "SKILL.md": skill(
-            `name: ${name}\ndescription: "[HARNESS.md] A demo."\nmetadata:\n  type: harness-design\n`,
+            `name: ${name}\ndescription: "[Harness Markdown] A demo."\nmetadata:\n  type: harness-markdown\n`,
           ),
         },
         name,
@@ -306,7 +298,7 @@ test("name over 64 characters is name-length", () => {
   const at = "a".repeat(64);
   const over = "a".repeat(65);
   const front = (name: string) =>
-    `name: ${name}\ndescription: "[HARNESS.md] A demo."\nmetadata:\n  type: harness-design\n`;
+    `name: ${name}\ndescription: "[Harness Markdown] A demo."\nmetadata:\n  type: harness-markdown\n`;
   expectCodes(lintDirectory(directory({ "SKILL.md": skill(front(at)) }, at)), []);
   expectCodes(lintDirectory(directory({ "SKILL.md": skill(front(over)) }, over)), ["name-length"]);
 });
@@ -320,8 +312,8 @@ test("name that differs from the directory is name-directory, naming both", () =
 
 test("description length counts code points: 1024 passes, 1025 is an error", () => {
   const front = (description: string) =>
-    `name: ${NAME}\ndescription: "${description}"\nmetadata:\n  type: harness-design\n`;
-  const prefix = "[HARNESS.md] ";
+    `name: ${NAME}\ndescription: "${description}"\nmetadata:\n  type: harness-markdown\n`;
+  const prefix = "[Harness Markdown] ";
   expectCodes(check(skill(front(prefix + "d".repeat(1024 - prefix.length)))), []);
   expectCodes(check(skill(front(prefix + "d".repeat(1025 - prefix.length)))), [
     "description-length",
@@ -343,11 +335,12 @@ test("compatibility over 500 characters or empty is compatibility-length", () =>
 test("a description without the prefix is marker-prefix, and only that", () => {
   for (const description of [
     "A harness design for small libraries.",
-    "[harness.md] A design.",
-    "A design, marked [HARNESS.md] later.",
+    "[harness markdown] A design.",
+    "[HARNESS.md] A design.",
+    "A design, marked [Harness Markdown] later.",
   ]) {
     const found = check(
-      skill(`name: ${NAME}\ndescription: "${description}"\nmetadata:\n  type: harness-design\n`),
+      skill(`name: ${NAME}\ndescription: "${description}"\nmetadata:\n  type: harness-markdown\n`),
     );
     expectAt(found, [["SKILL.md", 3, "marker-prefix"]]);
     assert.equal(found[0]?.severity, "error");
@@ -355,11 +348,11 @@ test("a description without the prefix is marker-prefix, and only that", () => {
 });
 
 test("metadata absent, without type, or with another type is marker-type, and only that", () => {
-  const head = `name: ${NAME}\ndescription: "[HARNESS.md] A demo."\n`;
+  const head = `name: ${NAME}\ndescription: "[Harness Markdown] A demo."\n`;
   expectAt(check(skill(head)), [["SKILL.md", 1, "marker-type"]]);
   expectAt(check(skill(`${head}metadata:\n  version: "1"\n`)), [["SKILL.md", 4, "marker-type"]]);
   expectAt(check(skill(`${head}metadata: {}\n`)), [["SKILL.md", 4, "marker-type"]]);
-  for (const type of ["skill", "Harness-Design"]) {
+  for (const type of ["skill", "harness-design", "Harness-Markdown"]) {
     expectAt(check(skill(`${head}metadata:\n  type: ${type}\n`)), [["SKILL.md", 5, "marker-type"]]);
   }
 });
@@ -387,16 +380,16 @@ test("a metadata value that is not a string is metadata-value for that key", () 
 });
 
 test("a type that is not a string is both metadata-value and marker-type", () => {
-  const head = `name: ${NAME}\ndescription: "[HARNESS.md] A demo."\n`;
-  expectCodes(check(skill(`${head}metadata:\n  type: [harness-design]\n`)), [
+  const head = `name: ${NAME}\ndescription: "[Harness Markdown] A demo."\n`;
+  expectCodes(check(skill(`${head}metadata:\n  type: [harness-markdown]\n`)), [
     "metadata-value",
     "marker-type",
   ]);
 });
 
 test("a metadata that is not a mapping is metadata-value alone", () => {
-  const head = `name: ${NAME}\ndescription: "[HARNESS.md] A demo."\n`;
-  for (const value of ["harness-design", "[a, b]", "3", ""]) {
+  const head = `name: ${NAME}\ndescription: "[Harness Markdown] A demo."\n`;
+  for (const value of ["harness-markdown", "[a, b]", "3", ""]) {
     const found = check(skill(`${head}metadata: ${value}\n`));
     expectAt(found, [["SKILL.md", 4, "metadata-value"]]);
     assert.match(found[0]?.message ?? "", /`metadata`/);
@@ -411,102 +404,30 @@ test("string metadata is never judged: any key, a key written twice, any wording
   }
 });
 
-// ── Title and sections, read from SKILL.md only ─────────────────────────────
+// ── Free-form body: headings and titles are never checked ───────────────────
 
-test("a missing or repeated first-level heading is one warning", () => {
-  expectCodes(check(skill(FRONT, "## Context\n\nText.\n")), ["title-missing"]);
-  const three = check(skill(FRONT, `${BODY}\n# Second\n\n# Third\n`));
-  expectCodes(three, ["title-multiple"]);
-  assert.equal(three[0]?.severity, "warning");
-  expectCodes(check(skill(FRONT, "Demo\n====\n\nText.\n")), ["title-missing"]);
-  expectCodes(check(skill(FRONT, "#Demo\n\nText.\n")), ["title-missing"]);
-  expectCodes(check(skill(FRONT, "```\n# In a fence\n```\n")), ["title-missing"]);
-  expectCodes(check(skill(FRONT, "")), ["title-missing"]);
-  expectCodes(check(skill(FRONT, "   # Demo #\n\nText.\n")), []);
+test("missing, multiple, repeated, or differently ordered headings report nothing", () => {
+  expectCodes(check(skill(FRONT, "")), []);
+  expectCodes(check(skill(FRONT, "Just prose without any headings.\n")), []);
+  expectCodes(check(skill(FRONT, "## Context\n\nText.\n")), []);
+  expectCodes(check(skill(FRONT, `${BODY}\n# Second\n\n# Third\n`)), []);
+  expectCodes(check(skill(FRONT, sections(["Authority", "Environment"]))), []);
+  expectCodes(check(skill(FRONT, sections(["Gates", "Gates", "Gates"]))), []);
+  expectCodes(check(skill(FRONT, sections(["背景", "门禁", "权限", "门禁"]))), []);
 });
 
-test("the title is not compared with the name, and an introduction is not required", () => {
-  expectCodes(check(skill(FRONT, "# Something else entirely\n\n## Context\n\nText.\n")), []);
-});
-
-test("no section is required, and headings outside the vocabulary are ordinary", () => {
-  expectCodes(check(skill(FRONT, sections([]))), []);
-  expectCodes(check(skill(FRONT, sections(["Context", "Authority"]))), []);
-  expectCodes(check(skill(FRONT, sections(["How to use this file", "Context"]))), []);
-  expectCodes(check(skill(FRONT, sections(["Overview", "Context", "Overview"]))), []);
-  expectCodes(check(skill(FRONT, sections(["背景", "gates", "GATES", "Gate"]))), []);
-  assert.equal((SECTIONS as readonly string[]).includes("Overview"), false);
-  assert.equal(SECTIONS.length, 13);
-  expectCodes(check(skill(FRONT, sections(SECTIONS))), []);
-});
-
-test("recommended sections out of order are a warning", () => {
-  const found = check(skill(FRONT, sections(["Authority", "Environment"])));
-  expectCodes(found, ["section-order"]);
-  assert.equal(found[0]?.severity, "warning");
-  expectCodes(check(skill(FRONT, sections(["Context", "Gates", "References", "Style"]))), [
-    "section-order",
-  ]);
-});
-
-test("a repeated section is reported once for each repeated name", () => {
-  const three = check(skill(FRONT, sections(["Gates", "Gates", "Gates"])));
-  expectCodes(three, ["section-duplicate"]);
-  assert.equal(three[0]?.severity, "warning");
-  assert.match(three[0]?.message ?? "", /Gates/);
-  expectCodes(check(skill(FRONT, sections(["Context", "Gates", "Context", "Gates"]))), [
-    "section-duplicate",
-    "section-duplicate",
-  ]);
-});
-
-test("closing hashes and indentation are accepted; other levels, fences, and Setext are not", () => {
-  // Recognised as Context, so it is out of order after Environment.
-  expectCodes(check(skill(FRONT, `${BODY}\n## Environment\n\n   ## Context ##\n`)), [
-    "section-order",
-  ]);
-  const ordinary = [
-    "## Gates",
-    "",
-    "```",
-    "## Gates",
-    "# Another title",
-    "```",
-    "",
-    "~~~~",
-    "## Gates",
-    "~~~~",
-    "",
-    "### Gates",
-    "",
-    "# Gates",
-    "",
-    "Gates",
-    "-----",
-    "",
-    "    ## Gates",
-    "",
-  ].join("\n");
-  expectCodes(check(skill(FRONT, `## Context\n\n${ordinary}`)), []);
-});
-
-test("headings in a linked file take no part in the title and section checks", () => {
+test("headings in a linked file report nothing", () => {
   const linked = "# One\n\n# Two\n\n## Gates\n\n## Authority\n\n## Environment\n\n## Gates\n";
-  const body = `${BODY}\n## Gates\n\nSee [the gates](gates.md).\n`;
-  expectCodes(check(skill(FRONT, body), { "gates.md": linked }), []);
-  // A title in a linked file does not stand in for the one SKILL.md lacks.
-  expectCodes(check(skill(FRONT, "See [the gates](gates.md).\n"), { "gates.md": linked }), [
-    "title-missing",
-  ]);
+  expectCodes(check(skill(FRONT, "See [the gates](gates.md).\n"), { "gates.md": linked }), []);
 });
 
 test("several problems in one file are all reported, ordered by line", () => {
-  const front = `name: ${NAME}\nstatus: draft\nmetadata:\n  type: harness-design\n`;
-  const found = check(skill(front, sections(["Gates", "Gates"])));
+  const front = `name: ${NAME}\nstatus: draft\nmetadata:\n  type: harness-markdown\n`;
+  const found = check(skill(front, `${BODY}\n[missing](missing.md)\n`));
   expectAt(found, [
     ["SKILL.md", 1, "key-missing"],
     ["SKILL.md", 3, "key-unknown"],
-    ["SKILL.md", 16, "section-duplicate"],
+    ["SKILL.md", 12, "link-missing"],
   ]);
 });
 
@@ -681,7 +602,6 @@ test("findings are ordered SKILL.md first, then the other files by path, each by
   expectAt(found, [
     ["SKILL.md", 6, "key-unknown"],
     ["SKILL.md", 11, "link-missing"],
-    ["SKILL.md", 13, "title-multiple"],
     ["a/a.md", 2, "link-missing"],
     ["b.txt", 1, "file-unreachable"],
     ["z.md", 1, "link-missing"],
@@ -689,7 +609,7 @@ test("findings are ordered SKILL.md first, then the other files by path, each by
   ]);
   const lines = formatDirectory(dir, found);
   assert.equal(lines[0]?.startsWith(`${dir}/SKILL.md:6: warning[key-unknown]: `), true);
-  assert.equal(lines[3]?.startsWith(`${dir}/a/a.md:2: warning[link-missing]: `), true);
+  assert.equal(lines[2]?.startsWith(`${dir}/a/a.md:2: warning[link-missing]: `), true);
 });
 
 // ── The exported API ────────────────────────────────────────────────────────
@@ -704,7 +624,7 @@ test("readDirectory returns the parsed main file, the links read, and the checke
   const result = readDirectory(dir);
   assert.deepEqual(result.findings, []);
   assert.equal(result.main?.frontmatter?.strings.license, "MIT");
-  assert.deepEqual(result.main?.frontmatter?.data.metadata, { type: "harness-design" });
+  assert.deepEqual(result.main?.frontmatter?.data.metadata, { type: "harness-markdown" });
   assert.deepEqual(result.files, ["SKILL.md", "references/gates.md"]);
   assert.deepEqual(result.links, [
     {
@@ -733,7 +653,7 @@ test("the text-level functions report what needs only the text of SKILL.md", () 
   assert.deepEqual(parsed.frontmatter?.keys, ["name", "description", "metadata", "license"]);
   assert.deepEqual(parsed.frontmatter?.strings, {
     name: NAME,
-    description: "[HARNESS.md] A demo design.",
+    description: "[Harness Markdown] A demo design.",
     license: "MIT",
   });
   assert.deepEqual(parsed.frontmatter?.lines, {
@@ -742,11 +662,6 @@ test("the text-level functions report what needs only the text of SKILL.md", () 
     metadata: 4,
     license: 6,
   });
-  assert.deepEqual(parsed.titles, [9]);
-  assert.deepEqual(
-    parsed.sections.map((s) => s.name),
-    ["Context", "Gates"],
-  );
   assert.equal(parsed.bodyStart, 7);
   assert.equal(parsed.hasBody, true);
   expectCodes(lintBytes(LATIN1), ["encoding-invalid"]);

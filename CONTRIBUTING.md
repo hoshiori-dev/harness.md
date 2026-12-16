@@ -4,7 +4,9 @@ Contributions are welcome, and most of them are small:
 a fix to a skill, a clearer sentence in the specification, a script improvement.
 This page tells you which kind of change you are making and what it needs
 before it can merge.
-The detailed rules live in `AGENTS.md` and `.agents/knowledge/`;
+The detailed rules live in `AGENTS.md` and `.agents/knowledge/`
+(with this repository's own harness conditions and cross-layer decisions in
+`.agents/knowledge/harness-decisions.md`);
 they are written for coding agents, but people can read them too.
 
 Hub entries live in
@@ -33,7 +35,7 @@ and a typo anywhere, including a clearer sentence in the specification
 that changes no rule. Open a pull request; an issue first is optional.
 
 **A change to what the project ships.**
-That covers the format itself, a skill or the verifier agent,
+That covers the Harness Markdown format itself, a skill or an agent,
 and how the website behaves.
 These start as an OpenSpec change
 (a short proposal with spec deltas under `openspec/changes/<id>/`,

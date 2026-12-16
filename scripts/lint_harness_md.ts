@@ -1,12 +1,11 @@
-// Validate HARNESS.md documents against openspec/specs/cli/lint
+// Validate Harness Markdown documents against openspec/specs/cli/lint
 // (spec/spec.md section 7). A document is a directory whose main file is
 // SKILL.md, and the directory is what is validated.
 //
-//   node scripts/lint_harness_md.ts [--json] [--strict] [<path>...]
+//   node scripts/lint_harness_md.ts [--json] [--strict] <path>...
 //
-// A path is a document directory or the path of its SKILL.md. With no path it
-// checks .agents/knowledge/project-harness. Exit codes: 0 no errors (and, with
-// --strict, no warnings), 1 findings, 2 bad arguments.
+// A path is a document directory or the path of its SKILL.md.
+// Exit codes: 0 no errors (and, with --strict, no warnings), 1 findings, 2 bad arguments.
 import { existsSync, statSync } from "node:fs";
 import { basename, dirname } from "node:path";
 import {
@@ -16,27 +15,16 @@ import {
   MAIN_FILE,
 } from "./lib/harness_md.ts";
 
-const OWN_DOCUMENT = ".agents/knowledge/project-harness";
+const USAGE = `usage: node scripts/lint_harness_md.ts [--json] [--strict] <path>...
 
-const USAGE = `usage: node scripts/lint_harness_md.ts [--json] [--strict] [<path>...]
-
-Validates HARNESS.md documents against the format specification (spec/spec.md).
+Validates Harness Markdown documents against the format specification (spec/spec.md).
 A <path> is a document directory or the path of its ${MAIN_FILE}.
-With no <path>, checks ${OWN_DOCUMENT}.
 
   --json      print findings as JSON on stdout, one object for each directory,
               each finding with its file relative to that directory
   --strict    exit 1 on warnings as well as errors
 
-example: node scripts/lint_harness_md.ts ${OWN_DOCUMENT}`;
-
-function isDirectory(path: string): boolean {
-  return existsSync(path) && statSync(path).isDirectory();
-}
-
-function defaultDirectories(): string[] {
-  return isDirectory(OWN_DOCUMENT) ? [OWN_DOCUMENT] : [];
-}
+example: node scripts/lint_harness_md.ts my-design`;
 
 /** The directory an argument stands for, or what is wrong with the argument. */
 function directoryOf(path: string): { directory: string } | { problem: string } {
@@ -68,22 +56,18 @@ function main(argv: string[]): number {
   // Every argument is settled before anything is validated.
   const directories: string[] = [];
   if (paths.length === 0) {
-    directories.push(...defaultDirectories());
-    if (directories.length === 0) {
-      console.error(`nothing to check: no ${OWN_DOCUMENT} here; pass a document directory`);
-      return 2;
-    }
-  } else {
-    const problems: string[] = [];
-    for (const path of paths) {
-      const settled = directoryOf(path);
-      if ("problem" in settled) problems.push(settled.problem);
-      else directories.push(settled.directory);
-    }
-    if (problems.length > 0) {
-      for (const problem of problems) console.error(problem);
-      return 2;
-    }
+    console.error(`missing path argument; pass a document directory or ${MAIN_FILE}\n\n${USAGE}`);
+    return 2;
+  }
+  const problems: string[] = [];
+  for (const path of paths) {
+    const settled = directoryOf(path);
+    if ("problem" in settled) problems.push(settled.problem);
+    else directories.push(settled.directory);
+  }
+  if (problems.length > 0) {
+    for (const problem of problems) console.error(problem);
+    return 2;
   }
 
   const results: { path: string; findings: DirectoryFinding[] }[] = directories.map((path) => ({

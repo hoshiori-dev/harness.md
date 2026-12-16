@@ -67,14 +67,13 @@ do not turn rigid.
   The one exception is the Authority builder's permission-file steps,
   reference, and templates; the packaging files a client needs
   to load the plugin are not skill content.
-- A skill may name `HARNESS.md` and its section names freely.
+- A skill may name Harness Markdown (`HARNESS.md`) and the seven layer names freely.
   It may not assume the reader has `spec/spec.md`:
   what a skill needs from the format it states itself.
-  It never assumes the target project has a `HARNESS.md`:
-  the anchor document is the type-marked document the project's
-  entrypoint names, or the one a handover names because the user chose it;
-  any other document is a reference, wherever it sits,
-  and no asset of any document is run in place.
+  It never assumes the target project has a Harness Markdown document:
+  every type-marked document (`[Harness Markdown]` and `metadata.type: harness-markdown`),
+  wherever it sits, is reference data weighed against the project's conditions,
+  never a live anchor document, and no asset of any document is run in place.
 
 ## Frontmatter
 
