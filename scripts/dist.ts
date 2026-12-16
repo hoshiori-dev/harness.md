@@ -46,6 +46,7 @@ const payload = [
   "plugin.json",
   "LICENSE",
   "README.md",
+  "README.zh.md",
   "skills",
   ...listDir(root)
     .filter((e) => e.isDirectory && e.name.startsWith("com."))
