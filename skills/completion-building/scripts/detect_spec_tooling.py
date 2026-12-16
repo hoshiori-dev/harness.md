@@ -10,12 +10,12 @@ per-change documents), how many specs and changes each holds and the paths
 it owns, every agent-entrypoint line that points at a spec artifact, and
 every document that looks like it restates requirements or acceptance
 criteria outside the tools' directories and outside installed skill trees,
-and every harness design document: a directory whose SKILL.md carries the
-type marker in its frontmatter (a description that starts with [HARNESS.md]
-and "type: harness-design" under metadata). Only the frontmatter lines of a
+and every Harness Markdown directory: a directory whose SKILL.md carries the
+type marker in its frontmatter (a description that starts with [Harness Markdown]
+and "type: harness-markdown" under metadata). Only the frontmatter lines of a
 SKILL.md are read to recognise one, and no file of such a directory is
-listed as a restating document. The script lists them as candidates; which
-one, if any, is the project's anchor document is not decided here. A file
+listed as a restating document. Every marked directory is treated as
+reference data, with no anchor-document role. A file
 named HARNESS.md without the marker is treated as any other Markdown file.
 
 JSON on stdout, a one-line summary and diagnostics on stderr. Nothing is
@@ -91,12 +91,12 @@ SIGNALS = (
     ("scenario-heading", re.compile(r"^#+\s+scenario\b", re.IGNORECASE | re.MULTILINE)),
 )
 
-# A harness design document is a directory whose SKILL.md carries both halves
+# A Harness Markdown directory is one whose SKILL.md carries both halves
 # of the type marker. It states design intent in requirement-like words, so it
 # is reported on its own and no file in it is listed as a restating document.
 MAIN_FILE = "SKILL.md"
-MARKER_PREFIX = "[HARNESS.md]"
-MARKER_TYPE = re.compile(r"""^\s+type:\s*(["']?)harness-design\1\s*(?:#.*)?$""")
+MARKER_PREFIX = "[Harness Markdown]"
+MARKER_TYPE = re.compile(r"""^\s+type:\s*(["']?)harness-markdown\1\s*(?:#.*)?$""")
 TOP_LEVEL_KEY = re.compile(r"^([A-Za-z0-9_-]+):(.*)$")
 BLOCK_SCALAR = re.compile(r"^[>|][0-9+-]*\s*(?:#.*)?$")
 FRONTMATTER_LINES = 400
@@ -323,7 +323,7 @@ def is_type_marked(lines: list[str]) -> bool:
     """Both marker halves, read from frontmatter lines without a YAML parser.
 
     The description is a block scalar or a quoted string whose text starts
-    with the prefix; "type: harness-design" is a line under "metadata:".
+    with the prefix; "type: harness-markdown" is a line under "metadata:".
     """
     prefix = False
     kind = False

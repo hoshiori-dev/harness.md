@@ -37,13 +37,13 @@ and is also shown on its own in the overview.
 
 Assumed: one agent writes to the repository at a time. <!-- # CONFIGURE: replace when the user said several agents write at once. -->
 
-## Premises record
+## Premises and decisions record
 
-Written into the entrypoint by the Knowledge layer. <!-- # CONFIGURE: delete the whole section when no entrypoint is built, and say in the closing report that nothing was recorded. -->
+Written into the entrypoint (and `.agents/knowledge/harness-decisions.md` when knowledge files exist) by the Knowledge layer. <!-- # CONFIGURE: delete the whole section when no entrypoint is built, and say in the closing report that nothing was recorded. -->
 
-- Premises likely to change: {{PREMISES}} <!-- # CONFIGURE: {{PREMISES}}: each such condition in plain words; the builder words it for the entrypoint. -->
-- Left out on purpose: {{LEFT_OUT}} <!-- # CONFIGURE: {{LEFT_OUT}}: per layer left out, what is absent, the reason, and the event that reopens the decision; "nothing" when every layer is built. -->
-- Remaining conditions: {{CONDITIONS_FILE}} <!-- # CONFIGURE: {{CONDITIONS_FILE}}: the path of the knowledge file that holds them, or "not recorded: single-file harness". -->
+- Premises likely to change (`AGENTS.md`): {{PREMISES}} <!-- # CONFIGURE: {{PREMISES}}: each such condition in plain words; the builder words it for the entrypoint. -->
+- Left out on purpose (`AGENTS.md`, and `.agents/knowledge/harness-decisions.md` when knowledge files exist): {{LEFT_OUT}} <!-- # CONFIGURE: {{LEFT_OUT}}: per layer left out, what is absent, the reason, and the event that reopens the decision; "nothing" when every layer is built. -->
+- Key cross-layer decisions (`Why`) and full conditions (`.agents/knowledge/harness-decisions.md` when knowledge files exist): {{CONDITIONS_FILE}} <!-- # CONFIGURE: {{CONDITIONS_FILE}}: `.agents/knowledge/harness-decisions.md` with each key cross-layer decision and `Why`, or "not recorded: single-file harness". -->
 
 ## What exists
 
@@ -90,12 +90,6 @@ thick: enforced by a machine.
 | File or placeholder | Action | Realises | Verified by |
 | --- | --- | --- | --- |
 | {{PATH}} | {{ACTION}} | {{REALISES}} | {{VERIFICATION}} | <!-- # CONFIGURE: one row per file, or per placeholder where names are known only during the build; {{PATH}}: project-relative and exact for every kind the overview reference lists under "What is always named exactly"; a placeholder gives the directory, the kind of file, and the decision served; {{ACTION}}: create, change, or delete; {{REALISES}}: the decision above, quoted; {{VERIFICATION}}: the command, or the read-back. -->
-
-## Anchor document
-
-| Name | Directory | Written | Line added to the entrypoint |
-| --- | --- | --- | --- |
-| {{ANCHOR_NAME}} | {{ANCHOR_DIR}} | {{ANCHOR_FILES}} | {{ANCHOR_LINE}} | <!-- # CONFIGURE: only when the user asked for an anchor document, else delete the section; {{ANCHOR_NAME}}: the name the user settled; {{ANCHOR_DIR}}: the confirmed location followed by the name; {{ANCHOR_FILES}}: `SKILL.md` and any other file of the directory; {{ANCHOR_LINE}}: the entrypoint file and the one line, word for word; for an existing anchor, list instead each agreed change of intent with the file that holds the sentence. -->
 
 ## Skeleton
 

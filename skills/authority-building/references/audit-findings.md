@@ -20,8 +20,8 @@ or choosing its disposition.
   or a required check naming a job that does not exist: **stale**, **medium**;
 - merge methods, protection, or labels differing from the source of truth:
   **contradictory**, **medium** (**high** when default-branch protection is missing or open);
-- entities or working practices the anchor document does not name:
-  **stale**, **low** (propose amending the anchor document to record them or removing them).
+- entities or working practices the recorded policy or decisions do not name:
+  **stale**, **low** (propose updating the recorded decisions to account for them or removing them).
 
 ## Form and disposition
 
@@ -29,8 +29,7 @@ Each finding takes the form of the skill's rule on findings.
 High here means an unrecoverable or outward action
 can happen without a decision. Evidence is `path:line`,
 or a readback command and its output.
-The source of truth is the anchor document's sentence,
+The source of truth is the recorded policy or premises when present,
 or the condition that calls for the recommendation.
-The disposition is to fix the artifact or to amend the anchor document;
-with no anchor document, to fix the artifact
-or to keep the practice as the user's recorded decision.
+The disposition is to fix the artifact, update the recorded policy or premises,
+or keep the practice as the user's recorded decision.

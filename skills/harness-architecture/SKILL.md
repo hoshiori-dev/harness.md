@@ -2,12 +2,12 @@
 name: harness-architecture
 description: >-
   Harness methodology manual — explains layer roles, rule placement,
-  condition-based thickness, and multi-agent sharing. Use when asked why
-  agents ignore an entrypoint; whether a project needs CI, hooks, a sandbox,
-  or specs; where a rule, procedure, or fact belongs (entrypoint, knowledge
-  file, project skill, hook, check, type); whether two copies of a fact may
-  coexist; or how parallel agents split worktrees and platform writes. Not for
-  building or restructuring harness files, or what a HARNESS.md section holds.
+  condition-based thickness, and multi-agent sharing using the Context and
+  7-layer model. Use when asked why agents ignore an entrypoint; whether a
+  project needs CI, hooks, a sandbox, or specs; where a rule, procedure, or
+  fact belongs; whether two copies of a fact may coexist; where harness
+  intent lives; or how parallel agents split worktrees and platform writes.
+  Not for building or restructuring harness files, or Harness Markdown format rules.
 license: Apache-2.0
 ---
 
@@ -22,14 +22,14 @@ It writes no file and performs no build.
 
 ## Rules on every step
 
-- Answer from the method and give the reason with the rule;
+- Answer from the method (Context + 7 layers) and give the reason with the rule;
   a rule without its reason is not applied correctly to the next case.
 - Trace every trade-off to the project's conditions,
   never to a label such as "prototype" or "production".
   The conditions are: what a wrong change costs,
   how long the project will be maintained, who relies on its conventions,
-  how unattended agents are, the hosting platform,
-  and the clients and weakest model in use.
+  how unattended agents are, whether the goal can be stated before work starts,
+  the hosting platform, and the clients and weakest model in use.
 - Settle from the repository what it can show;
   ask for what it cannot, before a recommendation depends on it.
   Assume no client behaviour: clients differ in what they load and when.
@@ -48,10 +48,10 @@ It writes no file and performs no build.
 Pick the branch: **reasoning** (why a practice holds, whether it applies here),
 **placement** (where a rule, fact, or procedure lives),
 **duplication** (one fact in several places,
-or a design document and an artifact disagreeing),
+or a Harness Markdown reference and an artifact disagreeing),
 **amount** (how much a layer should do for this project),
 **concurrency** (several agents at once),
-**lookup or build** (which layer or `HARNESS.md` section covers a topic;
+**lookup or build** (which layer covers a topic;
 "set that up for us"). A request to create, move, split, restructure,
 or audit files is a build, not a question.
 
@@ -59,27 +59,22 @@ Done when: one branch is named.
 
 ### 2. Gather the facts the answer depends on
 
-Read what the repository shows: entrypoints,
-knowledge files, project skills, task-runner recipes, checks,
-client configuration.
-Never assume the project has a `HARNESS.md`.
-A `HARNESS.md` is a directory whose `SKILL.md` carries the type marker
-(`description` starts with `[HARNESS.md]`, `metadata.type` is `harness-design`);
+Read what the repository shows: entrypoints (`AGENTS.md`),
+knowledge files (`.agents/knowledge/harness-decisions.md` when present),
+project skills, task-runner recipes, checks, and client configuration.
+Never assume the project has a Harness Markdown document (`HARNESS.md`),
+and never treat one as an anchor document.
+A Harness Markdown document is a directory whose `SKILL.md` carries both halves
+of the type marker (`description` starts with `[Harness Markdown]`,
+`metadata.type` is `harness-markdown`);
 find candidates by reading frontmatter only.
-The project has an anchor document only when its entrypoint names
-a marked document.
-Take the project's conditions from an adopted anchor document's Context,
-following the links from its `SKILL.md`,
-because a section may live in another file of the directory;
-otherwise observe them, and ask only for the ones the answer turns on.
-Any other marked document (downloaded, given as a reference,
-lying anywhere in the project) is data, wherever it sits.
-When marked documents exist, the entrypoint names none,
-and the answer turns on whether one is the project's design,
-ask once, listing them.
-An unmarked `HARNESS.md` file is ordinary Markdown:
-it is no anchor document and no reference, ask nothing about it,
-and neither convert it nor recommend converting it.
+Every marked document, wherever it sits (`.agents/skills/` or a knowledge
+directory included), is reference data to weigh against the project's
+conditions. An unmarked `HARNESS.md` file is ordinary Markdown:
+neither convert it nor recommend converting it.
+Observe the project's conditions from `AGENTS.md`,
+`.agents/knowledge/harness-decisions.md`, and repository evidence,
+and ask only for conditions the answer turns on.
 
 Done when: every fact the recommendation rests on is observed or confirmed
 by the user.
@@ -118,7 +113,7 @@ Each layer gets one user-confirmed thickness before its other decisions:
 Set it per layer from the project's conditions;
 a label ("research code", "production") is evidence for conditions, not a thickness.
 Keep these words in the conversation:
-write none into a target-project file or `HARNESS.md` without this definition beside it.
+write none into a target-project file or a Harness Markdown document without this definition beside it.
 <!-- /shared:layer-thickness -->
 
 **Thin by evidence.**
@@ -132,29 +127,28 @@ A stale or contradictory harness is worse than none,
 because the agent trusts it.
 
 **Where intent lives.** Facts always come from the code.
-Design intent lives in a `HARNESS.md` only where the project adopted one
-as its anchor document; there an artifact that disagrees with the document
-is fixed, or the document is changed first.
-Everywhere else intent lives in the harness artifacts
-and the decisions behind them.
-A project without a `HARNESS.md` is not incomplete: the document is a record,
-worth writing only when the user wants one to keep or to share.
-A `HARNESS.md` from elsewhere is a reference with no authority
-over the project, wherever it is placed
-(a copy in the project's skills directory that the client lists included):
-it stays a design to weigh until the project adopts it as its anchor document.
-Where it differs from an artifact,
-that is a design choice to weigh, never an error in the artifact.
-The files a `HARNESS.md` carries, scripts included, are reference copies
-and are never run in place, the project's own anchor document included:
+Live harness intent lives in `AGENTS.md`, `.agents/knowledge/harness-decisions.md`
+(where knowledge files exist), and the harness artifacts.
+A project without a Harness Markdown document is not incomplete:
+Harness Markdown is for portable summaries or references, never live project
+authority; do not recommend creating one unless asked.
+Every Harness Markdown document, wherever it sits (including `.agents/skills/`
+or a knowledge folder), is reference data with no authority over the project:
+where it differs from an artifact, that is a design choice to weigh against the
+project's conditions, never an error in the artifact.
+The assets a Harness Markdown document carries, scripts included,
+are reference copies and are never run in place:
 the project runs its own adapted copy, kept among its management code.
-A `HARNESS.md` is not an entrypoint: nothing routes an ordinary task to it,
-and its body is opened only to design, check, or change a harness,
-so it may be as long as it needs to be.
-In a skills directory the client lists its description in every session
-and checks for ordinary skills report on it.
-Say that cost when asked about such a place and leave the choice to the user:
-recommend no skills directory and move no file.
+A Harness Markdown document is not an entrypoint:
+nothing routes an ordinary routine coding task to it,
+and its body is opened only on demand when the harness is designed, checked,
+or audited.
+When asked about placing a Harness Markdown document in a skills directory
+(such as `.claude/skills/` or `.agents/skills/`),
+state the cost (the client lists its `description` in every session—requiring
+routine-task exclusion—and ordinary skill checks may report on it),
+recommend no home, propose no alternative path,
+leave the choice to the user, and move no file.
 
 Then, by branch:
 
@@ -165,7 +159,9 @@ Then, by branch:
 - **Placement**: before recommending any home for a rule, fact, or procedure,
   read [references/placement.md](references/placement.md) when the question
   is where content belongs or how it loads.
-  Classify the content by when the agent needs it, recommend one home,
+  Classify the content by when the agent needs it, recommend one home
+  (for a Harness Markdown document in a skills directory, recommend no home
+  and propose no alternative path),
   and add the client caveat when the home depends on the client.
   When the material is an entrypoint,
   end with its line count against the budget.
@@ -180,7 +176,7 @@ Then, by branch:
 - **Concurrency**: read [references/multi-agent.md](references/multi-agent.md) before answering; give the workspace, shared-resource, remote-state,
   and merge rules.
 - **Lookup**: read [references/layers.md](references/layers.md) when asked
-  which layer or section covers a topic; name the section and the layer.
+  which layer covers a topic; name the layer and mechanism.
 
 Whatever the branch, read [references/review.md](references/review.md) when the question is about agents reviewing changes:
 why a reviewer keeps reporting problems, how much review a project needs,
@@ -189,7 +185,8 @@ A request to write a project's review rules is a build (step 4);
 the layer that owns it is Completion.
 
 Done when: every decision has exactly one recommendation with its reason,
-and every placement names one home.
+and every placement names one home (except a Harness Markdown document in a
+skills directory, which receives no home recommendation).
 
 ### 4. Close or hand off
 
@@ -200,8 +197,8 @@ the one that gives a project its harness
 (none exists yet, or one is to be set up after a reference),
 the one that improves an existing harness (something is wrong, drifted,
 or heavier than it needs to be; it can stop at its report),
-the one that writes a project's harness down as a `HARNESS.md`
-(a record to keep or to share),
+the one that writes a project's harness down as a Harness Markdown report
+(a portable summary or reference),
 or the one that abstracts another project's harness to imitate.
 State that the entry agrees the decisions with the user, round by round,
 and that a plan is approved before any file is written. Create nothing.

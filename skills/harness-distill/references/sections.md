@@ -1,18 +1,16 @@
-# What Each Part of the File Holds
+# Writing Parts of a Distilled Report
 
-Read before writing the frontmatter, the title, the introduction,
-or a section outside the layers, and when writing a layer's text yourself
-because no installed skill claims the layer.
-For each part: what it usually holds in a description of an existing harness,
-where the content comes from, and what does not belong.
-Every recommended section is optional:
-write the ones that have something to say.
+Read before writing frontmatter, introduction, or non-layer parts of a
+distilled Harness Markdown (`HARNESS.md`) report, and when writing a layer's
+text yourself because no installed skill claims the layer.
+Use free-form engineering report prose and natural headings in the same language
+as the request, with no line limit and no forced English heading list or H1 rule.
 
 ## The writing standard
 
-It applies to every section, a builder's text included.
+It applies to every part of the report, a builder's text included.
 
-- **Decision, reason, premise, embodiment.** For each rule or mechanism
+- **Decision, causal reason, premise, embodiment.** For each rule or mechanism
   let the reader see what was decided, why,
   which condition the decision depends on,
   and which file, command, or tool carries it out.
@@ -22,12 +20,12 @@ It applies to every section, a builder's text included.
   the project locks in (the entrypoint or a check requires them)
   and which are only the way it is done today.
   When nothing shows which one a detail is, say so.
-- **One place per fact.** A condition stated in Context is referred to,
-  not repeated, in the section that depends on it.
+- **One place per fact.** A condition stated in premises is referred to,
+  not repeated, where decisions depend on it.
   A mechanism that serves several layers is explained once,
   where it reads most naturally, and mentioned in the others.
 - **Explicit about what is absent.** What was looked for and not found
-  is written as an observation. An absent section tells a reader nothing.
+  is written as an observation. An absent topic tells a reader nothing.
 - **Plain.** No word that needs a tool or a methodology to understand.
   A term the project uses is defined where it first appears.
 - **As long as needed.** No ordinary task loads this file.
@@ -42,12 +40,13 @@ The file is the document's `SKILL.md`. Its frontmatter holds:
 - `name`: the name settled with the user in step 1.
   The document's directory has exactly this name.
 - `description`: a block scalar (`description: >-`).
-  It starts with `[HARNESS.md]`, then says what the document is
-  (what it covers, and that it describes a harness as found,
-  not as designed), whom it suits, and when it is worth opening.
+  It starts with `[Harness Markdown]`, then states scope and premises
+  (what it covers, that it describes a harness as found or as a portable
+  design, and whom it suits), when to open on demand for harness design or
+  audit, and explicitly that routine coding tasks do not load it.
   Without the block scalar or quotes, YAML does not read
   a value that starts with `[` as text.
-- `metadata.type: harness-design`, always:
+- `metadata.type: harness-markdown`, always:
   with the start of the description it marks the document's type,
   and a document missing either half does not validate.
 - `metadata.version`: only when the user wants a version,
@@ -55,30 +54,28 @@ The file is the document's `SKILL.md`. Its frontmatter holds:
   because every `metadata` value is a string.
 - `license` and any other `metadata` entry: only what the user states.
 
-## The title
+## Introduction and scope
 
-One first-level heading, the only one in the file.
-It names the project or the harness; it need not equal `name`.
-
-## The introduction
-
-Ordinary paragraphs directly under the title, with no heading of their own.
-There is no `## Overview`; the introduction does that work. Four things:
+Open the body cleanly in the user's language (no H1 title or fixed heading is
+required by the format). Cover four things:
 
 - who the harness serves (which people, which agents),
   from the entrypoint, the README, and the contribution documents;
-- what it is meant to achieve, as stated there; when nothing states it,
+- what it is meant to achieve, as stated there (or in
+  `.agents/knowledge/harness-decisions.md`); when nothing states it,
   an inference marked as one;
 - what it visibly does not manage (for example code style no check enforces);
 - what stays with a human (who merges, who releases),
   from permission files and platform configuration.
 
-A partial file adds which parts it covers and which it leaves out.
+A partial or composable report adds which topic(s) it covers and that
+everything else is left out and undecided.
 
-## Context
+## Premises (project conditions)
 
 The project's conditions, as prose, each with its source
-(observed in a named file, or stated by the user):
+(observed in a named file such as `.agents/knowledge/harness-decisions.md`,
+or stated by the user):
 what a wrong change costs, how long the project will be maintained,
 who relies on its conventions, how unattended agents are,
 the hosting platform, the clients in use.
@@ -86,44 +83,29 @@ Add the observed facts the harness fits: the stack, the task runner.
 A condition nobody could give is "not recorded".
 For a composable component covering one topic,
 include only conditions that topic's decisions depend on.
-Context holds no decision.
+Premises hold conditions, not decisions.
 
-## Invariants
+## Whole-harness cross-cutting aspects
 
-The rules every task follows whatever it is about:
-those the entrypoint states for every task
-and those a check enforces on every commit.
-For each, how it is upheld: a check enforces it,
-the entrypoint states it, or a permission file denies the opposite.
-"Stated only, nothing enforces it" is a finding worth writing.
-A rule for one kind of task belongs in its layer.
-Omit `Invariants`, `Style`, and `File Structure` from a composable component
-unless the chosen topic specifically requires one.
+When distilling a whole harness (omit in a composable component unless the
+topic specifically requires them):
 
-## Style
-
-The shape of the code as far as the harness depends on it:
-the formatter, linter, and type checker in use;
-how tests sit beside the code; whether commands go through one entry.
-Name the tools and let their configuration hold the rules.
-Mark what is convention only.
-
-## File Structure
-
-The layout the harness depends on, one line per path with what it holds:
-the entrypoint, the knowledge directory, the project-skill directory,
-hook and check locations, permission files, CI files, the spec directory.
-Not a listing of the repository.
-A path an artifact names that does not exist is a contradiction
-and goes into Open Questions.
+- **Invariants:** rules every task follows whatever it is about
+  (entrypoint always-on rules and commit checks), with how each is upheld.
+  "Stated only, nothing enforces it" is a finding worth writing.
+- **Code shape (style):** formatter, linter, and type checker in use;
+  how tests sit beside code; whether commands share one runner.
+- **Key layout paths:** entrypoint, knowledge directory, skills directory,
+  hooks/checks, permissions, CI, specs (not a full repo listing; missing
+  paths named by artifacts go into open questions).
 
 ## The seven layers
 
 Normally each layer's text comes from the skill that claims the layer.
 Use this table to write a layer yourself when none does,
-and to place a sentence that could sit in two layers.
+and to place a sentence that could belong to two layers.
 
-| Heading | Holds |
+| Layer | Holds |
 | --- | --- |
 | Environment | where agents run; the tools, scripts, and MCP servers they can call; which systems and credentials they can reach; what is deliberately not provided |
 | Knowledge | what agents read while working (entrypoints, knowledge files, project skills) and when each loads |
@@ -141,21 +123,14 @@ Three boundaries decide most doubtful sentences:
 - a check an agent chooses to run is Feedback;
   the same check wired to block a commit or a merge is Gates;
 - documents agents read while working are Knowledge;
-  documents the harness's authors relied on are References.
+  documents the harness's authors relied on are external design references.
 
-## Open Questions
+## Open questions and design references
 
-Everything the description found unsettled:
-every contradiction, with both locations and no chosen winner;
-every "reason not recorded" a reader would need;
-every defect noticed on the way (a rule nothing reaches,
-a file nothing keeps current);
-every condition that could not be given.
-Each item says what depends on it.
-
-## References
-
-Outside material the project itself cites as the basis of its practice:
-a paper, a vendor's documentation, a design it was adapted from.
-List only a source that was opened, with what it was used for.
-Material an agent reads while working belongs in Knowledge.
+- **Open questions:** every contradiction with both locations and no chosen
+  winner, every "reason not recorded" a reader would need, every defect
+  noticed on the way, and every ungiven condition—each stating what depends on it.
+- **Design references:** outside material the project itself cites as the basis
+  of its practice (papers, vendor docs, external designs), listing only opened
+  sources with what they were used for. Material agents read during tasks belongs
+  under Knowledge.

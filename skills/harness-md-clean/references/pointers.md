@@ -37,8 +37,8 @@ Take the pointer and its label out of the unit and read what is left.
   and when or how to open it.
   A list item "- Reference design:" followed by a link to the
   directory does.
-  So does an entrypoint line that gives the path and says that it is
-  opened only to design, check, or change the harness.
+  So does a sentence or table row that only links the document as a reference
+  to open on demand for harness design or audit.
 - The unit says more when it states a rule, a fact, a step, or a reason
   about anything else, or names the document as the source of one.
   "Commits are squashed before a push, as the reference design

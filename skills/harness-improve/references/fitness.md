@@ -35,30 +35,33 @@ When it moved, propose deciding the Completion layer again.
 | How long the project is maintained | age of the history, release tags | a prototype still alive past its stated life; a product being retired |
 | Who relies on its conventions | authors in the history, a CONTRIBUTING file, outside requests | new authors, outside contributors |
 | How unattended agents are | workflows that start agents on issues or schedules | longer sessions between human checks |
-| Whether the goal of a change can be stated before work starts | only the entrypoint's recorded premises, or the user | a prototype that is being kept; work that turned exploratory |
+| Whether the goal of a change can be stated before work starts | only recorded premises (`AGENTS.md` / `.agents/knowledge/harness-decisions.md`), or the user | a prototype that is being kept; work that turned exploratory |
 | Hosting platform | the remote | the remote changed |
 | Clients and the weakest model | client configuration files | configuration for a client nothing else names |
 
-Where the entrypoint records the premises the harness was designed for
-(a short block of conditions and of parts left out on purpose,
-often with a conditions file behind a route),
-compare each recorded premise and each left-out part with today:
+Where the project records premises and key cross-layer decisions (volatile
+premises and left-out layers in `AGENTS.md`, and conditions, key cross-layer
+decisions with `Why`, and omitted layers in `.agents/knowledge/harness-decisions.md`
+where knowledge files exist), compare each recorded condition, cross-layer
+decision rationale (`Why`), and left-out part against the repository today:
 
-- one that no longer holds is a **stale** finding, severity medium,
-  high when it moved toward more risk; name the layers whose decisions
-  rested on it, and decide those layers again in the rounds;
-- when every one still holds, say so in one line of the report
-  and raise no finding on the record;
-- when the work changes a premise or a layer left out,
-  the plan brings the record up to date in the same work,
-  through the Knowledge layer's builder: the Knowledge layer then counts
-  as touched, whatever else the work does to it,
-  and so does the Entropy layer where a periodic review
-  repeats the record's lines as its questions;
-- an entrypoint with no such record gets the one low finding the
-  Knowledge layer's builder returns for it and no second one here:
-  settle the conditions as usual, and have the plan propose the record
-  among its changes, again through that builder.
+- any condition, rationale, or omitted-layer entry whose basis no longer holds
+  or conflicts with current artifacts is a **stale** finding, severity medium,
+  high when it moved toward more risk; name the affected layers and decide
+  them again in the rounds;
+- when every recorded premise and rationale still holds, say so in one line of
+  the report and raise no finding on the record;
+- when the work changes a condition, a key cross-layer decision (`Why`), or a
+  layer left out, the plan updates `AGENTS.md` and
+  `.agents/knowledge/harness-decisions.md` (when knowledge files exist) in the
+  same work through the Knowledge layer's builder: Knowledge then counts as
+  touched, whatever else the work does to it, and so does the Entropy layer
+  where a periodic review repeats the record's lines as its questions;
+- a harness with no premises or decisions record (in `AGENTS.md` or
+  `.agents/knowledge/harness-decisions.md` when knowledge files exist) gets the
+  one low finding the Knowledge layer's builder returns for it and no second
+  one here: settle the conditions as usual, and have the plan propose creating
+  the record through that builder.
   For that new record, the conditions likely to change are, as a rule,
   who relies on the conventions, how unattended agents are,
   whether the goal of a change can be stated first,
@@ -79,16 +82,6 @@ compare each recorded premise and each left-out part with today:
 A project with no entrypoint records nothing:
 say so in the closing report.
 
-Where the record and an anchor document's context disagree,
-that is one contradictory finding; the anchor document stays
-the source of design intent.
-
-With an anchor document, compare each condition with what its context says:
-a condition that moved is a finding against the document,
-severity medium, high when it moved toward more risk
-(costlier changes, less supervision, input anyone can write).
-Every decision that rests on the old condition is then in question.
-
 ## 2. Observed thickness
 
 State what is observed as observed.
@@ -101,7 +94,7 @@ State what is observed as observed.
 | Gates | formatting and a secret scan in commit hook and CI | lint, type check, and tests added in CI, full recipe, and hook within budget, plus checks knowledge file | medium, plus structure checks, one required summary gate, and an agent-turn hook |
 | Authority | entrypoint always-on rules only (action classes, pre-authorisations, refusals, commits and attribution) | light, plus written policy with checkpoint/commit rules; on a hosted remote also platform docs, label file, forms, template, skill, convention-kept protections | medium, plus machine-refusing client permission files, refusing checkpoint recipes, and enforced remote protections, required check, and label sync |
 | Completion | one entrypoint entry: agree goal and four answers in plan mode and run full check at task end | specification contract and specification tool or per-change `SPEC.md`/`PLAN.md` with scenarios, conversational approval | medium, plus approval recorded by label on the pull or merge request, machine validation, and a merge-blocking archive check |
-| Entropy | one drift sentence in the entrypoint | keep-in-sync section (dispositions, ruling rule, sync table or sync skills) and non-blocking self-check in recipe and CI | medium, plus required CI gate depending on self-check, a dated reclamation routine, and, where the project adopted an anchor document, keeping it in step |
+| Entropy | one drift sentence in the entrypoint | keep-in-sync section (dispositions, ruling rule, sync table or sync skills) and non-blocking self-check in recipe and CI | medium, plus required CI gate depending on self-check and a dated reclamation routine |
 
 Nothing at all is omitted.
 

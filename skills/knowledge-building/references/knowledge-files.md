@@ -25,9 +25,8 @@ may read or write. Never invent an outside source or assume access to one.
 ## Writing a knowledge file
 
 These rules bind knowledge files only.
-A directory in the knowledge folder whose `SKILL.md` carries
-the type marker of a `HARNESS.md` is one unit, not knowledge files:
-write none of these rules into it, and apply none to a file inside it.
+Harness Markdown documents belong outside operational knowledge folders;
+treat any marked directory found anywhere as reference data.
 
 - **First line**: "Read this when …",
   naming the situation exactly as its routing row does.
@@ -86,8 +85,8 @@ against an extra tool-call hop.
 
 1. **Inventory** every agent-facing doc:
    path, topic, first line, which entrypoint line reaches it.
-   A marked directory is one item: its path,
-   and whether the entrypoint names its `SKILL.md`; open nothing inside it.
+   Any Harness Markdown directory found (recognised by `SKILL.md` frontmatter only)
+   is non-authoritative reference data, never task reading.
 2. **Classify** each: current, invisible, duplicated, contradicting the code,
    stale, restating the code.
 3. **Decide per file**, each as a decision returned in decide mode:

@@ -178,18 +178,20 @@ where it gets an entrypoint. Hand the Knowledge layer's builder:
   and how long the project is maintained.
   The platform, the clients, and the model rarely move;
   add one of them only when the user said it is about to change;
+- key cross-layer decisions with their rationale (`Why`);
 - each layer the user agreed to leave out, with the reason
   and the event that reopens the decision
   (taken from the builder's recommendation or the user's words;
   where neither gives the event, propose one in the thickness round
   for the user to confirm with the row).
 
-The builder writes the ones likely to change and the layers left out
-into the entrypoint, and the rest into a knowledge file
-where the project has knowledge files.
+The builder writes volatile premises and omitted layers into `AGENTS.md`,
+and writes conditions, key cross-layer decisions (`Why`), and omitted layers
+into `.agents/knowledge/harness-decisions.md` (with a `Read this when …`
+first line and an `AGENTS.md` routing row) where the project has knowledge files.
 Show those lines among the premises of the overview, in the user's language:
 their content is what the user approves,
-and the builder words them for the entrypoint.
+and the builder words them for `AGENTS.md` and `.agents/knowledge/harness-decisions.md`.
 A layer built thin is not listed.
 With no entrypoint agreed nothing is recorded:
 say so in the closing report.

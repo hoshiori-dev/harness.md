@@ -18,11 +18,14 @@ the home follows.
 The first two work in every client.
 The last three load without the agent having to realise it needs the content,
 with the limits below.
-A design document (`HARNESS.md`) has the shape of a skill directory
+A Harness Markdown document (`HARNESS.md`) has the shape of a skill directory
 but is not a side procedure and is no home in this table:
-in a skills directory the client lists its description like any skill's,
-in every session, and checks for ordinary skills report on it.
-That place is the user's choice; never recommend it.
+when asked about placing one in a skills directory
+(such as `.claude/skills/` or `.agents/skills/`),
+state the cost (the client lists its `description` in every session—requiring
+routine-task exclusion—and ordinary skill checks may report on it),
+recommend no home, propose no alternative path,
+leave the choice to the user, and move no file.
 
 ## Homes that are not documents
 
@@ -72,12 +75,16 @@ A rule a machine can enforce does not belong in prose.
 - A sync rule ("when X changes, update Y"):
   a line in the root entrypoint that names its trigger;
   a hook or a sync skill only when the project has many such rules.
-- The design of the harness itself (why a layer is the way it is):
-  the project's anchor document where it adopted one
-  (the marked `HARNESS.md` its entrypoint names),
-  which is not an entrypoint: nothing routes an ordinary task to it,
-  and its body is opened only to design, check, or change a harness;
-  otherwise the reason stays beside the rule it explains.
+- The design rationale of the harness itself (conditions, key cross-layer
+  decisions with `Why`, and omitted layers):
+  `AGENTS.md` holds volatile premises and omitted layers with reasons and
+  reopen triggers; where knowledge files exist, `.agents/knowledge/harness-decisions.md`
+  (a standard routed file opening with `Read this when …`, routed from `AGENTS.md`
+  only for checking or changing the harness or when a premise moves) holds full
+  conditions, key cross-layer decisions (`Why`), and omitted layers.
+  In a single-file harness, volatile premises and omitted layers stay in `AGENTS.md`.
+  Never route routine tasks to a Harness Markdown document or treat one as a
+  live anchor document.
 - An entrypoint or a draft of one: apply the lines above to each block,
   then report the resulting line count against the budget (about 100 lines;
   about 200 when it is the whole harness of a small project).

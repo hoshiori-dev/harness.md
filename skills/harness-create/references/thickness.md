@@ -166,7 +166,7 @@ What keeps the harness true to the code.
 | omitted | nothing | discarded within a quarter, and nobody besides the author relies on its conventions |
 | light | one drift sentence in the entrypoint; no table, self-check, or routine | one person, no release in sight, kept longer than a quarter |
 | medium | a keep-in-sync section (three dispositions, ruling rule, sync table or sync skills) and a self-check in a recipe, aggregate check, and CI without blocking a merge; no reclamation | maintained past one release, or anyone besides the author relies on its conventions, while a wrong change is cheap |
-| thick | medium, plus the required CI gate depending on the self-check, a dated periodic reclamation routine, and keeping an adopted anchor document in step | maintained for years or a heavy harness; a wrong change is costly, or agents work unattended |
+| thick | medium, plus the required CI gate depending on the self-check and a dated periodic reclamation routine | maintained for years or a heavy harness; a wrong change is costly, or agents work unattended |
 
 ## Labels are evidence
 

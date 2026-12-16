@@ -27,7 +27,7 @@ no condition selects one) and this layer's decisions,
 settled (with evidence) or open (options, recommended first, reason, dependencies),
 marking any that omits the layer or adds a workflow or tool the project lacks;
 write nothing, and ask nothing under an entry.
-**describe**: return present state as prose for `HARNESS.md`,
+**describe**: return present state as free-form prose for a Harness Markdown document,
 inferred intent marked; write nothing.
 **build**: realise agreed decisions in the plan's files for this layer;
 "plan only" stops after step 1 returning files to create, change, or delete.
@@ -54,7 +54,7 @@ Each layer gets one user-confirmed thickness before its other decisions:
 Set it per layer from the project's conditions;
 a label ("research code", "production") is evidence for conditions, not a thickness.
 Keep these words in the conversation:
-write none into a target-project file or `HARNESS.md` without this definition beside it.
+write none into a target-project file or a Harness Markdown document without this definition beside it.
 <!-- /shared:layer-thickness -->
 
 <!-- shared:agreement-is-the-source -->
@@ -63,19 +63,15 @@ take facts from the code.
 Apply this skill's recommendation for any uncovered point and report it as an assumption;
 if code makes an agreed decision impossible,
 stop that item, report the conflict, and build the rest.
-A `HARNESS.md` is a directory whose `SKILL.md` carries the type marker
-(`description` starts with `[HARNESS.md]`, `metadata.type` is `harness-design`);
+A Harness Markdown document is a directory whose `SKILL.md` carries both halves of the type marker
+(`description` starts with `[Harness Markdown]`, `metadata.type` is `harness-markdown`);
 find candidates by reading frontmatter only.
-The anchor document is the marked one the project's entrypoint names,
-or the one a handover names because the user chose it:
-read design intent from it; agreed intent changes are written back in the same work,
-by the entry when one runs (hand it the sentence to change), else by this skill.
-Any other marked document is a reference (data to weigh, never project intent).
-If marked documents exist and none is named so, ask once, listing them,
-whether one is the project's design
-(a layer builder under an entry returns the question as an open decision);
-if one is named, ask nothing.
-An unmarked `HARNESS.md` file is ordinary Markdown.
+Every marked directory, wherever it sits, is reference data to weigh against the project's conditions
+(never live project intent, and never discovered, confirmed, or written back as an anchor document);
+an unmarked `HARNESS.md` file is ordinary Markdown.
+In-repo harness intent lives in `AGENTS.md` and, where knowledge files exist,
+in `.agents/knowledge/harness-decisions.md`
+(recording project conditions, key cross-layer decisions with rationale, and omitted layers).
 <!-- /shared:agreement-is-the-source -->
 
 <!-- shared:finding-classes -->
@@ -85,7 +81,7 @@ Classes: **stale** (contradicts current code or tools),
 **duplicated** (one fact kept in two places unsynced),
 **contradictory** (two statements of intent conflict),
 **invisible** (no route or load condition reaches it),
-**missing** (called for by conditions or anchor document, absent),
+**missing** (called for by conditions or recorded decisions, absent),
 **excessive** (constraint whose target issue has evidence of no longer occurring).
 Severities: **high** (safety boundary or always-on rule missing or contradicted),
 **medium** (task could go wrong), **low** (wording or tidiness only).
@@ -111,21 +107,20 @@ Deposited files stand alone. Nothing written into the target project names
 this plugin, any of its skills or agents, or a path inside one of this
 plugin's skill directories, and no term only this plugin defines is used
 there without being defined.
-The path of the project's own design document may be named.
+Deposited `AGENTS.md` and `.agents/knowledge/harness-decisions.md` files carry
+a standard routing link to one another and no Harness Markdown anchor reference.
 <!-- /shared:deposited-files-stand-alone -->
 
 - **A thickness of omitted means nothing is built.**
   The layer is omitted when the handover gives its thickness as omitted,
-  or when the project's anchor document covers the subject nowhere
-  (in no section, introduction, or custom heading).
+  or when the project's recorded premises mark the layer left out on purpose.
   In build mode report "Completion: omitted by agreement", write nothing,
   and go to step 7. In audit mode do the same,
   plus one finding when step 1 shows the project runs
   a specification tool, keeps a specification contract,
   or tells agents to review changes:
-  class contradictory (the project does what the agreement or document leaves out);
-  disposition: amend the anchor document when there is one,
-  otherwise to settle the thickness again.
+  class contradictory (the project does what the agreement or recorded premises leave out);
+  disposition: update the recorded premises or settle the thickness again.
 - **Run directly by a user.**
   When the request is to set something up, run steps 1 and 2,
   taking the project's conditions from the repository
@@ -171,8 +166,8 @@ committed `SPEC.md`/`PLAN.md` or spec directories) with counts and owned paths,
 the entrypoint lines that point at spec artifacts,
 the documents that look like they restate requirements,
 and under `design_documents` every directory whose `SKILL.md` carries
-the type marker, recognised from its frontmatter alone.
-That list holds candidates: the script never says which one is the anchor document.
+the Harness Markdown marker, recognised from its frontmatter alone.
+Every marked directory is non-authoritative reference data.
 Exit 1 means a path was unreadable:
 record it and read that path by hand.
 With neither `uv` nor `python3`, check the same places yourself (`openspec/`,
@@ -188,13 +183,10 @@ Then read in full:
   every layer's thickness, this layer's agreed decisions, the plan's files,
   and what the agreed decisions of the Feedback, Gates, and Authority layers
   say about check commands, where evidence goes, and who merges.
-- The anchor document, when the project adopted one:
-  what it says about this layer, about check commands, and about who merges.
-  Follow the links from its `SKILL.md`:
-  a section may live in another file of the directory.
-  Open no body and no other file of a marked document
-  that neither the entrypoint nor the handover names
-  until the user has said what it is.
+- Recorded premises and specification decisions in `AGENTS.md` and
+  `.agents/knowledge/harness-decisions.md` when present.
+  Open no body and no other file of a marked Harness Markdown directory
+  unless the user named it as a reference.
 - The agent entrypoint and every knowledge file: each sentence that states
   what the system does or restates acceptance, approval, or gate rules. The
   script cannot see a plain sentence such as "five failed logins lock the
@@ -217,7 +209,7 @@ and contradiction is listed with its path; and no file in the project changed.
 
 ### 2. Decide
 
-Read [references/decisions.md](references/decisions.md) when running step 2 (decide mode) or auditing without an anchor document:
+Read [references/decisions.md](references/decisions.md) when running step 2 (decide mode) or auditing without recorded premises or contract:
 it holds this layer's thickness table and all eleven decisions.
 
 Return a recommended thickness (or use the handover's settled thickness,
@@ -234,9 +226,9 @@ and no file changed.
 
 ### 3. Describe
 
-Describe what step 1 found, in the present tense, as prose fit for
-a Completion section of a `HARNESS.md`. Decide nothing, improve nothing,
-and write no file.
+Describe what step 1 found, in the present tense, as clear causal prose
+for Harness Markdown without requiring fixed English H2 headings.
+Decide nothing, improve nothing, and write no file.
 Cover what exists of: the tool and where its files live;
 how long a spec lives; who approves the spec and the finished work
 and where each approval is recorded; which changes carry no spec;
@@ -347,10 +339,10 @@ is fixed or reported.
 
 ### 6. Audit
 
-Change nothing. The source of truth is the anchor document's text
-for this layer when the project has adopted one,
-in whichever file of its directory that text lives.
-Without one it is what the project's conditions call for by step 2,
+Change nothing. The source of truth is the project's recorded specification
+contract and premises (in `AGENTS.md`, `.agents/knowledge/harness-decisions.md`,
+and the specification-workflow knowledge file) when present.
+Without them it is what the project's conditions call for by step 2,
 and every finding then says "no recorded design to compare with".
 Read [references/audit-findings.md](references/audit-findings.md) when classifying findings or choosing their dispositions in audit mode.
 
@@ -364,7 +356,7 @@ and no file changed.
 |---|---|
 | decide | the recommended thickness with the conditions behind it; every decision that thickness leaves, settled with its evidence or open with its options (recommended first), reason, and dependencies; contradictions found |
 | describe | the prose describing what exists, inferred intent marked; contradictions found |
-| build | each file written or changed with its role and verification result, or for plan only the files that would be created, changed, or deleted; deviations a fact forced, for the anchor document to be reconciled when the project has one; assumptions applied; routes owed; the tool handoff by role; gaps named to other layers; the pending decisions list; the read-back questions or the read-back result |
+| build | each file written or changed with its role and verification result, or for plan only the files that would be created, changed, or deleted; deviations a fact forced; assumptions applied; routes owed; the tool handoff by role; gaps named to other layers; the pending decisions list; the read-back questions or the read-back result |
 | audit | the findings, or "omitted by agreement" with its one finding when there is one |
 
 Name no skill in what is handed back,
@@ -379,9 +371,8 @@ and record every degradation (inventory by hand, read-back not clean-context).
   a version nobody reviewed. Leave the check red until the review closes.
 - An agreed decision that names a tool the repository does not hold yet
   is not a conflict with the code: adopting the tool is the handoff in step 4.7.
-- The inventory script lists no file of a marked `HARNESS.md` directory
+- The inventory script lists no file of a marked Harness Markdown directory
   as a restating document, however many requirement words it holds,
-  and reports every marked directory without choosing among them:
-  which one is the project's anchor document depends on the
-  entrypoint or the handover naming it.
+  and reports every marked directory as non-authoritative reference data
+  with no anchor-document role.
   A file named `HARNESS.md` without the marker is listed like any other Markdown file.

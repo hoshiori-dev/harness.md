@@ -1,7 +1,7 @@
 # Knowledge Decisions
 
-Read when running step 2 (decide mode) or auditing without an anchor document:
-this file holds the layer's thickness table and all seven decisions.
+Read when running step 2 (decide mode) or auditing without recorded premises or decisions:
+this file holds the layer's thickness table and all six decisions.
 
 ## Thickness
 
@@ -33,7 +33,7 @@ the layer comes back in decide mode once its thickness is confirmed.
 When the handover carries a settled thickness, use it
 and return only the decisions that exist at that thickness.
 
-## The seven decisions
+## The six decisions
 
 1. **Entrypoint.** Recommend `AGENTS.md` as the only rule-bearing file,
    for every project: each client reads it or can be pointed at it.
@@ -98,26 +98,17 @@ and return only the decisions that exist at that thickness.
    - **Outside documentation**: a routing row naming the URL and the situation,
      only when the maintained truth lives there;
      tell the layer that owns Environment the host has to be reachable.
-6. **Existing files that fail.** Per file outside a marked directory,
+6. **Existing files that fail.** Per file,
    by its classification in step 1:
-   route an invisible one that passes the four questions,
+   route an invisible one that passes the four questions
+   (route `.agents/knowledge/harness-decisions.md` only for checking or changing
+   the harness or when a premise moves),
    merge a duplicate into the current copy,
    drop what restates or contradicts the code.
    Name each move and each removal;
    a removal is a decision of its own, with the file's rules moved first.
-7. **`HARNESS.md` line.** Settled from the handover or step 1:
-   when the project adopted a document as its anchor document,
-   one Always line names its `SKILL.md`, by the confirmed path,
-   as the design to open when the harness is checked or changed;
-   otherwise no mention.
-   A marked document that no entrypoint and no handover names
-   is not settled here: the rule on the anchor document decides
-   whether a question is due
-   (asked once when this skill runs directly,
-   returned as an open decision under an entry).
-   Until it is answered the entrypoint names none,
-   and a second marked document beside a named one is a reference,
-   never asked about.
+   Treat any Harness Markdown directory as non-authoritative reference data
+   and never route task reading to it.
 
 ## What the decisions state
 

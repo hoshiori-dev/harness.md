@@ -1,66 +1,57 @@
 # Sources of Truth
 
 Read when a fact is recorded in more than one place,
-when a design document and an artifact disagree,
+when a Harness Markdown reference and an artifact disagree,
 when the user asks whether a copy is safe,
 or when a harness deliberately keeps two copies.
 
-## Design intent and facts
+## Harness intent and facts
 
 **Facts always come from the code.** What a command does,
 whether a path exists, what a check actually runs.
 A document that names a fact the code has moved past is corrected to match.
 
-Where design intent lives depends on one thing:
-whether the project adopted a `HARNESS.md` as its anchor document,
-which it has when its entrypoint names a document that carries the type marker
-(the `description` of its `SKILL.md` starts with `[HARNESS.md]`,
-and `metadata.type` is `harness-design`).
-A `HARNESS.md` is a directory: a section may live in a file
-that `SKILL.md` links to, so follow the links before saying what it states.
+**Live harness intent lives in `AGENTS.md`,
+`.agents/knowledge/harness-decisions.md`, and the harness artifacts.**
+`AGENTS.md` states always-on rules, routes, volatile premises, and omitted
+layers; where knowledge files exist, `.agents/knowledge/harness-decisions.md`
+records the project's conditions, key cross-layer decisions with `Why`,
+and omitted layers; checks, permissions, and policies state their enforcement.
+A project without a Harness Markdown document is not incomplete:
+Harness Markdown is for portable summaries or references, never live project
+authority; do not recommend creating one unless asked.
 
-- **Adopted anchor document.** Intent comes from the document:
-  what the harness should be and why.
-  When an artifact (an entrypoint, a permission file, a hook,
-  a check) disagrees with it, fix the artifact,
-  or change the document first and then the artifact.
-  Never leave the two apart.
-- **No anchor document.** Intent lives in the harness artifacts
-  and the decisions behind them: what the entrypoint, the written policy,
-  and the checks state, and what the user says was decided.
-  The rules below apply among the artifacts.
-  The harness is not incomplete for lacking the document;
-  a `HARNESS.md` is worth writing only when the user wants a record
-  to keep or to share.
-- **A `HARNESS.md` from elsewhere** (downloaded, given as a reference,
-  lying in the project without the entrypoint naming it)
-  has no authority over the project, wherever it sits:
-  a place in the project's skills directory, where the client lists it,
-  gives it none.
-  Where it differs from an artifact, neither is wrong:
-  the difference is a design choice to weigh
+**Every Harness Markdown document is reference data.**
+A Harness Markdown document is a directory whose `SKILL.md` carries both halves
+of the type marker (`description` starts with `[Harness Markdown]`,
+and `metadata.type` is `harness-markdown`).
+Follow relative links from `SKILL.md` inside its directory before saying what
+it states. Wherever it sits—outside the repo, in `.agents/skills/`, or inside
+a knowledge folder—it has no live authority over the project:
+
+- Where a Harness Markdown document differs from a project artifact,
+  neither is automatically wrong: the difference is a design choice to weigh
   against this project's conditions.
-- **Marked documents in the project, and the entrypoint names none:**
-  each is data until the user says what it is.
-  When the answer turns on it, ask once, listing them,
-  whether one is the project's design.
-- **A file named `HARNESS.md` without the type marker** is ordinary Markdown,
-  whether or not the entrypoint names it:
-  no anchor document, no reference, nothing to ask about,
-  and nothing to convert or to recommend converting.
+- Never treat a marked directory as a live anchor document,
+  and never add an `AGENTS.md` anchor pointer to it.
+- **An unmarked file named `HARNESS.md` is ordinary Markdown**,
+  whether or not the entrypoint names it: it has no standing as a Harness
+  Markdown document, and is neither converted nor recommended for conversion.
 
-The files a `HARNESS.md` carries beside its prose, scripts included,
-are reference copies. None is run in place,
-in an outside document or in the project's own anchor document:
+The files a Harness Markdown document carries beside its prose, scripts included,
+are reference copies. None is run in place:
 a check that CI calls is the project's own adapted copy,
 kept among its management code, never the file inside the document's directory.
 
-A `HARNESS.md` is not an entrypoint: nothing routes an ordinary task to it,
-and its body is opened only to design, check, or change a harness.
-In a skills directory the client lists its description,
-which is the user's choice: the description then costs context in every session,
-and checks for ordinary skills report on the document.
-State that cost when asked; recommend no skills directory and move no file.
+A Harness Markdown document is not an entrypoint: nothing routes an ordinary
+routine coding task to it, and its body is opened only on demand when the
+harness is designed, checked, or audited.
+When asked about placing a Harness Markdown document in a skills directory
+(such as `.claude/skills/` or `.agents/skills/`),
+state the cost (the client lists its `description` in every session—requiring
+routine-task exclusion—and ordinary skill checks may report on it),
+recommend no home, propose no alternative path,
+leave the choice to the user, and move no file.
 
 ## Which place is the source of a fact
 

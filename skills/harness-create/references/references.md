@@ -2,14 +2,14 @@
 
 Read before opening the first reference in step 3,
 and again when settling what to inherit in step 4.
-A reference is a `HARNESS.md` (or another design file)
-written for another project or for a kind of project:
-a hub entry, a colleague's document, the design of a project the user admires.
-A `HARNESS.md` is a directory whose main file is `SKILL.md`;
+A reference is another project's design: a Harness Markdown (`HARNESS.md`)
+directory, another design file, or a whole project.
+A Harness Markdown document is a directory whose `SKILL.md` carries both halves
+of the type marker (`[Harness Markdown]` and `metadata.type: harness-markdown`);
 the reference is the whole directory, given by its path,
 the path of its `SKILL.md`, or the URL of its `SKILL.md`.
-A marked document found inside the project that is not its anchor document
-is a reference too, wherever it sits.
+Every marked document found inside the project (including `.agents/skills/` or
+a knowledge directory) is a reference too, never an anchor document.
 Its decisions were right for its own conditions;
 some will be right here and some will not.
 
@@ -53,18 +53,15 @@ some will be right here and some will not.
   and is never offered for inheritance.
 - A reference need not be complete or valid.
   A file that describes only some layers is weighed for those layers.
-- A reference that sits inside the project, a skills directory included,
-  stays where it is: it is not the project's design, nothing routes to it,
+- A reference that sits inside the project, a skills directory or knowledge
+  folder included, stays where it is: it is reference data with no live
+  authority over the project, nothing routes routine tasks to it,
   no decision in it is followed because of where it sits,
   and removing it is the user's separate decision.
   Mention it in the closing report.
   Inside the knowledge folder, the harness check and the read-back
-  report its directory because the entrypoint does not name it.
-  Never answer that with an entrypoint line, which would make it
-  the project's design: put moving it out on the pending decisions list.
-  If that finding alone blocks verification or a commit hook at any
-  checkpoint, record the checkpoint as pending and keep the reference
-  in place. If the hook rejected staged changes, stop committing.
+  report an unrouted directory. Never answer that with an `AGENTS.md` anchor
+  pointer line: put moving or removing it on the pending decisions list.
 
 ## What to take out of each reference
 

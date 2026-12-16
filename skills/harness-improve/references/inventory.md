@@ -9,7 +9,8 @@ The inventory reads and records; nothing changes.
 - Entrypoints: `AGENTS.md`, `CLAUDE.md` (an `@AGENTS.md` import or a copy),
   `GEMINI.md`, `.github/copilot-instructions.md`,
   and every subdirectory entrypoint.
-- Knowledge: `.agents/knowledge/`, `docs/` files an entrypoint names,
+- Knowledge: `.agents/knowledge/` (including `.agents/knowledge/harness-decisions.md`),
+  `docs/` files an entrypoint names,
   `ARCHITECTURE.md`; README, CONTRIBUTING, and SECURITY
   only as sources of facts.
 - Project skills: `.agents/skills/`,
@@ -32,10 +33,10 @@ The inventory reads and records; nothing changes.
   per-change `SPEC.md` and `PLAN.md`, a written definition of done.
 - Entropy: a harness self-check, a "keep in sync" section,
   a sync or clean-up skill, mirror checks.
-- A `HARNESS.md`: a directory whose `SKILL.md` carries both halves
-  of the type marker, wherever it sits. Read the frontmatter of every
-  `SKILL.md` to find them, and nothing else of a candidate
-  until its standing is settled.
+- A Harness Markdown document: a directory whose `SKILL.md` carries both halves
+  of the type marker (`[Harness Markdown]` and `metadata.type: harness-markdown`),
+  wherever it sits. Read the frontmatter of every `SKILL.md` to find them,
+  and nothing else of a candidate during inventory.
 - History: the last 30 commit titles,
   to tell the convention in use from an abandoned one,
   and the dates a check last failed when thinning is in question.
@@ -55,17 +56,12 @@ One row per artifact; write `none` where a fact is missing.
 Client settings, hooks, and subdirectory entrypoints load by location:
 "found by: location" is a fact, not `none`.
 
-A marked directory is one row, a `HARNESS.md` and never a project skill,
-also inside a skills directory. The anchor document is found by
-the entrypoint line that names its `SKILL.md`.
-Its other files need no route, no load condition, and may carry
-frontmatter: report none of them as unrouted or as a knowledge file
-out of form. What is inside the directory is checked by validating it.
-A marked document that is not the anchor document is a reference:
-its row says so, and no finding is raised on it
-beyond the one the Knowledge audit gives a directory in the knowledge
-folder that the entrypoint does not name.
-A file named `HARNESS.md` without the marker is ordinary Markdown,
+A marked Harness Markdown directory is one row, a reference and never a project
+skill, also inside `.agents/skills/`. It has no anchor status and no
+knowledge-folder unit exemption: if placed inside `.agents/knowledge/` without
+a route, normal knowledge checks apply, and never answer that with an anchor
+pointer line in `AGENTS.md`.
+A file named `HARNESS.md` without the markers is ordinary Markdown,
 inventoried like any other file: ask nothing about it
 and offer no conversion.
 
@@ -99,8 +95,8 @@ is the Entropy layer's verdict in the fitness reference.
   (a force push, a publish, a deletion on the remote): severity high.
 - A custom check whose failure message does not say
   how to fix what it found.
-- A built file that tells agents to read a marked `HARNESS.md`
-  on ordinary tasks.
+- A built file that routes ordinary tasks to a marked Harness Markdown document
+  or treats one as live authority.
 - One stale fact found once: search the whole repository
   for every other copy and list every location in the same finding.
 
@@ -114,7 +110,7 @@ Each finding has exactly one class.
 | duplicated | both copies agree today and nothing holds them equal | keep the copy at the source, replace the other with a pointer |
 | contradictory | two statements of intent disagree; or a specification contradicts the code | intent: the user says which is the source of truth; fact: the code decides. Always first in the plan |
 | invisible | no route reaches it and it does not load by location; or its trigger can no longer fire | reconnect or remove; never leave |
-| missing | the project's conditions or the anchor document call for it, and nothing exists | build it |
+| missing | the project's conditions or recorded decisions call for it, and nothing exists | build it |
 | excessive | the constraint, what it was there to catch, and the evidence that this no longer occurs are all named | thin or remove |
 
 Evidence an excessive finding needs:

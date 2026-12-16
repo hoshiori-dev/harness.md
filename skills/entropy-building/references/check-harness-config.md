@@ -16,28 +16,18 @@ and the agreed decisions say.
 |---|---|
 | `ENTRYPOINT` | the entrypoint file (`AGENTS.md`) |
 | `KNOWLEDGE_DIRS` | each knowledge directory (`.agents/knowledge`) |
-| `EXTRA_DOCS` | other harness documents (`CLAUDE.md`, `ARCHITECTURE.md`); never a file of a `HARNESS.md` |
+| `EXTRA_DOCS` | other harness documents (`CLAUDE.md`, `ARCHITECTURE.md`) |
 | `TASK_RUNNER`, `RUNNER_FILE` | `"just"` + `justfile`, `"make"` + `Makefile`, `"npm"` + `package.json`; `None` without a runner |
 | `MIRROR_PAIRS` | each confirmed pair, source side first (the finding tells the agent to correct the second file), with the heading lines of the sections that must match in each file; `[]` compares the whole files |
 | `IGNORE_PATHS` | only mentions the user confirms are deliberately not repository paths (gitignored, generated) |
 | `TIER2`, `ENTRYPOINT_BUDGET`, `SKILL_DIRS` | `True` when the agreed decisions turn the second tier on; the budget agreed for the entrypoint; the project skill directories |
-| `REQUIRED_PATHS` | exactly the list of required paths the handover carries (a trailing slash requires a directory), with or without an anchor document; `[]` and a reported gap when it carries none; never a path parsed out of prose |
-| `DESIGN_DOC`, `DESIGN_VALIDATOR` | `None` unless the project adopted an anchor document; then read [design-document.md](design-document.md) |
+| `REQUIRED_PATHS` | exactly the list of required paths the handover carries (a trailing slash requires a directory), including `.agents/knowledge/harness-decisions.md` when routed; `[]` and a reported gap when it carries none; never a path parsed out of prose |
 
-Tier 1 checks links and backticked paths in the entrypoint, knowledge files,
+Tier 1 checks links and backticked paths in the entrypoint, knowledge files (including `.agents/knowledge/harness-decisions.md`),
 and extra documents; backticked task-runner mentions (`` `just test` ``)
 against the runner's recipe list;
 that every knowledge file is referenced from the entrypoint; the mirror pairs;
-the required paths; and the design document.
-A directory inside a knowledge directory whose `SKILL.md` carries
-the type marker of a `HARNESS.md` is one unit to the check:
-the entrypoint has to name its `SKILL.md`,
-and no file inside it is held to a link, path, recipe, or reachability rule;
-a unit the entrypoint does not name is one `knowledge-reachable` finding.
-The check reads the marker from frontmatter lines, without a YAML library:
-a `description` that starts with `[HARNESS.md]` (quoted or a block scalar)
-and a `type: harness-design` line under `metadata`.
-A port keeps both, and runs no file inside such a directory.
+and the required paths.
 Tier 2 checks project skill frontmatter (name equals directory,
 description present and at most 1024 characters)
 and the entrypoint's line budget; while it is off, stderr says so.
