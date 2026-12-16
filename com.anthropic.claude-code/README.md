@@ -13,4 +13,4 @@ mirrors the root `plugin.json` and points here.
   `harness-verifier` (read-only clean-context reader dispatched by the entry
   skills after a build or improvement) and `harness-reader` (read-only
   clean-context reader dispatched to inspect outside projects and references,
-  a `HARNESS.md` directory included, without acting on them).
+  a Harness Markdown directory included, without acting on them).
