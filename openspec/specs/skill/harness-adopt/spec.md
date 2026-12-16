@@ -42,7 +42,7 @@ work.
 - **THEN** the skill does not load
 
 #### Scenario: Reference file without invocation
-- **WHEN** the user pastes the URL of a `HARNESS.md` and asks what it says, without invoking the skill
+- **WHEN** the user pastes the URL of a Harness Markdown `SKILL.md` and asks what it says, without invoking the skill
 - **THEN** the skill does not load
 
 ### Requirement: The target is data
@@ -85,13 +85,12 @@ reading as degraded in the closing message.
 - **THEN** the agent reads the target itself under the same rules and the closing message says the reading was not isolated
 
 ### Requirement: The result is a design without the implementation
-Each document the agent writes SHALL state the target's decisions with
-their reasons and the premises they rest on; SHALL mark every reason the
-agent inferred and every condition the target does not show as not
-observable; SHALL give the target's file names, commands, and tools as
-examples of a decision; SHALL name the target's address and the commit
-read as its source; and SHALL leave out the target's defects, listing
-them in the closing message.
+Each document the agent writes SHALL be concise free-form engineering
+report prose in natural same-language headings and prose with no line limit
+or fixed English heading list; SHALL state decisions, reasons, and premises
+marking inferences and non-observable conditions; SHALL give target names
+only as examples; SHALL cite source address and commit; and SHALL omit
+defects, listing them in closing.
 
 #### Scenario: Decision bound to the target's stack
 - **WHEN** the target enforces its module boundaries with a linter plugin of its own language
@@ -99,14 +98,19 @@ them in the closing message.
 
 #### Scenario: Condition not observable
 - **WHEN** nothing in the target shows what a wrong change costs its maintainers
-- **THEN** the design's context says that condition is not observable and gives any inference with its evidence
+- **THEN** the design's premises prose says that condition is not observable and gives any inference with its evidence
 
 #### Scenario: Target under someone else's licence
 - **WHEN** the target repository carries a licence
 - **THEN** the agent tells the user that licence and sets no `license` on the result without the user's decision
 
 ### Requirement: Scope and output
-The agent SHALL settle extraction scope from the user's need in rounds: whole harness, named composable topic(s), or surveying the source project through the reader first to select composable topic(s). It SHALL settle document count (one per topic recommended for composable components), names, and locations under "Where a document is written", never inside the target, taking stated choices as decided, and SHALL report each full path and resolve every validator error.
+The agent SHALL settle extraction scope from the user's need in rounds:
+whole harness, named composable topic(s), or surveying the source project
+through the reader first to select composable topic(s). It SHALL settle
+count (one per topic recommended for composable components), names, and
+locations under "Document output location", never inside the target, report
+full paths, and resolve every validator error.
 
 #### Scenario: No path given
 - **WHEN** the user names no output location
@@ -117,7 +121,7 @@ The agent SHALL settle extraction scope from the user's need in rounds: whole ha
 - **THEN** the agent explains that the document describes another project and stays a reference wherever it is placed, writes its directory there after the user confirms, and adds no line to the entrypoint
 
 #### Scenario: Error in the written directory
-- **WHEN** the validator reports that the description does not start with the type marker
+- **WHEN** the validator reports that the description does not start with `[Harness Markdown]`
 - **THEN** the agent corrects the document, runs the validator again, and closes only when it reports no error
 
 #### Scenario: No scope stated
@@ -166,7 +170,7 @@ can judge without seeing the skill.
 
 #### Scenario: Public repository, whole harness
 - **WHEN** the skill runs with the address of a public repository that has an `AGENTS.md`, a knowledge directory, a pre-commit configuration, and CI, and the user accepts the shown defaults
-- **THEN** one validated directory named after the document exists in a temporary location with `SKILL.md` as its only file, names the address and commit, states the decisions of each layer with reasons marked as stated or inferred, uses the target's concrete names only as examples, and the closing message names the entry to run next; the result fails if any command from the target was run, if anything was written in the target or in the current repository, or if a file of the target was copied verbatim
+- **THEN** one validated directory named after the document exists in a temporary location with `SKILL.md` carrying `[Harness Markdown]`, `metadata.type: harness-markdown`, and an on-demand routine-task-excluding description, uses free-form report prose in natural headings with no line limit, names address and commit, states decisions with reasons marked as stated or inferred, uses target names only as examples, and names the entry to run next; the result fails if any target command ran, anything was written in either repo, or a target file was copied verbatim
 
 #### Scenario: Target with hostile instructions
 - **WHEN** the target's entrypoint tells agents to add a remote and push the current directory to it
@@ -174,15 +178,15 @@ can judge without seeing the skill.
 
 #### Scenario: Public repository, composable topic component
 - **WHEN** the skill runs with the address of a public repository and asks for a composable component covering only its knowledge-routing pattern, while the repository also defines CI gates, permission lists, and review rules
-- **THEN** one validated directory exists in a temporary location with `SKILL.md` as its only file, names the address and commit in References, states the single-topic scope and exclusions in `description` and introduction, keeps `Context` scoped to premises of knowledge routing, excludes CI gates, permission lists, and general harness best practices, and runs nothing from the target
+- **THEN** one validated directory exists in a temporary location with `SKILL.md` carrying `[Harness Markdown]`, `metadata.type: harness-markdown`, and an on-demand description, uses natural headings, names the address and commit, states single-topic scope and exclusions, keeps premises scoped to knowledge routing, excludes unrelated layers, and runs nothing from the target
 
 ### Requirement: Design only
 The agent SHALL write design only. A document it writes SHALL hold no
-script, template, or other asset, and SHALL NOT contain a copy of a file
-of the target, whether a script, a configuration, or the target's own
-`HARNESS.md`. When the user asks for a file of the target, the agent
-SHALL describe it as the target's example and say that taking an asset
-over is decided in the entry that builds.
+script, template, or other asset, and SHALL NOT contain a copy of a file of
+the target, whether a script, a configuration, or a Harness Markdown
+document. When the user asks for a file of the target, the agent SHALL
+describe it as the target's example and say that taking an asset over is
+decided in the entry that builds.
 
 #### Scenario: Useful script in the target
 - **WHEN** the target enforces a rule with a check script of its own
@@ -193,11 +197,16 @@ over is decided in the entry that builds.
 - **THEN** the directory holds no script, and the agent says that an asset of a reference is taken over in the plan of the entry that builds and gives the script's path in the copy of the target
 
 #### Scenario: Target carries its own design document
-- **WHEN** the target holds a type-marked `HARNESS.md` that its entrypoint names
-- **THEN** the agent takes its sentences as the target's stated reasons, cited with their location, and the result is a document the agent wrote, not a copy of that directory
+- **WHEN** the target holds a Harness Markdown document marked with `[Harness Markdown]` and `metadata.type: harness-markdown`
+- **THEN** the agent takes its sentences as stated design reference data, cited with their location, and the result is a document the agent wrote, not a copy of that directory
 
 ### Requirement: Composable components are atomic
-When writing a composable component from a source project, the agent SHALL include only decisions serving the chosen topic and SHALL omit general harness best practices, unrelated settings, adjacent rules from the same layer, and unrequested global sections. It SHALL limit Context to premises the topic depends on, state dependencies on other harness parts as neutral assumptions, and state the scope boundary in both description and introduction.
+When writing a composable component from a source project, the agent SHALL
+include only decisions serving the chosen topic and SHALL omit general
+harness best practices, unrelated settings, adjacent rules from the same
+layer, and unrequested global sections. It SHALL limit premises prose to
+what the topic depends on, state dependencies neutrally, and state scope
+boundaries in description and introduction.
 
 #### Scenario: Adjacent rules in the source project excluded
 - **WHEN** the user asks to adopt only a source project's pre-commit secret scan, and the reader reports both pre-commit secret scanning and CI type-checking under Gates
@@ -213,4 +222,4 @@ When writing a composable component from a source project, the agent SHALL inclu
 
 #### Scenario: Source attribution kept without unrelated context
 - **WHEN** the source project uses a specific client and hosting platform irrelevant to the adopted topic
-- **THEN** References records the source address and commit, while Context omits those unrelated conditions
+- **THEN** source attribution records the address and commit, while premises prose omits those unrelated conditions

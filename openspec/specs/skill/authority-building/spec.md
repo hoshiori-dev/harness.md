@@ -84,8 +84,8 @@ for that step.
 - **THEN** the agent lists every command that would stop being asked about and writes the entries only after the user's go-ahead on that list
 
 #### Scenario: Audit of a drifted project
-- **WHEN** the skill is handed an audit task and the project's `.claude/settings.json` holds `Bash(just *)` in its allow list and an `ask` array while the project's adopted anchor document states one entry per recipe and no ask entries
-- **THEN** it changes nothing and reports each disagreement as a finding with a class (stale, duplicated, contradictory, invisible, missing, or excessive), a severity of high, medium, or low, the file and line as evidence, the anchor document's sentence as the source of truth, and a proposed disposition: fix the artifact or amend the document
+- **WHEN** the skill is handed an audit task and the project's `.claude/settings.json` holds `Bash(just *)` in its allow list and an `ask` array while the project's recorded policy and premises state one entry per recipe and no ask entries
+- **THEN** it changes nothing and reports each disagreement as a finding with a class (stale, duplicated, contradictory, invisible, missing, or excessive), a severity of high, medium, or low, the file and line as evidence, the recorded policy as the source of truth, and a proposed disposition: fix the artifact or update the recorded policy
 
 ### Requirement: Permission lists carry no ask entries and no outward allow
 The skill SHALL propose allow entries only for observed test, lint, build,
@@ -156,28 +156,6 @@ by role and never naming another skill.
 - **WHEN** an audited project's `.codex/config.toml` sets `approval_policy = "untrusted"`
 - **THEN** the agent reports it as a finding, stating that Codex no longer accepts the value and that per-command prompting is written as prompt rules
 
-### Requirement: Only build mode writes
-The agent SHALL work in the mode the handover names (decide, describe,
-build, audit), or the mode it infers from a direct request, and SHALL
-create or change files in the target project only in build mode.
-In the other modes the project SHALL be unchanged when the agent hands back.
-
-#### Scenario: Decide mode
-- **WHEN** an entry hands over the Authority layer in decide mode
-- **THEN** the agent returns a recommended thickness and the layer's decisions, and no file in the project has changed
-
-#### Scenario: Audit mode
-- **WHEN** an entry asks for an audit of the layer
-- **THEN** the agent returns findings only and no file in the project has changed
-
-#### Scenario: Direct request
-- **WHEN** a user whose project has no `HARNESS.md` asks the agent directly, with no entry running, to write allow and deny lists for the repository
-- **THEN** the agent shows what it decided on the evidence, asks the open decisions through the client's question tool where there is one, writes the permission files only after the user accepted what was shown, and the project still has no `HARNESS.md`
-
-#### Scenario: Direct request in a project with an anchor document
-- **WHEN** the same direct request changes what the project's adopted anchor `HARNESS.md` says about permission lists
-- **THEN** the accepted change is also written to that document in the same piece of work
-
 ### Requirement: The handover is not asked again
 The agent SHALL take the goal and non-goals, the project's conditions,
 the layer's thickness and agreed decisions, and the files the plan lists
@@ -209,10 +187,7 @@ Handed over by an entry it SHALL ask the user nothing itself.
 - **THEN** the hand back returns the owner as an open decision with its options, the recommended one first with its reason, and the agent has asked the user nothing
 
 ### Requirement: Describe states what exists
-In describe mode the agent SHALL describe what the project does today
-for the Authority layer as prose fit for a `HARNESS.md`,
-SHALL mark inferred intent as inferred, and SHALL NOT replace an observed
-practice with a recommendation.
+In describe mode the agent SHALL return clear causal prose for Harness Markdown describing what the project does today for the Authority layer without requiring fixed English H2 headings, SHALL mark inferred intent as inferred, and SHALL NOT replace an observed practice with a recommendation.
 
 #### Scenario: Practices that contradict the recommendations
 - **WHEN** the skill is handed a describe task for a project whose permission file allows `git push` and whose history shows merge commits
@@ -233,13 +208,27 @@ entry to put to the user.
 - **WHEN** the agreed decisions require one aggregating check on the default branch and no such job has run green there
 - **THEN** the agent proposes no required-check delta, builds the rest, and reports the departure as a deviation for the entry to put to the user
 
-### Requirement: Audit compares with the anchor document or the conditions
-In audit mode the agent SHALL compare the project and its remote with the
-anchor document's text for the layer when the project adopted one,
-and otherwise with what the project's conditions call for;
-SHALL give each finding a class, a severity, evidence, the source of truth,
-and a proposed disposition; and SHALL change nothing.
+### Requirement: Build mode alone writes
+The agent SHALL work in the mode the handover names (decide, describe,
+build, audit), or the mode it infers from a direct request, and SHALL
+create or change files in the target project only in build mode.
+In the other modes the project SHALL be unchanged when the agent hands back.
 
-#### Scenario: No anchor document
-- **WHEN** the skill is handed an audit task for a project that has adopted no anchor document
+#### Scenario: Decide mode
+- **WHEN** an entry hands over the Authority layer in decide mode
+- **THEN** the agent returns a recommended thickness and the layer's decisions, and no file in the project has changed
+
+#### Scenario: Audit mode
+- **WHEN** an entry asks for an audit of the layer
+- **THEN** the agent returns findings only and no file in the project has changed
+
+#### Scenario: Direct request
+- **WHEN** a user asks the agent directly, with no entry running, to write allow and deny lists for the repository
+- **THEN** the agent shows what it decided on the evidence, asks the open decisions through the client's question tool where there is one, writes the permission files only after the user accepted what was shown, and creates or updates no `HARNESS.md`
+
+### Requirement: Audit compares with recorded premises or the conditions
+In audit mode the agent SHALL compare the project and its remote with its recorded policy and premises when present, and otherwise with what the project's conditions call for; SHALL give each finding a class, a severity, evidence, the source of truth, and a proposed disposition; and SHALL change nothing.
+
+#### Scenario: No recorded premises
+- **WHEN** the skill is handed an audit task for a project with no recorded policy or premises
 - **THEN** it compares the project with what its conditions call for, marks each finding as having no recorded design to compare with, grades each as high, medium, or low, and changes nothing

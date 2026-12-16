@@ -119,24 +119,23 @@ specification itself is versioned with Semantic Versioning, currently `1.0.0`.
 - **THEN** a validator reports an error naming the key
 
 ### Requirement: Type marker
-Every `HARNESS.md` SHALL carry a type marker in two halves, both required:
-its `description` SHALL start with the exact text `[HARNESS.md]`,
-and `metadata.type` SHALL be the string `harness-design`.
-A validator SHALL report an error for each half that is missing,
-naming that half.
-The text after the prefix is the author's own wording of what the design is for,
-and a validator SHALL NOT report anything about its wording.
+Every Harness Markdown document SHALL carry a type marker in two halves, both
+required: its `description` SHALL start with the exact text
+`[Harness Markdown]`, and `metadata.type` SHALL be the string
+`harness-markdown`. A validator SHALL report an error for each half that is
+missing, naming that half. The text after the prefix is the author's own
+wording, and a validator SHALL NOT report anything about its wording.
 
 #### Scenario: Both halves present
-- **WHEN** `description` is `"[HARNESS.md] Harness design of a payments service"` and `metadata.type` is `harness-design`
+- **WHEN** `description` is `"[Harness Markdown] Harness design of a payments service. Use when designing or auditing its harness; not for routine coding tasks."` and `metadata.type` is `harness-markdown`
 - **THEN** a validator reports nothing about the marker
 
 #### Scenario: Prefix absent
-- **WHEN** `metadata.type` is `harness-design` and `description` starts with other text, with `[harness.md]`, or has the marker later in the sentence
+- **WHEN** `metadata.type` is `harness-markdown` and `description` starts with other text, with `[harness markdown]`, with `[HARNESS.md]`, or has the marker later in the sentence
 - **THEN** a validator reports an error about the description prefix and none about `metadata.type`
 
 #### Scenario: Type absent or different
-- **WHEN** `description` starts with `[HARNESS.md]` and `metadata` is absent, has no `type`, or has a `type` of `Harness-Design` or `skill`
+- **WHEN** `description` starts with `[Harness Markdown]` and `metadata` is absent, has no `type`, or has a `type` of `Harness-Markdown`, `harness-design`, or `skill`
 - **THEN** a validator reports an error about `metadata.type` and none about the description prefix
 
 #### Scenario: Neither half present
@@ -144,7 +143,7 @@ and a validator SHALL NOT report anything about its wording.
 - **THEN** the validator reports two errors, one for each half
 
 #### Scenario: Prefix written without quotes
-- **WHEN** the line reads `description: [HARNESS.md] A design`, which YAML does not read as a string
+- **WHEN** the line reads `description: [Harness Markdown] A design`, which YAML does not read as a string
 - **THEN** a validator reports an error, and the document does not conform
 
 #### Scenario: Description that is not behaviour-first

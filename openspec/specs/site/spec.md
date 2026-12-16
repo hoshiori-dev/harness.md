@@ -58,9 +58,10 @@ width.
 - **THEN** every internal link in the output resolves under the base path and no page references an external script, style sheet, or font
 
 ### Requirement: Home leads to the three parts
-The home page SHALL open with a short introduction to `HARNESS.md`, followed by
-links to the specification, to the hub's own site, and to the plugin
-documentation. It SHALL offer no search.
+The home page SHALL open with a short introduction to Harness Markdown
+(`HARNESS.md`) and its free-form, Agent Skills-compatible structure with no
+prescribed heading list, followed by links to the specification, to the hub's
+own site, and to the plugin documentation. It SHALL offer no search.
 
 #### Scenario: Reader arrives at the home page
 - **WHEN** a reader opens the home page in either language
@@ -69,6 +70,10 @@ documentation. It SHALL offer no search.
 #### Scenario: Reader wants a ready-made design
 - **WHEN** a reader chooses the hub link on the home page
 - **THEN** the hub's own site opens, outside this site
+
+#### Scenario: No prescribed section outline
+- **WHEN** a reader inspects the home page in either language
+- **THEN** it presents no required or recommended thirteen-section heading list
 
 ### Requirement: Hub link in the navigation
 Every page's navigation SHALL offer a link named for the hub that leads to the
@@ -100,11 +105,11 @@ The home page is navigation and SHALL have neither.
 - **THEN** the page offers no copy-as-Markdown control and no Markdown version exists for it
 
 ### Requirement: Index for agents lists this site's documents
-The site SHALL publish `/llms.txt`, generated at build time: a title, a
-summary of what HARNESS.md is, and links, as absolute URLs, to the Markdown
-version of the specification and every plugin documentation page, with
-translations listed last, and SHALL name the hub's own site as the place
-where ready-made designs are found. Every page SHALL link to it.
+The site SHALL publish `/llms.txt`, generated at build time: a title, a summary
+of Harness Markdown without claiming a recommended section list or anchor role,
+and absolute URLs to the Markdown version of the specification and every plugin
+documentation page, with translations last, naming the hub's own site for
+ready-made designs. Every page SHALL link to it.
 
 #### Scenario: Agent starts from the index
 - **WHEN** an agent fetches `/llms.txt` and follows any link in it to this site

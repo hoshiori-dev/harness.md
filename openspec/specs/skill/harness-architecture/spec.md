@@ -17,9 +17,9 @@ user-invoked workflows and the layer builders); writing or validating a
 
 ### Requirement: Triggering
 The skill SHALL load for questions about how an agent harness should be
-shaped and why, and SHALL NOT load for requests to build or restructure
-harness files, for application work, or for questions about the
-`HARNESS.md` format.
+shaped and why using the 7-layer + Context analytical methodology, and
+SHALL NOT load for requests to build or restructure harness files, for
+application work, or for questions about the Harness Markdown format.
 
 #### Scenario: Agents ignore the entrypoint
 - **WHEN** the user asks "Why does Claude keep ignoring half of what's in our AGENTS.md?"
@@ -46,14 +46,14 @@ harness files, for application work, or for questions about the
 - **THEN** the skill does not load
 
 #### Scenario: File format question
-- **WHEN** the user asks "Which frontmatter keys may a HARNESS.md have?"
+- **WHEN** the user asks "Which frontmatter keys may a Harness Markdown document have?"
 - **THEN** the skill does not load
 
 ### Requirement: Outcomes
-The agent SHALL answer from the method with the reason for each rule,
-SHALL trace every trade-off to the project's Context and never to a
-project label, SHALL give exactly one recommendation per decision, and
-SHALL change no file.
+The agent SHALL answer from the 7-layer + Context analytical methodology
+with the reason for each rule, SHALL trace every trade-off to the project's
+Context and never to a project label, SHALL give exactly one recommendation
+per decision, and SHALL change no file.
 
 #### Scenario: Placement of a commit rule
 - **WHEN** asked whether the rule "never commit secrets" can live in a subdirectory entrypoint
@@ -68,8 +68,8 @@ SHALL change no file.
 - **THEN** the answer names the task-runner recipe as the source, says both documents should name only the recipe, and edits neither
 
 #### Scenario: Design and artifact disagree
-- **WHEN** asked which is right when the project's anchor `HARNESS.md` and a permission file disagree about pushing
-- **THEN** the answer says intent comes from the anchor document and facts from the code, so the artifact is fixed or the document is changed first
+- **WHEN** asked which is right when a Harness Markdown document in the repository and a permission file disagree about pushing
+- **THEN** the answer says live harness intent lives in `AGENTS.md` and `.agents/knowledge/harness-decisions.md` while facts come from code, and that any Harness Markdown document is reference data to weigh rather than an anchor document
 
 #### Scenario: Label offered as a reason
 - **WHEN** the user says "it's only research code, so no checks"
@@ -93,49 +93,21 @@ before files are written, and SHALL create nothing.
 - **WHEN** asked to design parallel work and the clients in use and the merge owner are unknown
 - **THEN** the agent asks for both before recommending, and builds nothing
 
-### Requirement: Where design intent lives
-The agent SHALL answer that a project's design intent lives in a
-`HARNESS.md` only where the project adopted one as its anchor document,
-and otherwise in the harness artifacts and the decisions behind them;
-that facts always come from the code; that a `HARNESS.md` from
-elsewhere is a reference with no authority over the project,
-wherever it is placed; and that the files a `HARNESS.md` carries
-are reference copies that are never run in place.
-
-#### Scenario: Reference disagrees with an artifact
-- **WHEN** asked whether a permission file is "wrong" because a downloaded `HARNESS.md` forbids what it allows
-- **THEN** the answer says the downloaded document has no authority over the project and treats the difference as a design choice to weigh
-
-#### Scenario: Project without a design file
-- **WHEN** asked "we have no HARNESS.md, is our harness incomplete?"
-- **THEN** the answer says no, explains what the document is for, and does not recommend creating one unless the user wants a record to keep or share
-
-#### Scenario: Reference placed inside the project
-- **WHEN** asked whether a downloaded `HARNESS.md` now binds the project because someone copied it into the project's skills directory and the client lists it
-- **THEN** the answer says its place gives it no authority, that it stays a design to weigh until the project adopts it as its anchor document, and changes no file
-
-#### Scenario: Script inside a design document
-- **WHEN** asked whether CI may call a check script that sits inside the directory of the project's own anchor document
-- **THEN** the answer says the script is a reference copy, that the project runs its own adapted copy kept among its management code, and creates nothing
-
-#### Scenario: Unmarked file of the old shape
-- **WHEN** asked whether a single root file named `HARNESS.md` that carries no type marker is the project's design
-- **THEN** the answer says the file is ordinary Markdown with no standing as an anchor document, and neither converts it nor recommends converting it
-
 ### Requirement: How a design document is loaded
-Asked how a `HARNESS.md` is loaded, the agent SHALL answer as the catalog
-requirement "How a document is loaded" states. Asked about a skills
-directory as its place, it SHALL say what that place costs,
-SHALL leave the choice to the user,
-and SHALL NOT recommend a skills directory or move a file.
+Asked how a Harness Markdown document is loaded, the agent SHALL answer as
+the catalog requirement "How a document is loaded" states. Asked about a
+skills directory as its place, it SHALL state the session-listing and
+skill-check cost, SHALL explain routine-task exclusion in `description`,
+SHALL leave the choice to the user, and SHALL NOT recommend one or move a
+file.
 
 #### Scenario: Whether agents read it on every task
-- **WHEN** the user asks "Will the agent read our HARNESS.md before each task, like AGENTS.md?"
-- **THEN** the answer says it is not an entrypoint, that no routing row leads an ordinary task to it, and that its body is opened only when the harness is designed, checked, or changed
+- **WHEN** the user asks "Will the agent read our Harness Markdown document before each task, like AGENTS.md?"
+- **THEN** the answer says it is not an entrypoint, that no routing row leads routine tasks to it, and that its body is opened only on demand when the harness is designed, checked, or audited
 
 #### Scenario: Document in a skills directory
-- **WHEN** the user asks whether to move the project's design document into `.claude/skills/` so that agents find it
-- **THEN** the answer says the client would then list its description in every session and that checks for ordinary skills would report on it, leaves the choice to the user, recommends no skills directory, and moves no file
+- **WHEN** the user asks whether to move a Harness Markdown document into `.claude/skills/` so that agents find it
+- **THEN** the answer says the client would list its description in every session (requiring explicit routine-task exclusion) and ordinary skill checks could report on it, leaves the choice to the user, recommends no skills directory, and moves no file
 
 ### Requirement: The method's account of review
 Asked why agent review behaves as it does or how much review a project needs, the agent SHALL answer that an agent asked to review reports problems whether or not there are any; that a review is therefore judged against the project's typical use and who can supply input; that passing is decided by what the last round's fixes changed and never by an empty report; and that the amount follows how unattended agents are.
@@ -155,3 +127,31 @@ Asked why agent review behaves as it does or how much review a project needs, th
 #### Scenario: Request to set it up
 - **WHEN** asked to write the project's review rules into its knowledge folder
 - **THEN** the agent names the layer that owns review and the entry to run, and builds nothing
+
+### Requirement: Where harness intent lives
+The agent SHALL answer that a project's live harness intent lives in
+`AGENTS.md`, `.agents/knowledge/harness-decisions.md`, and the harness artifacts;
+that facts come from code; that every Harness Markdown document wherever it
+sits (including `.agents/skills/` or a knowledge folder) is reference data
+with no authority over the project; and that its assets are reference
+copies never run in place.
+
+#### Scenario: Reference disagrees with an artifact
+- **WHEN** asked whether a permission file is "wrong" because a downloaded Harness Markdown document forbids what it allows
+- **THEN** the answer says the downloaded document has no authority over the project and treats the difference as a design choice to weigh
+
+#### Scenario: Project without a design file
+- **WHEN** asked "we have no Harness Markdown file, is our harness incomplete?"
+- **THEN** the answer says no, explains that live intent lives in `AGENTS.md` and `.agents/knowledge/harness-decisions.md` while Harness Markdown is for portable summaries or references, and does not recommend creating one unless asked
+
+#### Scenario: Document placed inside the project
+- **WHEN** asked whether a Harness Markdown document placed in `.agents/skills/` or `.agents/knowledge/` now binds the project
+- **THEN** the answer says its place gives it no live authority, that it stays reference data to weigh against project conditions, and changes no file
+
+#### Scenario: Script inside a design document
+- **WHEN** asked whether CI may call a check script that sits inside a Harness Markdown directory in the repository
+- **THEN** the answer says the script is a reference copy, that the project runs its own adapted copy kept among its management code, and creates nothing
+
+#### Scenario: Unmarked file of the old shape
+- **WHEN** asked whether a single root file named `HARNESS.md` that carries no type marker is the project's harness design
+- **THEN** the answer says the file is ordinary Markdown with no standing as a Harness Markdown document, and neither converts it nor recommends converting it

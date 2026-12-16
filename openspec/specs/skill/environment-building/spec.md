@@ -72,14 +72,14 @@ The decisions the agent returns, and any description it writes, SHALL name every
 - **THEN** every output names the variable and its scopes and none contains the value
 
 ### Requirement: Audit reports both directions
-In audit mode the agent SHALL compare the project with the anchor document's text for the layer when the project adopted one, and otherwise with what the project's conditions call for; SHALL report exposures and tools present in the project that nothing accounts for; and SHALL give each finding a class, a severity, evidence, the source of truth, and a proposed disposition.
+In audit mode the agent SHALL compare the project with its recorded premises and decisions when present, and otherwise with what the project's conditions call for; SHALL report exposures and tools present in the project that nothing accounts for; and SHALL give each finding a class, a severity, evidence, the source of truth, and a proposed disposition.
 
 #### Scenario: Unlisted credential mount
 - **WHEN** the container mounts `~/.aws` and no decision or document accounts for a cloud credential
 - **THEN** the audit reports a high-severity finding with the configuration line as evidence and proposes cutting the mount or accepting it by an explicit decision
 
 #### Scenario: No section to compare with
-- **WHEN** the handover asks for an audit of a project that has adopted no anchor document
+- **WHEN** the handover asks for an audit of a project with no recorded premises or decisions
 - **THEN** the agent compares the project with what its conditions call for and marks each finding as having no recorded design to compare with
 
 ### Requirement: Deposited files stand alone
@@ -99,25 +99,6 @@ Given a target project and a handover, the agent SHALL leave a result a reader c
 #### Scenario: Build for an unattended triage agent
 - **WHEN** build mode runs with agreed decisions for a restricted dev container, a deny-by-default network with four named hosts, read-only mounts for the permission files and the secret-scanning hook, and a comment-and-label-only platform token
 - **THEN** the project gains the container configuration with the mounts and firewall script exactly as agreed, an environment knowledge file telling agents what they must not change and what a refusal means, the non-interactive variables in the task runner, and a hand back listing each file with its verification, the firewall and mounts as not verified until rebuild, and token scoping as a by-hand step; the result fails if any credential value appears, a host outside the four is allowed, or a file the plan does not list was written
-
-### Requirement: Only build mode writes
-The agent SHALL work in the mode the handover names (decide, describe, build, audit), or the mode it infers from a direct request, and SHALL create or change files in the target project only in build mode. In the other modes the project SHALL be unchanged when the agent hands back.
-
-#### Scenario: Decide mode
-- **WHEN** an entry hands over the Environment layer in decide mode
-- **THEN** the agent returns a recommended thickness and the layer's decisions, and no file in the project has changed
-
-#### Scenario: Audit mode
-- **WHEN** an entry asks for an audit of the layer
-- **THEN** the agent returns findings only and no file in the project has changed
-
-#### Scenario: Direct request
-- **WHEN** the user asks directly to lock down the agent's container, with no entry running
-- **THEN** the agent shows what it decided on the evidence, asks the open decisions through the client's question tool where there is one, and writes files only after the user accepted what was shown
-
-#### Scenario: Direct request in a project with an anchor document
-- **WHEN** the same direct request changes what the project's adopted anchor `HARNESS.md` says about the environment
-- **THEN** the accepted change is also written to that document in the same piece of work
 
 ### Requirement: Decide returns the layer's decisions
 In decide mode the agent SHALL return a recommended thickness with its reasons and each Environment decision (base, threat rating, credentials, host privilege, network, session logs, tools, control plane, non-interactive defaults, client sandbox settings) either as settled, with the evidence that settles it, or as open, with its options, the recommended one first, its reason, and the decisions it depends on. Handed over by an entry it SHALL ask the user nothing itself.
@@ -139,7 +120,7 @@ In decide mode the agent SHALL return a recommended thickness with its reasons a
 - **THEN** the exposure is returned as an open decision with cutting it recommended, never as settled or accepted
 
 ### Requirement: Describe states what exists
-In describe mode the agent SHALL describe the environment the project has today as prose fit for a `HARNESS.md`, SHALL mark inferred intent as inferred, and SHALL NOT replace an observed practice with a recommendation or record an observed exposure as a decision.
+In describe mode the agent SHALL return clear causal prose for Harness Markdown describing the environment the project has today without requiring fixed English H2 headings, SHALL mark inferred intent as inferred, and SHALL NOT replace an observed practice with a recommendation or record an observed exposure as a decision.
 
 #### Scenario: Mounted Docker socket
 - **WHEN** the project's container mounts the host Docker socket and no document explains it
@@ -167,3 +148,18 @@ In build mode the agent SHALL write only the files the plan lists for the layer,
 #### Scenario: Plan only
 - **WHEN** a build handover asks for the plan only
 - **THEN** the agent returns the files it would create, change, or delete, each by path with one line on its shape, and writes nothing
+
+### Requirement: Build mode alone writes
+The agent SHALL work in the mode the handover names (decide, describe, build, audit), or the mode it infers from a direct request, and SHALL create or change files in the target project only in build mode. In the other modes the project SHALL be unchanged when the agent hands back.
+
+#### Scenario: Decide mode
+- **WHEN** an entry hands over the Environment layer in decide mode
+- **THEN** the agent returns a recommended thickness and the layer's decisions, and no file in the project has changed
+
+#### Scenario: Audit mode
+- **WHEN** an entry asks for an audit of the layer
+- **THEN** the agent returns findings only and no file in the project has changed
+
+#### Scenario: Direct request
+- **WHEN** the user asks directly to lock down the agent's container, with no entry running
+- **THEN** the agent shows what it decided on the evidence, asks the open decisions through the client's question tool where there is one, writes files only after the user accepted what was shown, and creates or updates no `HARNESS.md`

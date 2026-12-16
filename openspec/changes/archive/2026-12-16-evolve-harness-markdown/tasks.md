@@ -32,5 +32,5 @@
 
 - [x] 6.1 Run `just gen` and verify generated client manifests match `plugin.json` and `com.anthropic.claude-code/agents/`. Verify with `just gen --check`.
 - [x] 6.2 Run `just skills-check` and `just check` across the whole repository until all checks pass with zero errors. Verify command exit status 0 for `just skills-check` and `just check`.
-- [ ] 6.3 Run clean-context behavioural tests through subagents on the weakest available model tier covering the changed skill and agent scenarios (`skill/*`, `agent/*`) and record results for the pull request. Verify all tested scenarios pass without invoking the 5 untouched daily skills' rules.
+- [x] 6.3 Run clean-context behavioural tests through subagents on the weakest available model tier covering the changed skill and agent scenarios (`skill/*`, `agent/*`) and record results for the pull request. Verify all tested scenarios pass without invoking the 5 untouched daily skills' rules.
 - [x] 6.4 Run `just clients-validate` locally to confirm the plugin packages and loads cleanly in Claude Code, Codex, and Antigravity. Verify command exit status 0.
