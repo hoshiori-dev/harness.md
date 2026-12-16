@@ -37,7 +37,7 @@ work.
 - **THEN** the skill does not load
 
 #### Scenario: Format question without invocation
-- **WHEN** the user asks "which sections does a HARNESS.md usually have?" without invoking the skill
+- **WHEN** the user asks "which sections does a Harness Markdown usually have?" without invoking the skill
 - **THEN** the skill does not load
 
 #### Scenario: Review request without invocation
@@ -45,7 +45,12 @@ work.
 - **THEN** the skill does not load
 
 ### Requirement: Scope is settled before reading
-The agent SHALL settle extraction scope from the user's need in rounds: whole harness, named composable topic(s), or surveying the project first to select composable topic(s). It SHALL settle document count (one atomic document per topic recommended for composable components), coverage, names, kind (portable recommended for composable components), anchor status, assets, and locations, taking stated choices as decided.
+The agent SHALL settle extraction scope from the user's need in rounds:
+whole harness, named composable topic(s), or surveying the project first
+to select composable topic(s). It SHALL settle document count (one atomic
+document per topic recommended for composable components), coverage, names,
+kind (portable recommended for composable components), assets, and
+locations, taking stated choices as decided, with no anchor option.
 
 #### Scenario: Scope stated in the invocation
 - **WHEN** the invocation asks for the Gates and Authority aspects as one portable document
@@ -67,36 +72,6 @@ The agent SHALL settle extraction scope from the user's need in rounds: whole ha
 - **WHEN** the user asks to extract reusable parts for commit gating and review rules
 - **THEN** the agent recommends one atomic portable document per topic rather than bundling both into one file
 
-### Requirement: Output location
-The agent SHALL write each document as a directory `<location>/<name>/`
-with `SKILL.md` as its main file and the format's type marker,
-at the location settled under the catalog requirement
-"Where a document is written", and SHALL report its full path.
-For a document kept as the project's design it SHALL add the one
-entrypoint line its approved plan lists,
-and SHALL otherwise edit no existing file of the project.
-It SHALL NOT replace a directory of that name without the user's decision.
-
-#### Scenario: No path given
-- **WHEN** the user names no output location and does not ask to keep the result as the project's design
-- **THEN** the document's directory is written outside the repository's tracked tree in a temporary location, the client's own when the client offers one and the system's otherwise, and the closing message gives its complete path
-
-#### Scenario: Anchor document requested
-- **WHEN** the user says the result is to be the project's design and the project has a knowledge folder
-- **THEN** the draft is shown, the plan lists the document's directory inside that folder and the one line for the entrypoint, and after approval the directory is written and validated and the agent adds that line and edits no other file of the project
-
-#### Scenario: Directory of that name already present
-- **WHEN** the confirmed location already holds a directory named after the document
-- **THEN** the agent shows how the new draft differs and asks whether to replace the directory, write under another name, or stop, and the directory is unchanged until the user answers
-
-#### Scenario: Root file already present
-- **WHEN** the root holds an unmarked `HARNESS.md` file of the old shape and the user wants the result as the project's design
-- **THEN** that file is left unchanged and is not offered for replacement or conversion, and the document is written as the approved plan lists it
-
-#### Scenario: Entrypoint already names a document
-- **WHEN** the user wants the result as the project's design and the entrypoint already names a marked document
-- **THEN** the agent shows how the draft differs from that document and asks whether to replace it, write the result as a reference with no entrypoint line, or stop
-
 ### Requirement: A write inside the project waits for a go-ahead
 The agent SHALL write or edit a file inside the project only after the
 user's go-ahead on the files listed by path, including when the remaining
@@ -112,14 +87,15 @@ directory at a named path only by the user's decision on it.
 - **THEN** the agent shows how the draft differs and asks whether to replace the directory, write under another name, or stop, and the existing files are unchanged until the user answers
 
 ### Requirement: The description states what exists
-The agent SHALL describe the harness as it is, including its defects,
-SHALL NOT repair or improve anything in the description, and SHALL obtain
-each covered layer's text from the installed skill that claims the layer.
-Every sentence of a layer's text SHALL trace to an artifact it found.
+The agent SHALL describe the harness as it is in concise free-form
+engineering report prose using natural same-language headings and prose
+with no line limit or fixed English heading list, including defects, SHALL
+NOT repair anything, and SHALL obtain each covered layer's text from its
+installed builder. Every sentence SHALL trace to an observed artifact.
 
 #### Scenario: Stale command in the entrypoint
 - **WHEN** the entrypoint names a test command the task runner does not define
-- **THEN** the description records both facts and lists the contradiction among the open questions, without choosing a corrected command
+- **THEN** the description records both facts and lists the contradiction among open questions, without choosing a corrected command
 
 #### Scenario: Covered layer with nothing found
 - **WHEN** the whole harness is described and no permission file, policy, or platform configuration is found
@@ -179,26 +155,6 @@ was not found. It SHALL commit nothing unless asked.
 - **WHEN** the validator reports that the document's `name` differs from its directory name
 - **THEN** the agent corrects the document, runs the validator again, and closes only when it reports no error
 
-### Requirement: Outcomes
-Given a project and an invocation, the agent SHALL leave a result a
-reader can judge without seeing the skill.
-
-#### Scenario: Whole harness, as it is
-- **WHEN** the skill runs with no argument in a repository with an entrypoint, three knowledge files, a pre-commit configuration, CI, and a client permission file, and the user accepts the shown defaults
-- **THEN** one directory named after the document exists in a temporary location with `SKILL.md` as its only file, passes validation, covers context and each layer with something found or an explicit "nothing found", marks every inference, lists the contradictions it met, and `git status` in the repository shows no change; the result fails if a document's directory appears inside the project, if a defect was silently corrected, or if the path is not reported in full
-
-#### Scenario: One aspect, portable
-- **WHEN** the skill runs with "only our permission and push rules, as something others can reuse"
-- **THEN** one document covers that aspect alone, its description and introduction say so, every decision has a reason and a premise, no repository, person, or host name appears, and the closing message lists the project specifics that were generalised
-
-#### Scenario: Kept as the project's design
-- **WHEN** the skill runs with "and keep it as our design document" in a repository whose `AGENTS.md` routes to a knowledge folder, and the user approves the plan as proposed
-- **THEN** a directory named after the document exists inside the knowledge folder and passes validation, `AGENTS.md` names its `SKILL.md` in one added line, and `git status` shows that directory and that line and nothing else; the result fails if anything was written before the approval, if a skills directory was proposed, or if any other file of the project changed
-
-#### Scenario: Composable topic component, atomic
-- **WHEN** the skill runs asking for a composable component covering only the project's secret-scanning pre-commit gate in a repository that runs pre-commit hooks and also has CI workflows, code style rules, and an agent review basis
-- **THEN** one validated directory exists in a temporary location whose `description` and introduction state the single-topic scope and that other harness topics are left out, whose `Context` includes only premises the secret-scanning gate depends on, whose reliance on a pre-commit hook runner is stated neutrally, and which contains no CI workflow rules, code style rules, or general harness best practices
-
 ### Requirement: One main file, assets by plan
 The agent SHALL write each document as one `SKILL.md` and SHALL move
 sections into other files of its directory only when the user asks.
@@ -229,7 +185,12 @@ project".
 - **THEN** `SKILL.md` says what a reader replaces in that asset and how
 
 ### Requirement: Composable components are atomic
-When creating a composable component, the agent SHALL include only decisions serving the chosen topic and SHALL omit general harness best practices, unrelated settings, adjacent rules from the same layer, and unrequested global sections. It SHALL limit Context to premises the topic depends on, state dependencies on other harness parts as neutral assumptions, and state the scope boundary in both description and introduction.
+When creating a composable component, the agent SHALL include only
+decisions serving the chosen topic and SHALL omit general harness best
+practices, unrelated settings, adjacent rules from the same layer, and
+unrequested global sections. It SHALL limit premises prose to what the topic
+depends on, state dependencies on other harness parts neutrally, and state
+the scope boundary in description and introduction.
 
 #### Scenario: Adjacent rule in the same layer
 - **WHEN** the user asks for a composable component on commit message conventions, and the repository's Authority files also define branch protection and release permissions
@@ -245,4 +206,44 @@ When creating a composable component, the agent SHALL include only decisions ser
 
 #### Scenario: Minimal topic-scoped context
 - **WHEN** a repository specifies clients, hosting platform, maintenance horizon, and release cadence, and only the risk of leaking credentials drives the extracted topic
-- **THEN** the component's Context states only the premises relevant to credential-leak risk and omits unrelated project conditions
+- **THEN** the component's premises prose states only conditions relevant to credential-leak risk and omits unrelated project conditions
+
+### Requirement: Output location for distilled documents
+The agent SHALL write each Harness Markdown directory `<location>/<name>/`
+with `SKILL.md` carrying `[Harness Markdown]` and
+`metadata.type: harness-markdown` at the location settled under "Document
+output location" (defaulting to a temporary external directory), report its
+full path, and edit no existing project file (adding no `AGENTS.md` line).
+It SHALL NOT replace an existing directory without the user's decision.
+
+#### Scenario: No path given
+- **WHEN** the user names no output location
+- **THEN** the document's directory is written outside the repository's tracked tree in a temporary location, the client's own when offered and the system's otherwise, and the closing message gives its complete path
+
+#### Scenario: Directory of that name already present
+- **WHEN** the confirmed location already holds a directory named after the document
+- **THEN** the agent shows how the new draft differs and asks whether to replace the directory, write under another name, or stop, and the directory is unchanged until the user answers
+
+#### Scenario: Root file already present
+- **WHEN** the root holds an unmarked `HARNESS.md` file and the user saves a distilled document to a chosen directory
+- **THEN** that root file is left unchanged and is not offered for replacement or conversion, and no `AGENTS.md` pointer line is added
+
+#### Scenario: User picks a skills directory
+- **WHEN** the user names `.agents/skills/` as the output location
+- **THEN** the agent states the session-listing and skill-check cost once, writes `<skills-dir>/<name>/` after confirmation, and edits no `AGENTS.md`
+
+### Requirement: Distillation outcomes
+Given a project and an invocation, the agent SHALL leave a result a
+reader can judge without seeing the skill.
+
+#### Scenario: Whole harness, as it is
+- **WHEN** the skill runs with no argument in a repository with an entrypoint, three knowledge files, a pre-commit configuration, CI, and a client permission file, and the user accepts the shown defaults
+- **THEN** one directory named after the document exists in a temporary location with `SKILL.md` carrying `[Harness Markdown]` and `metadata.type: harness-markdown` plus an on-demand routine-task-excluding description, uses free-form report prose in natural headings with no line limit, passes validation, covers premises and observed layers, marks every inference, lists contradictions, and `git status` shows no change
+
+#### Scenario: One aspect, portable
+- **WHEN** the skill runs with "only our permission and push rules, as something others can reuse"
+- **THEN** one document covers that aspect alone in free-form report prose, its description states scope, premises, on-demand harness use, and routine-task exclusion, every decision has a reason and a premise, no repository, person, or host name appears, and the closing message lists generalised project specifics
+
+#### Scenario: Composable topic component, atomic
+- **WHEN** the skill runs asking for a composable component covering only the project's secret-scanning pre-commit gate in a repository that runs pre-commit hooks and also has CI workflows, code style rules, and an agent review basis
+- **THEN** one validated directory exists in a temporary location whose `description` and introduction state the single-topic scope, exclusions, and routine-task exclusion, whose premises cover only what the secret-scanning gate depends on, whose reliance on a pre-commit hook runner is stated neutrally, and which contains no CI workflow rules, code style rules, or general harness best practices

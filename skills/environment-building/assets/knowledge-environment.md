@@ -5,8 +5,6 @@ and when asked what this environment can reach.
 
 # Agent Environment
 
-The design behind these rules is the Environment section of the design document at `{{DESIGN_DOCUMENT}}`; change that first, never this file alone. <!-- # CONFIGURE: {{DESIGN_DOCUMENT}}: the confirmed path of the file that holds the Environment section of the project's anchor document (its `SKILL.md`, or the file of its directory that `SKILL.md` links to for this section); delete the sentence when the project adopted no anchor document. -->
-
 ## Where you run
 
 {{BASE}} <!-- # CONFIGURE: {{BASE}}: one or two sentences: the environment ("the dev container in `.devcontainer/`", "the developer's host") and what it can reach on the network ("open", or "only the hosts listed in `<firewall script>`"). -->

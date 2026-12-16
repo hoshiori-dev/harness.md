@@ -53,23 +53,11 @@ Each is rewritten as the project's own code by the builder of its layer; the ref
 | --- | --- | --- | --- |
 | {{ASSET}} | {{ASSET_LAYER}} | {{ASSET_TARGET}} | {{ASSET_ITEM}} | <!-- # CONFIGURE: one row per asset the user chose; {{ASSET}}: the reference and the asset's path inside it; {{ASSET_LAYER}}: one layer name; {{ASSET_TARGET}}: the project-relative path of the file it becomes; {{ASSET_ITEM}}: the number of that file's row under Items; delete this section when the user chose none. -->
 
-## Anchor document
+## Premises and decisions record
 
-| File and sentence | Old text | New text | Finding or decision |
+| File and target | Old text | New text | Cause |
 | --- | --- | --- | --- |
-| {{SECTION}} | {{OLD}} | {{NEW}} | {{CAUSE}} | <!-- # CONFIGURE: one row per changed sentence; {{SECTION}}: the file of the document's directory that holds the sentence, and its section; mark a fact corrected to the code as "corrected to the code"; delete this section when the project has no anchor document. -->
-
-New anchor document, only when the user asked for one:
-
-| Name | Directory | Written | Line added to the entrypoint |
-| --- | --- | --- | --- |
-| {{ANCHOR_NAME}} | {{ANCHOR_DIR}} | {{ANCHOR_FILES}} | {{ANCHOR_LINE}} | <!-- # CONFIGURE: {{ANCHOR_NAME}}: the name the user settled; {{ANCHOR_DIR}}: the confirmed location followed by the name; {{ANCHOR_FILES}}: `SKILL.md` and any other file of the directory; {{ANCHOR_LINE}}: the entrypoint file and the one line, word for word; delete this table and the sentence above it when the user asked for none. -->
-
-## Premises record
-
-| Line in the entrypoint | Old text | New text | Cause |
-| --- | --- | --- | --- |
-| {{RECORD_LINE}} | {{OLD}} | {{NEW}} | {{CAUSE}} | <!-- # CONFIGURE: one row per premise or left-out part the work changes, and one row that adds the record when the entrypoint has none ("-" as old text); {{CAUSE}}: the finding or the decision; write "unchanged" in one row when the record stays as it is; delete the section when the project has no entrypoint. -->
+| {{RECORD_TARGET}} | {{OLD}} | {{NEW}} | {{CAUSE}} | <!-- # CONFIGURE: one row per premise, omitted layer, or key cross-layer decision (`Why`) changed in `AGENTS.md` or `.agents/knowledge/harness-decisions.md`, and one row adding missing records ("-" as old text); {{CAUSE}}: the finding or the decision; write "unchanged" in one row when the record stays as it is; delete the section when the project has no entrypoint. -->
 
 ## Kept by the user
 

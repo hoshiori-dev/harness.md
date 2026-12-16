@@ -93,37 +93,6 @@ The agent SHALL NOT register a required check, change branch protection, or enab
 - **WHEN** the build delivers a workflow with a summary gate on GitHub
 - **THEN** the hand back names `checks / gate` as the check to register as required and states that a human or the layer owning Authority applies it
 
-### Requirement: Audit reports disagreements with evidence
-In audit mode the agent SHALL compare the project with the anchor document's text for the layer when the project adopted one, and otherwise with what the project's conditions call for; SHALL report each disagreement and each check that cannot fail; and SHALL give each finding a class, a severity of `high`, `medium`, or `low`, evidence as a path and line or a command and its output, the source of truth, and a proposed disposition.
-
-#### Scenario: No section to compare with
-- **WHEN** audit mode runs on a repository with a CI workflow that has adopted no anchor document
-- **THEN** the project is compared with what its conditions call for and every finding is marked as having no recorded design to compare with
-
-#### Scenario: Advisory job outside the gate
-- **WHEN** a GitLab job outside the gate's job list is allowed to fail and the anchor document names it as the advisory harness self-check
-- **THEN** no finding reports it as a check that cannot fail
-
-#### Scenario: Advisory comment the anchor document overrules
-- **WHEN** a GitLab job is allowed to fail under a comment naming it advisory and the anchor document requires that check in the gate
-- **THEN** a finding reports the job as a check that cannot fail, with the anchor document as the source of truth
-
-#### Scenario: Check outside the section
-- **WHEN** the project adopted an anchor document and CI runs a typecheck job that the document's text for the layer does not mention
-- **THEN** a finding names the job, cites the workflow line, and proposes amending the document as its disposition
-
-#### Scenario: Design thinner than its Context
-- **WHEN** the project's conditions say agents run unattended and the anchor document's text for the layer has no summary gate
-- **THEN** a finding states the gap and proposes amending the document
-
-#### Scenario: Missing secret scan
-- **WHEN** the commit hook has no secret scan although the anchor document, or without one the project's conditions, call for one
-- **THEN** the finding's class is missing and its severity is `high`
-
-#### Scenario: Finding fields
-- **WHEN** audit mode returns any finding
-- **THEN** it carries one class out of stale, duplicated, contradictory, invisible, missing, and excessive, one severity, its evidence, what was taken as the source of truth, and a proposed disposition
-
 ### Requirement: Routes are added or owed
 The agent SHALL add the route to its knowledge file to the entrypoint's routing table only when the entrypoint exists and stays within its budget, and otherwise SHALL hand the route back as owed, naming the situation and the file.
 
@@ -143,35 +112,8 @@ Given a repository and a handover, the agent SHALL leave results an independent 
 - **THEN** the hand back recommends a thickness with its reasons and returns, each as settled with its evidence or as open with the recommended option first and its reason: the formatter, linter, type checker, test command, secret scanner, a structure check for the import rule with its alternative, a GitLab pipeline with a summary gate, the hook budget, and the project setting "pipelines must succeed" as a human action; the result fails if it asks the user anything or changes a file
 
 #### Scenario: Audit of a hook that grew slow
-- **WHEN** audit mode finds a commit hook that runs the full test suite for several minutes in a project whose adopted anchor document states a 10-second budget
-- **THEN** the findings include the measured or reported time, the document's sentence as the source of truth, a class and a severity, and the proposed disposition of moving the tests to CI and a scoped recipe, and no file is changed
-
-### Requirement: Only build mode writes
-The agent SHALL write no file in decide, describe, and audit modes, and in build mode SHALL write only the files the plan lists for the layer, from the agreed decisions, reporting each departure a fact forced as a deviation for the entry to put to the user. Run directly by a user, it SHALL show what it decided on the evidence, ask the open decisions, and write only after the user accepted what it showed.
-
-#### Scenario: Audit leaves the tree untouched
-- **WHEN** an entry hands over the Gates layer in audit mode
-- **THEN** the agent returns findings and `git status` shows no change
-
-#### Scenario: Decide leaves the tree untouched
-- **WHEN** an entry hands over the Gates layer in decide mode
-- **THEN** the agent returns a recommended thickness and the layer's decisions, and `git status` shows no change
-
-#### Scenario: Direct request with no HARNESS.md
-- **WHEN** the user asks for a commit hook and CI checks in a repository with no `HARNESS.md`, with no entry running
-- **THEN** the agent shows what it decided on the evidence, with each recommendation and its reason, asks the open decisions through the client's question tool where there is one, writes nothing before the user accepted what was shown, and creates no `HARNESS.md`
-
-#### Scenario: Direct request in a project with an anchor document
-- **WHEN** the same direct request changes what the project's adopted anchor `HARNESS.md` says about its gates
-- **THEN** the accepted change is also written to that document in the same piece of work
-
-#### Scenario: Detail the agreed decisions leave open
-- **WHEN** the agreed decisions name a commit hook but no time budget
-- **THEN** the agent builds with a 10-second budget and reports that number as an assumption in the hand back
-
-#### Scenario: Plan only
-- **WHEN** a build handover asks for the plan only
-- **THEN** the agent returns the files it would create, change, or delete, each by path with one line on its shape, and writes nothing
+- **WHEN** audit mode finds a commit hook that runs the full test suite for several minutes in a project whose recorded check rules state a 10-second budget
+- **THEN** the findings include the measured or reported time, the recorded rule as the source of truth, a class and a severity, and the proposed disposition of moving the tests to CI and a scoped recipe, and no file is changed
 
 ### Requirement: Decide returns the layer's decisions
 In decide mode the agent SHALL return a recommended thickness with its reasons and each Gates decision (check set, tool per role, task runner, hook framework, hook budget, where each check runs, CI platform, summary gate, structure checks, script language, agent-turn hook, rule on changing a check) as settled, with its evidence, or as open, with options, the recommended one first, its reason, and what it depends on. Handed over by an entry it SHALL ask the user nothing itself.
@@ -200,7 +142,7 @@ The decisions returned in decide mode and the prose returned in describe mode SH
 - **THEN** they can list the commands the hook runs and the CI jobs to create without consulting any other document
 
 ### Requirement: Describe states what exists
-In describe mode the agent SHALL describe the gates the project has today as prose fit for a `HARNESS.md`, SHALL mark inferred intent as inferred, and SHALL NOT replace an observed practice with a recommendation or describe a check that cannot fail as blocking.
+In describe mode the agent SHALL return clear causal prose for Harness Markdown describing the gates the project has today without requiring fixed English H2 headings, SHALL mark inferred intent as inferred, and SHALL NOT replace an observed practice with a recommendation or describe a check that cannot fail as blocking.
 
 #### Scenario: Unexplained practice
 - **WHEN** describe mode finds a hook without tests and no document says why
@@ -220,3 +162,57 @@ In build mode the agent SHALL verify each cheap local gate against a temporary h
 #### Scenario: CI job with no observed failing run
 - **WHEN** build mode writes a GitHub Actions checks workflow and summary gate
 - **THEN** the agent commits or pushes no violation to trigger CI and reports the CI jobs and summary gate in the hand back as not verified with the reason
+
+### Requirement: Audit reports gate disagreements with evidence
+In audit mode the agent SHALL compare the project with its recorded premises and decisions when present, and otherwise with what the project's conditions call for; SHALL report each disagreement and each check that cannot fail; and SHALL give each finding a class, a severity of `high`, `medium`, or `low`, evidence as a path and line or a command and its output, the source of truth, and a proposed disposition.
+
+#### Scenario: No section to compare with
+- **WHEN** audit mode runs on a repository with a CI workflow and no recorded premises or decisions
+- **THEN** the project is compared with what its conditions call for and every finding is marked as having no recorded design to compare with
+
+#### Scenario: Advisory job outside the gate
+- **WHEN** a GitLab job outside the gate's job list is allowed to fail and recorded premises or agreed decisions name it as the advisory harness self-check
+- **THEN** no finding reports it as a check that cannot fail
+
+#### Scenario: Advisory comment the recorded decisions overrule
+- **WHEN** a GitLab job is allowed to fail under a comment naming it advisory and recorded check decisions require that check in the gate
+- **THEN** a finding reports the job as a check that cannot fail, with the recorded decision as the source of truth
+
+#### Scenario: Check outside recorded decisions
+- **WHEN** CI runs a typecheck job that the project's recorded check decisions do not account for
+- **THEN** a finding names the job, cites the workflow line, and proposes recording the decision or adjusting CI as its disposition
+
+#### Scenario: Design thinner than its Context
+- **WHEN** the project's conditions say agents run unattended and CI has no summary gate
+- **THEN** a finding states the gap and proposes adding a summary gate or recording why it is omitted
+
+#### Scenario: Missing secret scan
+- **WHEN** the commit hook has no secret scan although the recorded premises and decisions, or without them the project's conditions, call for one
+- **THEN** the finding's class is missing and its severity is `high`
+
+#### Scenario: Finding fields
+- **WHEN** audit mode returns any finding
+- **THEN** it carries one class out of stale, duplicated, contradictory, invisible, missing, and excessive, one severity, its evidence, what was taken as the source of truth, and a proposed disposition
+
+### Requirement: Build mode alone writes
+The agent SHALL write no file in decide, describe, and audit modes, and in build mode SHALL write only the files the plan lists for the layer, from the agreed decisions, reporting each departure a fact forced as a deviation for the entry to put to the user. Run directly by a user, it SHALL show what it decided on the evidence, ask the open decisions, and write only after the user accepted what it showed.
+
+#### Scenario: Audit leaves the tree untouched
+- **WHEN** an entry hands over the Gates layer in audit mode
+- **THEN** the agent returns findings and `git status` shows no change
+
+#### Scenario: Decide leaves the tree untouched
+- **WHEN** an entry hands over the Gates layer in decide mode
+- **THEN** the agent returns a recommended thickness and the layer's decisions, and `git status` shows no change
+
+#### Scenario: Direct request creates no HARNESS.md
+- **WHEN** the user asks for a commit hook and CI checks in a repository, with no entry running
+- **THEN** the agent shows what it decided on the evidence, with each recommendation and its reason, asks the open decisions through the client's question tool where there is one, writes nothing before the user accepted what was shown, and creates or updates no `HARNESS.md`
+
+#### Scenario: Detail the agreed decisions leave open
+- **WHEN** the agreed decisions name a commit hook but no time budget
+- **THEN** the agent builds with a 10-second budget and reports that number as an assumption in the hand back
+
+#### Scenario: Plan only
+- **WHEN** a build handover asks for the plan only
+- **THEN** the agent returns the files it would create, change, or delete, each by path with one line on its shape, and writes nothing

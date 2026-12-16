@@ -3,6 +3,7 @@
 Read before writing the first decision of a result file.
 The reader's report says what the source project does and where.
 The result says what a harness like it decides and why,
+in free-form same-language engineering report prose,
 so that a project with other tools can build the same design,
 and a project with other conditions can see which decisions do not fit it.
 
@@ -14,11 +15,11 @@ Write each decision so that a reader finds all four:
 |---|---|---|
 | Decision | What must be true in a project built to this design? | what the source project does, lifted off its tools (next section) |
 | Reason | Why this and not the obvious alternative? | a reason the source project states; otherwise your inference, marked |
-| Premise | Under which condition does the reason hold? | the source project's conditions, as written in Context |
+| Premise | Under which condition does the reason hold? | the source project's conditions, as written in the premises prose |
 | Example | How does the source project do it? | the source project's file name, command, or tool |
 
 They may share a sentence or a paragraph; they need no labels.
-A premise many decisions share is written once in Context
+A premise many decisions share is written once in premises prose
 and referred to ("because agents run unattended here, …").
 
 ## Lifting a decision off the implementation
@@ -54,7 +55,7 @@ Every decision carries exactly one of these:
   and say that the source project states it.
 - **Inferred.** The source project gives none and the evidence supports one.
   Write "inferred from" followed by the evidence:
-  another file, the history, a condition in Context.
+  in another file, the history, a stated premise.
 - **Not stated.** No reason is given and none has evidence.
   Write the decision, then "reason not stated by the source project".
   Do not invent one, and do not use the project's reputation as one.
@@ -63,7 +64,7 @@ Never present an inference as the source project's intent.
 
 ## The source project's conditions
 
-Context states the conditions the design was made under.
+Premises prose states the conditions the design was made under.
 For each one, write what the source project shows and the evidence;
 where it shows nothing, write "not observable",
 followed by any inference and its evidence.
@@ -82,7 +83,7 @@ an isolated environment, where these explain a decision.
 For a composable component covering one topic,
 include only conditions that topic's decisions depend on
 and omit unrelated source conditions.
-Context holds no decision.
+Context prose holds no decision.
 
 ## What stays out of the file
 
@@ -108,7 +109,7 @@ Context holds no decision.
 - **The source project's text and files.** The result is your description of a structure.
   Quote at most one sentence, and only where the wording is the point.
   Never reproduce an entrypoint, a skill, a script, a configuration file,
-  or the source project's own `HARNESS.md`,
+  or the source project's own Harness Markdown document,
   and put no asset beside the result's `SKILL.md`.
 - **Words of this session's tooling.** No plugin, skill, or agent name,
   and no term a reader would have to look up.
@@ -121,15 +122,13 @@ Context holds no decision.
   not `harness`. It is settled with the user before the location,
   and the document's directory has exactly this name.
 - `description`: a block scalar (`description: >-`),
-  at most 1024 characters. It starts with `[HARNESS.md]`,
-  then says what the design is (the design of the named project's harness,
-  abstracted from its implementation by reading the project from outside,
-  and which aspects the document covers), whom it suits
-  (the kind of project the conditions in Context describe),
-  and when it is worth opening.
+  at most 1024 characters. It starts with `[Harness Markdown]`,
+  then states scope and premises (whose harness was abstracted, which aspects
+  it covers, and the kind of project it suits), when to open on demand for
+  harness design or audit, and that routine coding tasks do not load it.
   Without the block scalar or quotes, YAML does not read
   a value that starts with `[` as text.
-- `metadata.type: harness-design`, always:
+- `metadata.type: harness-markdown`, always:
   with the start of the description it marks the document's type,
   and a document missing either half does not validate.
 - `metadata.version`: only when the user wants a version,
@@ -139,7 +138,7 @@ Context holds no decision.
 - `license`: left out. The design is derived from someone else's project:
   tell the user the source project's licence, or that none was found,
   and set the field only to what the user then decides.
-- References: the source project's address and the full commit read.
+- Sources: the source project's address and the full commit read.
   For a local path: the remote's address when the checkout has one,
   otherwise the directory's name only, and no commit when there is none.
   Never write a path from the user's machine into the file.
@@ -150,8 +149,8 @@ One document, in its own directory, per topic, aspect, or group the user chose.
 Each stands alone:
 its own `name` and `description`, an introduction that says which topic or part
 of the harness it covers and that everything else was omitted and is undecided,
-a Context with only the conditions its own decisions rest on,
-and the source. Do not make one document refer to another for a premise,
+premises prose with only the conditions its own decisions rest on,
+and the source attribution. Do not make one document refer to another for a premise,
 and do not inject general harness best practices.
 
 ## Checks before the review
@@ -161,5 +160,5 @@ and do not inject general harness best practices.
   as the decision: rewrite it, or state why it is not exchangeable.
 - Every decision has a stated reason, an "inferred from",
   or "reason not stated by the source project".
-- Every condition in Context has evidence or "not observable".
+- Every condition in premises prose has evidence or "not observable".
 - The defect list for the closing message exists, even if empty.

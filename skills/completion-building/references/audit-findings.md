@@ -13,11 +13,11 @@ Report a finding when:
 - the contract, the tool's files, or recent pull or merge requests
   contradict the source of truth, or a marker block disagrees with the contract:
   **contradictory**, **medium** (**high** when an approval gate is bypassed);
-- the contract is absent when the anchor document or conditions-based
+- the contract is absent when the recorded premises or conditions-based
   baseline calls for one: **missing**, **medium**;
   an existing contract is unreachable from the entrypoint: **invisible**, **medium**;
-  states something the anchor document does not mention:
-  **stale**, **low** (propose amending the anchor document or removing the clause);
+  states something the recorded decisions or conditions do not account for:
+  **stale**, **low** (propose updating the recorded decisions or removing the clause);
 - a check command the source of truth or the contract names does not exist:
   **stale**, **medium** (or fails: **contradictory**, **medium**);
 - a document outside the specs restates requirements or acceptance:
@@ -61,7 +61,7 @@ and no file tells one to: a missing basis is then no finding.
 
 Each finding takes the form of the finding classes rule above,
 with the evidence as `path:line` and one proposed disposition:
-fix the artifact, or amend the anchor document.
+fix the artifact, or update the recorded premises or decisions.
 Which side of a spec-versus-code contradiction is right is the user's call:
 class **contradictory**, both readings stated, no source of truth named,
 and the ruling left to the user as the disposition.

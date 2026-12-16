@@ -87,22 +87,12 @@ and step 8 runs the project's checks before that commit.
       Nothing was built for an omitted layer.
 - [ ] Each untouched layer's rules are unchanged, including in shared files.
 
-## Anchor document
+## Harness decisions and references
 
-Only when the project has one; otherwise mark the group not applicable.
-
-- [ ] Its whole directory validates,
-      and the entrypoint names its `SKILL.md`.
-- [ ] One this work wrote was explicitly requested,
-      sits at the location the user confirmed,
-      and its entrypoint line is the one the plan listed.
-- [ ] Every realised change of intent is in it, in the file that holds
-      the sentence.
-      Deferred changes of intent are in the pending decisions list.
-- [ ] Each fact it names matches the code after this work
-      (command names, paths).
-- [ ] No changed file routes ordinary tasks to it.
-
-Without an anchor document:
-
-- [ ] This work wrote no `HARNESS.md` anywhere in the project.
+- [ ] Where knowledge files exist, `.agents/knowledge/harness-decisions.md`
+      opens with a `Read this when …` first line, records conditions, key
+      cross-layer decisions (`Why`), and omitted layers accurately for today's
+      repository, and `AGENTS.md` carries a matching routing row.
+- [ ] This work wrote no Harness Markdown document anywhere in the project,
+      and no changed file routes routine coding tasks to a Harness Markdown
+      reference or treats one as live authority.

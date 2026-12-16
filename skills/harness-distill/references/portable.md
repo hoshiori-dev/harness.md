@@ -1,10 +1,10 @@
 # Making a Portable Design
 
 Read when the user chose a portable design:
-a `HARNESS.md` that someone in another project can read
-and build their own harness from.
+a Harness Markdown (`HARNESS.md`) report that someone in another project can
+read and build their own harness from.
 The reader does not have this project, so the file carries decisions,
-not this project. Unlike the as-is description it is a design:
+not this project. Unlike the as-is report it is a design:
 it leaves out what was wrong in the source.
 
 ## What a decision needs
@@ -30,7 +30,7 @@ Work on a copy of each as-is draft. Keep two lists as you go:
 and **left out** (each defect, inference, or decision not carried).
 Both go into the closing message.
 
-1. **Restate Context as a kind of project.**
+1. **Restate premises as a kind of project.**
    Replace this project's facts with the conditions the design holds under:
    "one maintainer who accepts outside contributions;
    a wrong change costs a bad release; maintained for years;
@@ -40,8 +40,6 @@ Both go into the closing message.
    For a composable component covering one topic,
    include only conditions that topic's decisions rest on
    and omit unrelated project conditions.
-   A file that covers only parts and has no Context section
-   states the conditions in its introduction.
 2. **Rewrite the introduction** for that kind of project.
    A partial file still says which parts it covers and which it leaves out.
 3. **Remove what identifies the source.**
@@ -67,10 +65,10 @@ Both go into the closing message.
    - neither: leave the decision out and add it to the left-out list.
 6. **Leave out the defects.**
    Contradictions, stale rules, and unreachable files
-   recorded in Open Questions are not carried.
+   recorded in open questions are not carried.
    Where a contradiction hides a real decision, ask the user which side
    is the decision; with no answer, leave both out.
-   Open Questions keeps only what an adopter has to settle for themselves.
+   Open questions keep only what an adopter has to settle for themselves.
 7. **Remove "nothing found" text.**
    A layer the source has nothing in is left out of the design
    and added to the left-out list;
@@ -79,9 +77,10 @@ Both go into the closing message.
    a short name for the design, not the source project's;
    the directory has the same name.
    `description`: a block scalar (`description: >-`)
-   that starts with `[HARNESS.md]`, then says what the design covers,
-   the kind of project it suits, and when it is worth opening.
-   `metadata.type: harness-design`, always.
+   that starts with `[Harness Markdown]`, then states scope and premises,
+   when to open on demand for harness design or audit,
+   and that routine coding tasks do not load it.
+   `metadata.type: harness-markdown`, always.
    `metadata.version`: only when the user wants a version,
    as a quoted string (`"1.0"`).
    `license`: only the one the user states; ask when the user said
@@ -97,8 +96,7 @@ Both go into the closing message.
 - Search for "inferred" and "reason not recorded": neither remains.
 - Every decision has a reason and a premise,
   and every premise appears among the stated conditions.
-- Context, or the introduction of a partial file,
-  states conditions, not one project's facts
+- Premises prose states conditions, not one project's facts
   (for a composable component, only conditions the topic depends on).
 - Every file name, command, and tool reads as an example
   or carries the reason it is required.

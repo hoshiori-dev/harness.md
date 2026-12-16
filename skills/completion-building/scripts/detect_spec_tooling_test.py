@@ -179,11 +179,11 @@ def test_large_output_summarised(tmp_path: Path) -> None:
 MARKED = """---
 name: {name}
 description: >-
-  [HARNESS.md] The harness design of a small service.
+  [Harness Markdown] The harness design of a small service.
 license: Apache-2.0
 metadata:
   version: "1.0"
-  type: harness-design
+  type: harness-markdown
 ---
 
 # Design
@@ -214,8 +214,8 @@ def test_several_marked_documents_all_listed_none_chosen(tmp_path: Path) -> None
     write(
         tmp_path / ".claude/skills/borrowed/SKILL.md",
         "---\nname: borrowed\n"
-        'description: "[HARNESS.md] A design copied from elsewhere."\n'
-        "metadata:\n  type: 'harness-design'\n---\n\n## Acceptance criteria\n",
+        'description: "[Harness Markdown] A design copied from elsewhere."\n'
+        "metadata:\n  type: 'harness-markdown'\n---\n\n## Acceptance criteria\n",
     )
     write(tmp_path / "AGENTS.md", "Design: docs/design/web-harness/SKILL.md\n")
     report = json.loads(run("--root", str(tmp_path)).stdout)
@@ -244,23 +244,23 @@ def test_unmarked_root_file_is_ordinary_markdown(tmp_path: Path) -> None:
 def test_one_marker_half_is_not_a_design_document(tmp_path: Path) -> None:
     write(
         tmp_path / "docs/prefix-only/SKILL.md",
-        "---\nname: prefix-only\ndescription: >-\n  [HARNESS.md] A design.\n"
+        "---\nname: prefix-only\ndescription: >-\n  [Harness Markdown] A design.\n"
         "metadata:\n  version: '1.0'\n---\n",
     )
     write(
         tmp_path / "docs/type-only/SKILL.md",
         "---\nname: type-only\ndescription: >-\n  A skill that mentions\n"
-        "  [HARNESS.md] on a later line.\nmetadata:\n  type: harness-design\n---\n",
+        "  [Harness Markdown] on a later line.\nmetadata:\n  type: harness-markdown\n---\n",
     )
     write(
         tmp_path / "docs/type-elsewhere/SKILL.md",
-        "---\nname: type-elsewhere\ndescription: >-\n  [HARNESS.md] A design.\n"
-        "metadata:\n  version: '1.0'\nother:\n  type: harness-design\n---\n",
+        "---\nname: type-elsewhere\ndescription: >-\n  [Harness Markdown] A design.\n"
+        "metadata:\n  version: '1.0'\nother:\n  type: harness-markdown\n---\n",
     )
     write(
         tmp_path / "docs/unquoted/SKILL.md",
-        "---\nname: unquoted\ndescription: [HARNESS.md] Not a YAML string.\n"
-        "metadata:\n  type: harness-design\n---\n",
+        "---\nname: unquoted\ndescription: [Harness Markdown] Not a YAML string.\n"
+        "metadata:\n  type: harness-markdown\n---\n",
     )
     write(
         tmp_path / ".agents/skills/release/SKILL.md",
@@ -274,12 +274,12 @@ def test_marker_is_read_from_frontmatter_only(tmp_path: Path) -> None:
     write(
         tmp_path / "docs/guide/SKILL.md",
         "---\nname: guide\ndescription: Explains the format.\n---\n\n"
-        "Write this:\n\ndescription: >-\n  [HARNESS.md] Example.\n"
-        "metadata:\n  type: harness-design\n",
+        "Write this:\n\ndescription: >-\n  [Harness Markdown] Example.\n"
+        "metadata:\n  type: harness-markdown\n",
     )
     write(
         tmp_path / "docs/no-frontmatter/SKILL.md",
-        "description: >-\n  [HARNESS.md] Example.\nmetadata:\n  type: harness-design\n",
+        "description: >-\n  [Harness Markdown] Example.\nmetadata:\n  type: harness-markdown\n",
     )
     report = json.loads(run("--root", str(tmp_path)).stdout)
     assert report["design_documents"] == []

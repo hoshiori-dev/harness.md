@@ -11,12 +11,12 @@ an absence is a finding for the layer it belongs to.
 | Layer | Look at |
 | --- | --- |
 | Environment | `.devcontainer/`, container and VM files (`Dockerfile`, `compose.yaml`, `Vagrantfile`), cloud workspace configuration; environment variables the task runner exports (`PAGER`, `CI`, prompts disabled); registered tools and MCP servers (`.mcp.json`, client settings); scripts wrapped for agents; which CLIs setup scripts install |
-| Knowledge | root and subdirectory entrypoints (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`); knowledge directories (`.agents/knowledge/`, `docs/` files an entrypoint names, `ARCHITECTURE.md`); project skills (`.agents/skills/`, `.claude/skills/`, `.codex/skills/`); rule directories (`.claude/rules/`, `.cursor/rules/`) |
+| Knowledge | root and subdirectory entrypoints (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`); knowledge directories (`.agents/knowledge/`, including `.agents/knowledge/harness-decisions.md`, `docs/` files an entrypoint names, `ARCHITECTURE.md`); project skills (`.agents/skills/`, `.claude/skills/`, `.codex/skills/`); rule directories (`.claude/rules/`, `.cursor/rules/`) |
 | Feedback | the task runner (`justfile`, `Makefile`, `package.json` scripts) for test, run, and watch commands; a scoped test command; dev-server and seed scripts; log and trace locations; browser or simulator drivers; fixtures |
 | Gates | `.pre-commit-config.yaml` and other hook managers; CI workflows (`.github/workflows/`, `.gitlab-ci.yml`); formatter, linter, and type-checker configuration; secret-scan configuration; custom check scripts and their failure messages |
 | Authority | client permission files (`.claude/settings.json`, `.codex/config.toml`, `.codex/rules/`); a written policy on what agents may do; `CODEOWNERS`; issue and request templates; label definitions; release configuration; the branch and commit conventions in `git log` and in CONTRIBUTING |
 | Completion | a spec directory (`openspec/`, `.specify/`, `specs/`), per-change `SPEC.md` or `PLAN.md`, a definition of done in the entrypoint or a knowledge file, approval labels or review rules |
-| Entropy | a harness self-check (a script or recipe that checks links, commands, budgets), a "keep in sync" section, a sync or clean-up skill, mirror checks for translated files, a design document (a directory whose `SKILL.md` carries the `HARNESS.md` type marker: a `description` that starts with `[HARNESS.md]` and `metadata.type: harness-design`; read its frontmatter only until its standing is settled) and whether an entrypoint names it |
+| Entropy | a harness self-check (a script or recipe that checks links, commands, budgets), a "keep in sync" section, a sync or clean-up skill, mirror checks for translated files, and any marked Harness Markdown directory (a `SKILL.md` with `[Harness Markdown]` and `metadata.type: harness-markdown`, read by frontmatter only and recorded as reference data; an unmarked `HARNESS.md` is ordinary Markdown) |
 
 A permission or settings file may hold a credential.
 Record that one is present and in which file; never record its value.
@@ -30,7 +30,7 @@ Record that one is present and in which file; never record its value.
 | Source of truth | Which file or tool must it agree with? | it restates code, or has drifted |
 | Kept current by | Which check, sync rule, or routine? | it will drift next |
 
-An empty answer is written into the description as found.
+An empty answer is written into the report as found.
 It is never filled with what the answer should be.
 
 ## The history
@@ -52,8 +52,9 @@ record both.
 
 ## What the files cannot show
 
-Each of these comes from a read-only platform query or from the user's
-answer in step 1. With neither, write "not observable from the repository":
+Each of these comes from a read-only platform query,
+`.agents/knowledge/harness-decisions.md`, or from the user's answer in step 1.
+With none, write "not observable from the repository":
 
 - repository settings: branch protection, required checks, who may merge;
 - how unattended agents are, and what triggers them,
@@ -68,7 +69,7 @@ answer in step 1. With neither, write "not observable from the repository":
 - a rule in the entrypoint that a hook or CI contradicts;
 - a permission file that allows what the written policy forbids;
 - a specification that describes behaviour the code no longer has;
-- an anchor document that states a rule no artifact carries out.
+- a harness artifact that disagrees with `.agents/knowledge/harness-decisions.md`.
 
-Each is recorded with both locations and goes into Open Questions.
+Each is recorded with both locations and goes into open questions.
 Neither side is picked as the right one.

@@ -521,7 +521,7 @@ function checkLayerOwnership() {
           file,
           rule: "layer-ownership",
           problem: `"${layer}" is not a layer.`,
-          fix: `use one of: ${LAYERS.join(", ")} (capitalised as the HARNESS.md section).`,
+          fix: `use one of: ${LAYERS.join(", ")} (capitalised as in scripts/lib/layers.ts).`,
         });
       } else {
         owners.set(layer, [...(owners.get(layer) ?? []), name]);

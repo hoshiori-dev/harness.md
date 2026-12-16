@@ -27,10 +27,11 @@ A part with nothing to say stays as one line that says so.
 1. **Premises.** The goal and non-goals,
    and the conditions the design rests on, a phrase each,
    saying of each one the agent inferred or judged that it was not told.
-   Then, when the project gets a premises record, the lines it will carry
-   (the conditions likely to change; each layer left out, with its reason
-   and the event that reopens it), and that they are committed
-   with the entrypoint, for whoever can read the repository.
+   Then, when the project gets an entrypoint, what the premises and decisions
+   record will carry (`AGENTS.md` volatile premises and omitted layers with
+   reasons and reopen triggers; `.agents/knowledge/harness-decisions.md` when
+   knowledge files exist for conditions, key cross-layer decisions with `Why`,
+   and omitted layers), and that it is committed for whoever reads the repo.
 2. **How work goes from now on.** Each decision shown on its own
    (next section) that brings a workflow or a tool: one line or two on
    what the user or an agent does differently, who decided it, and why.
@@ -107,7 +108,6 @@ Use the groups that apply, with headings in the user's language:
 - runs by itself (commit hooks, CI jobs, an agent-turn hook);
 - run on request (task-runner recipes, scripts);
 - grants or limits what agents may do (permission files, sandbox settings);
-- opened only to change the harness (an anchor document);
 - skeleton an empty project needs for the commands to run.
 
 Each entry is one line: the path, then `new`, `changed`, or `deleted`,
@@ -144,8 +144,6 @@ before the overview is shown; the content may wait for the build.
 - The file of a decision shown on its own
   (the instruction file of a new workflow, the configuration of a new tool).
 - The project file a chosen reference asset becomes.
-- The files of an anchor document, and the one line added to the
-  entrypoint for it, word for word.
 
 ## Placeholders
 

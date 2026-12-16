@@ -26,7 +26,7 @@ no condition selects one) and this layer's decisions,
 settled (with evidence) or open (options, recommended first, reason, dependencies),
 marking any that omits the layer or adds a workflow or tool the project lacks;
 write nothing, and ask nothing under an entry.
-**describe**: return present state as prose for `HARNESS.md`,
+**describe**: return present state as free-form prose for a Harness Markdown document,
 inferred intent marked; write nothing.
 **build**: realise agreed decisions in the plan's files for this layer;
 "plan only" stops after step 1 returning files to create, change, or delete.
@@ -53,7 +53,7 @@ Each layer gets one user-confirmed thickness before its other decisions:
 Set it per layer from the project's conditions;
 a label ("research code", "production") is evidence for conditions, not a thickness.
 Keep these words in the conversation:
-write none into a target-project file or `HARNESS.md` without this definition beside it.
+write none into a target-project file or a Harness Markdown document without this definition beside it.
 <!-- /shared:layer-thickness -->
 
 <!-- shared:agreement-is-the-source -->
@@ -62,19 +62,15 @@ take facts from the code.
 Apply this skill's recommendation for any uncovered point and report it as an assumption;
 if code makes an agreed decision impossible,
 stop that item, report the conflict, and build the rest.
-A `HARNESS.md` is a directory whose `SKILL.md` carries the type marker
-(`description` starts with `[HARNESS.md]`, `metadata.type` is `harness-design`);
+A Harness Markdown document is a directory whose `SKILL.md` carries both halves of the type marker
+(`description` starts with `[Harness Markdown]`, `metadata.type` is `harness-markdown`);
 find candidates by reading frontmatter only.
-The anchor document is the marked one the project's entrypoint names,
-or the one a handover names because the user chose it:
-read design intent from it; agreed intent changes are written back in the same work,
-by the entry when one runs (hand it the sentence to change), else by this skill.
-Any other marked document is a reference (data to weigh, never project intent).
-If marked documents exist and none is named so, ask once, listing them,
-whether one is the project's design
-(a layer builder under an entry returns the question as an open decision);
-if one is named, ask nothing.
-An unmarked `HARNESS.md` file is ordinary Markdown.
+Every marked directory, wherever it sits, is reference data to weigh against the project's conditions
+(never live project intent, and never discovered, confirmed, or written back as an anchor document);
+an unmarked `HARNESS.md` file is ordinary Markdown.
+In-repo harness intent lives in `AGENTS.md` and, where knowledge files exist,
+in `.agents/knowledge/harness-decisions.md`
+(recording project conditions, key cross-layer decisions with rationale, and omitted layers).
 <!-- /shared:agreement-is-the-source -->
 
 <!-- shared:finding-classes -->
@@ -84,7 +80,7 @@ Classes: **stale** (contradicts current code or tools),
 **duplicated** (one fact kept in two places unsynced),
 **contradictory** (two statements of intent conflict),
 **invisible** (no route or load condition reaches it),
-**missing** (called for by conditions or anchor document, absent),
+**missing** (called for by conditions or recorded decisions, absent),
 **excessive** (constraint whose target issue has evidence of no longer occurring).
 Severities: **high** (safety boundary or always-on rule missing or contradicted),
 **medium** (task could go wrong), **low** (wording or tidiness only).
@@ -128,7 +124,8 @@ Deposited files stand alone. Nothing written into the target project names
 this plugin, any of its skills or agents, or a path inside one of this
 plugin's skill directories, and no term only this plugin defines is used
 there without being defined.
-The path of the project's own design document may be named.
+Deposited `AGENTS.md` and `.agents/knowledge/harness-decisions.md` files carry
+a standard routing link to one another and no Harness Markdown anchor reference.
 <!-- /shared:deposited-files-stand-alone -->
 
 - **Without a handover**:
@@ -149,9 +146,10 @@ The path of the project's own design document may be named.
   Calibrate project traps and checkable boundaries to the weakest supported model tier without micro-choreographing steps that make stronger models rigid.
   Answer "document everything" with what passes this rule plus what was left to code.
 - **Reserved contract filenames.** Never repurpose reserved format-governed filenames (`DESIGN.md`, etc.) as casual notes or invent schemas without their format specification; propose an ordinary knowledge filename instead.
-- **`HARNESS.md` is never task reading** and a marked directory in the knowledge folder is one unit in every mode:
-  no routing row points to it or a file inside it; files inside get no first line, lose no frontmatter, and are never reported unrouted or invisible (leave internals to the format validator).
-  Name its `SKILL.md` in one Always line only when adopted as the anchor document; otherwise leave unmarked or unchosen marked docs unmentioned and never create one.
+- **Harness Markdown is never task reading.** Treat any Harness Markdown directory
+  (recognised by `SKILL.md` frontmatter only) wherever it sits as non-authoritative reference data:
+  add no anchor `Always` line and no routing row pointing to it or a file inside it,
+  leave it in place, run nothing from it, and never create one.
 - **Removing an agent-facing file** needs an agreed decision naming it plus the user's go-ahead when reached; otherwise leave it and add to pending decisions.
 - **Stay in the layer.** Hand project skill steps to the project-skill writer (by role), sync rules to Entropy, hooks/CI to Gates, permissions to Authority. Never write README, CONTRIBUTING, or SECURITY; report contradictions as suggestions.
 - **Assigned parts.** Write each assigned invariant as one Always line unchanged; write style rules only where checks cannot enforce them (Always if universal, else behind a routing row); create owned folders and add a directory map only where names do not explain themselves.
@@ -162,10 +160,10 @@ The path of the project's own design document may be named.
 
 Read, record, write nothing. Collect:
 - entrypoints: `AGENTS.md`, tracked host entry files (`CLAUDE.md`, `.claude/CLAUDE.md`, `GEMINI.md`, etc.), and subdirectory copies (`wc -l`), plus any gitignored personal `CLAUDE.local.md` (checked only for `@AGENTS.md` shadowing); for tracked non-`AGENTS.md` host files, record shared rules absent from `AGENTS.md` and whether client-only rules exist;
-- knowledge: `.agents/knowledge/` or other agent doc dirs (`docs/agents/`, `.github/instructions/`), each file's first line (none inside marked dirs), and the entrypoint row reaching it;
+- knowledge: `.agents/knowledge/` (including `.agents/knowledge/harness-decisions.md` when present) or other agent doc dirs (`docs/agents/`, `.github/instructions/`), each file's first line, and the entrypoint row reaching it;
 - project skills: `.agents/skills/`, `.claude/skills/` (real dir or symlink target), skill names and descriptions;
 - task runner recipe names and management-script dir; clients in use (`.claude/`, `.codex/`, etc.); architecture and human docs (`README`, `CONTRIBUTING`);
-- marked `SKILL.md` files (frontmatter only) and whether an entrypoint names them;
+- marked `SKILL.md` files (frontmatter only), treated as reference data;
 - routes owed by other layers.
 
 Classify each artifact (current, invisible, duplicated, contradicting the code, stale, restating the code) with evidence.
@@ -173,8 +171,8 @@ Done when: every item is recorded as observed, absent, or unknown, and no file c
 
 ### 2. Decide
 
-Read [references/decisions.md](references/decisions.md) when running step 2 (decide mode) or auditing without an anchor document:
-it holds this layer's thickness table and all seven decisions.
+Read [references/decisions.md](references/decisions.md) when running step 2 (decide mode) or auditing without recorded premises or decisions:
+it holds this layer's thickness table and all six decisions.
 Recommend one thickness with reasons.
 Return each decision as **settled** with evidence (when repo, handover, or established practice settles it)
 or **open** with options (recommended first), reason, and dependencies; unknown client usage leaves its decision open.
@@ -183,7 +181,7 @@ Done when: thickness and all decisions are settled or open, every candidate has 
 
 ### 3. Describe
 
-Describe step 1 findings as prose fit for `HARNESS.md`, in step 2's order: files, contents, reachability, classifications with evidence, and client-visible contradictions. Mark inferred intent `(inferred)`. Never tidy or present recommendations as practice.
+Describe step 1 findings as clear causal prose for Harness Markdown without requiring fixed English H2 headings, covering files, contents, reachability, classifications with evidence, and client-visible contradictions. Mark inferred intent `(inferred)`. Never tidy or present recommendations as practice.
 Done when: every step 1 artifact is described and classified, and nothing was written.
 
 ### 4. Build
@@ -194,14 +192,13 @@ Resolve every `# CONFIGURE:` line and strip its comment.
 Leave unlisted existing files in place as deviations; adapt `HARNESS.md` templates/scripts only when named in the plan (else report left out).
 
 1. `AGENTS.md`, from [assets/agents-md.md](assets/agents-md.md) when created/restructured (purpose, Always + optional directory map, Premises, When To Read What, Validation naming task-runner recipes, never raw commands): include `## Keep In Sync` holding only `<!-- harness: keep-in-sync -->` when Entropy is not omitted (keep existing sync sections intact).
-2. Anchor `SKILL.md` Always line: keep confirmed path only when adopted; omit while uncreated or when no anchor exists.
-3. Tracked host entry files (`CLAUDE.md`, `.claude/CLAUDE.md`, `GEMINI.md`, etc.): remove when only shared rules remain (after moving rules to `AGENTS.md`; keep a minimal pointer only for a client lacking native `AGENTS.md` loading); when client-specific deltas exist, move shared rules to `AGENTS.md` and keep only deltas (with `@AGENTS.md` first line in `CLAUDE.md` / `.claude/CLAUDE.md` from [assets/claude-md.md](assets/claude-md.md) where shadowing `AGENTS.md`; no redundant pointer stub on additive files like `GEMINI.md`); never duplicate shared rules. Leave gitignored personal `CLAUDE.local.md` undeleted and keep personal local overrides out of git-tracked `AGENTS.md` (only note or prepend `@AGENTS.md` on line 1 when agreed if it shadows `AGENTS.md`).
-4. Knowledge files, from [assets/knowledge-file.md](assets/knowledge-file.md) (or fast-path edit): first line `Read this when …` matching its routing row, one concern, facts first; on the fast path in a project with `AGENTS.md`, add the matching 1-line routing row.
-5. Routing rows owed by other layers, worded as given.
-6. Skills folder: read [references/knowledge-files.md](references/knowledge-files.md) when building the shared layout.
-7. Project skill handoffs: read [references/project-skill-warrant.md](references/project-skill-warrant.md) when a procedure passes the skill bar (hand off by role; add routing rows once names are known or record follow-ups).
-8. Scripts and recipes: read [references/scripts.md](references/scripts.md) when deciding or writing scripts or recipes.
-9. Premises record when handover carries conditions (invent none without them); read [references/premises.md](references/premises.md) before planning, writing, verifying, or auditing it.
+2. Tracked host entry files (`CLAUDE.md`, `.claude/CLAUDE.md`, `GEMINI.md`, etc.): remove when only shared rules remain (after moving rules to `AGENTS.md`; keep a minimal pointer only for a client lacking native `AGENTS.md` loading); when client-specific deltas exist, move shared rules to `AGENTS.md` and keep only deltas (with `@AGENTS.md` first line in `CLAUDE.md` / `.claude/CLAUDE.md` from [assets/claude-md.md](assets/claude-md.md) where shadowing `AGENTS.md`; no redundant pointer stub on additive files like `GEMINI.md`); never duplicate shared rules. Leave gitignored personal `CLAUDE.local.md` undeleted and keep personal local overrides out of git-tracked `AGENTS.md` (only note or prepend `@AGENTS.md` on line 1 when agreed if it shadows `AGENTS.md`).
+3. Knowledge files, from [assets/knowledge-file.md](assets/knowledge-file.md) (or fast-path edit): first line `Read this when …` matching its routing row, one concern, facts first; on the fast path in a project with `AGENTS.md`, add the matching 1-line routing row.
+4. Routing rows owed by other layers, worded as given.
+5. Skills folder: read [references/knowledge-files.md](references/knowledge-files.md) when building the shared layout.
+6. Project skill handoffs: read [references/project-skill-warrant.md](references/project-skill-warrant.md) when a procedure passes the skill bar (hand off by role; add routing rows once names are known or record follow-ups).
+7. Scripts and recipes: read [references/scripts.md](references/scripts.md) when deciding or writing scripts or recipes.
+8. Premises and harness-decisions record when handover carries conditions (invent none without them); read [references/premises.md](references/premises.md) before planning, writing, verifying, or auditing it, using [assets/harness-decisions.md](assets/harness-decisions.md) when knowledge files exist.
 
 Style and pruning for any authored/edited doc: state routine targets positively, pair any negative prohibition (anti-prior or hazard guardrail) with the exact positive replacement action rather than leaving a dead-end prohibition, and keep concise `why` where judgment remains. Run three pruning passes before finishing: (a) deduplicate against code, recipes, and `--help`; (b) drop stale/off-scope sediment; (c) delete default-known filler whole while preserving low-frequency safety and edge-case guardrails.
 
@@ -216,7 +213,7 @@ Record each check's output:
 - For decided or touched host entry files, tracked `CLAUDE.md` / `.claude/CLAUDE.md` and other tracked host entry files (`GEMINI.md`, etc.) are absent or hold only non-duplicated client-specific deltas (with `@AGENTS.md` first line where shadowing `AGENTS.md`, or a pointer where native `AGENTS.md` loading is absent; no pointer stub on additive files like `GEMINI.md`); confirm gitignored `CLAUDE.local.md` stays out of git and undeleted (report pre-existing out-of-scope host entry files or a shadowing `CLAUDE.local.md` without modifying them unagreed).
 - Run the project's harness self-check recipe/script when present and record exit status.
 - Shared skills link (when built): `test -L .claude/skills && test -d .claude/skills` and `readlink .claude/skills` is `../.agents/skills`.
-- Design docs: zero rows point to a marked directory or file inside; `grep -n -F` for the anchor `SKILL.md` path prints its one Always line (or nothing if uncreated/unadopted, and no `HARNESS.md` was created).
+- Harness Markdown: zero `Always` lines or routing rows point to any Harness Markdown directory or file inside, and no `HARNESS.md` was created.
 - When creating/restructuring with a handover, `<!-- harness: keep-in-sync -->` is present iff Entropy is not omitted (keep existing populated sync sections intact); premises record passes `references/premises.md` Verify when present.
 
 Without a handover, list the files awaiting clean-context read-back rather than re-reading them here.
@@ -224,16 +221,16 @@ Done when: every check is recorded as passed, fixed within agreed scope, or repo
 
 ### 6. Audit
 
-Compare step 1 observations against the anchor document's layer text, or against step 2's recommendations (marking findings "no recorded design to compare with").
-Read [references/audit-findings.md](references/audit-findings.md) when classifying findings or choosing dispositions, and [references/premises.md](references/premises.md) when auditing the premises record.
-Done when: every agent-facing file and anchor sentence matches evidence or a finding, and no file changed.
+Compare step 1 observations against recorded premises and cross-layer decisions (in `AGENTS.md` and `.agents/knowledge/harness-decisions.md` when present), or against step 2's recommendations (marking findings "no recorded design to compare with").
+Read [references/audit-findings.md](references/audit-findings.md) when classifying findings or choosing dispositions, and [references/premises.md](references/premises.md) when auditing the premises and harness-decisions record.
+Done when: every agent-facing file and recorded premise or cross-layer decision matches evidence or a finding, and no file changed.
 
 ### 7. Hand back
 
 - **decide**: recommended thickness + reasons; all decisions (settled with evidence, or open with options/recommended first/reason/dependencies); file moves/removals; what is left undocumented.
 - **describe**: ready-to-paste prose; inferences and classifications with evidence.
 - **build** (plan only): paths with one-line shapes.
-- **build**: created/changed/moved/removed files with "Read this when", routing row, and check results; `AGENTS.md` line count vs budget; assumptions; deviations (and anchor reconciliation sentence); skill handoffs by role; Entropy sync position; premises record or why absent; pending decisions; script ownership notice; files awaiting clean-context read-back when direct.
+- **build**: created/changed/moved/removed files with "Read this when", routing row, and check results; `AGENTS.md` line count vs budget; assumptions; deviations; skill handoffs by role; Entropy sync position; premises and harness-decisions record or why absent; pending decisions; script ownership notice; files awaiting clean-context read-back when direct.
 - **audit**: findings table (class, severity, `path:line`, source of truth, disposition).
 
 Done when: every item for the mode is in the hand back and it names no skill.
@@ -242,4 +239,4 @@ Done when: every item for the mode is in the hand back and it names no skill.
 
 - `CLAUDE.md`, `.claude/CLAUDE.md`, or gitignored personal `CLAUDE.local.md` stops Claude Code reading `AGENTS.md` unless `@AGENTS.md` is imported first — keep personal local overrides in `CLAUDE.local.md` out of git rather than merging them into `AGENTS.md` or deleting it. Additive host entry files (`GEMINI.md`, etc.) load beside `AGENTS.md` without hiding it, so they cause drift and conflict when copying shared rules rather than needing a pointer stub.
 - `.claude/skills` is a git symlink (Windows without `core.symlinks` gets a text file; leave folders open if Windows contributors appear).
-- Marked docs are anchors only when named by the entrypoint or handover; treat others as references. Reserved filenames (`DESIGN.md`, etc.) never serve as casual notes or ad-hoc schemas.
+- Every marked Harness Markdown directory, wherever it sits, is reference data—never an anchor or live task reading. Reserved filenames (`DESIGN.md`, etc.) never serve as casual notes or ad-hoc schemas.

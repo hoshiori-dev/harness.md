@@ -18,11 +18,11 @@ The skill SHALL load, from a description match, when a harness entry hands over 
 - **THEN** the skill loads
 
 #### Scenario: Audit against the design
-- **WHEN** the user says "check whether how we approve specs still matches what the Completion section of our HARNESS.md says"
+- **WHEN** the user says "check whether how we approve specs still matches what our specification-workflow rules and premises say"
 - **THEN** the skill loads
 
 #### Scenario: Extraction of an existing setup
-- **WHEN** a harness entry says "describe mode: describe how this repository aligns on a goal and decides a task is finished, as prose fit for a HARNESS.md"
+- **WHEN** a harness entry says "describe mode: describe how this repository aligns on a goal and decides a task is finished, as clear causal prose for Harness Markdown"
 - **THEN** the skill loads
 
 #### Scenario: Review rules requested
@@ -76,27 +76,27 @@ Given a project and a handover, the agent SHALL leave every decision traceable t
 - **THEN** the hand back recommends a thickness with its reasons and returns per-change documents and plan mode, approval in the conversation, and the five headings every per-change document carries, each settled or recommended with the condition or fact behind it; the result fails if it asks the user anything the handover or the repository shows, leaves a decision of the layer neither settled nor open, or changes a file
 
 #### Scenario: Audit of a drifted setup
-- **WHEN** audit mode runs on a project whose adopted anchor document says Spec-Kit with conversational approval while the repository holds specs contradicting the code and an issue template restating acceptance criteria
+- **WHEN** audit mode runs on a project whose recorded specification contract and premises say Spec-Kit with conversational approval while the repository holds specs contradicting the code and an issue template restating acceptance criteria
 - **THEN** the findings list each contradiction with both sources and the restating template, each with a class, a severity, evidence, the source of truth, and a proposed disposition, and no file changed
 
 ### Requirement: Script: detect_spec_tooling.py
-The bundled script SHALL be a read-only inventory of a checkout: `--root <dir>` (default `.`), `--max-candidates <n>` (default 40), `--full`, and `--help` with an example. Stdout SHALL be one JSON object listing the spec tools found, each type-marked `HARNESS.md` found, entrypoint lines pointing at spec artifacts, and requirement-restating documents outside tool directories and skill trees; a summary goes to stderr; exit codes are 0, 1 (partial or failed inspection), and 2 (bad arguments).
+The bundled script SHALL be a read-only checkout inventory: `--root <dir>` (default `.`), `--max-candidates <n>` (default 40), `--full`, and `--help` with an example. Stdout SHALL be one JSON object listing spec tools, Harness Markdown directories, entrypoint lines pointing at spec artifacts, and requirement-restating docs outside tool and skill trees; stderr carries a summary; exit codes are 0, 1 (partial or failed), and 2 (bad args).
 
 #### Scenario: Repository with OpenSpec
 - **WHEN** the script runs with `--root` on a checkout holding `openspec/specs` and `openspec/changes`
 - **THEN** stdout JSON lists a tool entry for OpenSpec with its spec and change counts and owned paths, and the exit code is 0
 
 #### Scenario: Design document present
-- **WHEN** the checkout holds, in its knowledge folder, a type-marked `HARNESS.md` whose files are full of requirement words
-- **THEN** the JSON reports its directory as a design document, recognised from the frontmatter of its `SKILL.md` alone, and lists no file of that directory among the requirement-restating candidates
+- **WHEN** the checkout holds a directory whose `SKILL.md` starts with `[Harness Markdown]` and carries `metadata.type: harness-markdown` and whose files contain requirement words
+- **THEN** the JSON reports its directory as a Harness Markdown directory, recognised from the frontmatter of its `SKILL.md` alone, and lists no file of that directory among the requirement-restating candidates
 
 #### Scenario: Several marked documents
-- **WHEN** the checkout holds two type-marked directories in different places
-- **THEN** the JSON lists both directories and marks neither as the project's anchor document
+- **WHEN** the checkout holds two Harness Markdown directories in different places
+- **THEN** the JSON lists both directories and marks neither as an anchor document
 
 #### Scenario: Unmarked file of the old shape
-- **WHEN** the checkout holds a root file named `HARNESS.md` that carries no type marker and is full of requirement words
-- **THEN** the JSON reports no design document for it and treats the file as any other Markdown document when it lists requirement-restating candidates
+- **WHEN** the checkout holds a root file named `HARNESS.md` that carries no Harness Markdown marker and is full of requirement words
+- **THEN** the JSON reports no Harness Markdown directory for it and treats the file as any other Markdown document when it lists requirement-restating candidates
 
 #### Scenario: Bad root
 - **WHEN** `--root` names a path that is not a directory
@@ -110,43 +110,16 @@ The bundled script SHALL be a read-only inventory of a checkout: `--root <dir>` 
 - **WHEN** the script runs twice on an unchanged checkout
 - **THEN** both outputs are identical and the checkout holds no new file
 
-### Requirement: Behavior: Only build mode writes
-The agent SHALL work in the mode the handover names (decide, describe, build, audit) or the request implies. In decide mode it SHALL return a recommended thickness and the layer's decisions, in describe mode a description of what exists, and in audit mode findings; in these three it SHALL write no file. Only in build mode SHALL it change files in the project.
-
-#### Scenario: Decide mode
-- **WHEN** an entry hands over the layer in decide mode
-- **THEN** the agent returns a recommended thickness with its reasons and the layer's decisions, each settled or open, and `git status` in the project shows no change
-
-#### Scenario: Describe mode
-- **WHEN** an entry hands over the layer in describe mode
-- **THEN** the agent returns prose fit for a `HARNESS.md` that describes how the project agrees goals and judges work done today, and no file changes
-
-#### Scenario: Audit mode
-- **WHEN** an entry hands over the layer in audit mode
-- **THEN** the agent returns findings, each with a class, a severity of high, medium, or low, evidence as a path and line, the source of truth, and a proposed disposition, and no file changes
-
-#### Scenario: Direct request
-- **WHEN** the user asks directly to settle how the repository agrees a goal and what counts as done, with no entry running
-- **THEN** the agent shows what it decided on the evidence, asks the open decisions through the client's question tool where there is one, and writes files only after the user accepted what was shown
-
-#### Scenario: Direct request in a project with an anchor document
-- **WHEN** the same direct request changes what the project's adopted anchor `HARNESS.md` says about agreeing goals and judging work done
-- **THEN** the accepted change is also written to that document in the same piece of work
-
-#### Scenario: Direct request in a project without an anchor document
-- **WHEN** the same direct request runs in a repository with no `HARNESS.md`
-- **THEN** the work completes and the repository still has no `HARNESS.md`
-
 ### Requirement: Behavior: An omitted layer is not built
-When the layer's agreed thickness is omitted, or the project's adopted anchor document covers the subject nowhere, the agent in build or audit mode SHALL report the layer as omitted and SHALL write nothing. In audit mode it SHALL add one finding when the project nevertheless runs a specification tool, keeps a specification contract, or tells agents to review changes.
+When the layer's agreed thickness is omitted, or the project's recorded premises mark the layer left out on purpose, the agent in build or audit mode SHALL report the layer as omitted and SHALL write nothing. In audit mode it SHALL add one finding when the project nevertheless runs a specification tool, keeps a specification contract, or tells agents to review changes.
 
 #### Scenario: Build with the layer omitted
 - **WHEN** build mode runs with a handover that gives the layer's thickness as omitted
 - **THEN** the agent reports the layer as omitted by agreement, creates no contract, adds no entrypoint line, and hands back
 
 #### Scenario: Audit with the layer omitted but a tool in use
-- **WHEN** audit mode runs on a project whose adopted anchor document says nothing about agreeing goals or judging work done, and the repository holds `openspec/` with active changes
-- **THEN** the agent reports the layer as omitted and one finding that the document does not describe the tool in use, with amending the document as the proposed disposition
+- **WHEN** audit mode runs on a project whose recorded premises mark the layer left out on purpose, and the repository holds `openspec/` with active changes
+- **THEN** the agent reports the layer as omitted and one finding that the recorded premises do not match the tool in use, with updating the recorded premises or configuring the layer as the proposed disposition
 
 #### Scenario: Audit with the layer omitted but agents reviewing
 - **WHEN** audit mode runs with a handover that gives the layer's thickness as omitted, and the project's entrypoint tells agents to have every change reviewed by another agent
@@ -223,25 +196,6 @@ The agent SHALL NOT initialise, install, configure, or run the specification too
 #### Scenario: Unsupported framework kept
 - **WHEN** the project keeps Kiro specs
 - **THEN** the contract names the implementer as closing every approval, and the hand back lists the framework's automation as remaining work and hands off nothing
-
-### Requirement: Behavior: Audit compares the project with its source of truth
-In audit mode the agent SHALL compare the contract, the tool's files, the marker blocks, the check commands, and recent requests with the adopted anchor document's text for the layer, or without one with what the project's conditions call for. It SHALL also report documents that restate requirements, specs that contradict the code, and a layer too thick or too thin for the conditions. For a spec that contradicts the code it SHALL state both readings and leave the ruling to the user.
-
-#### Scenario: Recorded approval designed, none in place
-- **WHEN** the adopted anchor document says approval is recorded by a label and the repository has no such label, workflow, or check
-- **THEN** a finding of class missing cites the sentence as the source of truth and the missing artifacts as evidence, and proposes fixing the artifacts
-
-#### Scenario: Requirements restated in the entrypoint
-- **WHEN** `AGENTS.md` lists acceptance criteria that also live in a spec
-- **THEN** a finding of class duplicated cites the lines, names the spec as the source of truth, and proposes replacing the lines with a pointer to the spec
-
-#### Scenario: No anchor document to compare with
-- **WHEN** the handover asks for an audit of a project that has adopted no anchor document
-- **THEN** the agent compares the project with what its conditions call for and marks each finding as having no recorded design to compare with
-
-#### Scenario: Spec contradicting the code
-- **WHEN** a spec requires behaviour the code no longer has
-- **THEN** a finding of class contradictory states both readings, names no source of truth, and leaves the ruling to the user
 
 ### Requirement: Behavior: A goal that cannot be stated first
 In decide mode, when the conditions say the goal of a change cannot be
@@ -384,3 +338,45 @@ In audit mode the agent SHALL report, each as a finding with class, severity, ev
 #### Scenario: No agent review
 - **WHEN** the conditions say no agent reviews code and the project has no review basis
 - **THEN** no finding about review is reported
+
+### Requirement: Behavior: Build mode alone writes
+The agent SHALL work in the mode the handover names (decide, describe, build, audit) or the request implies. In decide mode it SHALL return a recommended thickness and the layer's decisions, in describe mode a description of what exists, and in audit mode findings; in these three it SHALL write no file. Only in build mode SHALL it change files in the project.
+
+#### Scenario: Decide mode
+- **WHEN** an entry hands over the layer in decide mode
+- **THEN** the agent returns a recommended thickness with its reasons and the layer's decisions, each settled or open, and `git status` in the project shows no change
+
+#### Scenario: Describe mode
+- **WHEN** an entry hands over the layer in describe mode
+- **THEN** the agent returns clear causal prose for Harness Markdown without requiring fixed English H2 headings that describes how the project agrees goals and judges work done today, and no file changes
+
+#### Scenario: Audit mode
+- **WHEN** an entry hands over the layer in audit mode
+- **THEN** the agent returns findings, each with a class, a severity of high, medium, or low, evidence as a path and line, the source of truth, and a proposed disposition, and no file changes
+
+#### Scenario: Direct request
+- **WHEN** the user asks directly to settle how the repository agrees a goal and what counts as done, with no entry running
+- **THEN** the agent shows what it decided on the evidence, asks the open decisions through the client's question tool where there is one, writes files only after the user accepted what was shown, and creates or updates no `HARNESS.md`
+
+#### Scenario: Plan only
+- **WHEN** a build handover asks for the plan only
+- **THEN** the agent returns the files it would create, change, or delete, each by path with one line on its shape, and writes nothing
+
+### Requirement: Behavior: Audit compares with recorded premises and contract
+In audit mode the agent SHALL compare the contract, tool files, marker blocks, check commands, and recent requests with recorded premises and decisions when present, or otherwise with what the conditions call for. It SHALL also report requirement-restating docs, specs contradicting the code, and a layer too thick or too thin for the conditions. For a spec contradicting the code it SHALL state both readings and leave the ruling to the user.
+
+#### Scenario: Recorded approval designed, none in place
+- **WHEN** the recorded specification contract and premises say approval is recorded by a label and the repository has no such label, workflow, or check
+- **THEN** a finding of class missing cites the sentence as the source of truth and the missing artifacts as evidence, and proposes fixing the artifacts
+
+#### Scenario: Requirements restated in the entrypoint
+- **WHEN** `AGENTS.md` lists acceptance criteria that also live in a spec
+- **THEN** a finding of class duplicated cites the lines, names the spec as the source of truth, and proposes replacing the lines with a pointer to the spec
+
+#### Scenario: No recorded premises to compare with
+- **WHEN** the handover asks for an audit of a project with no recorded contract or premises
+- **THEN** the agent compares the project with what its conditions call for and marks each finding as having no recorded design to compare with
+
+#### Scenario: Spec contradicting the code
+- **WHEN** a spec requires behaviour the code no longer has
+- **THEN** a finding of class contradictory states both readings, names no source of truth, and leaves the ruling to the user

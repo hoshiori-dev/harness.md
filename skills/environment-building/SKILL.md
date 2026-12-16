@@ -29,7 +29,7 @@ no condition selects one) and this layer's decisions,
 settled (with evidence) or open (options, recommended first, reason, dependencies),
 marking any that omits the layer or adds a workflow or tool the project lacks;
 write nothing, and ask nothing under an entry.
-**describe**: return present state as prose for `HARNESS.md`,
+**describe**: return present state as free-form prose for a Harness Markdown document,
 inferred intent marked; write nothing.
 **build**: realise agreed decisions in the plan's files for this layer;
 "plan only" stops after step 1 returning files to create, change, or delete.
@@ -56,7 +56,7 @@ Each layer gets one user-confirmed thickness before its other decisions:
 Set it per layer from the project's conditions;
 a label ("research code", "production") is evidence for conditions, not a thickness.
 Keep these words in the conversation:
-write none into a target-project file or `HARNESS.md` without this definition beside it.
+write none into a target-project file or a Harness Markdown document without this definition beside it.
 <!-- /shared:layer-thickness -->
 
 <!-- shared:agreement-is-the-source -->
@@ -65,19 +65,15 @@ take facts from the code.
 Apply this skill's recommendation for any uncovered point and report it as an assumption;
 if code makes an agreed decision impossible,
 stop that item, report the conflict, and build the rest.
-A `HARNESS.md` is a directory whose `SKILL.md` carries the type marker
-(`description` starts with `[HARNESS.md]`, `metadata.type` is `harness-design`);
+A Harness Markdown document is a directory whose `SKILL.md` carries both halves of the type marker
+(`description` starts with `[Harness Markdown]`, `metadata.type` is `harness-markdown`);
 find candidates by reading frontmatter only.
-The anchor document is the marked one the project's entrypoint names,
-or the one a handover names because the user chose it:
-read design intent from it; agreed intent changes are written back in the same work,
-by the entry when one runs (hand it the sentence to change), else by this skill.
-Any other marked document is a reference (data to weigh, never project intent).
-If marked documents exist and none is named so, ask once, listing them,
-whether one is the project's design
-(a layer builder under an entry returns the question as an open decision);
-if one is named, ask nothing.
-An unmarked `HARNESS.md` file is ordinary Markdown.
+Every marked directory, wherever it sits, is reference data to weigh against the project's conditions
+(never live project intent, and never discovered, confirmed, or written back as an anchor document);
+an unmarked `HARNESS.md` file is ordinary Markdown.
+In-repo harness intent lives in `AGENTS.md` and, where knowledge files exist,
+in `.agents/knowledge/harness-decisions.md`
+(recording project conditions, key cross-layer decisions with rationale, and omitted layers).
 <!-- /shared:agreement-is-the-source -->
 
 <!-- shared:finding-classes -->
@@ -87,7 +83,7 @@ Classes: **stale** (contradicts current code or tools),
 **duplicated** (one fact kept in two places unsynced),
 **contradictory** (two statements of intent conflict),
 **invisible** (no route or load condition reaches it),
-**missing** (called for by conditions or anchor document, absent),
+**missing** (called for by conditions or recorded decisions, absent),
 **excessive** (constraint whose target issue has evidence of no longer occurring).
 Severities: **high** (safety boundary or always-on rule missing or contradicted),
 **medium** (task could go wrong), **low** (wording or tidiness only).
@@ -131,13 +127,15 @@ Deposited files stand alone. Nothing written into the target project names
 this plugin, any of its skills or agents, or a path inside one of this
 plugin's skill directories, and no term only this plugin defines is used
 there without being defined.
-The path of the project's own design document may be named.
+Deposited `AGENTS.md` and `.agents/knowledge/harness-decisions.md` files carry
+a standard routing link to one another and no Harness Markdown anchor reference.
 <!-- /shared:deposited-files-stand-alone -->
 
 - **Without a handover**,
   a request that changes the environment runs steps 1 and 2
   for the part it concerns, and steps 4 and 5
   only after the user accepted what was shown.
+  Create or update no `HARNESS.md`.
 - **Names, never values.**
   Record a credential as its variable or file name and its scopes.
   Never print, copy, or write a secret's value.
@@ -195,10 +193,8 @@ Read, record, write nothing. Collect, each with where it was seen:
 - the task runner, the variables it exports,
   and whether the test command watches by default;
 - the entrypoint, its line count, the knowledge directory,
-  and whether the project has an anchor document;
-  when it has, its text for this layer:
-  follow the links from its `SKILL.md`,
-  because the section may live in another file of the directory.
+  and any recorded premises or environment decisions in `AGENTS.md`
+  or `.agents/knowledge/harness-decisions.md`.
 
 Read [references/devcontainer.md](references/devcontainer.md) when a dev container configuration exists or the session runs in a container,
 to read its reach correctly.
@@ -218,7 +214,7 @@ When neither the handover nor the repository shows one,
 return it as an open decision that every other decision depends on;
 run directly, ask it first.
 
-Read [references/decisions.md](references/decisions.md) when running step 2 (decide mode) or auditing without an anchor document:
+Read [references/decisions.md](references/decisions.md) when running step 2 (decide mode) or auditing without recorded premises or decisions:
 it holds this layer's thickness table and all ten decisions.
 
 Return a recommended thickness with the conditions that selected it,
@@ -256,11 +252,11 @@ and nothing was written to the project.
 
 ### 3. Describe
 
-Describe only what step 1 found,
-decision by decision in the order of step 2,
-as prose fit for a `HARNESS.md`:
+Describe only what step 1 found
+as clear causal prose for Harness Markdown
+without requiring fixed English H2 headings:
 plain sentences a reader without this skill understands,
-naming the same items the decisions of step 2 name.
+covering the items the decisions of step 2 name.
 Mark intent you inferred as "(inferred)".
 Write an exposure that is present as present, with what it gives
 (a mounted Docker socket gives host root) and "no decision about it is
@@ -291,9 +287,8 @@ for that operation. When run directly, ask for it here.
    what it must not touch, what a refusal means,
    which tools exist and which are absent on purpose.
    Reasons and history stay out of it:
-   they go to the anchor document when the project adopted one
-   and this skill runs directly, and to the hand back otherwise
-   (under an entry, as the sentence to reconcile there).
+   they belong in `.agents/knowledge/harness-decisions.md`
+   or the hand back, never in this operational file.
 2. The task-runner lines
    from [assets/justfile-env-snippet.just](assets/justfile-env-snippet.just)
    when non-interactive defaults were agreed,
@@ -355,10 +350,10 @@ or not verified.
 
 ### 6. Audit
 
-When the project adopted an anchor document,
-compare its text for this layer, in whichever file of its directory it lives,
-sentence by sentence,
-with what step 1 observed; the sentence is the source of truth.
+When the project has recorded premises and environment decisions
+(in `AGENTS.md`, `.agents/knowledge/harness-decisions.md`,
+or the environment knowledge file),
+compare them with what step 1 observed; the recorded decision is the source of truth.
 Otherwise compare what step 1 observed
 with the recommendations of step 2 for the project's conditions;
 the source of truth is the condition that calls for the recommendation,
@@ -367,7 +362,7 @@ Report both directions: what is stated or called for and absent,
 and what is present and nothing accounts for.
 Read [references/audit-findings.md](references/audit-findings.md) when classifying a finding or choosing its disposition.
 
-Done when: every sentence of the anchor document's text for the layer,
+Done when: every recorded premise or environment decision,
 or every decision of step 2 when there is none,
 is matched to evidence or to a finding,
 every exposure and tool step 1 observed is accounted for or is a finding,

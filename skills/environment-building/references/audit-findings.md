@@ -5,22 +5,22 @@ or choosing its disposition.
 
 ## Class and severity
 
-- an exposure that contradicts a boundary in the anchor document:
+- an exposure that contradicts a recorded boundary or decision:
   **contradictory**, **high**;
   an exposure nothing accounts for against the project's conditions:
   **missing**, **high** (missing isolation or boundary);
   disposition: cut it, or keep it only by the owner's explicit decision;
-- a boundary the anchor document or the conditions call for that the project lacks
+- a boundary the recorded decisions or the conditions call for that the project lacks
   (no firewall, a writable hard read-only file,
   a base the session is not running in): **missing**, **high**;
-- a client sandbox setting that differs from the anchor document or agreed decision:
+- a client sandbox setting that differs from the recorded or agreed decision:
   **contradictory**, **medium**;
 - a registered tool nothing accounts for:
-  **contradictory**, **medium** when an anchor document lists the tools,
+  **contradictory**, **medium** when recorded environment decisions list the tools,
   otherwise **excessive**, **medium** (widens reach and costs context with no stated need);
-  a tool the anchor document states that is absent from the environment: **stale**, **medium**;
+  a tool the recorded decisions state that is absent from the environment: **stale**, **medium**;
 - missing non-interactive variables, or a recipe that watches or prompts: **missing**, **medium**;
-- a knowledge file that disagrees with the anchor document:
+- a knowledge file that disagrees with recorded premises or decisions:
   **contradictory**, **medium**;
   one that no route reaches: **invisible**, **medium**;
 - a restriction whose reason is gone (an allowlist or read-only mounts

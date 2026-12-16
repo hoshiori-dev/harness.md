@@ -15,7 +15,7 @@ on 2026-11-11 with `openspec init --tools agents`.
 
 | Artifact | Path | Owns |
 |---|---|---|
-| Format specs | `openspec/specs/format/document/spec.md`, `openspec/specs/format/frontmatter/spec.md`, `openspec/specs/format/sections/spec.md` | the structured statement of the `HARNESS.md` format |
+| Format specs | `openspec/specs/format/document/spec.md`, `openspec/specs/format/frontmatter/spec.md` | the structured statement of the Harness Markdown (`HARNESS.md`) format |
 | Validator specs | `openspec/specs/cli/spec.md` (rules for every tool), `openspec/specs/cli/lint/spec.md` | what the validator reports; each implementation's unit tests hold a case for every finding code |
 | Catalog rules | `openspec/specs/skill/spec.md`, `openspec/specs/agent/spec.md` | rules every shipped skill or agent follows |
 | Entry spec | `openspec/specs/<catalog>/<name>/spec.md` for `skill` and `agent` | observable behaviour of one shipped entry, the clients it ships to, and its behavioural test cases (scenarios) |
@@ -26,7 +26,7 @@ on 2026-11-11 with `openspec init --tools agents`.
 
 Source of truth per fact: behaviour → the spec;
 the format as outside readers see it → `spec/spec.md`,
-written from the three format specs; package metadata → `plugin.json`;
+written from the two format specs; package metadata → `plugin.json`;
 conventions → this knowledge base; harness premises and decisions →
 `.agents/knowledge/harness-decisions.md`.
 Nothing restates a spec; `AGENTS.md` and the skills point to it.

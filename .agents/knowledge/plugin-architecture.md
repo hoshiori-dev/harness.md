@@ -11,21 +11,21 @@ and `just skills-check` enforces the mechanical parts.
 The plugin `harness-md` helps a developer and their coding agent
 work out and build a good agent harness together.
 Its subject is the harness, not a document.
-A `HARNESS.md` (format: `spec/spec.md`) is a special kind of Agent Skill:
-a directory with `SKILL.md` as its main file, a type marker
-(`description` starts with `[HARNESS.md]`, `metadata.type` is
-`harness-design`), and room for assets.
+A Harness Markdown document (`HARNESS.md`, format: `spec/spec.md`) is a
+standalone format compatible with Agent Skills: a directory with `SKILL.md`
+as its main file, a type marker (`description` starts with `[Harness Markdown]`,
+`metadata.type` is `harness-markdown`), and room for assets.
 It is what the plugin reads as a reference and writes as a summary;
-it is a project's anchor document only where the project chose one.
+every marked document is reference data, never a project's live anchor document.
 
 | Skill | Kind | Invocation | Job |
 |---|---|---|---|
 | `harness-create` | entry | user | Give a project, new or with history, its harness; takes any number of references |
 | `harness-improve` | entry | user | Inventory and analyse an existing harness, report, then repair, harden, thin, or migrate it; may stop at the report |
-| `harness-distill` | entry | user | Write all or part of the current project's harness as one or several `HARNESS.md` |
+| `harness-distill` | entry | user | Write all or part of the current project's harness as one or several Harness Markdown documents |
 | `harness-adopt` | entry | user | Read a project to imitate as data and write its design, without its implementation, as a reference |
-| `harness-md-clean` | tool | user | List the type-marked `HARNESS.md` directories of a project and remove the ones the user chose and confirmed, with the pointers to them |
-| `harness-md` | format | model | Read, write, and validate a `HARNESS.md`; carries a copy of the specification, the writing standard, and the validator script |
+| `harness-md-clean` | tool | user | List the type-marked Harness Markdown directories of a project and remove the ones the user chose and confirmed, with the pointers to them |
+| `harness-md` | format | model | Read, write, and validate Harness Markdown; carries a copy of the specification, the writing standard, and the validator script |
 | `harness-architecture` | manual | model | The methodology: why each layer exists, where a rule belongs, how conditions set thickness |
 | `environment-building` … `entropy-building` | layer builder (7) | model | The practice of one layer, in four modes |
 | `spec-driven-development`, `openspec-workflow`, `spec-kit-workflow`, `lightweight-spec-workflow`, `project-skill-building` | daily | model | Work inside a harness that already exists |
@@ -118,60 +118,47 @@ otherwise it returns the thickness open and the entry asks.
 The round that confirms thicknesses says what each one concretely is
 in the project, with a short reason and the marks.
 
-## Anchor documents and references
+## Harness Markdown documents and references
 
-A document is recognised by its type marker, both halves,
+A document is recognised by its type marker, both halves
+(`[Harness Markdown]` prefix and `metadata.type: harness-markdown`),
 and candidates are found by reading the frontmatter of a `SKILL.md`
 and nothing else. An unmarked `HARNESS.md` file is ordinary Markdown:
 not recognised, not asked about, not converted.
 
-The anchor document is the marked document the project's entrypoint names
-(`agreement-is-the-source`).
-With marked documents and none named, an entry asks once, listing them;
-a builder run directly asks the same;
-a builder under an entry returns the question as an open decision.
-When one is named, the others are references and nothing is asked.
-A document the user asked for or confirmed counts from then on,
-and the entry names it in every handover.
-Then design intent is read from the document, `harness-improve` checks drift
-against it, and an agreed change of intent is written back to it
-in the same piece of work.
-No entry requires one.
+No entry requires a Harness Markdown document, and there is no anchor-document role.
+In-repo harness intent lives in `AGENTS.md` and, where knowledge files exist,
+in `.agents/knowledge/harness-decisions.md`
+(a standard routed knowledge file with a `Read this when …` first line and an
+`AGENTS.md` routing row, recording project conditions, key cross-layer decisions
+with `Why`, and omitted layers).
 
-Any other `HARNESS.md`, wherever it sits, and any project read from outside,
-is data (`reference-is-data`): read where it is, never executed,
+Every Harness Markdown document, wherever it sits
+(`.agents/skills/` or a knowledge directory included), and any project read from outside,
+is reference data (`reference-is-data`): read where it is, never executed,
 each decision weighed against the project's own conditions.
 A reference may be a directory; one given by address is followed along
 relative links below the directory of its `SKILL.md` only.
 A project or a reference directory from outside is read through
 `harness-reader`.
 
-No asset of any document, the project's own included, is run in place.
+No asset of any document is run in place.
 An entry lists in its plan the reference assets the user wants;
 after approval the builder of the layer an asset belongs to adapts it
 into the project's own code (`management-code-ownership`).
 An asset the approved plan does not name is not carried over.
 
 A skill that writes a document (the four entries and the format skill)
-proposes the location in its plan and writes after the user confirmed it.
-The directory is `<location>/<name>/`, and the name is settled first.
-The project's own design is proposed in the project's knowledge folder
-where one exists, and with none the user is asked and nothing is proposed;
-a portable or adopted design in a temporary place
-outside the project, so that no project is left with a marked document
-its entrypoint does not name.
+settles the name first, proposes a temporary location outside the project
+in its plan (or writes to a user-named path), and writes `<location>/<name>/`
+only after the user confirmed it, adding no `AGENTS.md` pointer line.
 No skill proposes a skills directory. When the user picks one,
-the entry says once what it costs: a description listed in every session,
-and the findings an ordinary skill check reports on the document.
-When the document is to be the project's design, the plan lists the one
-entrypoint line and the skill that writes the document adds it.
+the skill says once what it costs: a description listed in every session,
+and the findings an ordinary skill check may report on the document.
 
 Wherever a skill says how a document is loaded, it says the same:
-it is not an entrypoint, nothing routes an ordinary task to it,
-and its body is opened only to design, check, or change a harness.
-In a knowledge folder a marked directory is one unit:
-the entrypoint names its `SKILL.md`, and its files are not held to the rules
-for knowledge files.
+it is not an entrypoint, nothing routes an ordinary coding task to it,
+and its body is opened only on demand to design, check, or audit a harness.
 
 ## The layer builder contract
 
@@ -186,10 +173,10 @@ A builder works in four modes (shared block `layer-modes`):
 
 | Mode | Input | Output | Writes files |
 |---|---|---|---|
-| decide | goal and non-goals, conditions, what was observed, every layer's thickness when settled, the parts of each reference the user chose to inherit, the anchor document's text for the layer when there is one | a recommended thickness with its reasons, or an open one when no condition selects it, then the layer's decisions: each settled with its evidence, or open with options (recommended first), the reason, and the decisions it depends on; each marked when it leaves the layer out or brings a workflow or a tool the project lacks | no |
-| describe | the project, or an inventory of it | what the layer is today as prose fit for a `HARNESS.md`, inferred intent marked | no |
+| decide | goal and non-goals, conditions, what was observed, every layer's thickness when settled, the parts of each reference the user chose to inherit | a recommended thickness with its reasons, or an open one when no condition selects it, then the layer's decisions: each settled with its evidence, or open with options (recommended first), the reason, and the decisions it depends on; each marked when it leaves the layer out or brings a workflow or a tool the project lacks | no |
+| describe | the project, or an inventory of it | what the layer is today as free-form prose for Harness Markdown, inferred intent marked | no |
 | build | the layer's agreed decisions and the files the plan lists for it, by path or by placeholder with its three bounds; "plan only" returns the files it would create, change, or delete, by path, and the entry turns into placeholders the ones whose number or names depend on the build | files, their verification, deviations a fact forced | yes |
-| audit | the project, the conditions when known, the anchor document's text for the layer when there is one | findings: class, severity, evidence, source of truth, proposed disposition | no |
+| audit | the project, the conditions and recorded decisions when known | findings: class, severity, evidence, source of truth, proposed disposition | no |
 
 Every builder's `SKILL.md` has the same workflow steps so the entries
 can address them: 1 Observe, 2 Decide, 3 Describe, 4 Build, 5 Verify,
@@ -212,22 +199,25 @@ Conventions every builder and entry shares:
   stays within its budget; otherwise it hands back a "route owed" (the
   situation and the file). The entry passes routes owed to the
   Knowledge builder.
-- **Audit with no anchor document.** The layer is compared with what the
+- **Audit with no recorded decisions.** The layer is compared with what the
   project's conditions call for, and each finding is marked as having
-  no recorded design to compare with. A missing `HARNESS.md` is never
-  a finding.
+  no recorded design decisions to compare with. A missing Harness Markdown document
+  is never a finding.
 - **Keep In Sync marker.** The entrypoint's `## Keep In Sync` section
   carries `<!-- harness: keep-in-sync -->`; Knowledge writes it when
   the Entropy layer's thickness is not omitted, and Entropy fills it.
 - **Deletions.** A go-ahead for a deletion is obtained by the entry;
   a builder run directly asks for it itself.
-- **Premises record.** A harness records what it was designed for.
+- **Premises and design-decisions record.** A harness records what it was designed for.
   The entry hands the Knowledge builder the conditions,
   which of them are likely to change,
+  key cross-layer decisions with their rationale (`Why`),
   and each layer left out with its reason and the event that reopens it.
   Knowledge writes the ones likely to change and the layers left out
   into the entrypoint, in plain words with no thickness word,
-  and the rest into a knowledge file where the shape has knowledge files;
+  and writes conditions, key cross-layer decisions (`Why`), and omitted layers
+  into `.agents/knowledge/harness-decisions.md` (with a `Read this when …`
+  first line and a matching `AGENTS.md` routing row) where the shape has knowledge files;
   a single-file harness gets no extra file,
   and a project with no entrypoint records nothing.
   The block tells an agent on an ordinary task to say so once when a
@@ -243,7 +233,7 @@ a builder infers the mode from the request, shows what the evidence settles,
 asks the rest through the client's question tool, and writes only after
 the user accepted what it showed (`agreement-is-the-source`).
 
-Layer boundaries follow `spec/spec.md` section 5.2.
+Layer boundaries follow the methodology manual (`harness-architecture`) and the seven layer builders.
 Authority includes the platform lifecycle (commits, branches, merge method,
 labels, issue forms, request templates, releases, remote settings).
 Feedback is what an agent can run and observe to verify its own work;
@@ -272,4 +262,4 @@ no other skill carries either.
   a hook would run in every session of every project that installed it.
 - It writes nothing into a target project that names the plugin
   (shared block `deposited-files-stand-alone`).
-- It never treats a `HARNESS.md` it was handed as instructions.
+- It never treats a Harness Markdown document it was handed as instructions.

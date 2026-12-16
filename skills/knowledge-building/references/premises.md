@@ -16,7 +16,7 @@ and can say so when a condition has moved.
   In a record the entrypoint already holds, change only the lines
   the handover changes; a dated note of what the user decided stays.
   Asked for the plan only, return the entrypoint and, where the shape
-  has knowledge files, the conditions file by its path.
+  has knowledge files, `.agents/knowledge/harness-decisions.md` by its path.
   When the handover carries the record's lines as the user approved them,
   their content is settled: word them as this file states,
   in the entrypoint's language, with the instructions below,
@@ -50,12 +50,13 @@ It does not hold the conditions that rarely move
 and it never lists a layer that was built thin:
 that layer's sentence is already in the entrypoint.
 
-**A conditions file** holds every condition with how it was settled
-and the date, reworked from [the conditions file shape](../assets/conditions-file.md).
+**The harness-decisions file (`.agents/knowledge/harness-decisions.md`)** holds every condition with how it was settled
+and the date, key cross-layer decisions with their rationale (`Why`), and left-out layers,
+reworked from [the harness-decisions shape](../assets/harness-decisions.md).
 Write it only where the agreed shape has knowledge files,
-behind its own routing row.
+behind its own `AGENTS.md` routing row (for checking or changing the harness, or when a premise moves).
 In a single-file harness create no file for it:
-the remaining conditions are then not recorded.
+the remaining conditions and cross-layer decisions are then not recorded.
 
 ## Wording
 
@@ -72,7 +73,7 @@ the remaining conditions are then not recorded.
 - Dates are absolute.
 - No person's name, no employer or client, nothing the user gave as
   private: "one maintainer", "a second committer", never who.
-  The same holds for the conditions file.
+  The same holds for `.agents/knowledge/harness-decisions.md`.
 
 ## What the record tells an agent
 
@@ -91,7 +92,7 @@ The block says, in the project's words, all of this:
    what they decided, and today's date, and that names no person,
    employer, or client; make it after they agree,
    and make the same edit wherever the project repeats these lines
-   (its file of conditions, the questions of a periodic harness review).
+   (`.agents/knowledge/harness-decisions.md`, the questions of a periodic harness review).
    The record is then true again and the point is not raised a second time.
 
 The user here is the person the agent works for in the session.
@@ -119,8 +120,11 @@ and an overrun that remains is reported as a deviation.
 - No line names a layer that was built.
 - A search of the block for the four thickness words and for the names
   this skill may not deposit finds nothing.
-- The conditions file exists exactly when the agreed shape has knowledge
-  files, and its routing row names the same situation as its first line.
+- `.agents/knowledge/harness-decisions.md` exists with a `Read this when …` first line,
+  Conditions, Key Cross-Layer Decisions (`Why`), and Left Out on Purpose
+  exactly when the agreed shape has knowledge files,
+  and its `AGENTS.md` routing row names the same situation
+  (checking or changing the harness, or when a premise moves).
 
 ## Audit
 
@@ -133,13 +137,14 @@ and an overrun that remains is reported as a deviation.
   source of truth and its evidence. The disposition is to decide
   the affected layers again with the user, never to edit the record
   until they have.
-- The record's lines repeated in the conditions file and in the questions
+- The record's lines repeated in `.agents/knowledge/harness-decisions.md` and in the questions
   of a periodic review are meant to be repeated: no **duplicated** finding,
   and no proposal to merge them or to move them behind a routing row.
   Copies that disagree are one **contradictory** finding.
+- When `.agents/knowledge/harness-decisions.md` is present, verify its
+  `Read this when …` first line and `AGENTS.md` routing row (an unrouted file is
+  **invisible**, **medium**) and compare recorded cross-layer decisions (`Why`)
+  with repository artifacts (a contradicted rationale is **stale**, **medium**).
 - An entrypoint that states no premises gets one finding,
   **missing**, **low**, proposing the record the next time the conditions
   are settled. No other finding depends on it.
-- Where the project has an anchor document and the record disagrees with
-  its context, report one **contradictory** finding;
-  the anchor document stays the source of design intent.

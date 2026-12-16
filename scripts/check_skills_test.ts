@@ -52,13 +52,13 @@ function fixture(): Record<string, FileSpec> {
     "spec/spec.md": "# Specification\n",
     "skills/harness-md/SKILL.md": `${skill(
       "harness-md",
-      "Reads and validates a HARNESS.md. Use when one is at hand.",
+      "Reads and validates Harness Markdown. Use when one is at hand.",
       "compatibility: Python 3.10+ with uv.\n",
     )}Read [the specification](references/specification.md) when writing a file.\nRun [the validator](scripts/lint.py) after writing one.\n`,
     "skills/harness-md/references/specification.md": "# Specification\n",
     "skills/harness-md/scripts/lint.py": `${PY}print('ok')\n`,
     "skills/harness-md/scripts/lint_test.py": "def test_ok():\n    assert True\n",
-    "skills/harness-md/agents/openai.yaml": "interface:\n  display_name: HARNESS.md\n",
+    "skills/harness-md/agents/openai.yaml": "interface:\n  display_name: Harness Markdown\n",
     "skills/harness-create/SKILL.md": `${skill(
       "harness-create",
       "Builds a harness. Use when the user invokes it.",
@@ -66,7 +66,7 @@ function fixture(): Record<string, FileSpec> {
     )}Route to the skill whose description says \`Owns the <Layer> layer\`.\n${SHARED}`,
     "skills/harness-md-clean/SKILL.md": skill(
       "harness-md-clean",
-      "Removes HARNESS.md documents. Use when invoked by name.",
+      "Removes Harness Markdown documents. Use when invoked by name.",
       "disable-model-invocation: true\n",
     ),
     "skills/project-skill-building/SKILL.md": skill(
@@ -213,7 +213,7 @@ test("check_skills names a tool over its description limit as a tool", () => {
   const files = fixture();
   files["skills/harness-md-clean/SKILL.md"] = skill(
     "harness-md-clean",
-    `Removes HARNESS.md documents. Use when ${"x".repeat(380)}.`,
+    `Removes Harness Markdown documents. Use when ${"x".repeat(380)}.`,
     "disable-model-invocation: true\n",
   );
   const root = makeTree(files);
@@ -221,7 +221,7 @@ test("check_skills names a tool over its description limit as a tool", () => {
   const result = runScript("check_skills.ts", [], root);
   assert.equal(result.code, 1, result.output);
   assertIncludes(result.output, [
-    "skills/harness-md-clean/SKILL.md: skill-description: description has 420 characters (limit 400 for a tool)",
+    "skills/harness-md-clean/SKILL.md: skill-description: description has 426 characters (limit 400 for a tool)",
   ]);
   assert.equal(result.output.includes("workflow skill"), false, result.output);
 });
@@ -230,7 +230,7 @@ test("check_skills fails on a tool without the invocation switch", () => {
   const files = fixture();
   files["skills/harness-md-clean/SKILL.md"] = skill(
     "harness-md-clean",
-    "Removes HARNESS.md documents. Use when invoked by name.",
+    "Removes Harness Markdown documents. Use when invoked by name.",
   );
   const root = makeTree(files);
   gitInit(root);

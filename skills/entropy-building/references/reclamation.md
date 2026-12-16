@@ -16,19 +16,18 @@ install nothing until the user agreed to it.
 - **The hunt**: stale or dead content (run the commands, open the paths),
   rules the code contradicts, duplicated rules,
   content unreachable from the entrypoint, triggers that cannot fire,
-  over-thick constraints,
-  the drift issues or drift file the correction-report rule fills, and,
-  where the project adopted an anchor document,
-  that document read against the harness.
-- **The premises**, where the entrypoint records what the harness was
+  over-thick constraints, and
+  the drift issues or drift file the correction-report rule fills.
+- **The premises**, where the entrypoint or
+  `.agents/knowledge/harness-decisions.md` records what the harness was
   designed for: one question per recorded premise and per part left out
   on purpose, "does this still hold?", answered on every run.
   One that no longer holds is reported to the user with the proposal
   to decide that part of the harness again; the routine redesigns nothing.
-  With no such record in the entrypoint, the routine carries no such item,
+  With no such record in the project, the routine carries no such item,
   and with no routine agreed no question is added anywhere.
-  The file of the project's conditions stays a required path
-  of a self-check that exists.
+  When the project keeps `.agents/knowledge/harness-decisions.md`,
+  it stays a required path of a self-check that exists.
 - **The thinning signal**: "what this constraint blocks no longer occurs".
   A lint rule for a bug fixed long ago that has blocked nothing since
   is reported with the disposition "thin" and the evidence (rule, history,
@@ -40,7 +39,6 @@ install nothing until the user agreed to it.
   Thinning needs the user's approval of the finding and its evidence;
   deletion needs current, unambiguous evidence (a path that does not exist,
   a command that fails) or the user's approval.
-  A change to what an anchor document intends is always the user's.
 - **Cadence anchored to a team rhythm**: a release, a retro, a sprint end.
   Monthly for fast-moving projects, quarterly for slower ones;
   the anchor gives the routine a trigger instead of an intention.

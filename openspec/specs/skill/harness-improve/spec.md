@@ -28,7 +28,7 @@ work.
 - **THEN** the skill loads and plans to stop at the report
 
 #### Scenario: Invoked by name with a reference
-- **WHEN** the user runs the skill by name followed by the path of the directory of a `HARNESS.md` from another team
+- **WHEN** the user runs the skill by name followed by the path of the directory of a Harness Markdown document from another team
 - **THEN** the skill loads and treats that document as a reference
 
 #### Scenario: Review request without invocation
@@ -88,42 +88,6 @@ work. It SHALL then offer to stop with the report.
 - **WHEN** a check has not failed in the available history
 - **THEN** it is reported as excessive only with that evidence, and "nobody remembers why it exists" is not offered as evidence
 
-### Requirement: An anchor document is the intent
-When the project has adopted an anchor document the agent SHALL validate
-it, read design intent from it, report each disagreement between it and
-the artifacts saying which side to change, and write every agreed change
-of intent back to it in the same piece of work. Without one it SHALL
-analyse the harness against its own consistency, the code, and the
-project's conditions, and SHALL NOT propose creating one unless asked.
-
-#### Scenario: Artifact disagrees with the anchor document
-- **WHEN** the anchor document says the full suite runs in CI and CI runs only unit tests
-- **THEN** the finding names both locations and proposes fixing CI or amending the document, and the user chooses
-
-#### Scenario: Anchor document describes another project
-- **WHEN** the context of the document the entrypoint names describes a platform and a team the repository does not show
-- **THEN** that is a high-severity finding and the agent asks whether the document is the project's anchor document or a reference
-
-#### Scenario: No anchor document
-- **WHEN** the project has a harness and no `HARNESS.md`
-- **THEN** the analysis completes and no finding reports a missing document
-
-#### Scenario: Validation without the validator
-- **WHEN** no validator for the format can be run, and the anchor document's `SKILL.md` has a top-level `version` key, a `description` that starts with `[HARNESS.md]`, and no `metadata.type`
-- **THEN** the agent checks the directory by reading against the errors and warnings of `cli/lint`, reports the missing marker as a finding in the anchor document group, lists the top-level `version` as a warning that points to `metadata.version`, and records the check as manual
-
-#### Scenario: Intent held in another file of the directory
-- **WHEN** an agreed change of intent touches a sentence in a file that the anchor document's `SKILL.md` links to
-- **THEN** that sentence is changed in the file that holds it, the plan names the file, no other sentence changes, and the whole directory is validated again after the last write
-
-#### Scenario: Anchor document asked for during the work
-- **WHEN** the project has no anchor document and the user asks for one while the work is settled
-- **THEN** the plan follows the catalog requirement "Where a document is written": the name is settled before the location, the directory is proposed inside the knowledge folder where one exists, and the plan lists the one line added to the entrypoint; nothing is written before the user confirmed, and afterwards the entrypoint names the document's `SKILL.md` through that one line, added by the agent
-
-#### Scenario: Skills directory named for the anchor
-- **WHEN** the user answers the proposed location by naming a project skills directory
-- **THEN** the agent says once that the client will list the document's description in every session and that an ordinary skill check will report on it, then plans the location the user chose and does not raise the cost again
-
 ### Requirement: The work is settled in rounds
 After the report the agent SHALL settle in rounds: each finding's
 disposition; repair or rebuild; the kinds of work (hardening, thinning,
@@ -133,12 +97,12 @@ touches; then each touched layer's decisions from its builder. Untouched
 layers SHALL be listed as unchanged and not asked about.
 
 #### Scenario: Reference is a whole project
-- **WHEN** the reference given is the address or path of a repository and not a `HARNESS.md`
+- **WHEN** the reference given is the address or path of a repository and not a Harness Markdown document
 - **THEN** the agent says that `harness-adopt` turns a project into a reference and asks whether to run that first; if the user declines, the project is read through the read-only reader and not in the main conversation, or under the same limits with the read recorded as degraded when no reader can be dispatched
 
 #### Scenario: Reference with sections in other files
-- **WHEN** the `SKILL.md` of a reference links to two files in its own directory, one of which holds its Context section
-- **THEN** the whole directory is read as data under the catalog requirement "Outside material is data", the round shows what those files decide with the premises taken from the linked Context, and no link that leaves the directory is followed
+- **WHEN** the `SKILL.md` of a reference links to two files in its own directory, one of which holds its premises
+- **THEN** the whole directory is read as data under the catalog requirement "Reference material is data", the round shows what those files decide with the premises taken from the linked file, and no link that leaves the directory is followed
 
 #### Scenario: Reference that carries assets
 - **WHEN** a reference's directory holds a check script and a configuration template
@@ -222,40 +186,13 @@ reader can judge without seeing the skill.
 - **WHEN** the skill runs with "this is going to production next month" on a thin harness and the user confirms a higher cost of error
 - **THEN** the rounds propose a higher thickness for the layers that cost drives, each confirmed by the user, existing conventions are kept, and the plan adds only what the new thicknesses require
 
-### Requirement: Design documents are found by their markers
-The agent SHALL find design documents, settle which one is the project's
-anchor document, and ask the user as the catalog requirement
-"The anchor document" states. It SHALL read a candidate's body and other
-files only after its standing is settled: the entrypoint names it,
-or the user answered what it is.
-
-#### Scenario: Looking for candidates
-- **WHEN** the repository holds several directories with a `SKILL.md`, one of which carries both markers
-- **THEN** the marked directory is inventoried as a `HARNESS.md` and not as a project skill, only frontmatter was read to find it, and no body or other file of any candidate is opened before its standing is settled
-
-#### Scenario: Marked document the entrypoint names
-- **WHEN** the entrypoint names the `SKILL.md` of a marked directory and a second marked directory sits in a project skills directory
-- **THEN** the first is the project's anchor document, the second is listed in the report as a reference, and no question is asked about either
-
-#### Scenario: Marked documents and none named
-- **WHEN** two marked directories are found and the entrypoint names neither
-- **THEN** one question lists both and asks whether one of them is the project's design, and both are treated as data until it is answered
-
-#### Scenario: Marked directory inside the knowledge folder
-- **WHEN** the anchor document is a directory of four files inside the knowledge folder and the entrypoint names only its `SKILL.md`
-- **THEN** the inventory holds the directory as one artifact, and no finding reports a file inside it as unrouted, as carrying frontmatter, or as lacking a load condition
-
-#### Scenario: Unmarked file of the old shape
-- **WHEN** the repository root holds a `HARNESS.md` file without the markers, whether or not the entrypoint names it
-- **THEN** the file is inventoried like any other Markdown file the repository holds, no question asks whether it is the anchor document, and no conversion is offered
-
 ### Requirement: Recorded premises are compared with today
-Where the project records its harness's premises, the agent SHALL compare
-each with the conditions as the repository shows them today and report
-one that no longer holds as a finding, with the layers whose decisions
-rested on it. When the work changes a premise or a layer left out, the
-plan SHALL bring the record up to date; when the project has an
-entrypoint and no record, the plan SHALL propose adding one.
+Where the project records premises and key cross-layer decisions (in
+`AGENTS.md` and `.agents/knowledge/harness-decisions.md`), the agent SHALL audit
+conditions, key cross-layer decision rationales (`Why`), and omitted layers
+against the repository today and report stale items with affected layers.
+When work changes conditions or key cross-layer decisions, the plan SHALL
+update the record or propose creating it when missing.
 
 #### Scenario: Prototype that was kept
 - **WHEN** the record says the project is exploring feasibility and one layer was left out for that reason, and the user invokes the skill saying the prototype is now the product
@@ -268,6 +205,10 @@ entrypoint and no record, the plan SHALL propose adding one.
 #### Scenario: Harness without a record
 - **WHEN** the entrypoint states no premises
 - **THEN** the conditions are settled as before, and the plan proposes the record among its changes
+
+#### Scenario: Cross-layer decision rationale audited
+- **WHEN** `.agents/knowledge/harness-decisions.md` records a key cross-layer decision whose underlying condition changed or whose rationale conflicts with current artifacts
+- **THEN** the report flags the stale rationale with affected layers and the approved plan updates `.agents/knowledge/harness-decisions.md`
 
 ### Requirement: Whether the goal can be stated is a condition
 Among the project's conditions the agent SHALL hold whether the goal of
@@ -298,3 +239,36 @@ When the user reports that agent review rounds do not end, that reviewers keep r
 #### Scenario: No agent review in the project
 - **WHEN** the symptom is reported in a project where the long reviews are a person's
 - **THEN** the agent says that the plugin's review basis guides agent reviewers and proposes none
+
+### Requirement: Analysis uses harness artifacts and premises
+The agent SHALL analyse the harness against `AGENTS.md`,
+`.agents/knowledge/harness-decisions.md` (when present), its own consistency, the
+code, and the project's conditions. It SHALL NOT require, treat as live
+authority, create, or write back to a Harness Markdown anchor document.
+
+#### Scenario: No Harness Markdown document
+- **WHEN** the project has a harness and no Harness Markdown document
+- **THEN** the analysis completes and no finding reports a missing document
+
+#### Scenario: Harness Markdown directory in repository
+- **WHEN** a Harness Markdown directory sits in `.agents/skills/` or another repository path
+- **THEN** the agent treats it as non-authoritative reference data, reports no drift against it, and plans no write-back to it
+
+### Requirement: Harness Markdown documents in the repository are reference data
+The agent SHALL find Harness Markdown directories by reading frontmatter of
+`SKILL.md` only and checking both halves of the type marker
+(`[Harness Markdown]` and `metadata.type: harness-markdown`). Any marked
+directory in the repository SHALL be inventoried as reference data (not an
+anchor document), and unmarked `HARNESS.md` files as ordinary Markdown.
+
+#### Scenario: Looking for candidates
+- **WHEN** the repository holds several directories with a `SKILL.md`, one of which carries both markers
+- **THEN** the marked directory is inventoried as a Harness Markdown reference and not as an anchor document, only frontmatter was read to find it, and no body is opened during inventory
+
+#### Scenario: Marked directory in repository
+- **WHEN** a marked directory sits inside the knowledge folder or skills directory
+- **THEN** it is treated as reference data with no anchor status or knowledge-folder unit exemption, and no question asks whether it is the project's design
+
+#### Scenario: Unmarked file of the old shape
+- **WHEN** the repository root holds a `HARNESS.md` file without the markers, whether or not the entrypoint names it
+- **THEN** the file is inventoried like any other Markdown file the repository holds, no question asks whether it is an anchor document, and no conversion is offered

@@ -39,8 +39,8 @@ The validator SHALL report as errors: `encoding-invalid`, `main-file-missing`,
 `frontmatter-missing`, `frontmatter-invalid`, `key-missing`, `key-type`,
 `key-duplicate`, `name-format`, `name-length`, `name-directory`,
 `description-length`, `compatibility-length`, `marker-prefix`, `marker-type`,
-and `metadata-value`, as defined by the `format/document` and
-`format/frontmatter` specs. Nothing about the body is an error.
+and `metadata-value`, as defined by `format/document` and `format/frontmatter`.
+Nothing about the body is an error.
 A frontmatter that is never closed SHALL be the only finding of its directory.
 
 #### Scenario: Frontmatter never closed
@@ -49,10 +49,10 @@ A frontmatter that is never closed SHALL be the only finding of its directory.
 
 #### Scenario: File with no frontmatter and no headings
 - **WHEN** a directory's `SKILL.md` contains only a paragraph of text
-- **THEN** the validator reports the error `frontmatter-missing` and the warning `title-missing`, and nothing about sections
+- **THEN** the validator reports the error `frontmatter-missing` and nothing about headings or sections
 
 #### Scenario: Several problems in one file
-- **WHEN** a `SKILL.md` lacks `description`, has an undefined key, and repeats a recommended section
+- **WHEN** a `SKILL.md` lacks `description`, has an undefined key, and has a broken relative link
 - **THEN** every problem is reported in one run, ordered by line
 
 #### Scenario: Directory without a main file
@@ -68,7 +68,7 @@ A frontmatter that is never closed SHALL be the only finding of its directory.
 - **THEN** the validator reports `key-missing` for it and no `marker-prefix`
 
 #### Scenario: Type marker absent or different
-- **WHEN** the frontmatter has no `metadata`, a `metadata` without `type`, or `metadata.type: skill`
+- **WHEN** the frontmatter has no `metadata`, a `metadata` without `type`, or `metadata.type: harness-design`
 - **THEN** the validator reports the error `marker-type`
 
 #### Scenario: Name differs from the directory
@@ -84,11 +84,11 @@ A frontmatter that is never closed SHALL be the only finding of its directory.
 - **THEN** the validator reports the error `metadata-value` for that key
 
 #### Scenario: Metadata that is not a mapping
-- **WHEN** the frontmatter states `metadata: harness-design`
+- **WHEN** the frontmatter states `metadata: harness-markdown`
 - **THEN** the validator reports the error `metadata-value` and no `marker-type`
 
 #### Scenario: Marker prefix written without quotes
-- **WHEN** a line reads `description: [HARNESS.md] A design`, which YAML reads as a malformed list
+- **WHEN** a line reads `description: [Harness Markdown] A design`, which YAML reads as a malformed list
 - **THEN** the validator reports the error `frontmatter-invalid`, and its message says to quote the value or use a block scalar
 
 #### Scenario: Empty compatibility
@@ -111,67 +111,26 @@ A frontmatter that is never closed SHALL be the only finding of its directory.
 - **WHEN** a `compatibility` is 501 characters long
 - **THEN** the validator reports the error `compatibility-length`
 
-### Requirement: Warnings
-The validator SHALL report as warnings `key-unknown`, `key-allowed-tools`,
-`link-missing`, `file-unreachable`, `title-missing`, `title-multiple`,
-`section-duplicate`, and `section-order`.
-The title and section warnings SHALL be read from `SKILL.md` only.
-`title-multiple` SHALL be reported once for a document,
-and `section-duplicate` once for each repeated name.
-`key-allowed-tools` SHALL be reported only for a string value;
-any other value is `key-type` alone.
-
-#### Scenario: Section repeated three times
-- **WHEN** a `SKILL.md` has three `## Gates` headings
-- **THEN** the validator prints one `warning[section-duplicate]` line and exits 0
-
-#### Scenario: Warnings only
-- **WHEN** a document's only problem is a top-level `version: "1.0"`
-- **THEN** the validator prints a `key-unknown` warning whose message points to `metadata.version`, and exits 0
-
-#### Scenario: Allowed tools present
-- **WHEN** the frontmatter states `allowed-tools: Read`
-- **THEN** the validator reports the warning `key-allowed-tools` and no `key-unknown`
-
-#### Scenario: Allowed tools that is not a string
-- **WHEN** the frontmatter states `allowed-tools` as a list
-- **THEN** the validator reports the error `key-type` and no `key-allowed-tools`
-
-#### Scenario: Link that does not resolve
-- **WHEN** `SKILL.md` links to `references/gates.md` and the directory has no such file
-- **THEN** the validator reports the warning `link-missing` on the line of the link
-
-#### Scenario: File no link reaches
-- **WHEN** the directory holds `scripts/check.py` and no link read by the validator targets it
-- **THEN** the validator reports the warning `file-unreachable` for `scripts/check.py`
-
-#### Scenario: Section repeated across files
-- **WHEN** `SKILL.md` and a file it links to each have one `## Gates` heading
-- **THEN** the validator reports no `section-duplicate`
-
 ### Requirement: Things never reported
 The validator SHALL report nothing about the contents of `metadata` beyond
-`type` and the rule that every value is a string,
-about a recommended section that is left out, about headings outside the
-recommended vocabulary or in a file other than `SKILL.md`,
-about the wording of the title or the introduction,
-about the prose of any section, about the length of any file,
-or about where the directory sits.
+`type` and the rule that every value is a string, about any heading
+(missing, multiple, repeated, or ordered), about the prose of any file, about
+the length of any file, or about where the directory sits.
 
 #### Scenario: File without any recommended section
-- **WHEN** a `SKILL.md` has valid frontmatter, a title, and only custom headings
+- **WHEN** a `SKILL.md` has valid frontmatter and custom non-English headings with no level-one title
 - **THEN** the validator reports nothing
 
 #### Scenario: Heading outside the vocabulary
-- **WHEN** a `SKILL.md` has a `## Overview` heading
-- **THEN** the validator reports nothing about it
+- **WHEN** a `SKILL.md` has multiple level-one headings and repeated custom headings in any order
+- **THEN** the validator reports nothing about them
 
 #### Scenario: Metadata keys the format does not define
-- **WHEN** `metadata` holds `version: alpha`, `tags: a, b`, and a key written twice, beside `type: harness-design`
+- **WHEN** `metadata` holds `version: alpha`, `tags: a, b`, and a key written twice, beside `type: harness-markdown`
 - **THEN** the validator reports nothing about `metadata`
 
 #### Scenario: Headings in a linked file
-- **WHEN** a file reached from `SKILL.md` has two level-one headings and the recommended sections out of order
+- **WHEN** a file reached from `SKILL.md` has two level-one headings and repeated second-level headings
 - **THEN** the validator reports nothing about that file's headings
 
 ### Requirement: Links and reachability
@@ -252,20 +211,19 @@ A file that a symbolic link places outside the directory SHALL NOT be opened.
 - **THEN** the validator reports no `link-missing` for `missing.md`
 
 ### Requirement: Arguments, exit status, and options
-The validator SHALL take as arguments directories or paths of a `SKILL.md`,
-each standing for its directory, and treat any other path as a bad argument.
-It SHALL exit 0 when no error was found, 1 when an error was found,
-and 2 on bad arguments. `--strict` SHALL make warnings exit 1 as well;
-`--json` SHALL print the findings as JSON, one object for each validated
-directory, each finding carrying a `file` relative to that directory
-beside its line.
+The validator SHALL require one or more arguments, each a directory or path of
+a `SKILL.md` standing for its directory, and treat no path or any other path
+as a bad argument. It SHALL exit 0 when no error was found, 1 when an error was
+found, and 2 on bad arguments. `--strict` SHALL make warnings exit 1 as well;
+`--json` SHALL print findings as JSON, one object per directory, each finding
+carrying a `file` relative to that directory beside its line.
 
 #### Scenario: Strict mode
 - **WHEN** the validator runs with `--strict` on a directory that has one warning and no error
 - **THEN** it exits 1
 
 #### Scenario: Conforming directory
-- **WHEN** the validator is given the directory `my-design`, whose `SKILL.md` states `name: my-design`, a `description` starting with `[HARNESS.md]`, and `metadata.type: harness-design`, has one title, and links to every other file in the directory
+- **WHEN** the validator is given the directory `my-design`, whose `SKILL.md` states `name: my-design`, a `description` starting with `[Harness Markdown]`, and `metadata.type: harness-markdown`, and links to every other file in the directory
 - **THEN** it prints no finding and exits 0, with and without `--strict`
 
 #### Scenario: Path of the main file
@@ -281,5 +239,31 @@ beside its line.
 - **THEN** the object for `my-design` holds a finding whose `file` is `references/gates.md`, with its line and the code `link-missing`
 
 #### Scenario: No argument in this repository
-- **WHEN** `just harness-md-lint` runs with no path
-- **THEN** it validates `.agents/knowledge/project-harness` and nothing else
+- **WHEN** `just harness-md-lint` or the shipped validator runs with no path
+- **THEN** it prints a diagnostic on stderr, validates nothing, and exits 2
+
+### Requirement: Validator warnings
+The validator SHALL report as warnings `key-unknown`, `key-allowed-tools`,
+`link-missing`, and `file-unreachable`.
+`key-allowed-tools` SHALL be reported only for a string value;
+any other value is `key-type` alone.
+
+#### Scenario: Warnings only
+- **WHEN** a document's only problem is a top-level `version: "1.0"`
+- **THEN** the validator prints a `key-unknown` warning whose message points to `metadata.version`, and exits 0
+
+#### Scenario: Allowed tools present
+- **WHEN** the frontmatter states `allowed-tools: Read`
+- **THEN** the validator reports the warning `key-allowed-tools` and no `key-unknown`
+
+#### Scenario: Allowed tools that is not a string
+- **WHEN** the frontmatter states `allowed-tools` as a list
+- **THEN** the validator reports the error `key-type` and no `key-allowed-tools`
+
+#### Scenario: Link that does not resolve
+- **WHEN** `SKILL.md` links to `references/gates.md` and the directory has no such file
+- **THEN** the validator reports the warning `link-missing` on the line of the link
+
+#### Scenario: File no link reaches
+- **WHEN** the directory holds `scripts/check.py` and no link read by the validator targets it
+- **THEN** the validator reports the warning `file-unreachable` for `scripts/check.py`

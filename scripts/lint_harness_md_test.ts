@@ -17,7 +17,7 @@ after(() => {
 });
 
 function skill(name: string, extra = "", body = "# Demo\n\nAn introduction.\n"): string {
-  return `---\nname: ${name}\ndescription: "[HARNESS.md] A demo design."\n${extra}metadata:\n  type: harness-design\n---\n\n${body}`;
+  return `---\nname: ${name}\ndescription: "[Harness Markdown] A demo design."\n${extra}metadata:\n  type: harness-markdown\n---\n\n${body}`;
 }
 
 function tree(files: Record<string, string>): string {
@@ -140,13 +140,14 @@ test("an unknown top-level key is printed as path:line: warning[key-unknown]: me
   assert.match(lines[0] ?? "", /`tags`.*`metadata`/);
 });
 
-test("a section repeated three times prints one line and exits 0", () => {
-  const body = "# Demo\n\n## Gates\n\n## Gates\n\n## Gates\n";
+test("a repeated custom heading without a level-one title prints nothing and exits 0", () => {
+  const body = "## 门禁\n\n## 门禁\n\n## 门禁\n";
   const root = tree({ "my-design/SKILL.md": skill("my-design", "", body) });
-  const result = run(root, "my-design");
-  assert.equal(result.code, 0);
-  assert.equal(result.stdout.match(/warning\[section-duplicate\]/g)?.length, 1);
-  assert.equal(result.stdout.trimEnd().split("\n").length, 1);
+  for (const args of [["my-design"], ["--strict", "my-design"]]) {
+    const result = run(root, ...args);
+    assert.equal(result.code, 0);
+    assert.equal(result.stdout, "");
+  }
 });
 
 test("an error exits 1", () => {
@@ -217,24 +218,12 @@ test("--json gives one object for each directory, and each finding its file", ()
   assert.equal(run(root, "--json", "--strict", "my-design").code, 1);
 });
 
-test("with no argument it validates the repository's document alone", () => {
-  const root = tree({
-    ".agents/knowledge/project-harness/SKILL.md": skill("project-harness"),
-    ".agents/knowledge/other/SKILL.md": skill("wrong-name"),
-    "hub/beta/SKILL.md": skill("beta"),
-    "elsewhere/SKILL.md": skill("wrong-name"),
-  });
-  const { code, report } = runJson(root);
-  assert.equal(code, 0);
-  assert.deepEqual(
-    report.files.map((entry) => [entry.path, entry.findings]),
-    [[".agents/knowledge/project-harness", []]],
-  );
-});
-
-test("with no argument and nothing to check it exits 2", () => {
-  const result = run(tree({ "README.md": "# Elsewhere\n" }));
-  assert.equal(result.code, 2);
-  assert.equal(result.stdout, "");
-  assert.match(result.stderr, /nothing to check/);
+test("with no argument it prints a diagnostic on stderr, validates nothing, and exits 2", () => {
+  const withSkill = tree({ "SKILL.md": skill("wrong-name") });
+  for (const root of [tree({ "README.md": "# Elsewhere\n" }), withSkill]) {
+    const result = run(root);
+    assert.equal(result.code, 2);
+    assert.equal(result.stdout, "");
+    assert.match(result.stderr, /missing path argument/);
+  }
 });

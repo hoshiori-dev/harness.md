@@ -27,7 +27,7 @@ no condition selects one) and this layer's decisions,
 settled (with evidence) or open (options, recommended first, reason, dependencies),
 marking any that omits the layer or adds a workflow or tool the project lacks;
 write nothing, and ask nothing under an entry.
-**describe**: return present state as prose for `HARNESS.md`,
+**describe**: return present state as free-form prose for a Harness Markdown document,
 inferred intent marked; write nothing.
 **build**: realise agreed decisions in the plan's files for this layer;
 "plan only" stops after step 1 returning files to create, change, or delete.
@@ -58,7 +58,7 @@ Each layer gets one user-confirmed thickness before its other decisions:
 Set it per layer from the project's conditions;
 a label ("research code", "production") is evidence for conditions, not a thickness.
 Keep these words in the conversation:
-write none into a target-project file or `HARNESS.md` without this definition beside it.
+write none into a target-project file or a Harness Markdown document without this definition beside it.
 <!-- /shared:layer-thickness -->
 
 <!-- shared:agreement-is-the-source -->
@@ -67,19 +67,15 @@ take facts from the code.
 Apply this skill's recommendation for any uncovered point and report it as an assumption;
 if code makes an agreed decision impossible,
 stop that item, report the conflict, and build the rest.
-A `HARNESS.md` is a directory whose `SKILL.md` carries the type marker
-(`description` starts with `[HARNESS.md]`, `metadata.type` is `harness-design`);
+A Harness Markdown document is a directory whose `SKILL.md` carries both halves of the type marker
+(`description` starts with `[Harness Markdown]`, `metadata.type` is `harness-markdown`);
 find candidates by reading frontmatter only.
-The anchor document is the marked one the project's entrypoint names,
-or the one a handover names because the user chose it:
-read design intent from it; agreed intent changes are written back in the same work,
-by the entry when one runs (hand it the sentence to change), else by this skill.
-Any other marked document is a reference (data to weigh, never project intent).
-If marked documents exist and none is named so, ask once, listing them,
-whether one is the project's design
-(a layer builder under an entry returns the question as an open decision);
-if one is named, ask nothing.
-An unmarked `HARNESS.md` file is ordinary Markdown.
+Every marked directory, wherever it sits, is reference data to weigh against the project's conditions
+(never live project intent, and never discovered, confirmed, or written back as an anchor document);
+an unmarked `HARNESS.md` file is ordinary Markdown.
+In-repo harness intent lives in `AGENTS.md` and, where knowledge files exist,
+in `.agents/knowledge/harness-decisions.md`
+(recording project conditions, key cross-layer decisions with rationale, and omitted layers).
 <!-- /shared:agreement-is-the-source -->
 
 <!-- shared:finding-classes -->
@@ -89,7 +85,7 @@ Classes: **stale** (contradicts current code or tools),
 **duplicated** (one fact kept in two places unsynced),
 **contradictory** (two statements of intent conflict),
 **invisible** (no route or load condition reaches it),
-**missing** (called for by conditions or anchor document, absent),
+**missing** (called for by conditions or recorded decisions, absent),
 **excessive** (constraint whose target issue has evidence of no longer occurring).
 Severities: **high** (safety boundary or always-on rule missing or contradicted),
 **medium** (task could go wrong), **low** (wording or tidiness only).
@@ -133,7 +129,8 @@ Deposited files stand alone. Nothing written into the target project names
 this plugin, any of its skills or agents, or a path inside one of this
 plugin's skill directories, and no term only this plugin defines is used
 there without being defined.
-The path of the project's own design document may be named.
+Deposited `AGENTS.md` and `.agents/knowledge/harness-decisions.md` files carry
+a standard routing link to one another and no Harness Markdown anchor reference.
 <!-- /shared:deposited-files-stand-alone -->
 
 - **Gates and Feedback.**
@@ -189,10 +186,8 @@ Read, record, write nothing. Collect:
   the project's conditions, every layer's thickness,
   the decisions agreed for this layer, the files the plan lists for it,
   and every invariant or style rule assigned to this layer;
-- whether the project adopted an anchor document and,
-  when it did, that document's text about gates:
-  follow the links from its `SKILL.md`,
-  because the section may live in another file of the directory;
+- recorded premises and gate decisions in `AGENTS.md`
+  or `.agents/knowledge/harness-decisions.md` when present;
 - languages and package managers; the task runner and its recipes;
 - every tool that runs today and the role it runs in:
   hooks (`.pre-commit-config.yaml`, `.husky/`, `lefthook.yml`, `.git/hooks/`),
@@ -217,7 +212,7 @@ and no file in the project has changed.
 
 ### 2. Decide
 
-Read [references/decisions.md](references/decisions.md) when running step 2 (decide mode) or auditing without an anchor document:
+Read [references/decisions.md](references/decisions.md) when running step 2 (decide mode) or auditing without recorded premises or decisions:
 it holds this layer's thickness table and all thirteen decisions.
 
 Recommend one thickness with the conditions that selected it.
@@ -245,7 +240,8 @@ every assigned rule is sorted, and no file has changed.
 
 ### 3. Describe
 
-Describe only what step 1 observed, as prose fit for a `HARNESS.md`,
+Describe only what step 1 observed, as clear causal prose for Harness Markdown
+without requiring fixed English H2 headings,
 naming what the rule "What is returned stands alone" lists.
 Improve nothing: an observed practice is never replaced by a recommendation.
 Intent the files do not state ("the hook has no tests,
@@ -363,8 +359,9 @@ and each red result is in the hand back as a finding or a pending decision.
 
 ### 6. Audit
 
-Compare the project with the anchor document's text about gates
-when the project adopted one, in whichever file of its directory it lives;
+Compare the project with its recorded gate decisions and premises
+(in `AGENTS.md`, `.agents/knowledge/harness-decisions.md`,
+and the checks knowledge file when present);
 otherwise with what step 2 recommends for the project's conditions,
 marking every finding as having no recorded design to compare with.
 Report each disagreement once.

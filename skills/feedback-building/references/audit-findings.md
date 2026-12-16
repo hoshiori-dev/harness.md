@@ -7,7 +7,7 @@ or choosing its disposition.
 
 Report each disagreement once:
 
-- a command the anchor document or a knowledge file names
+- a command a knowledge file or recorded decision names
   that does not exist, fails to start, or was renamed: **stale**, **medium**;
 - a fast check over its budget: **excessive**, **medium**;
 - a check that prints a full log on success,
@@ -40,9 +40,9 @@ Report each disagreement once:
 Each finding takes the form the skill's rule on findings gives:
 class, severity, evidence (`path:line` or a command and its output),
 source of truth, and one proposed disposition.
-The source of truth is the anchor document's sentence when there is one,
+The source of truth is the recorded verification rule or premise when present,
 the code or recipe list when a document misstates it,
 and otherwise what the conditions call for, named.
 The disposition is one of two: fix the named file,
 or, when the recorded design is itself too thin for the conditions,
-amend the design.
+update the recorded premises or decisions.

@@ -1,5 +1,4 @@
-// The harness layers, named exactly as the HARNESS.md sections that describe
-// them (spec/spec.md section 5.1), in build order. Every layer builder skill
+// The harness layers, in build order. Every layer builder skill
 // is `skills/<lowercase layer>-building/` and claims its layer in its
 // description with the ownership phrase; the workflow skills route by that
 // phrase, so this list is the single source of truth for both sides

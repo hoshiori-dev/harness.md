@@ -13,8 +13,10 @@ Report a finding when:
   several people and unattended agents depend on (missing);
 - the layer is too thick for them: a monthly sweep and a gated self-check
   on a project nobody else relies on (excessive);
-- a mechanism exists that the anchor document does not describe
-  (**stale**, **low**; disposition: amend the anchor document to record it or remove the mechanism);
+- a mechanism exists that the recorded premises or sync decisions
+  do not account for
+  (**stale**, **low**; disposition: update the recorded decisions
+  to record it or remove the mechanism);
 - a table row or sync skill names a document, recipe,
   or path that no longer exists (stale);
 - two mechanisms own one concern, or a fact is stated in two places
@@ -24,27 +26,20 @@ Report a finding when:
 - a CI step, recipe, hook, or script calls a file inside a skill directory
   or inside a `HARNESS.md` directory, the project's own document included
   (missing: the project's own copy; that copy is the disposition);
-- a deposited mechanism is reachable from no entrypoint route (invisible);
-- with an anchor document only: a path its File Structure section requires
-  is missing (missing), or the self-check's required paths
-  and that section disagree (contradictory).
-  Without one, check nothing about a design document.
+- a deposited mechanism is reachable from no entrypoint route (invisible).
 
-A type-marked directory inside the knowledge folder is one unit:
-report no file inside it as unreachable, unrouted, or stale,
-and leave what is inside to the format's validator.
-
-Where the agreed thickness or the anchor document omits the layer
-(no Entropy section, and the subject covered nowhere else in the document)
+Where the agreed thickness or the recorded premises omit the layer
+(left out on purpose)
 and the observation shows the project nevertheless runs a harness check
 or a sync rule, report that one finding: class contradictory,
 the mechanism as evidence,
-the agreement or the anchor document as the source of truth.
+the agreement or the recorded premises as the source of truth.
 
 The source of truth is the code or the task runner for a fact,
-and the anchor document, or failing one the conditions, for intent.
-Where a mechanism and the anchor document disagree on intent,
-propose fixing the mechanism, or changing the document
+and the recorded premises and sync decisions, or failing them the conditions,
+for intent.
+Where a mechanism and the recorded decisions disagree on intent,
+propose fixing the mechanism, or updating the recorded decisions
 by the user's explicit decision;
-put changing the document first only when the code shows
-its sentence can no longer be built.
+put updating the record first only when the code shows
+its recorded intent can no longer be built.

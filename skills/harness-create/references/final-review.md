@@ -26,10 +26,14 @@ and step 8 runs the project's checks before that commit.
       (for example a list of decisions waiting for the user)
       is defined in a project file.
 - [ ] No placeholder (`{{NAME}}`) or fill instruction is left in any file.
-- [ ] A `HARNESS.md` written in this work was explicitly requested
-      as an anchor document, sits at the location the user confirmed,
-      and the entrypoint names its `SKILL.md` in one line.
-      No built file routes an ordinary task to it.
+- [ ] No Harness Markdown document was created in the repository,
+      and no built file routes routine coding tasks to a Harness Markdown
+      document or treats one as live authority.
+- [ ] Where knowledge files exist, `.agents/knowledge/harness-decisions.md`
+      opens with a `Read this when …` first line, records conditions, key
+      cross-layer decisions (`Why`), and omitted layers, and `AGENTS.md`
+      carries a matching routing row (and neither file carries a Harness
+      Markdown anchor reference or names the plugin).
 - [ ] No reference was copied into the project,
       and no built file routes tasks to a reference.
       Every file written from a reference's asset is named in the approved

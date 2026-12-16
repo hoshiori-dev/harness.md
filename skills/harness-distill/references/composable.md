@@ -2,8 +2,8 @@
 
 Read when the user wants composable topic components
 or wants to survey the project's harness before choosing topics.
-A composable `HARNESS.md` covers one self-contained topic
-(or only the topics the user explicitly asked to combine)
+A composable Harness Markdown (`HARNESS.md`) document covers one self-contained
+topic (or only the topics the user explicitly asked to combine)
 so teams can mix and match references without rules colliding across documents.
 
 ## Surveying candidate topics
@@ -19,9 +19,9 @@ When the user wants to see what the project offers before choosing:
 3. Show each candidate topic in one line with the layer(s) it touches
    (Environment, Knowledge, Feedback, Gates, Authority, Completion, Entropy),
    and ask which topic(s) to extract.
-4. For the chosen topics, settle one document per topic (recommended; combine only on explicit request),
-   each one's `name`, kind (portable recommended), and location
-   before moving to step 3.
+4. For the chosen topics, settle one atomic portable document per topic
+   (recommended; combine only on explicit request),
+   each one's `name` and location before moving to step 3.
 
 ## What stays in and what stays out
 
@@ -29,14 +29,14 @@ Every sentence in a composable component must earn its place for the chosen topi
 
 | Keep | Leave out |
 |---|---|
-| Decisions, reasons, and premises that directly implement the chosen topic | General harness best practices outside the topic (entrypoint budgets, progressive disclosure, container setup, permission defaults) |
+| Decisions, causal reasons, and premises that directly implement the chosen topic | General harness best practices outside the topic (entrypoint budgets, progressive disclosure, container setup, permission defaults) |
 | Examples or approved assets belonging to that topic | Adjacent rules from the same layer (for example: omit branch protection and release rules when the topic is commit messages; omit CI type-checks when the topic is a pre-commit secret scan) |
-| Neutral assumptions where the topic relies on another layer | `Invariants`, `Style`, `File Structure`, and untouched layers (write no "nothing found" section for layers outside the topic) |
+| Neutral assumptions where the topic relies on another layer | Unrequested global rules (invariants, code style, layout) and untouched layers (write no "nothing found" prose for layers outside the topic) |
 | Premises that at least one decision in this component rests on | Unrelated project conditions, clients, hosting platforms, maintenance horizons, or language stacks |
 
 A decision with no visible reason still follows the marking rule
 (confirmed, restated as a premise, or left out in a portable design;
-"reason not recorded" or marked inference in an as-is description).
+"reason not recorded" or marked inference in an as-is report).
 
 ## Neutral cross-layer assumptions
 
@@ -56,11 +56,13 @@ or required status checks on a hosting platform):
 
 State the single-topic boundary in two places:
 
-- **`description`** (after `[HARNESS.md]`):
+- **`description`** (after `[Harness Markdown]`):
   name the single topic, state that the document is a composable component
-  built to combine with other `HARNESS.md` references,
-  and state that all other harness topics and layers are left out.
-- **Introduction** (under the title):
+  built to combine with other Harness Markdown references,
+  state when to open on demand for harness design or audit,
+  and state that routine coding tasks do not load it and all other harness
+  topics are left out.
+- **Introduction**:
   name the single topic covered, explain what it achieves on its own,
   and state explicitly that every other part of a harness
   is left out and undecided here (not absent from the source project).
@@ -72,9 +74,9 @@ Check every draft of a composable component sentence by sentence:
 - No decision, rule, or setting falls outside the chosen topic
   (whether an adjacent rule in a touched layer, or an untouched layer).
 - No general harness best practice was added as background advice.
-- `Invariants`, `Style`, and `File Structure` are absent
-  unless the chosen topic specifically requires one.
-- Every condition in `Context` is cited as a premise
+- Unrequested global rules (invariants, style, layout) are absent
+  unless the chosen topic specifically requires them.
+- Every condition in premises prose is cited as a premise
   by at least one decision in this component.
 - Every dependency on another part of a harness is worded as a neutral assumption.
 - Both `description` and the introduction state the topic and exclusions clearly.

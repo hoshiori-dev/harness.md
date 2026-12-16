@@ -13,17 +13,18 @@ where the agent runs, what it reads, how it checks its work,
 what stops a bad change, and what it may do without asking.
 
 The plugin's subject is the harness, not a document.
-A `HARNESS.md` is the portable form of a harness design.
-It is a special kind of Agent Skill: a directory whose main file is
-`SKILL.md`, with a marker that says it is a harness design
-and room for scripts and other assets.
-The plugin reads one as a reference, writes one when you want a design
+Harness Markdown (`HARNESS.md`) is the portable form of a harness design.
+It is a standalone report format compatible with Agent Skills directory
+and frontmatter rules: a directory whose main file is `SKILL.md`,
+with a two-part type marker that separates it from operational skills
+and room for reference scripts and other assets.
+The plugin reads one as reference data, writes one when you want a design
 to share or keep, and never requires your project to have one.
 
-You don't need the plugin to use a `HARNESS.md`.
+You don't need the plugin to use Harness Markdown.
 The format is designed so that an agent with nothing installed
-can read one and work from it;
-see [Using a HARNESS.md without the plugin](without-plugin/).
+can read a document and work from it;
+see [Using Harness Markdown without the plugin](without-plugin/).
 What the plugin adds is a way of deciding things with you step by step,
 a validator for the format, and seven builder skills.
 A harness has seven layers (Environment, Knowledge,
@@ -66,15 +67,15 @@ your project needs no Python setup of its own.
 
 Four skills are entries. They run only when you ask for them by name.
 
-| Your situation                                                          | Run                                                         |
-| ----------------------------------------------------------------------- | ----------------------------------------------------------- |
-| A project with no harness yet, new or with years of history             | `harness-create`                                            |
-| The same, and you have a design from the hub or another team to draw on | `harness-create` with its address or path                   |
-| A harness that agents struggle in, or one thing that keeps going wrong  | `harness-improve`                                           |
-| You only want to know what is wrong                                     | `harness-improve`, and stop at the report                   |
-| A prototype that is turning into a product                              | `harness-improve`                                           |
-| You want your project's design written down, to share it or to keep it  | `harness-distill`                                           |
-| You want a harness like the one another project has                     | `harness-adopt`, then `harness-create` or `harness-improve` |
+| Your situation                                                              | Run                                                         |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| A project with no harness yet, new or with years of history                 | `harness-create`                                            |
+| The same, and you have a design from the hub or another team to draw on     | `harness-create` with its address or path                   |
+| A harness that agents struggle in, or one thing that keeps going wrong      | `harness-improve`                                           |
+| You only want to know what is wrong                                         | `harness-improve`, and stop at the report                   |
+| A prototype that is turning into a product                                  | `harness-improve`                                           |
+| You want your project's design written down to share or keep as a reference | `harness-distill`                                           |
+| You want a harness like the one another project has                         | `harness-adopt`, then `harness-create` or `harness-improve` |
 
 [The four entries](workflows/) describes each one
 and how they decide things with you.

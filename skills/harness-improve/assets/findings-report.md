@@ -5,7 +5,7 @@ Analysed: {{DATE}}. Nothing was changed. <!-- # CONFIGURE: {{DATE}}: the absolut
 ## What was analysed
 
 - Request: {{REQUEST}} <!-- # CONFIGURE: {{REQUEST}}: the user's words at invocation, or "none"; add "report only" when asked. -->
-- Anchor document: {{ANCHOR}} <!-- # CONFIGURE: {{ANCHOR}}: "<directory>, named by <entrypoint>:<line>; validated with <command or by reading>", "none", or "asked: marked documents <directories>, none named by an entrypoint". -->
+- Harness decisions record: {{DECISIONS_RECORD}} <!-- # CONFIGURE: {{DECISIONS_RECORD}}: "AGENTS.md + .agents/knowledge/harness-decisions.md", "AGENTS.md only (single-file harness)", or "none". -->
 - Self-check: {{SELF_CHECK}} <!-- # CONFIGURE: {{SELF_CHECK}}: the command run and its output quoted, or "the project has none". -->
 - Layers analysed without a builder: {{GAPS}} <!-- # CONFIGURE: {{GAPS}}: layer names, or "none". -->
 
@@ -43,14 +43,14 @@ thick (enforced by a machine). All thicknesses below are observed.
 
 ## Findings
 
-<!-- # CONFIGURE: one group per heading, in this order: Anchor document, Environment, Knowledge, Feedback, Gates, Authority, Completion, Entropy, Across layers. Within a group, most severe first. Delete a group with no finding. -->
+<!-- # CONFIGURE: one group per heading, in this order: Environment, Knowledge, Feedback, Gates, Authority, Completion, Entropy, Across layers. Within a group, most severe first. Delete a group with no finding. -->
 
 ### {{GROUP}} <!-- # CONFIGURE: {{GROUP}}: the group name. -->
 
 - **F{{N}}. {{SEVERITY}}, {{CLASS}}**: {{WHAT}} <!-- # CONFIGURE: {{N}}: a number unique in the report; {{SEVERITY}}: high, medium, or low; {{CLASS}}: stale, duplicated, contradictory, invisible, missing, or excessive; {{WHAT}}: what is wrong, in one sentence. -->
   - Evidence: {{EVIDENCE}} <!-- # CONFIGURE: {{EVIDENCE}}: every `path:line`, or the command and its output. -->
   - Source of truth: {{SOURCE}} <!-- # CONFIGURE: {{SOURCE}}: the file or tool that decides; for two statements of intent: "the user decides", with the recommended side and why. -->
-  - Proposed disposition: {{DISPOSITION}} <!-- # CONFIGURE: {{DISPOSITION}}: update, reconnect, move, merge, split, thin, remove, or build, and the change in one line; with an anchor document, which side changes. -->
+  - Proposed disposition: {{DISPOSITION}} <!-- # CONFIGURE: {{DISPOSITION}}: update, reconnect, move, merge, split, thin, remove, or build, and the change in one line. -->
 
 ## Questions
 
@@ -65,7 +65,7 @@ thick (enforced by a machine). All thicknesses below are observed.
 
 ## References
 
-### {{REFERENCE}} <!-- # CONFIGURE: {{REFERENCE}}: the path as given, or the directory of a marked document found in the project that is not its anchor document; delete this section when no reference was given or found. -->
+### {{REFERENCE}} <!-- # CONFIGURE: {{REFERENCE}}: the path as given, or the directory of any marked Harness Markdown document found in the project; delete this section when no reference was given or found. -->
 
 - Decides: {{DECISIONS}} <!-- # CONFIGURE: {{DECISIONS}}: by layer, a line or two each. -->
 - Premises that differ here: {{PREMISES}} <!-- # CONFIGURE: {{PREMISES}}: each differing condition and the decisions that rest on it, or "none found". -->

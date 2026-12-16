@@ -1,6 +1,6 @@
 # Authority Policy Decisions
 
-Read when running step 2 (decide mode) or auditing without an anchor document:
+Read when running step 2 (decide mode) or auditing without recorded policy or premises:
 this file holds the layer's thickness table and its eleven policy decisions.
 
 ## Thickness

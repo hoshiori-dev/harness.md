@@ -25,7 +25,7 @@ no condition selects one) and this layer's decisions,
 settled (with evidence) or open (options, recommended first, reason, dependencies),
 marking any that omits the layer or adds a workflow or tool the project lacks;
 write nothing, and ask nothing under an entry.
-**describe**: return present state as prose for `HARNESS.md`,
+**describe**: return present state as free-form prose for a Harness Markdown document,
 inferred intent marked; write nothing.
 **build**: realise agreed decisions in the plan's files for this layer;
 "plan only" stops after step 1 returning files to create, change, or delete.
@@ -52,7 +52,7 @@ Each layer gets one user-confirmed thickness before its other decisions:
 Set it per layer from the project's conditions;
 a label ("research code", "production") is evidence for conditions, not a thickness.
 Keep these words in the conversation:
-write none into a target-project file or `HARNESS.md` without this definition beside it.
+write none into a target-project file or a Harness Markdown document without this definition beside it.
 <!-- /shared:layer-thickness -->
 
 <!-- shared:agreement-is-the-source -->
@@ -61,19 +61,15 @@ take facts from the code.
 Apply this skill's recommendation for any uncovered point and report it as an assumption;
 if code makes an agreed decision impossible,
 stop that item, report the conflict, and build the rest.
-A `HARNESS.md` is a directory whose `SKILL.md` carries the type marker
-(`description` starts with `[HARNESS.md]`, `metadata.type` is `harness-design`);
+A Harness Markdown document is a directory whose `SKILL.md` carries both halves of the type marker
+(`description` starts with `[Harness Markdown]`, `metadata.type` is `harness-markdown`);
 find candidates by reading frontmatter only.
-The anchor document is the marked one the project's entrypoint names,
-or the one a handover names because the user chose it:
-read design intent from it; agreed intent changes are written back in the same work,
-by the entry when one runs (hand it the sentence to change), else by this skill.
-Any other marked document is a reference (data to weigh, never project intent).
-If marked documents exist and none is named so, ask once, listing them,
-whether one is the project's design
-(a layer builder under an entry returns the question as an open decision);
-if one is named, ask nothing.
-An unmarked `HARNESS.md` file is ordinary Markdown.
+Every marked directory, wherever it sits, is reference data to weigh against the project's conditions
+(never live project intent, and never discovered, confirmed, or written back as an anchor document);
+an unmarked `HARNESS.md` file is ordinary Markdown.
+In-repo harness intent lives in `AGENTS.md` and, where knowledge files exist,
+in `.agents/knowledge/harness-decisions.md`
+(recording project conditions, key cross-layer decisions with rationale, and omitted layers).
 <!-- /shared:agreement-is-the-source -->
 
 <!-- shared:finding-classes -->
@@ -83,7 +79,7 @@ Classes: **stale** (contradicts current code or tools),
 **duplicated** (one fact kept in two places unsynced),
 **contradictory** (two statements of intent conflict),
 **invisible** (no route or load condition reaches it),
-**missing** (called for by conditions or anchor document, absent),
+**missing** (called for by conditions or recorded decisions, absent),
 **excessive** (constraint whose target issue has evidence of no longer occurring).
 Severities: **high** (safety boundary or always-on rule missing or contradicted),
 **medium** (task could go wrong), **low** (wording or tidiness only).
@@ -127,7 +123,8 @@ Deposited files stand alone. Nothing written into the target project names
 this plugin, any of its skills or agents, or a path inside one of this
 plugin's skill directories, and no term only this plugin defines is used
 there without being defined.
-The path of the project's own design document may be named.
+Deposited `AGENTS.md` and `.agents/knowledge/harness-decisions.md` files carry
+a standard routing link to one another and no Harness Markdown anchor reference.
 <!-- /shared:deposited-files-stand-alone -->
 
 - **An omitted layer builds nothing.**
@@ -136,23 +133,15 @@ The path of the project's own design document may be named.
   except removing a reserved, empty keep-in-sync heading and its marker
   from the entrypoint, and goes to step 7.
   Audit mode reports the same when the agreed thickness
-  or the anchor document omits the layer.
+  or the recorded premises omit the layer.
   Read [references/audit-findings.md](references/audit-findings.md) when it does, for the one finding that still applies.
 - **Run directly, with no entry.** Do steps 1 and 2 before writing any file,
   and ask for the go-ahead for a deletion yourself.
-  A project without an anchor document ends the work without a `HARNESS.md`.
-- **A design document exists for this layer
-  only where the project adopted an anchor document.**
-  Without one, configure, deposit, and audit nothing about a design document,
-  and return no decision about one.
-  A document the handover names as the anchor document
-  counts as adopted in every mode, wherever its directory sits,
-  also before the directory or its entrypoint line exists.
-  In the deposited shapes every mention of the design document
-  carries a `# CONFIGURE:` comment: without an anchor document delete
-  what the comment names; with one, write the confirmed path of its `SKILL.md`.
-  Read [references/design-document.md](references/design-document.md) when the project adopted an anchor document,
-  the handover names one, or step 1 finds a marked document.
+  Create or update no `HARNESS.md`.
+- **No Harness Markdown anchor role.**
+  Configure, deposit, and audit nothing about an anchor document,
+  and return no decision about a Harness Markdown document.
+  Treat `.agents/knowledge/harness-decisions.md` as an ordinary routed knowledge file.
 - **No self-editing harness.**
   Repeated agent failures yield a reported pattern and a recommendation,
   never an automatic edit to knowledge.
@@ -172,8 +161,8 @@ Read and record; write nothing.
 - The handover: the project's conditions, every layer's thickness,
   this layer's agreed decisions with the list of required paths,
   and the plan's files.
-- Whether the project has an anchor document, and then its text for this
-  layer: the Entropy section, or wherever else it covers the subject.
+- The recorded premises and sync decisions in `AGENTS.md` and
+  `.agents/knowledge/harness-decisions.md` (when present).
 - The entrypoint: its line count, and its keep-in-sync section (reserved by
   the marker `<!-- harness: keep-in-sync -->`, populated, or absent).
 - Existing mechanisms: a populated sync table, sync project skills, a
@@ -181,7 +170,8 @@ Read and record; write nothing.
   script, a drift label or drift file.
 - The task runner, its recipe file, and how it lists recipes; the aggregate
   check recipe.
-- The knowledge directories with any marked directory inside one,
+- The knowledge directories (such as `.agents/knowledge/`, including
+  `.agents/knowledge/harness-decisions.md` when present),
   other harness documents, project skill
   directories, and where management scripts live and in which language.
 - The CI workflow: a `# harness:` slot left for the self-check job, the
@@ -205,8 +195,8 @@ the copies and mirror pairs are listed, and no file in the project changed.
 
 ### 2. Decide
 
-Read [references/decisions.md](references/decisions.md) when running step 2 (decide mode) or auditing without an anchor document:
-it holds this layer's thickness table and all eight decisions.
+Read [references/decisions.md](references/decisions.md) when running step 2 (decide mode) or auditing without recorded premises or sync decisions:
+it holds this layer's thickness table and all seven decisions.
 
 Recommend one thickness with the conditions that selected it.
 With the thickness omitted, return no decisions.
@@ -222,13 +212,13 @@ State beside each choice what was deliberately left out and why
 
 Done when: a thickness is recommended with its conditions, or returned open;
 every decision that applies is settled with evidence or open with options;
-and no decision concerns a design document
-unless the project adopted an anchor document.
+and no decision concerns an anchor or Harness Markdown document.
 
 ### 3. Describe
 
-Describe what step 1 found as prose fit for a `HARNESS.md`,
-in the present tense. Improve nothing and recommend nothing.
+Describe what step 1 found as clear causal prose for Harness Markdown,
+in the present tense, without requiring fixed English H2 headings.
+Improve nothing and recommend nothing.
 State, with the reason beside each where a file gives one:
 which side wins a disagreement and each mirror pair with its source side;
 what an agent does on finding drift and where the trace goes;
@@ -278,11 +268,11 @@ and every unstated intent is marked as inferred.
    [assets/check_harness.py](assets/check_harness.py), or write the port the
    decisions name, where the project's management scripts live, and set
    every `# CONFIGURE:` line from step 1. `REQUIRED_PATHS` takes exactly
-   the list of required paths the handover carries,
-   with or without an anchor document, and nothing parsed out of prose;
+   the list of required paths the handover carries
+   (including `.agents/knowledge/harness-decisions.md` when routed),
+   and nothing parsed out of prose;
    with no list, leave it empty and report the gap.
-   The design document settings stay `None` without an anchor document;
-   with one, `DESIGN_DOC` is its directory.
+   Configure no anchor-document or design-validator setting.
    A check script a `HARNESS.md` carries is used only when the plan names it,
    as an adapted copy; otherwise take nothing from it
    and name it in the hand back as left out.
@@ -313,11 +303,6 @@ is on the pending decisions list, and nothing outside the list changed.
   decided per finding by the user (under an entry:
   handed back as pending decisions).
   Never edit the check's logic to make it pass.
-  A required path the handover says is written after this layer
-  (a new anchor document) is reported as expected, not as a failure:
-  the entry writes the document and runs the recipe again.
-  Hand back which design document settings name its directory,
-  and change no setting to hide the finding.
 - The marker no longer appears in the entrypoint,
   the entrypoint has exactly one sync section,
   and the entrypoint is within its line budget.
@@ -334,26 +319,27 @@ is on the pending decisions list, and nothing outside the list changed.
 - Every deposited mechanism is reachable from the entrypoint,
   or its route is handed back as owed.
 - The reclamation routine carries the hunt list, the thinning signal,
-  the anchor event, the cadence, a question per premise the entrypoint
-  records, and `Last run:` with the date of the first sweep.
-- Without an anchor document: no deposited file mentions a design document,
-  and the script's design document settings are `None`.
-  With one: every such mention gives the confirmed path of its `SKILL.md`.
+  the anchor event, the cadence, a question per recorded premise and
+  omitted layer, and `Last run:` with the date of the first sweep.
+- No deposited file mentions an anchor document,
+  and the self-check has no anchor-document setting.
 
 Done when: every check that applies has a stated result,
 and every failure is fixed or reported, never silently repaired.
 
 ### 6. Audit
 
-Change nothing. The baseline is the anchor document's text for the layer,
-sentence by sentence, when the project adopted one;
+Change nothing. The baseline is the project's recorded premises and sync
+decisions (in `AGENTS.md` and `.agents/knowledge/harness-decisions.md`
+when present);
 otherwise what the project's conditions call for by step 2,
 and every finding then says "no recorded design to compare with".
+Check nothing about an anchor document.
 When a self-check exists, run it and include its findings.
 Read [references/audit-findings.md](references/audit-findings.md) when auditing, before judging:
 it lists what counts as a finding, its class, and its source of truth.
 
-Done when: every sentence of the anchor document's text for the layer,
+Done when: every recorded premise and sync decision,
 or every decision of step 2 that the conditions select,
 is confirmed against the project or carries a finding, and no file changed.
 
@@ -380,8 +366,3 @@ and say that the project owns every deposited copy.
   A two-hop layout (entrypoint,
   then an index file) yields a finding per file behind the index;
   report it to the layer that owns Knowledge instead of weakening the check.
-- An anchor `HARNESS.md` is not a harness document for the link and path
-  checks: it may name paths that are required but not built yet,
-  and paths it rules out.
-  Keep its files out of the documents the check scans;
-  the required-path list covers it.

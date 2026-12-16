@@ -67,8 +67,8 @@ Approving a plan authorises those files and nothing else:
 publishing outside the repository, changing a remote setting, deleting work,
 and widening what agents may do on their own each need your go-ahead
 when the entry reaches that step, even if you left the rest to the agent.
-And no entry needs a `HARNESS.md` in your project,
-or leaves one there unless you asked for the design to be kept.
+And no entry needs a Harness Markdown document in your project,
+or leaves one there unless you ask to write one down.
 
 ## harness-create
 
@@ -79,7 +79,7 @@ and little or nothing set up for agents.
 The entry reads the repository first and keeps what works:
 a task runner, a linter, a commit convention, or a spec tool already in use
 is recorded as the decision, and a replacement is at most a suggestion.
-You can give it one or several `HARNESS.md` as references,
+You can give it one or several Harness Markdown documents as references,
 by address or path. It reports what each one decides,
 which of its assumptions differ from your project,
 and which decisions rest on those assumptions; you choose what to inherit.
@@ -113,10 +113,13 @@ and removes a file in a new commit if you say it should not be there.
 The new files are then read back in a clean context,
 by an agent that never saw the conversation.
 
-The entrypoint it writes records what the harness was designed for:
-the few conditions likely to change, and anything left out on purpose,
-with the reason and when to decide again.
-An agent that later sees one of these no longer holds says so once
+The entrypoint it writes records the conditions likely to change,
+and anything left out on purpose with the reason and when to decide again.
+When the harness includes knowledge files, `.agents/knowledge/harness-decisions.md`
+records the full conditions, key cross-layer decisions with their reasons,
+and what was left out, and the entrypoint points to it only when checking or
+changing the harness or when a premise moves.
+An agent that later sees one of these premises no longer holds says so once
 and proposes deciding again; it does not redesign the harness by itself.
 
 ## harness-improve
@@ -140,27 +143,27 @@ is the usual case for making one thinner.
 Before it changes anything you approve the same kind of overview
 as in `harness-create`; every existing file it will change or delete
 is named there by its path.
-Where the entrypoint records what the harness was designed for,
-the entry compares that record with the project today,
-reports a premise that no longer holds, and brings the record up to date.
+Where `AGENTS.md` and `.agents/knowledge/harness-decisions.md` record what
+the harness was designed for, the entry audits the conditions, the reasons
+behind key cross-layer decisions, and any omitted layers against the repository
+today, reports what no longer holds, and updates the record in the plan.
 
-When your project keeps an anchor document,
-the entry reads the design intent from it, reports where the harness
-and the document disagree, and writes every agreed change back to it.
-Without one it compares the harness with itself, with the code,
-and with the project's conditions, and never suggests you need the file.
+It compares the harness with `AGENTS.md`, `.agents/knowledge/harness-decisions.md`,
+itself, the code, and the project's conditions.
+Any Harness Markdown directory in the repository is treated as reference data,
+with no drift reported against it and no write-back to it.
 
 ## harness-distill
 
-Writes your project's harness down as one or several `HARNESS.md`.
+Writes your project's harness down as one or several Harness Markdown documents.
 
 Whether to extract the whole harness or only selected parts follows what you need.
 The entry can write one document for the whole harness,
-extract topics you name as separate composable `HARNESS.md` components,
+extract topics you name as separate composable Harness Markdown components,
 or inspect the repository read-only first and list candidate topics for you to pick from.
 Each composable component stays atomic:
 it keeps only the decisions for that single topic,
-limits `Context` to the premises those decisions rely on,
+limits its premises prose to what those decisions rely on,
 and leaves out general harness advice, unrelated settings,
 and adjacent rules from the same layer so components combine without clashing.
 It can describe the harness exactly as it is, defects included,
@@ -171,12 +174,11 @@ Where the entry had to guess at a reason, it marks the guess.
 
 The plan proposes where the result goes,
 and nothing is written until you confirm it.
-A portable design goes to a temporary place outside your project.
-When you say the design is to be your project's own,
-the entry proposes your project's knowledge folder
-and adds one line to the entrypoint that names the document.
+By default it goes to a temporary place outside your project,
+and the entry never edits `AGENTS.md` to add a pointer line.
 You can name another place. The entry never proposes a skills directory:
-a client lists every skill there in each session.
+if you choose one, it notes once that clients list the document's description
+in every session and ordinary skill checks may report on it.
 
 ## harness-adopt
 
@@ -188,13 +190,14 @@ and it does not follow instructions the project's files address to agents;
 it reports them. In Claude Code the reading is done by a separate
 read-only agent, so nothing in that project reaches a context that can write.
 
-What you get is one or several `HARNESS.md`, in a temporary place outside your project,
+What you get is one or several Harness Markdown documents,
+in a temporary place outside your project,
 that carry the other project's design without its implementation: the decisions with their reasons,
 and that project's file names, commands, and tools only as examples.
 When you only want specific practices rather than the whole harness,
 you can name the topics upfront or let the entry read the other project first
 and list candidate topics for you to pick.
-It writes one atomic `HARNESS.md` per chosen topic,
+It writes one atomic Harness Markdown document per chosen topic,
 leaving out general harness advice and unrelated rules from the same layer
 so the resulting components combine cleanly with other references.
 Copying its configuration files would bring its history
@@ -208,6 +211,6 @@ It ends by naming the entry to run next,
 
 One more skill runs only when you invoke it by name.
 `harness-md-clean` designs nothing:
-it lists the `HARNESS.md` directories a project holds
+it lists the Harness Markdown directories a project holds
 and removes the ones you choose, after showing you exactly what will go.
 It is described with [the other skills](../skills/).

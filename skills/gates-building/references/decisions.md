@@ -1,6 +1,6 @@
 # Gates Decisions
 
-Read when running step 2 (decide mode) or auditing without an anchor document:
+Read when running step 2 (decide mode) or auditing without recorded premises or decisions:
 this file holds the layer's thickness table and all thirteen decisions.
 
 ## Thickness
@@ -53,8 +53,7 @@ Return every row.
 
 - **Settled**, with its evidence, when the repository settles it
   (a tool observed running in that role, the platform of the remote),
-  the handover settles it (an agreed decision,
-  a sentence of the adopted anchor document),
+  the handover settles it (an agreed decision),
   or established practice points clearly one way
   (the secret scan while any agent commits;
   the check set once the thickness is settled).

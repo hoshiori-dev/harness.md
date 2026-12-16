@@ -26,12 +26,7 @@ Walk the entrypoint, every knowledge file, every project skill, and the open
 4. Find content no pointer from the entrypoint reaches.
 5. Find triggers whose subject moved or vanished.
 6. Find over-thick constraints: what the constraint blocks no longer occurs.
-7. Read the design document, `.agents/knowledge/harness-design/SKILL.md` and the files it relies on, section by section against the harness, and run no file it carries: <!-- # CONFIGURE: the confirmed path of the `SKILL.md` of the project's anchor document; delete the whole of item 7 when the project has no anchor document. -->
-   a harness file that departs from a section's intent is fixed, or the
-   design document is changed first; a sentence of the design document the
-   code shows to be false as a fact is corrected; its Context section is
-   rewritten when the project's situation changed.
-8. The premises: answer each question below from what the repository and the team show today. <!-- # CONFIGURE: keep item 8 only when the entrypoint records the premises the harness was designed for; one question per recorded premise and per part left out on purpose, in the entrypoint's words; delete the whole item otherwise; renumber the items when one was deleted. -->
+7. The premises: answer each question below from what the repository and the team show today. <!-- # CONFIGURE: keep item 7 only when the entrypoint or `.agents/knowledge/harness-decisions.md` records the premises the harness was designed for; one question per recorded premise and per part left out on purpose; delete the whole item otherwise. -->
    - Does "{{PREMISE}}" still hold? <!-- # CONFIGURE: one line per recorded premise and per left-out part. -->
 
    One that no longer holds is reported to the user with the proposal to decide
@@ -45,7 +40,6 @@ with its evidence. Thin only after the user approves the finding
 and its evidence; delete only on current,
 unambiguous evidence (a path that does not exist,
 a command that fails) or the user's approval; otherwise report.
-A change to what the design document intends is the user's decision. <!-- # CONFIGURE: delete this sentence when the project has no anchor document. -->
 A run prompted by repeated agent failures reports the pattern
 and a recommendation and edits nothing on that basis alone.
 

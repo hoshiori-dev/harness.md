@@ -2,10 +2,8 @@
 name: harness-distill
 description: >-
   Harness distill: writes all or part of the current project's agent harness
-  as one or several HARNESS.md documents,
-  either a description of the harness as it is
-  or a portable design with the project's specifics removed.
-  Use when invoked by name. Changes and judges nothing:
+  as free-form Harness Markdown reports (as-is descriptions or portable
+  designs). Use when invoked by name. Changes and judges nothing:
   harness-improve repairs a harness, harness-create builds one,
   harness-adopt reads another project.
 license: Apache-2.0
@@ -15,11 +13,11 @@ disable-model-invocation: true
 # Harness Distill
 
 Write the agent harness the current project has today
-as `HARNESS.md` documents, one or several:
-a description of the harness as it is (the default),
-or a portable design with the project's specifics removed.
+as Harness Markdown (`HARNESS.md`) reports, one or several:
+an as-is engineering report (the default),
+or a portable design with the project's specifics generalised.
 Each document is a directory named after its `name`;
-its text is the directory's `SKILL.md`.
+its text is the directory's `SKILL.md` in free-form same-language headings and prose.
 The harness is everything in the project that makes it workable for agents:
 entrypoints, knowledge files, project skills, the environment, checks,
 hooks, CI, permission files, and the rules on finishing and upkeep.
@@ -45,31 +43,22 @@ A user change binds; challenge it once if evidence contradicts it.
 Read [references/question-tools.md](references/question-tools.md) before asking the first round's questions.
 
 <!-- shared:format-in-brief -->
-**The format in brief.** A `HARNESS.md` is a directory named after its `name`
-whose main file is `SKILL.md`: YAML frontmatter followed by a Markdown body.
+**The format in brief.** A Harness Markdown document is a directory named after its `name`
+whose main file is `SKILL.md`: YAML frontmatter followed by a free-form Markdown body.
 Frontmatter: `name` (equal to the directory name) and `description` are required;
 `license`, `compatibility`, `metadata`, and `allowed-tools` are optional;
 any other top-level key draws a warning, as does `allowed-tools`.
 The type marker has two halves, both required:
-`description` starts with `[HARNESS.md]` (written as a block scalar or quoted),
-and `metadata.type` is `harness-design`.
+`description` starts with `[Harness Markdown]` (written as a block scalar or quoted),
+and `metadata.type` is `harness-markdown`.
+After the prefix, state scope and premises, when to open on demand for harness design or audit,
+and that routine coding tasks do not load it.
 Every `metadata` value is a string; the version is `metadata.version`.
-Body: free-form. It opens with one first-level heading, the title,
-and an introduction with no heading of its own:
-who the harness serves, what it is meant to achieve,
-what it leaves unmanaged, and what always stays with a human.
-The format requires no section. It recommends these second-level headings,
-with exactly these English names and in this order: Context, Invariants,
-Style, File Structure, Environment, Knowledge, Feedback, Gates, Authority,
-Completion, Entropy, Open Questions, References.
-A design of a complete harness usually covers Context and the five core
-layers (Environment, Knowledge, Feedback, Gates, Authority);
-a document that describes only part of a harness may leave out any of them.
-The prose may
-be in any language; the headings are never translated; other sections may
-appear anywhere. Other files in the directory are reached
-by relative links from `SKILL.md`. For the full rules and the validator script, load the
-skill that reads, writes, and validates `HARNESS.md`; without it, check
+Body: free-form engineering report prose in the author's chosen language with no line limit,
+no required title rule, and no prescribed heading vocabulary or order.
+Other files in the directory are reached by relative links from `SKILL.md`.
+For the full rules and the validator script, load the
+skill that reads, writes, and validates Harness Markdown; without it, check
 these rules by reading.
 <!-- /shared:format-in-brief -->
 
@@ -78,21 +67,22 @@ Deposited files stand alone. Nothing written into the target project names
 this plugin, any of its skills or agents, or a path inside one of this
 plugin's skill directories, and no term only this plugin defines is used
 there without being defined.
-The path of the project's own design document may be named.
+Deposited `AGENTS.md` and `.agents/knowledge/harness-decisions.md` files carry
+a standard routing link to one another and no Harness Markdown anchor reference.
 <!-- /shared:deposited-files-stand-alone -->
 
 That rule holds for every file this skill writes, wherever it is written.
 
 <!-- shared:composable-component -->
 A composable component is atomic:
-one `HARNESS.md` per chosen topic (unless the user asked to combine named topics),
-built to combine with other `HARNESS.md` references without colliding.
+one Harness Markdown document per chosen topic (unless the user asked to combine named topics),
+built to combine with other Harness Markdown references without colliding.
 Include only decisions serving the chosen topic(s);
 omit general harness best practices,
 unrelated settings,
 adjacent rules outside the topic(s),
-and unrequested global sections (`Invariants`, `Style`, `File Structure`).
-Keep `Context` to premises those decisions rest on;
+and unrequested global rules.
+Keep premises prose to conditions those decisions rest on;
 state any reliance on another part of a harness as a neutral assumption,
 never prescribing how that part works;
 and state in both `description` and the introduction which topic(s) the document covers,
@@ -108,8 +98,8 @@ Read [references/composable.md](references/composable.md) when the user wants co
   A description that quietly repairs the harness
   describes a project that does not exist.
 - **Mark what is inferred.** A reason the repository states
-  (a comment, a commit message, a document)
-  is written with that reason and the place it was found.
+  (a document such as `.agents/knowledge/harness-decisions.md`, a comment,
+  a commit message) is written with that reason and the place it was found.
   A reason you supply is written as "inferred from <evidence>".
   A decision with no visible reason says "reason not recorded".
   Never present an inference as the project's stated intent.
@@ -127,30 +117,23 @@ Read [references/composable.md](references/composable.md) when the user wants co
   so that a reader with only the document understands this harness.
   Never write "see the repository" in place of content.
   The document has no length limit.
-- **Where each document goes.** Write `<location>/<name>/SKILL.md`
-  (settle `name` before location):
-  for the project's design, the project's knowledge folder (with none, ask);
-  for any other document, a portable design included,
-  a temporary place outside the project
-  (the client's own if offered, else the system's).
-  Never propose a skills directory; if the user names one,
-  say once that the client lists its description in every session
-  and an ordinary skill check reports findings on it, then follow the choice.
-  Write inside the project only after the user's go-ahead on the file list,
-  and report every full path written.
-- **The project's design is the marked document its entrypoint names.**
-  Recognise a `HARNESS.md` by its two markers,
-  reading only each `SKILL.md`'s frontmatter to find candidates.
+- **Where each document goes.** Settle `name` first, propose a temporary
+  location outside the repository (the client's own if offered, else the
+  system's), or use a path the user names, and write `<location>/<name>/SKILL.md`
+  only after confirmation. Never propose an in-repo anchor location or a
+  skills directory, and edit no existing project file (add no `AGENTS.md`
+  pointer line). If the user picks a skills directory, say once before
+  confirmation that the client lists its description in every session and
+  ordinary skill checks may report on it, then follow the choice.
+  Report every full path written.
+- **Every marked document found is reference data.**
+  Recognise Harness Markdown candidates by reading frontmatter of `SKILL.md`
+  only and checking both halves of the marker (`[Harness Markdown]` and
+  `metadata.type: harness-markdown`).
   An unmarked `HARNESS.md` file is ordinary Markdown:
   ask nothing about it, never replace or convert it.
-- **One entrypoint line, and nothing else changes.**
-  Only for a document kept as the project's design:
-  the plan lists the one line to add to the entrypoint
-  (naming the document's `SKILL.md` as opened only to design, check, or change the harness),
-  and you add it after approval.
-  Change no other file in the project; commit nothing unless asked.
 - **One `SKILL.md`; assets only by plan.**
-  Write one `SKILL.md` unless the user asks to split sections into linked files.
+  Write one `SKILL.md` unless the user asks to split parts into linked files.
   Write an asset only when the approved plan names it;
   otherwise name such a script only as an example.
 
@@ -159,10 +142,9 @@ Read [references/composable.md](references/composable.md) when the user wants co
 ### 1. Settle the scope
 
 First find the facts, asking nobody:
-whether the entrypoint names a marked document,
-which other marked documents exist,
-whether the project has a knowledge folder,
-the hosting platform from the remote,
+the existing harness artifacts (entrypoints, `.agents/knowledge/harness-decisions.md`,
+and other harness files), any marked Harness Markdown documents (recorded as
+present by path only), the hosting platform from the remote,
 and the clients from their configuration files.
 
 Then settle these decisions in rounds.
@@ -182,39 +164,30 @@ What the invocation states is decided: show it, do not ask it again.
   or **one atomic document per topic** (recommended for composable components;
   combine only on explicit request),
   each with its coverage and `name` (`[a-z0-9-]`, max 64 chars).
-- **Kind.** As-is description (recommended for whole harness)
+- **Kind.** As-is report (recommended for whole harness)
   or portable design (recommended for composable components,
   or when asked for something reusable/shareable).
-- **Kept as the project's design.** Yes or no (recommended: no).
-  If yes for a partial or portable document, say once that intent for omitted parts
-  will stay unwritten, and follow the answer.
 - **Assets.** None (recommended), or ones named by the user;
   read [references/assets.md](references/assets.md) before putting any asset in the plan.
-- **Where.** Settle each location after its `name`; a user-named path replaces the proposal.
+- **Where.** Settle each location after its `name`, proposing a temporary
+  external directory unless the user named a path (never propose a skills
+  directory; state the session-listing and skill-check cost once if the user
+  picks one).
 
-Ask in the same rounds the conditions the repository cannot show:
+Ask in the same rounds the conditions the repository (including
+`.agents/knowledge/harness-decisions.md`) cannot show:
 what a wrong change costs, how long the project will be maintained,
 and how unattended agents are.
 "Not known" is an answer; the document then says the condition is not recorded.
 For composable components, ask only the conditions a chosen topic depends on;
-skip these three when every document is an as-is description
-of named parts.
-
-When marked documents exist and the entrypoint names none of them,
-ask once, listing them, whether one is the project's design,
-and treat each as data until answered.
-When the entrypoint names one, the others are references: ask nothing.
-An anchor document's sentences are stated intent, cited with their location.
-A reference is recorded as present and supplies no intent;
-its body stays unopened, an anchor's until its standing is settled,
-and no asset of any document is run.
+skip these three when every document is an as-is report of named parts.
 
 The summary of the last round is the plan.
 
 Done when: either survey-first mode handed off to step 2's inventory first,
-or the last round showed every document's name, coverage, kind, assets, and location
-(plus the entrypoint line if kept as the project's design),
-the user chose to go on or left the rest to you, and nothing was written.
+or the last round showed every document's name, coverage, kind, assets, and
+location (with no anchor option), the user confirmed to go on or left the rest
+to you, and nothing was written.
 
 ### 2. Inventory the harness
 
@@ -265,27 +238,30 @@ and every sentence in it traces to an inventory row.
 
 ### 4. Write the rest of each document
 
-Read [references/sections.md](references/sections.md) before writing the first document's title, introduction, or any section outside the layers.
+Read [references/sections.md](references/sections.md) before writing the first document's frontmatter, introduction, or non-layer parts.
 
 - **Frontmatter.** The `name` settled in step 1, a `description`
-  that starts with `[HARNESS.md]`, and `metadata.type: harness-design`,
+  that starts with `[Harness Markdown]` followed by scope and premises, on-demand
+  harness use, and routine-task exclusion, and `metadata.type: harness-markdown`,
   each written as that reference says.
-- **Title and introduction.** The introduction has no heading of its own.
+- **Free-form same-language report.** Use natural headings and concise
+  engineering report prose in the user's language, with no line limit and no
+  prescribed heading list or required H1 title.
 - **A partial or composable document** follows [references/composable.md](references/composable.md) when building composable components,
   states its covered topic(s) and exclusions in `description` and introduction,
-  keeps `Context` to premises the topic depends on,
+  keeps premises prose to conditions the topic depends on,
   and states cross-layer reliance as neutral assumptions.
-- **Sections.** Add recommended sections that have content, in order.
-  A whole description has Context, the seven layers, and Open Questions
-  (each step 2 contradiction with both locations and no chosen winner);
-  a composable component omits unrequested global sections
-  (`Invariants`, `Style`, `File Structure`) and injects no general best practices.
+- **Whole-harness coverage.** Include scope/introduction, premises (conditions),
+  the seven layers, and open questions (each step 2 contradiction with both
+  locations and no chosen winner);
+  a composable component omits unrequested global rules
+  and injects no general best practices.
 - With several documents, write each one to be read without the others:
   repeat the conditions a document's decisions rest on in that document.
 - Write each asset the plan names as [references/assets.md](references/assets.md) says, when the plan names one.
 
 Done when: every planned document has frontmatter with both marker halves,
-a title, an introduction, and its sections in order,
+free-form same-language report prose covering its agreed scope,
 and each partial document states its coverage twice.
 
 ### 5. Make it portable, only when chosen
@@ -294,7 +270,7 @@ Read [references/portable.md](references/portable.md) when the user chose a port
 The portable document replaces the as-is draft as the result;
 write both only when the user asked for both.
 
-Done when: the user chose the as-is description,
+Done when: the user chose the as-is report,
 or every portable draft passes the checks at the end of that reference.
 
 ### 6. Review and validate
@@ -303,7 +279,7 @@ Read each draft as a reader who has only that document. Check that:
 
 - every decision carries a stated reason with its location,
   an inference mark with its evidence, or "reason not recorded"
-  (an as-is description), or a reason and a premise (a portable design);
+  (an as-is report), or a reason and a premise (a portable design);
 - nothing was corrected on the way: each defect from step 2 within the document's scope
   is in the document (as-is) or in the closing message's list (portable);
 - no credential value appears: search the draft for each one seen;
@@ -311,17 +287,18 @@ Read each draft as a reader who has only that document. Check that:
   grades a layer without a definition beside it;
 - nothing names this plugin, a skill, or an agent;
 - when checking a composable component, run the atomicity review in [references/composable.md](references/composable.md) so no unrelated rule,
-  general best practice, unrequested section, or unused condition remains.
+  general best practice, unrequested topic, or unused condition remains.
 
 Then validate. Stage each draft as a directory whose name equals
 its `name`, holding `SKILL.md` and every other file the plan names:
 at its confirmed location when that is a temporary place
 with no directory of that name in it,
 in a temporary place of the same kind otherwise.
-With the skill that reads, writes, and validates `HARNESS.md` installed,
+With the skill that reads, writes, and validates Harness Markdown installed,
 run the validator script it ships on each directory
-(it takes a directory or the path of its `SKILL.md`),
-fix every error, and resolve or explain every warning.
+(passing its explicit directory or `SKILL.md` path),
+fix every error, and resolve or explain every warning
+(only `key-unknown`, `key-allowed-tools`, `link-missing`, and `file-unreachable` exist).
 When that skill is absent or the script cannot run,
 check the rules of the format in brief by reading,
 and tell the user plainly that the validator did not run.
@@ -332,28 +309,25 @@ with that fact noted for the closing message.
 
 ### 7. Present, write, and close
 
-A document staged at its confirmed location is already there.
+A document staged at its confirmed temporary location is already there.
 For every other document, in this order:
 
-1. For a document kept as the project's design when the entrypoint already names one:
-   show how it differs and ask whether to replace it,
-   write as a reference without an entrypoint line (settle location again), or stop.
-   Replace updates that single entrypoint line (no second line added) and leaves the old directory as a reference.
-2. When a directory of that `name` already exists at the target location,
-   show the diff and ask whether to replace it, use another `name` (checked the same way), or stop.
-3. For any write inside the project, list every file by path (new or replacing)
-   and the entrypoint line (plus the full draft if kept as the project's design),
+1. When a directory of that `name` already exists at the confirmed location,
+   show the diff and ask whether to replace it, use another `name`, or stop,
+   leaving the existing directory unchanged until answered.
+2. For a write inside the repository, list every file by path (new or replacing)
    and wait for go-ahead (having left the rest to you does not give it).
-4. Write each directory at its confirmed location, validate on disk until error-free,
-   and add the listed entrypoint line.
+   Add no `AGENTS.md` pointer line and leave any unmarked root `HARNESS.md`
+   untouched.
+3. Write each directory at its confirmed location and validate on disk until
+   error-free.
 
 Stopping, or a list that gets no go-ahead,
 leaves the draft in its staging directory and the project unchanged.
 
 Close with one message. For each document:
 its full path and the files in it; what it covers and leaves out;
-what is inferred; what was looked for and not found;
-the entrypoint line, when one was added.
+what is inferred; what was looked for and not found.
 Then: the contradictions met; the layers no installed skill claimed;
 whether the validator ran;
 for a portable design, the project specifics that were generalised
@@ -362,10 +336,10 @@ A document in a temporary location may be cleaned up: say so.
 When contradictions were found, add that `harness-improve`
 is the entry that repairs a harness.
 
-Done when: every document is at its location and validates,
-the message gave each full path,
-and `git status` shows no change other than a directory the user asked for
-and the one entrypoint line of an approved plan.
+Done when: every document is at its confirmed location and validates,
+the closing message gave each complete path,
+and no existing project file (including `AGENTS.md` and any unmarked `HARNESS.md`)
+was edited.
 
 ## Gotchas
 
@@ -374,19 +348,17 @@ and the one entrypoint line of an approved plan.
   Check how an artifact loads before writing that it is unused.
 - The entrypoint says what the project wants agents to do;
   the checks and the history say what actually happens.
-  When they differ, both go into the description
-  and the difference into Open Questions.
+  When they differ, both go into the report and Open Questions.
 - Repository settings (branch protection, required checks)
   are not in the files. Read them with the platform's CLI
   when it is installed and the query is read-only;
   otherwise write "not observable from the repository"
   instead of guessing from the workflow files.
-- The project's existing design document is one more artifact,
-  not the answer. Describe the harness from what is in the project;
-  where the document and the artifacts differ, record a contradiction.
+- Any marked Harness Markdown document already in the project is just one
+  more artifact of reference data, never live authority over the repository.
 - A builder's text may grade a layer as light, medium, or thick.
   Those words are for conversation: replace each with what is there
   ("one sentence in the entrypoint", "enforced by a CI job").
-- An absent section does not tell a reader the mechanism is absent.
+- Silence on a covered mechanism does not tell a reader it is absent.
   That is why "nothing found" is written out
   and why a partial document says what it leaves out.

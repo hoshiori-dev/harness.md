@@ -1,6 +1,6 @@
 # Format Changes
 
-Read before changing the `HARNESS.md` format, the prose specification,
+Read before changing the Harness Markdown format, the prose specification,
 or a validator.
 
 The format lives in three forms that must say the same thing.
@@ -9,7 +9,7 @@ the OpenSpec specs are where a change is proposed and approved.
 
 | Form | Path | Role |
 |---|---|---|
-| Structured specs | `openspec/specs/format/document/spec.md`, `openspec/specs/format/frontmatter/spec.md`, `openspec/specs/format/sections/spec.md`; the validator's findings in `openspec/specs/cli/lint/spec.md` | where a change starts; reviewed at `spec:approved` |
+| Structured specs | `openspec/specs/format/document/spec.md`, `openspec/specs/format/frontmatter/spec.md`; the validator's findings in `openspec/specs/cli/lint/spec.md` | where a change starts; reviewed at `spec:approved` |
 | Prose specification | `spec/spec.md` (authoritative), `spec/spec.zh.md` (mirror) | the only source outside readers are pointed to; written from the structured specs |
 | Executable | `scripts/lib/harness_md.ts` (this repository's checks), `skills/harness-md/scripts/lint_harness_md.py` (shipped to users), each with its own unit tests | what a validator actually reports |
 
@@ -24,10 +24,9 @@ and review keeps them equal.
 Anything that alters what a conforming document is
 or what a validator reports:
 the layout of the directory and its main file `SKILL.md`, a key,
-the type marker (the `[HARNESS.md]` prefix of `description`
+the type marker (the `[Harness Markdown]` prefix of `description`
 and `metadata.type`), a rule on `name` or a length limit,
 a rule taken over from the Agent Skills specification,
-a recommended section, the order, a heading or title rule,
 the rules on links and files inside the directory,
 a finding or its severity.
 It needs an OpenSpec change (`.agents/knowledge/spec-workflow.md`).
@@ -43,13 +42,13 @@ but still updates the mirror and the skill's copy in the same change.
    prose for people, so draft and review it with the `human-writing` skill.
 3. `skills/harness-md/references/specification.md`: copy `spec/spec.md` over it;
    the two are byte-identical.
-4. `skills/harness-md/SKILL.md` (the key and section tables),
+4. `skills/harness-md/SKILL.md` (the key table),
    `skills/harness-md/references/writing.md`,
    and `skills/harness-md/assets/SKILL.skeleton.md`
-   when a key or section changes;
+   when a key or format rule changes;
    its spec under `openspec/specs/skill/harness-md/` when its behaviour changes.
 5. Both validators, changed together:
-   constants (`SECTIONS`, `KEYS`), rules, finding codes,
+   constants (`KEYS`, `MARKER_PREFIX`, `MARKER_TYPE`), rules, finding codes,
    and messages. The specification is versioned with Semantic Versioning
    in its "Version:" line;
    a document's own `metadata.version` is a free string.
@@ -61,7 +60,7 @@ but still updates the mirror and the skill's copy in the same change.
    An expectation changes only because the rule changed,
    never to make an implementation pass.
 7. The layer list in `scripts/lib/layers.ts`
-   and `.agents/knowledge/plugin-architecture.md` when a layer section is added,
+   and `.agents/knowledge/plugin-architecture.md` when a layer is added,
    renamed, or removed; that is also a skill catalog change.
 
 ## Verify
@@ -72,12 +71,13 @@ but still updates the mirror and the skill's copy in the same change.
 
 ## Rules that bind every format change
 
-- A `HARNESS.md` is an Agent Skill that also follows this specification:
+- A Harness Markdown document is a standalone format compatible with Agent Skills:
   a directory named after its `name`, with `SKILL.md` as its main file.
   The specification defines that layout, the six frontmatter keys
   of Agent Skills (`name`, `description`, `license`, `compatibility`,
-  `metadata`, `allowed-tools`), the type marker,
-  and the rules for recognising headings. No body section is required.
+  `metadata`, `allowed-tools`), the two-half type marker
+  (`[Harness Markdown]` and `metadata.type: harness-markdown`),
+  and the free-form natural-language body rule. No body section or heading is required.
   Its guidance on expressing a design and on assets adds no validation rule.
   No design values in frontmatter, and no filled-in example document.
 - `spec/spec.md` writes out each Agent Skills rule the validators check,
