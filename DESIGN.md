@@ -112,11 +112,10 @@ Three decisions carry the look.
 The page is white with near-black text and a single accent, cobalt,
 which marks only things that can be acted on. Rows are separated by hairlines;
 there are no cards, panels, or shadows on content.
-And anything that is a file name,
-a section heading of the format, or code is set in a monospaced face,
+And anything that is a file name or code is set in a monospaced face,
 because the subject of the site is a text file and the type should say so.
 
-The home page opens with a short introduction to `HARNESS.md`,
+The home page opens with a short introduction to Harness Markdown (`HARNESS.md`),
 followed by links to the specification, the hub's own site,
 and the plugin documentation.
 
@@ -177,6 +176,9 @@ Content sits in one left-aligned column inside a 72rem page with a fluid gutter
 (1.25rem to 2.5rem). Prose is held to a 44rem measure so lines stay readable;
 tables and code blocks may use the measure in full
 and scroll horizontally inside their own box, never the page.
+On wide screens, the home page places the introduction at the 44rem measure
+beside the "Where to go next" link list, and stacks them into one column
+on narrow ones.
 
 Long documents (the specification and documentation pages)
 get a narrow contents list beside the text
@@ -247,8 +249,7 @@ Links are cobalt and underlined.
 ## Do's and Don'ts
 
 - Do use cobalt only for things that can be clicked or that show focus.
-- Do set file names, section names of the format,
-  and code in the monospaced face.
+- Do set file names and code in the monospaced face.
 - Do separate items with a hairline or with space.
 - Do give every action an icon and a label,
   and group related actions in one menu.
@@ -261,4 +262,3 @@ Links are cobalt and underlined.
   or an arrow beside a link to another site).
 - Don't use emoji, illustration, or decorative imagery.
 - Don't load fonts, scripts, or styles from another origin.
-- Don't translate the format's section names, in any language.

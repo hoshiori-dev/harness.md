@@ -1,6 +1,6 @@
 ---
 import Icon from "../../components/Icon.astro";
-import { SECTIONS, ui } from "../../i18n/ui";
+import { ui } from "../../i18n/ui";
 import Base from "../../layouts/Base.astro";
 import { HUB_SITE_URL, href, type Lang, langPaths } from "../../lib/paths";
 
@@ -20,8 +20,10 @@ const t = ui(lang);
       <section class="what">
         <h1>{t.home.heading}</h1>
         {t.home.what.map((paragraph) => <p set:html={paragraph} />)}
+      </section>
 
-        <h2 class="next-heading">{t.home.nextHeading}</h2>
+      <section class="go-next" aria-labelledby="next-heading">
+        <h2 id="next-heading" class="next-heading">{t.home.nextHeading}</h2>
         <ul class="next">
           {
             t.home.next.map((item) => (
@@ -43,26 +45,6 @@ const t = ui(lang);
             ))
           }
         </ul>
-      </section>
-
-      <section class="skeleton" aria-labelledby="skeleton-heading">
-        <h2 id="skeleton-heading">{t.home.skeletonHeading}</h2>
-        <p class="skeleton-lead">{t.home.skeletonLead}</p>
-        <ol>
-          {
-            SECTIONS.map((name, index) => (
-              <li>
-                <span class="heading" lang="en">
-                  <span class="marks" aria-hidden="true">
-                    ##
-                  </span>{" "}
-                  {name}
-                </span>
-                <span class="question">{t.home.questions[index]}</span>
-              </li>
-            ))
-          }
-        </ol>
       </section>
     </div>
   </div>
@@ -90,7 +72,7 @@ const t = ui(lang);
     margin-top: 1rem;
     font-size: 1.0625rem;
     line-height: 1.7;
-    max-width: 38rem;
+    max-width: var(--measure);
   }
 
   .what :global(code) {
@@ -99,51 +81,11 @@ const t = ui(lang);
     border-radius: 4px;
   }
 
-  .skeleton-lead {
-    margin-top: 1rem;
-    color: var(--muted);
-  }
-
-  .skeleton ol {
-    list-style: none;
-    margin: 1.25rem 0 0;
-    padding: 0;
-    border-top: 1px solid var(--rule);
-  }
-
-  /* One line of the outline: the heading as it is written in the file, and
-     what a section under it usually covers. */
-  .skeleton li {
-    padding-block: 0.5rem;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .skeleton .heading {
-    font-family: var(--mono);
-    font-weight: 500;
-    font-size: 0.9375rem;
-  }
-
-  .skeleton .marks {
-    color: var(--accent);
-  }
-
-  .skeleton .question {
-    display: block;
-    color: var(--muted);
-    font-size: 0.9375rem;
-    line-height: 1.5;
-  }
-
-  .next-heading {
-    margin-top: 3rem;
-  }
-
   .next {
     list-style: none;
     margin: 1rem 0 0;
     padding: 0;
-    max-width: 38rem;
+    max-width: var(--measure);
     border-top: 1px solid var(--rule);
   }
 
@@ -172,8 +114,13 @@ const t = ui(lang);
 
   @media (min-width: 56rem) {
     .about {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
       gap: 5rem;
+      align-items: start;
+    }
+
+    .go-next {
+      padding-top: 0.5rem;
     }
   }
 </style>

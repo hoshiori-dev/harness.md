@@ -1,11 +1,11 @@
 ---
 
-title: Using a HARNESS.md without the plugin
-description: How to use a HARNESS.md from the hub as a reference with any coding agent and nothing installed.
+title: Using Harness Markdown without the plugin
+description: How to use a Harness Markdown document from the hub as a reference with any coding agent and nothing installed.
 order: 4
 ---
 
-Writing a `HARNESS.md` requires the specification; understanding one does not.
+Writing a Harness Markdown document requires the specification; understanding one does not.
 So an entry from the [hub](https://hoshiori-dev.github.io/harness.hub/)
 works with any coding agent, with nothing installed.
 
@@ -24,16 +24,16 @@ A request like this is enough:
 
 ```text
 This project is a command-line tool that syncs photo libraries between
-two disks. Read the HARNESS.md at <address> as a reference and design an
-agent harness for this project with me. Its Context section was written
-for another kind of project: tell me where it does not fit this one,
-and show me a plan before you create any file.
+two disks. Read the Harness Markdown document at <address> as a reference
+and design an agent harness for this project with me. Its premises were
+written for another kind of project: tell me where they do not fit this
+one, and show me a plan before you create any file.
 ```
 
-The last sentence matters. A hub entry carries its author's Context:
+The last sentence matters. A hub entry carries its author's premises:
 the cost of a wrong change, how long the project will live,
 how unattended the agents are. Yours will differ somewhere,
-and the decisions whose reasons depended on that Context need a second look.
+and the decisions whose reasons depended on those premises need a second look.
 
 The entry does not have to be in your repository,
 and you can give the agent more than one.
@@ -46,24 +46,15 @@ have the agent write your project's own version, not run them.
 ## Afterwards: you do not need the entry
 
 Once the harness is built it works without the entry.
-A project needs no `HARNESS.md` of its own.
+Live harness intent stays in `AGENTS.md` and
+`.agents/knowledge/harness-decisions.md` (when the project has knowledge files);
+facts, such as what a command does or whether a path exists, come from the code.
+A project needs no Harness Markdown document of its own.
 
-If you want your project's design written down,
-to share it or to keep it, have the agent write a `HARNESS.md`
+If you want your project's design written down
+to share or keep as a reference, have the agent write a Harness Markdown document
 that describes your harness as it now is,
 not the entry you started from.
-
-A project may also decide to keep such a design
-as its **anchor document**: the lasting record of the design, changed rarely,
-which the project's entrypoint names for checking or changing the harness.
-In a project with a knowledge folder, that is where it goes.
-Agents should almost never load it;
-open it when you check the harness for drift or set out to improve it.
-An artifact (a file that implements the design) that disagrees
-with an anchor document is wrong until the document says otherwise:
-fix the artifact, or amend the document.
-Facts, such as what a command does or whether a path exists,
-come from the code.
 
 ## What you give up
 

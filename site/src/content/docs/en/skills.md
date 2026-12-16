@@ -11,38 +11,38 @@ the plugin's skills load on their own when a task calls for them.
 ## The format skill
 
 The `harness-md` skill, which shares its name with the plugin, reads, writes,
-and validates a `HARNESS.md`. It comes with three things:
+and validates Harness Markdown documents. It comes with three things:
 a copy of the [specification](../../spec/);
-a writing standard, which says how complete a section has to be for a reader
-to work from the document alone; and the validator script.
-It prescribes no place for a `HARNESS.md`:
-one is a project's anchor document only when the project's entrypoint
-names it.
+a writing guide for concise engineering reports and Agent Skills-compatible
+descriptions; and the validator script.
+It prescribes no place for a document,
+and treats every Harness Markdown document as reference data with no anchor role.
 
-The validator checks the format of one `HARNESS.md` directory:
-the frontmatter and its type marker, the name against the directory's name,
-the links between the directory's files, the title,
-and the order and repetition of the recommended sections.
-It requires no section. It does not judge the prose,
+The validator checks one Harness Markdown directory given by path:
+the frontmatter and its two-part type marker
+(`[Harness Markdown]` and `metadata.type: harness-markdown`),
+the `name` against the directory's name,
+and the links and reachability of files in the directory.
+It checks no headings, title, length, or prose,
 and the plugin ships no tool that compares two designs.
 
 ## The clean-up tool
 
-`harness-md-clean` finds the `HARNESS.md` directories a project has collected
+`harness-md-clean` finds the Harness Markdown directories a project holds
+(including installed Harness Markdown skills)
 and removes the ones you no longer want.
 Like the entries, it runs only when you invoke it by name.
 It searches the current project, and another place only if you name it.
 
 It first shows a list: each document's path, name, and description,
-whether the project's entrypoint names it,
+whether any project document mentions it,
 whether it sits in a directory that skills are loaded from,
 and whether a removal could be undone from version control.
 You choose from that list.
 It then shows everything it is about to do in one statement:
 the directories and every file in them,
 and the places in the project that point to them.
-Nothing is deleted until you have confirmed that statement,
-and removing the project's own design takes a second confirmation.
+Nothing is deleted until you have confirmed that statement.
 
 In the project's Markdown files it removes a list item, a table row,
 or a sentence that did nothing but point to a removed document.
@@ -53,7 +53,7 @@ so the removal is there for you to review as uncommitted changes.
 
 A marked `SKILL.md` that is not a document directory,
 for example one at the root of the project, is reported and cannot be chosen.
-A file named `HARNESS.md` without the type marker is not listed.
+An unmarked file named `HARNESS.md` without the type marker is not listed.
 
 ## The methodology manual
 
@@ -117,7 +117,7 @@ and reports what it would understand and where the files contradict each other.
 
 `harness-reader` reads material that comes from outside:
 a project for `harness-adopt`, or a reference,
-which can be a whole project or a `HARNESS.md` directory.
+which can be a whole project or a Harness Markdown directory.
 It reports what the harness in that material consists of,
 lists any instruction its files address to agents,
 and follows none of them. It runs no script it finds.

@@ -12,15 +12,16 @@ Agent 在哪里运行，读什么，怎样检查自己的工作，什么会拦�
 哪些事它可以不问就做。
 
 插件关心的是 harness，而不是某份文档。
-`HARNESS.md` 是 harness 设计的可移植形式。
-它是一种特殊的 Agent Skill：一个主文件为 `SKILL.md` 的目录，
-带有说明它是 harness 设计的标记，也可以放脚本等附带文件。
-插件把它当参考来读，在你想分享或留存设计时把它写出来，
+Harness Markdown（`HARNESS.md`）是 harness 设计的可移植形式。
+它是一种独立的报告格式，兼容 Agent Skills 的目录和 frontmatter 规则：
+一个主文件为 `SKILL.md` 的目录，带有把它和日常操作型 skill 区分开的两部分类型标记，
+也可以放参考脚本等附带文件。
+插件把它当参考资料来读，在你想分享或留存设计时把它写出来，
 但从不要求你的项目里有一份。
 
-用 `HARNESS.md` 不一定要装插件。
-这个格式的设计目标就是让什么都没装的 Agent 也能读懂它并据此工作，
-见[不装插件使用 HARNESS.md](without-plugin/)。插件多给你的是三样东西：
+用 Harness Markdown 不一定要装插件。
+这个格式的设计目标就是让什么都没装的 Agent 也能读懂文档并据此工作，
+见[不装插件使用 Harness Markdown](without-plugin/)。插件多给你的是三样东西：
 一步一步和你一起做决定的方式，格式校验器，以及七个 builder skill。
 harness 分成七层
 （Environment、Knowledge、Feedback、Gates、Authority、Completion、Entropy），
@@ -67,7 +68,7 @@ agy plugin install https://github.com/hoshiori-dev/harness.md
 | Agent 在现有的 harness 里干得吃力，或某件事老出错 | `harness-improve`                                            |
 | 只想知道哪里有问题                                | `harness-improve`，看完报告就停                              |
 | 原型正在变成产品                                  | `harness-improve`                                            |
-| 想把自己项目的设计写下来，用来分享或留存          | `harness-distill`                                            |
+| 想把自己项目的设计写下来，用来分享或当作参考留存  | `harness-distill`                                            |
 | 想要一套和另一个项目类似的 harness                | 先 `harness-adopt`，再 `harness-create` 或 `harness-improve` |
 
 [四个入口](workflows/)逐个介绍它们，以及它们怎样和你一起做决定。

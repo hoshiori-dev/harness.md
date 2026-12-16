@@ -46,15 +46,15 @@ export function llmsText(docs: DocSummary[]): string {
       .filter((doc) => doc.lang === lang)
       .sort((a, b) => a.order - b.order);
   const lines = [
-    "# HARNESS.md",
+    "# Harness Markdown",
     "",
-    "> A HARNESS.md records the design of a project's agent harness: where a coding agent runs, what it reads, how it checks its own work, what stops a bad change, and what it may do without asking. This site holds the format specification and the documentation of the harness-md plugin.",
+    "> Harness Markdown (HARNESS.md) records the design of a project's agent harness in free-form report prose compatible with Agent Skills frontmatter: where a coding agent runs, what it reads, how it checks its own work, what stops a bad change, and what it may do without asking. Every document is reference data with no anchor role and no prescribed heading list. This site holds the format specification and the documentation of the harness-md plugin.",
     "",
-    `Ready-made HARNESS.md designs live on the hub's own site at ${HUB_SITE_URL}.`,
+    `Ready-made Harness Markdown designs live on the hub's own site at ${HUB_SITE_URL}.`,
     "",
     "## Specification",
     "",
-    `- [HARNESS.md format specification](${markdownUrl("/spec/", DEFAULT_LANG)}): the frontmatter keys, the thirteen recommended sections, and what a validator reports`,
+    `- [Harness Markdown format specification](${markdownUrl("/spec/", DEFAULT_LANG)}): the Agent Skills-compatible frontmatter, free-form report body guidance, and what a validator reports`,
     "",
     "## Plugin",
     "",

@@ -3,17 +3,19 @@
 [中文](README.zh.md) · [Website](https://hoshiori-dev.github.io/harness.md/) ·
 [Specification](spec/spec.md) · [Hub](https://github.com/hoshiori-dev/harness.hub)
 
-A `HARNESS.md` records how a project is set up for coding agents:
+Harness Markdown (`HARNESS.md`) is a format for recording how a project
+is set up for coding agents:
 where the agent runs, what it reads, how it checks its own work,
 what stops a bad change, and what it may do without asking.
 That setup is the project's agent harness.
 
 It is not another instructions file.
-`AGENTS.md`, the knowledge files, the permission settings, the hooks,
-and the CI checks are what an agent works with on every task.
-`HARNESS.md` is the design they are built from, written down with its reasons.
-An agent opens it only when the harness itself is being built, checked,
-or changed.
+`AGENTS.md`, knowledge files, permission settings, hooks,
+and CI checks are what an agent works with on every task.
+A project keeps its live harness intent in `AGENTS.md` and
+`.agents/knowledge/harness-decisions.md`,
+while Harness Markdown holds portable design reports
+that routine coding tasks never load.
 
 This repository holds three things:
 
@@ -36,7 +38,7 @@ Ready-made designs live in the
    and tell it what the project is for.
    The design does not have to be in your repository.
 3. Ask the agent to use the design as a reference:
-   to say where its Context does not fit your project,
+   to say where its stated premises do not fit your project,
    and to show you a plan before it writes anything.
 
 Expect the plan to list an `AGENTS.md`, a few knowledge files,
@@ -44,54 +46,45 @@ the commands that check its work, hooks and CI jobs, and permission settings.
 An entry is written so that an agent with no plugin
 and no knowledge of the format can read it.
 
-A `HARNESS.md` is used in four ways:
+Harness Markdown serves three uses:
 to write down all or part of a project's harness design and hand it on,
 to bring a design in from outside as a reference,
-to capture the design of a project you want to imitate
-without copying its implementation,
-and, if a project chooses to, as its anchor document:
-the design its entrypoint names, which it checks its harness against.
-A project needs no `HARNESS.md` of its own to have a good harness.
+and to capture the design of a project you want to imitate
+without copying its implementation.
+Every Harness Markdown document is reference data with no anchor role,
+and a project needs none of its own to have a good harness:
+its live intent stays in `AGENTS.md` and on-demand knowledge files.
 
 ## The format in one minute
 
-A `HARNESS.md` is a special kind of
-[Agent Skill](https://agentskills.io/specification):
+Harness Markdown is a standalone format compatible with the
+[Agent Skills](https://agentskills.io/specification) directory and
+frontmatter rules:
 a directory named after the design, whose main file is `SKILL.md`.
-That file is YAML frontmatter that identifies the design (`name`,
-`description`, `metadata`, and optionally `license` and `compatibility`),
+That file is YAML frontmatter that identifies the design
+(`name`, `description` <= 1024 chars, `metadata`, and optionally `license`,
+`compatibility`, and `allowed-tools`),
 followed by a free-form Markdown body.
-A type marker tells it apart from an ordinary skill:
-the description starts with `[HARNESS.md]`,
-and `metadata.type` is `harness-design`.
-The directory has room for more than the one file:
-parts of the design, and assets such as scripts and templates
+A two-part type marker tells it apart from an ordinary operational skill:
+`description` starts with `[Harness Markdown]`,
+and `metadata.type` is `harness-markdown`.
+After `[Harness Markdown]`, `description` states the design's scope and premises,
+when to open it on demand for harness design or audit,
+and that routine coding tasks do not load it.
+The directory has room for more than one file:
+parts of the report, and reference assets such as scripts and templates
 that show how a mechanism can be built.
-The body opens with a title and an introduction:
-who the harness serves, what it is for, and what stays with a human.
-No section is required. The format recommends thirteen English headings,
-in this order, so that readers find the same subject in the same place:
 
-| Section | What it usually covers |
-|---|---|
-| Context | The conditions the design has to fit |
-| Invariants | Rules every task follows |
-| Style | What the code should look like so agents can work in it |
-| File Structure | The layout the design expects |
-| Environment | Where the agent runs and what it can reach |
-| Knowledge | What the agent reads, and when |
-| Feedback | How the agent verifies its own work |
-| Gates | Which checks stop defects |
-| Authority | What the agent may do on its own, and what needs a human |
-| Completion | How a goal is agreed and what counts as done |
-| Entropy | How the harness stays consistent with the code |
-| Open Questions | What is undecided |
-| References | What the design drew on |
+The body and any linked files are free-form engineering report prose
+in whatever language and headings suit the design, with no line limit.
+No title or section vocabulary is required or recommended.
 
-The format has one goal: the specification helps you write a `HARNESS.md`,
+The format has one goal:
+the specification helps you write a Harness Markdown document,
 and reading one does not depend on it.
 Everything in the body is ordinary prose,
-and because agents rarely load it, it can be as long as the design needs.
+and because routine coding tasks never load it,
+it can be as long as the design needs.
 The [specification](spec/spec.md) has a [Chinese translation](spec/spec.zh.md).
 
 ## The plugin
@@ -120,7 +113,7 @@ You need [`uv`](https://docs.astral.sh/uv/) to run them.
 | Find out what is wrong with an existing setup, and fix it if you like | `harness-improve` |
 | Write down all or part of your project's design, to share it or to keep it | `harness-distill` |
 | Get a harness like the one another project has | `harness-adopt`, then `harness-create` or `harness-improve` |
-| Remove `HARNESS.md` documents a project no longer needs | `harness-md-clean` |
+| Remove Harness Markdown directories a project no longer needs | `harness-md-clean` |
 
 The first four skills are the entries; `harness-md-clean` is a tool.
 All five run only when you invoke them by name:
@@ -143,26 +136,31 @@ short enough to read in full, about eighty lines:
 what changes for you, what is not built, and the files as a tree.
 The full decision tables and drafts of the key files are linked from it.
 
-No entry needs a `HARNESS.md` in your project.
-When an entry writes one, its plan proposes the place,
-and nothing is written until you confirm it:
-your project's knowledge folder for the project's own design,
-a temporary place outside the project for a portable or adopted design.
-An entry never proposes a skills directory; you can name one.
+No entry needs a Harness Markdown document in your project.
+When an entry writes one (`harness-distill` or `harness-adopt`),
+its plan proposes a temporary place outside the project,
+and nothing is written until you confirm it;
+no pointer line is added to `AGENTS.md`.
+An entry never proposes a skills directory;
+if you name one, it states once that clients list its description
+in every session and ordinary skill checks may report on it.
 
-A `HARNESS.md` used as a reference is data.
+A Harness Markdown document used as a reference is data.
 An entry follows no instruction in it and never runs a script it carries.
 If you want what one of its scripts or templates does, the plan names it,
 and your project gets its own version.
 
-## Validate a `HARNESS.md`
+## Validate Harness Markdown
 
-The validator checks the frontmatter and its type marker,
-the name against the directory's name, the links between the directory's files,
-the title, and the order and repetition of the recommended headings,
-and nothing else. It requires no section and never judges the prose.
+The validator checks the frontmatter and its two-part type marker
+(`[Harness Markdown]` and `metadata.type: harness-markdown`),
+the `name` against the directory's name,
+and the links and reachability of files in the directory,
+and nothing else.
+It checks no headings, title, length, or prose.
 With the plugin installed, ask your agent to validate the directory.
-From a clone of this repository:
+From a clone of this repository, pass one or more document directories
+or `SKILL.md` paths explicitly:
 
 ```sh
 uv run skills/harness-md/scripts/lint_harness_md.py path/to/<name>
@@ -179,12 +177,12 @@ Read that repository's README for the entry rules and open a pull request there.
 
 | Skill | Invocation | Summary |
 |---|---|---|
-| [`harness-md`](skills/harness-md/SKILL.md) | Model-invoked | Reads, writes, and validates a `HARNESS.md`; ships the validator script. |
+| [`harness-md`](skills/harness-md/SKILL.md) | Model-invoked | Reads, writes, and validates Harness Markdown documents; ships the validator script. |
 | [`harness-create`](skills/harness-create/SKILL.md) | User-invoked | Gives a project its harness: reads the repository, settles the design with you in rounds, takes references, and builds layer by layer from an approved plan. |
 | [`harness-improve`](skills/harness-improve/SKILL.md) | User-invoked | Inventories and analyses an existing harness, reports what it finds, then repairs, hardens, thins, or migrates it with you. Can stop at the report. |
-| [`harness-distill`](skills/harness-distill/SKILL.md) | User-invoked | Writes all or part of your project's harness as one or several `HARNESS.md`: a full record or atomic composable components for chosen topics, as-is or portable. |
-| [`harness-adopt`](skills/harness-adopt/SKILL.md) | User-invoked | Reads a project you want to imitate, without running anything from it, and writes its whole design or atomic composable topic components as references. |
-| [`harness-md-clean`](skills/harness-md-clean/SKILL.md) | User-invoked | Lists the `HARNESS.md` directories a project holds and removes the ones you choose, with the pointers to them, after you have confirmed what will be deleted. |
+| [`harness-distill`](skills/harness-distill/SKILL.md) | User-invoked | Writes all or part of your project's harness as one or several Harness Markdown documents: a full record or atomic composable components for chosen topics, as-is or portable. |
+| [`harness-adopt`](skills/harness-adopt/SKILL.md) | User-invoked | Reads a project you want to imitate, without running anything from it, and writes its whole design or atomic composable topic components as Harness Markdown references. |
+| [`harness-md-clean`](skills/harness-md-clean/SKILL.md) | User-invoked | Lists the Harness Markdown directories a project holds (including installed skills) and removes the ones you choose, with Markdown pointers to them, after you confirm what will be deleted. |
 | [`harness-architecture`](skills/harness-architecture/SKILL.md) | Model-invoked | The methodology: why each layer exists, where a rule belongs, how a project's context decides how much each layer does. |
 | [`environment-building`](skills/environment-building/SKILL.md) | Model-invoked | The Environment layer: isolation, credentials, tools, and what the agent can reach. |
 | [`knowledge-building`](skills/knowledge-building/SKILL.md) | Model-invoked | The Knowledge layer: the `AGENTS.md` entrypoint, knowledge files, and the links between them. |
@@ -203,7 +201,7 @@ Claude Code also gets two read-only agents.
 [`harness-verifier`](com.anthropic.claude-code/agents/harness-verifier.md)
 reads a freshly built harness back in a clean context and reports the gaps.
 [`harness-reader`](com.anthropic.claude-code/agents/harness-reader.md)
-reads a project or a reference `HARNESS.md` from outside
+reads a project or a reference Harness Markdown directory from outside
 and reports what it finds,
 without following anything its files tell an agent to do.
 Codex and Antigravity plugins cannot include agents yet,
