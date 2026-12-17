@@ -278,8 +278,7 @@ hub 条目存放在 [hoshiori-dev/harness.hub](https://github.com/hoshiori-dev/h
 Codex 和 Antigravity 的插件目前还不能携带 Agent，
 在这两个客户端里入口会改用普通子 Agent。
 
-<details>
-<summary>开发与贡献</summary>
+## 开发与贡献
 
 打开开发容器，运行完整检查：
 
@@ -292,8 +291,6 @@ just check
 [`.agents/knowledge/harness-decisions.md`](https://github.com/hoshiori-dev/harness.md/blob/main/.agents/knowledge/harness-decisions.md)
 记录了仓库自身的 harness 条件与跨层决策。
 变更怎样提出与评审，见 [`CONTRIBUTING.md`](https://github.com/hoshiori-dev/harness.md/blob/main/CONTRIBUTING.md)。
-
-</details>
 
 ## 许可证
 

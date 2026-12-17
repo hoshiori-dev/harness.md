@@ -295,8 +295,7 @@ Read that repository's README for the entry rules and open a pull request there.
 Codex and Antigravity plugins cannot ship agents yet,
 so entries fall back to ordinary subagents on those clients.
 
-<details>
-<summary>Development &amp; Contributing</summary>
+## Development & Contributing
 
 Open the dev container and run the full check suite:
 
@@ -310,8 +309,6 @@ and [`.agents/knowledge/harness-decisions.md`](https://github.com/hoshiori-dev/h
 records the repository's harness conditions and cross-layer decisions.
 See [`CONTRIBUTING.md`](https://github.com/hoshiori-dev/harness.md/blob/main/CONTRIBUTING.md)
 for how changes are proposed and reviewed.
-
-</details>
 
 ## License
 
