@@ -15,7 +15,7 @@
 
 ## 4. Workflow Documentation Mirrors
 
-- [ ] 4.1 Update `site/src/content/docs/en/workflows.md` and `site/src/content/docs/zh/workflows.md` in parallel to match the updated `harness-create` and `harness-improve` decision flows. Verify with `just site-check` and `just site-build`.
+- [x] 4.1 Update `site/src/content/docs/en/workflows.md` and `site/src/content/docs/zh/workflows.md` in parallel to match the updated `harness-create` and `harness-improve` decision flows. Verify with `just site-check` and `just site-build`.
 
 ## 5. Final Verification
 
