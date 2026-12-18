@@ -19,8 +19,8 @@
 
 ## 5. Final Verification
 
-- [ ] 5.1 Run `just gen --check`, `just skills-check`, `just check`, and `just clients-validate`, confirming all pass with zero errors.
-- [ ] 5.2 Run clean-context behavioural tests for the changed `harness-create` and `harness-improve` scenarios and record the results for PR #77.
+- [x] 5.1 Run `just gen --check`, `just skills-check`, `just check`, and `just clients-validate`, confirming all pass with zero errors.
+- [x] 5.2 Run clean-context behavioural tests for the changed `harness-create` and `harness-improve` scenarios and record the results for PR #77.
 
 ## Workflow follow-up
 
