@@ -1,9 +1,11 @@
 # The Project's Conditions
 
-Read before settling the conditions in step 4,
-or when the user asks why a question is being asked.
+Read when the user opts into the project-management conditions interview in step 4,
+or when the user asks why a condition is being asked.
 The conditions are what the harness cannot change and has to fit.
 Seven of them set how much each layer does; none of them is a project type.
+When the user declines the interview, skip asking these project-management
+conditions and fabricate none in the premises record.
 
 ## How to settle each one
 
@@ -19,13 +21,12 @@ Seven of them set how much each layer does; none of them is a project type.
    Each question carries its typical answers, the recommended one first,
    and which layers each answer makes thicker or thinner.
 
-One condition is the exception: whether the goal of a change can be stated
-before work starts is always asked, whatever the repository suggests.
-Ask it in the first round, with the goal or its restatement,
-so that it is answered before the user can leave the rest to you;
-it is never judged in the user's place.
-When the user left everything to you before answering it,
-ask this one question all the same, and go on once it is answered.
+Within an opted-in conditions interview, one condition is the exception:
+whether the goal of a change can be stated before work starts is always asked,
+whatever the repository suggests.
+Ask it in the conditions interview round with what the repository suggests
+offered first; it is never judged in the user's place during an opted-in
+interview. When the user skips the conditions interview, do not ask it.
 
 Record every condition for the plan with how it was settled:
 observed (with the evidence), inferred and not corrected, or answered.
@@ -142,6 +143,9 @@ and the least capable model among them.
 
 - Evidence: client configuration directories and files show some clients;
   the model is not observable.
+- Deferred when the conditions interview is skipped: ask clients or weakest
+  model only in the layer decisions that need them (such as Knowledge
+  entrypoints or Authority permission files).
 - Typical answers: one client or several, by name;
   the smallest model tier that will be allowed to work here.
 - Pushes: Knowledge (one entrypoint every client reads;
@@ -169,11 +173,13 @@ the user corrects it when the round is shown.
 The conditions are premises of the design, and the project records them
 where it gets an entrypoint. Hand the Knowledge layer's builder:
 
-- every settled condition with how it was settled, in general words:
+- every settled condition (observed or answered; omit unasked conditions when
+  the interview was skipped, fabricating none) with how it was settled, in
+  general words:
   no person's name, no employer or client, nothing the user gave
   as private ("one maintainer", never who);
-- which of them are likely to change. As a rule these four:
-  who relies on the conventions, how unattended agents are,
+- which of the settled conditions are likely to change. As a rule, among those
+  settled: who relies on the conventions, how unattended agents are,
   whether the goal of a change can be stated first,
   and how long the project is maintained.
   The platform, the clients, and the model rarely move;

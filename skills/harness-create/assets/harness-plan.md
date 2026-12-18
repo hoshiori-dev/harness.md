@@ -27,13 +27,13 @@ and is also shown on its own in the overview.
 
 | Condition | Value | Settled by |
 | --- | --- | --- |
-| What a wrong change costs | {{COST}} | {{COST_SOURCE}} | <!-- # CONFIGURE: the value, then "observed" with the evidence, "inferred, not corrected" with the evidence, or "answered"; the same for every row. -->
+| What a wrong change costs | {{COST}} | {{COST_SOURCE}} | <!-- # CONFIGURE: the value with "observed", "inferred, not corrected", or "answered", or "skipped (direct thickness selection)" when the interview was skipped; the same for every row. -->
 | How long the project is maintained | {{HORIZON}} | {{HORIZON_SOURCE}} | <!-- # CONFIGURE: as above. -->
 | Who relies on its conventions | {{PEOPLE}} | {{PEOPLE_SOURCE}} | <!-- # CONFIGURE: as above. -->
 | How unattended agents are | {{UNATTENDED}} | {{UNATTENDED_SOURCE}} | <!-- # CONFIGURE: as above. -->
-| Whether the goal of a change can be stated first | {{GOAL_STATABLE}} | answered | <!-- # CONFIGURE: {{GOAL_STATABLE}}: "yes", "roughly", or "no, feasibility is being explored"; always "answered": it is asked in the first round and never judged in the user's place. -->
+| Whether the goal of a change can be stated first | {{GOAL_STATABLE}} | {{GOAL_STATABLE_SOURCE}} | <!-- # CONFIGURE: {{GOAL_STATABLE}}: "yes", "roughly", or "no, feasibility is being explored", settled by "answered" when interviewed, or "skipped (direct thickness selection)" when the interview was skipped. -->
 | Hosting platform | {{PLATFORM}} | {{PLATFORM_SOURCE}} | <!-- # CONFIGURE: as above; "no remote" is a value. -->
-| Clients and weakest model | {{CLIENTS}} | {{CLIENTS_SOURCE}} | <!-- # CONFIGURE: as above. -->
+| Clients and weakest model | {{CLIENTS}} | {{CLIENTS_SOURCE}} | <!-- # CONFIGURE: as above, or settled during layer decisions when needed. -->
 
 Assumed: one agent writes to the repository at a time. <!-- # CONFIGURE: replace when the user said several agents write at once. -->
 
@@ -69,9 +69,9 @@ omitted: nothing is built. light: one sentence or one entry.
 medium: a dedicated file or configuration kept by convention.
 thick: enforced by a machine.
 
-| Layer | Exists now | Thickness | What it is here | Conditions behind it | Mark | Decided by |
+| Layer | Exists now | Thickness | What it is here | Basis behind it | Mark | Decided by |
 | --- | --- | --- | --- | --- | --- | --- |
-| Environment | {{ENV_NOW}} | {{ENV_THICKNESS}} | {{ENV_HERE}} | {{ENV_REASON}} | {{ENV_MARK}} | {{ENV_BY}} | <!-- # CONFIGURE: "Exists now" is "nothing" for a new project; {{ENV_HERE}}: the files and tools by name; name a non-goal that constrains the row; {{ENV_MARK}}: "left out", "new workflow", "new tool", or "-"; the same for every row. -->
+| Environment | {{ENV_NOW}} | {{ENV_THICKNESS}} | {{ENV_HERE}} | {{ENV_REASON}} | {{ENV_MARK}} | {{ENV_BY}} | <!-- # CONFIGURE: "Exists now" is "nothing" for a new project; {{ENV_HERE}}: the files and tools by name; {{ENV_REASON}}: settled conditions, stated goals, or repo evidence (or user choice); name a non-goal that constrains the row; {{ENV_MARK}}: "left out", "new workflow", "new tool", or "-"; the same for every row. -->
 | Knowledge | {{KN_NOW}} | {{KN_THICKNESS}} | {{KN_HERE}} | {{KN_REASON}} | {{KN_MARK}} | {{KN_BY}} | <!-- # CONFIGURE: as above. -->
 | Feedback | {{FB_NOW}} | {{FB_THICKNESS}} | {{FB_HERE}} | {{FB_REASON}} | {{FB_MARK}} | {{FB_BY}} | <!-- # CONFIGURE: as above. -->
 | Gates | {{GA_NOW}} | {{GA_THICKNESS}} | {{GA_HERE}} | {{GA_REASON}} | {{GA_MARK}} | {{GA_BY}} | <!-- # CONFIGURE: as above. -->

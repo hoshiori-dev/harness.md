@@ -2,12 +2,12 @@
 
 ## 1. Shared Blocks and Architecture Contract
 
-- [ ] 1.1 Update `decision-rounds` and `layer-thickness` in `.agents/knowledge/shared-blocks.md`, sync byte-for-byte to every consuming `SKILL.md`, and update `.agents/knowledge/plugin-architecture.md`. Verify with `just skills-check` and `just harness-check` (closes `skill`: `Entries decide in rounds`, `Thickness per layer`, `The thickness round says what is built`).
+- [x] 1.1 Update `decision-rounds` and `layer-thickness` in `.agents/knowledge/shared-blocks.md`, sync byte-for-byte to every consuming `SKILL.md`, and update `.agents/knowledge/plugin-architecture.md`. Verify with `just skills-check` and `just harness-check` (closes `skill`: `Entries decide in rounds`, `Thickness per layer`, `The thickness round says what is built`).
 
 ## 2. Harness Create Workflow
 
-- [ ] 2.1 Update `skills/harness-create/SKILL.md` for the light opening, optional project-management conditions interview gate, ordered seven-layer impact-bearing thickness selection, mandatory thickness choices unless explicitly delegated, deferred clients/model, and non-fabricated premises handover. Verify with `just skills-check` (closes `skill/harness-create`: `The design is settled in rounds`, `The project's conditions`, `The premises are recorded with the harness`, `Outcomes`).
-- [ ] 2.2 Update `skills/harness-create/references/conditions.md`, `references/thickness.md`, `references/new-project.md`, `references/existing-project.md`, and `assets/harness-plan.md` with optional interview handling, per-layer concrete project impacts across all seven layers, repo/goal defaults when skipping the interview, and skipped-interview decision table templates. Verify with `just skills-check` and `just check-fast` (closes `skill/harness-create`: `The project's conditions`, `Outcomes`; `skill`: `The thickness round says what is built`).
+- [x] 2.1 Update `skills/harness-create/SKILL.md` for the light opening, optional project-management conditions interview gate, ordered seven-layer impact-bearing thickness selection, mandatory thickness choices unless explicitly delegated, deferred clients/model, and non-fabricated premises handover. Verify with `just skills-check` (closes `skill/harness-create`: `The design is settled in rounds`, `The project's conditions`, `The premises are recorded with the harness`, `Outcomes`).
+- [x] 2.2 Update `skills/harness-create/references/conditions.md`, `references/thickness.md`, `references/new-project.md`, `references/existing-project.md`, and `assets/harness-plan.md` with optional interview handling, per-layer concrete project impacts across all seven layers, repo/goal defaults when skipping the interview, and skipped-interview decision table templates. Verify with `just skills-check` and `just check-fast` (closes `skill/harness-create`: `The project's conditions`, `Outcomes`; `skill`: `The thickness round says what is built`).
 
 ## 3. Harness Improve Workflow
 
