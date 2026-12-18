@@ -11,7 +11,7 @@
 
 ## 3. Harness Improve Workflow
 
-- [ ] 3.1 Update `skills/harness-improve/SKILL.md` and `references/fitness.md` so rebuilds or large overhauls touching all seven layers offer the optional conditions interview and ordered impact-bearing thickness walk, while localized improvements cover only touched layers with impact-bearing options, list untouched layers unchanged, and skip goal statability outside Completion. Verify with `just skills-check` and `just check-fast` (closes `skill/harness-improve`: `The work is settled in rounds`, `Whether the goal can be stated is a condition`).
+- [x] 3.1 Update `skills/harness-improve/SKILL.md` and `references/fitness.md` so rebuilds or large overhauls touching all seven layers offer the optional conditions interview and ordered impact-bearing thickness walk, while localized improvements cover only touched layers with impact-bearing options, list untouched layers unchanged, and skip goal statability outside Completion. Verify with `just skills-check` and `just check-fast` (closes `skill/harness-improve`: `The work is settled in rounds`, `Whether the goal can be stated is a condition`).
 
 ## 4. Workflow Documentation Mirrors
 
