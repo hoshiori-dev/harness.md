@@ -49,12 +49,15 @@ Run directly, show what evidence settles, ask the rest
 | audit | 1, 6, 7 |
 
 <!-- shared:layer-thickness -->
-Each layer gets one user-confirmed thickness before its other decisions:
+Each touched layer gets one explicit user-chosen thickness before its other decisions
+(never delegated without explicit user instruction):
 **omitted** (nothing built), **light** (one sentence or entry),
 **medium** (dedicated file or configuration kept by convention),
 **thick** (machine-enforced).
-Set it per layer from the project's conditions;
-a label ("research code", "production") is evidence for conditions, not a thickness.
+When presenting options, state each level's concrete deliverables and impact on the project
+(protection, workflow or maintenance cost, or remaining risk).
+Set recommendations from settled conditions, stated goals, or repository evidence;
+a label ("research code", "production") is evidence, not a thickness.
 Keep these words in the conversation:
 write none into a target-project file or a Harness Markdown document without this definition beside it.
 <!-- /shared:layer-thickness -->
