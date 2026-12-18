@@ -201,7 +201,7 @@ Leave unlisted existing files in place as deviations; adapt `HARNESS.md` templat
 5. Skills folder: read [references/knowledge-files.md](references/knowledge-files.md) when building the shared layout.
 6. Project skill handoffs: read [references/project-skill-warrant.md](references/project-skill-warrant.md) when a procedure passes the skill bar (hand off by role; add routing rows once names are known or record follow-ups).
 7. Scripts and recipes: read [references/scripts.md](references/scripts.md) when deciding or writing scripts or recipes.
-8. Premises and harness-decisions record when handover carries conditions (invent none without them); read [references/premises.md](references/premises.md) before planning, writing, verifying, or auditing it, using [assets/harness-decisions.md](assets/harness-decisions.md) when knowledge files exist.
+8. Premises and harness-decisions record when handover carries settled conditions, design basis (observed facts, stated goals, key cross-layer decisions), or omitted layers (invent no unasked condition); read [references/premises.md](references/premises.md) before planning, writing, verifying, or auditing it, using [assets/harness-decisions.md](assets/harness-decisions.md) when knowledge files exist.
 
 Style and pruning for any authored/edited doc: state routine targets positively, pair any negative prohibition (anti-prior or hazard guardrail) with the exact positive replacement action rather than leaving a dead-end prohibition, and keep concise `why` where judgment remains. Run three pruning passes before finishing: (a) deduplicate against code, recipes, and `--help`; (b) drop stale/off-scope sediment; (c) delete default-known filler whole while preserving low-frequency safety and edge-case guardrails.
 

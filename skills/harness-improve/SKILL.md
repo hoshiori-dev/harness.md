@@ -299,7 +299,8 @@ until the levels above it are settled.
    interview to assist thickness recommendations.
    - **Yes**: interview unobserved or moved project-management conditions
      (including goal statability per fitness.md).
-   - **No**: skip the full interview and fabricate no unasked condition.
+   - **No**: skip the full interview (including goal statability) and fabricate
+     no unasked condition.
    For localized changes, skip this step; do not run a full interview or ask
    goal statability unless Completion is touched without a recorded premise.
 6. **What to inherit from each reference**, decision by decision,
@@ -325,9 +326,10 @@ until the levels above it are settled.
 8. **Each touched layer's decisions**, as its builder returned them:
    the settled ones shown with their evidence, the marked ones
    on their own with who decided each, the open ones asked.
-   When the user chose another thickness than the builder recommended
-   (or after a skipped interview),
-   hand the layer over again with the chosen thickness first.
+   When the user chose another thickness than the builder recommended,
+   when one returned open, when another layer's thickness changed,
+   or after a skipped interview,
+   hand the layer over again in **decide** mode with every confirmed thickness first.
    A layer confirmed as omitted has no further decision.
 
 Done when: no non-thickness decision is open (or the user left remaining

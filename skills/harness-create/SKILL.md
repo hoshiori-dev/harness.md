@@ -239,10 +239,9 @@ Levels whose parents are already settled share a round.
    change, unattended agents, whether change goals can be stated upfront) so the
    agent can recommend each layer's thickness, or prefers to skip it and pick
    layer thicknesses directly.
-   - **Yes**: read [references/conditions.md](references/conditions.md) when the user opts in, settle
+   - **Yes**: read [references/conditions.md](references/conditions.md) when the user opts in, and settle
      each condition (observed, inferred, or asked, including goal statability
-     and clients/weakest model), and hand all seven layers to their builders in
-     **decide** mode with the settled conditions.
+     and clients/weakest model).
    - **No**: skip the conditions interview (goal statability included) and
      fabricate no unasked condition; carry only observed repository facts and
      stated goals forward.
@@ -253,6 +252,9 @@ Levels whose parents are already settled share a round.
    Where references disagree, show both with reasons and project fit, and ask.
 4. **Each layer's thickness, in order across all seven layers.**
    Read [references/thickness.md](references/thickness.md) before presenting options.
+   In assisted mode, hand each of the seven layers to its builder in **decide**
+   mode first, carrying goal and non-goals, settled conditions, step 2
+   observations, settled thicknesses so far, and inherited reference parts.
    Step through `Environment`, `Knowledge`, `Feedback`, `Gates`, `Authority`,
    `Completion`, and `Entropy` in order (grouping question-tool calls per
    question-tools.md as fits the client framework). Define the four thickness
@@ -267,8 +269,9 @@ Levels whose parents are already settled share a round.
 5. **Each layer's decisions.** A layer confirmed as omitted has none.
    For every other layer, when the user chose the builder's recommended
    thickness in assisted mode and no other layer's thickness changed, the
-   decisions returned in substep 2 stand; otherwise hand the layer to its
-   builder in **decide** mode with every confirmed thickness. Ask clients or
+   decisions returned in substep 4 stand; otherwise (including direct mode or
+   open thicknesses) hand the layer to its builder in **decide** mode with
+   every confirmed thickness and inherited reference choice. Ask clients or
    weakest model only now if a layer's open decision requires them and they
    were not settled earlier. Merge returned decisions into the tree, asking
    open ones once their parents are settled until none remain.

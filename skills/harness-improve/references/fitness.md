@@ -26,11 +26,12 @@ and confirm it in step 5 when the request
 or the repository suggests it moved
 ("we are keeping this and building it out");
 with no record, ask it during an opted-in conditions interview on a full
-overhaul or when Completion is touched and depends on it,
+overhaul, or on a localized change when Completion is touched and depends on it,
 using three answers
 (yes; roughly, the direction is clear; no, feasibility is being explored),
 with what the repository suggests offered first.
-Localized changes outside Completion with no record do not ask it.
+Never ask it when a full overhaul's conditions interview is skipped or on
+localized changes outside Completion with no record.
 When it moved, propose deciding the Completion layer again.
 
 | Condition | Where it shows | Signs it has moved |
