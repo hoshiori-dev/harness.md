@@ -16,17 +16,22 @@ Thickness words used below: **omitted** (nothing is built),
 ## 1. The project's conditions today
 
 Find each condition in the repository; where the repository does not
-show it, record "not shown" and leave it for the first decision round.
+show it, record "not shown" and ask only when relevant to touched layers or
+during an opted-in conditions interview for a full overhaul.
 Never guess a condition and never take a label
 ("prototype", "production") as one.
 Whether the goal of a change can be stated first is never inferred:
 take it from the entrypoint's recorded premises where there is one,
-and confirm it in the first decision round when the request
+and confirm it in step 5 when the request
 or the repository suggests it moved
 ("we are keeping this and building it out");
-with no record, ask it in that round, three answers
+with no record, ask it during an opted-in conditions interview on a full
+overhaul, or on a localized change when Completion is touched and depends on it,
+using three answers
 (yes; roughly, the direction is clear; no, feasibility is being explored),
 with what the repository suggests offered first.
+Never ask it when a full overhaul's conditions interview is skipped or on
+localized changes outside Completion with no record.
 When it moved, propose deciding the Completion layer again.
 
 | Condition | Where it shows | Signs it has moved |
@@ -60,8 +65,9 @@ decision rationale (`Why`), and left-out part against the repository today:
 - a harness with no premises or decisions record (in `AGENTS.md` or
   `.agents/knowledge/harness-decisions.md` when knowledge files exist) gets the
   one low finding the Knowledge layer's builder returns for it and no second
-  one here: settle the conditions as usual, and have the plan propose creating
-  the record through that builder.
+  one here: settle only the conditions the work needs (or run the opted-in
+  interview on a full overhaul, fabricating no unasked condition when skipped),
+  and have the plan propose creating the record through that builder.
   For that new record, the conditions likely to change are, as a rule,
   who relies on the conventions, how unattended agents are,
   whether the goal of a change can be stated first,

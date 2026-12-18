@@ -8,7 +8,7 @@ Settled on {{DATE}}. <!-- # CONFIGURE: {{DATE}}: the absolute date the condition
 
 | Condition | Value | How it was settled |
 |---|---|---|
-| {{CONDITION}} | {{VALUE}} | {{SOURCE}} | <!-- # CONFIGURE: one row per condition the handover carries, the ones the entrypoint lists included; {{VALUE}}: in general words, with no person's name, employer, or client; {{SOURCE}}: "observed" with where it was seen, "inferred, not corrected", or "answered". -->
+| {{CONDITION}} | {{VALUE}} | {{SOURCE}} | <!-- # CONFIGURE: one row per settled condition (observed or answered) plus stated goal when the conditions interview was skipped (noting project-management conditions were skipped, fabricating none); {{VALUE}}: in general words, with no person's name, employer, or client; {{SOURCE}}: "observed" with where it was seen, "inferred, not corrected", or "answered". -->
 
 ## Key Cross-Layer Decisions
 

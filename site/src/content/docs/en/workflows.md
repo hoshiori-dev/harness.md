@@ -34,10 +34,10 @@ elsewhere they arrive as one numbered message.
 After your answers the agent shows the round:
 what it decided, what you answered, and which decisions that opened or closed.
 Then it asks whether you want to change something, go on to the next round,
-or leave the remaining decisions to it.
-Once you leave the rest to it, the agent asks nothing more
-and decides on its own judgement;
-those decisions still reach you before anything is written, marked as its own.
+or leave remaining non-thickness decisions to it.
+Layer thicknesses stay with you unless you explicitly tell the agent to pick them;
+once you leave other decisions to it, it asks no more about them
+and those decisions still reach you before anything is written, marked as its own.
 
 Some decisions change how you work: leaving a layer out,
 or bringing in a workflow or a tool your project does not have.
@@ -45,16 +45,27 @@ These are always shown on their own, with who decided them and a short reason,
 when the layers' thicknesses are confirmed and again before you approve.
 They are never left in a table for you to find.
 
-The rounds run in a fixed order: the goal and what the harness will not do;
-the project's conditions (what a wrong change costs, how long the project
-will be maintained, who relies on its conventions, how unattended the agents
-are, and whether the goal of a change can be stated before work starts);
-how much each layer should do; and then the decisions inside each layer.
-"How much" is one of four words per layer: omitted, light, medium, or thick.
-When the entry proposes one, it says what that means in your project,
-by file and tool, and why.
+The rounds keep a light opening: the goal, what the harness will not do,
+and any missing baseline facts such as the stack for an empty repository.
+Before digging into team size or project conditions, the entry asks whether
+you want a short interview on project-management state
+(what a wrong change costs, how long the project will be maintained,
+who relies on its conventions, how unattended agents are,
+and whether the goal of a change can be stated before work starts)
+so it can recommend each layer's thickness.
+If you want that help, it asks the unobserved conditions and gives recommendations.
+If you skip the interview, it invents no unasked condition,
+and still marks a default when your goal or repository clearly leans one way.
 
-The last of those conditions is always asked, whatever the repository suggests.
+Either way, it walks through the layers in order so you choose how much each
+layer does: omitted, light, medium, or thick.
+Every option spells out the files and tools it builds and what choosing it
+changes for the project: the protection you gain, the upkeep or workflow cost
+it adds, and the risk left open.
+Then the entry settles the details inside each layer.
+
+In that optional interview, goal statability is always asked, whatever the
+repository suggests.
 Some projects exist to find out what is feasible,
 and a specification written before such work is a guess.
 If that is your case, the entry proposes to set up no specification workflow,
@@ -134,8 +145,13 @@ a severity, its evidence, and a proposed fix.
 You can stop there and keep the report.
 
 If you go on, the rounds settle what happens to each finding,
-whether the harness is repaired or rebuilt, and how much each affected layer
+whether the harness is repaired or rebuilt, and how much each touched layer
 should do from now on.
+For a rebuild or large overhaul touching all seven layers, `harness-improve`
+offers the same optional conditions interview and ordered seven-layer walk with
+project-impact options.
+For a localized repair, it skips the full questionnaire, covers only the
+layers your work touches, and leaves the rest unchanged.
 Contradictions are fixed before anything is built on top of them.
 A prototype that is becoming a product is the usual case
 for making layers thicker; a check that has not caught anything in a long time

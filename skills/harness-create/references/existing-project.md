@@ -11,8 +11,8 @@ until the harness describes a project nobody recognises.
 
 1. **Observe before deciding.** Start from what the project states itself:
    layout, commands, checks, entry files, history.
-   Ask only what it cannot state:
-   the conditions, and which existing behaviour is deliberate.
+   Clarify only baseline contradictions first, then offer the optional
+   conditions interview before asking about team or project-management state.
 2. **Working choices are decisions already made.**
    A task runner, lint configuration, branch habit, commit convention,
    or spec tool in use is recorded as the decision, decided by the evidence,

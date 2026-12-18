@@ -10,10 +10,11 @@ State the classification and list the little that was observed
 (README, licence, commit count, the language of any source file,
 whether the directory is a git repository).
 Say plainly that nothing needs preserving.
-Then ask only what the repository cannot show:
+Then clarify only what blocks starting:
 the goal when the invocation did not give it,
-the stack when neither the goal nor a source file shows it,
-and the conditions.
+and the stack when neither the goal nor a source file shows it.
+Offer the optional project-management conditions interview next, before
+asking about team size, horizon, wrong-change cost, clients, or weakest model.
 
 ## What changes when nothing exists
 

@@ -2,11 +2,11 @@
 name: harness-create
 description: >-
   Harness creation: gives a new or existing project its agent harness.
-  Settles goal, conditions, and each layer's thickness and decisions with the
-  user in rounds, weighs Harness Markdown references, then builds from one
-  approved plan. Use when invoked by name. Not for a harness that already
-  works (harness-improve), writing a harness down (harness-distill), or
-  imitating a project (harness-adopt).
+  Settles baseline facts, optional conditions interview, ordered layer
+  thicknesses with impact, and decisions in rounds, weighs references, then
+  builds from one plan. Use when invoked by name. Not for an existing harness
+  (harness-improve), writing one down (harness-distill), or imitating a
+  project (harness-adopt).
 license: Apache-2.0
 disable-model-invocation: true
 ---
@@ -32,19 +32,23 @@ through the client's question tool, else in one message;
 no default replaces a question.
 After answers, show your decisions with evidence, the user's answers,
 and what opened or closed, then offer: change a decision, go on,
-or leave the rest to you (ask no more; judge it yourself).
+or leave remaining non-thickness decisions to you
+(layer thicknesses are delegated only on explicit user instruction).
 A user change binds; challenge it once if evidence contradicts it.
 <!-- /shared:decision-rounds -->
 
 Read [references/question-tools.md](references/question-tools.md) before asking the first round's questions.
 
 <!-- shared:layer-thickness -->
-Each layer gets one user-confirmed thickness before its other decisions:
+Each touched layer gets one explicit user-chosen thickness before its other decisions
+(never delegated without explicit user instruction):
 **omitted** (nothing built), **light** (one sentence or entry),
 **medium** (dedicated file or configuration kept by convention),
 **thick** (machine-enforced).
-Set it per layer from the project's conditions;
-a label ("research code", "production") is evidence for conditions, not a thickness.
+When presenting options, state each level's concrete deliverables and impact on the project
+(protection, workflow or maintenance cost, or remaining risk).
+Set recommendations from settled conditions, stated goals, or repository evidence;
+a label ("research code", "production") is evidence, not a thickness.
 Keep these words in the conversation:
 write none into a target-project file or a Harness Markdown document without this definition beside it.
 <!-- /shared:layer-thickness -->
@@ -223,67 +227,74 @@ or the work stopped for `harness-adopt`. Nothing from a reference ran or was cop
 Settle the levels below in order of dependence.
 Levels whose parents are already settled share a round.
 
-1. **Goal and non-goals.** Restate a goal given in step 1; otherwise ask it.
-   Propose the non-goals: what the harness will not police,
-   what always stays with a human,
-   and which changes to the project it will not make.
-   A part of the goal that reaches beyond the harness
-   is named as a non-goal of the harness; record the user's answer.
-   Read [references/conditions.md](references/conditions.md) before this round: one condition is asked in it.
-2. **The project's conditions.**
-   Settle each one as conditions.md states: observed, inferred, or asked.
+1. **Baseline facts (light opening).** Restate a goal given in step 1;
+   otherwise ask it. Propose non-goals: what the harness will not police,
+   what stays with a human, and any part of the goal beyond the harness;
+   record the user's answer. Ask only what blocks starting: the stack for an
+   empty repository if unknown, and any contradiction found in step 2.
+   Do not ask project-management conditions, clients, or weakest model here.
+2. **Optional project-management conditions interview.**
+   As the first design choice, ask whether the user wants a short Q&A on
+   project-management state (team size, maintenance horizon, cost of a wrong
+   change, unattended agents, whether change goals can be stated upfront) so the
+   agent can recommend each layer's thickness, or prefers to skip it and pick
+   layer thicknesses directly.
+   - **Yes**: read [references/conditions.md](references/conditions.md) when the user opts in, and settle
+     each condition (observed, inferred, or asked, including goal statability
+     and clients/weakest model).
+   - **No**: skip the conditions interview (goal statability included) and
+     fabricate no unasked condition; carry only observed repository facts and
+     stated goals forward.
 3. **What to inherit from each reference.**
-   Complete the comparison of step 3 against the settled conditions,
-   show each reference's decisions with their marks,
-   and ask which to inherit and which of its assets the project should use.
-   Where two references decide the same thing differently,
-   show both with their reasons and the conditions of this project
-   that favour one, and ask.
-4. **Each layer's thickness.**
-   Read [references/thickness.md](references/thickness.md) before proposing a thickness.
-   Hand each of the seven layers to its builder in **decide** mode,
-   carrying the goal and non-goals, the conditions,
-   what step 2 observed for the layer, every thickness settled so far,
-   and the parts of each reference the user chose to inherit.
-   Take back the recommended thickness with its reasons
-   and the layer's decisions, and hold the decisions for the next level.
-   Show one table of the seven layers: what exists now,
-   the proposed thickness, what it concretely is in this project
-   (files and tools by name), and a short reason.
-   Mark each row that leaves a layer out or brings a workflow or a tool
-   the project lacks. A thickness returned open is asked, never filled in.
-   State the definition of the four words above the table.
-   The user confirms or changes each row.
+   Compare step 3's reports against settled conditions (when interviewed) or
+   observed facts and stated goals (when skipped), show each reference's
+   decisions with their marks, and ask which to inherit and which assets to use.
+   Where references disagree, show both with reasons and project fit, and ask.
+4. **Each layer's thickness, in order across all seven layers.**
+   Read [references/thickness.md](references/thickness.md) before presenting options.
+   In assisted mode, hand each of the seven layers to its builder in **decide**
+   mode first, carrying goal and non-goals, settled conditions, step 2
+   observations, settled thicknesses so far, and inherited reference parts.
+   Step through `Environment`, `Knowledge`, `Feedback`, `Gates`, `Authority`,
+   `Completion`, and `Entropy` in order (grouping question-tool calls per
+   question-tools.md as fits the client framework). Define the four thickness
+   words once. For each layer show what exists now, any cross-layer constraint
+   from earlier choices, and all four options naming concrete deliverables and
+   project impact (protection gained, workflow or maintenance cost added, or
+   remaining risk). Mark options leaving a layer out or adding a workflow or
+   tool, and mark a recommended default whenever settled conditions, stated
+   goals, or repository facts clearly lean one way. Every layer requires an
+   explicit user choice unless the user explicitly instructs you to decide
+   remaining thicknesses.
 5. **Each layer's decisions.** A layer confirmed as omitted has none.
-   For every other layer, the decisions its builder returned stand
-   when the user confirmed the thickness the builder recommended
-   and no other layer's thickness changed;
-   otherwise hand the layer over again in decide mode
-   with every confirmed thickness.
-   Merge what comes back into the tree:
-   a settled decision is shown with its evidence,
-   a marked one on its own with who decided it and why;
-   an open decision is asked when the decisions it depends on are settled,
-   and waits for a later round otherwise.
-   Repeat until no layer has an open decision.
+   For every other layer, when the user chose the builder's recommended
+   thickness in assisted mode and no other layer's thickness changed, the
+   decisions returned in substep 4 stand; otherwise (including direct mode or
+   open thicknesses) hand the layer to its builder in **decide** mode with
+   every confirmed thickness and inherited reference choice. Ask clients or
+   weakest model only now if a layer's open decision requires them and they
+   were not settled earlier. Merge returned decisions into the tree, asking
+   open ones once their parents are settled until none remain.
 
-When the user leaves the rest to you, ask no further design question:
-decide every remaining level, open thicknesses included, on your own judgement
-and record each such decision as decided by the agent, with its reason.
+After layer thicknesses are settled, when the user leaves the rest to you,
+ask no further design question and judge remaining non-thickness decisions
+yourself with reasons. Only an explicit user instruction delegates remaining
+layer thicknesses.
 
-Done when: every layer has a thickness,
-and every decision of every layer that is not omitted is recorded
-with who decided it (the user, the evidence, the agent)
+Done when: every layer has an explicit thickness choice,
+and every decision of every non-omitted layer is recorded
+with who decided it (user, evidence, or agent)
 or is a pending decision.
 
 ### 5. Overview and approval
 
 Hand each layer that is not omitted to its builder in **build** mode,
 asking for the plan only. The handover carries the goal and non-goals,
-the conditions, every layer's thickness, and the layer's agreed decisions
-with the reference assets chosen for it;
-for Knowledge also volatile premises, key cross-layer decisions (`Why`),
-and omitted layers with reasons and reopen triggers
+the settled conditions (or only observed facts and explicit user choices when
+the conditions interview was skipped, fabricating no unasked condition),
+every layer's thickness, and the layer's agreed decisions with chosen assets;
+for Knowledge also any settled volatile premises, key cross-layer decisions
+(`Why`), and omitted layers with reasons and reopen triggers
 (`AGENTS.md`, plus `.agents/knowledge/harness-decisions.md` when knowledge
 files exist; none without an entrypoint).
 Plan each builder's file and each skeleton file by its project-relative

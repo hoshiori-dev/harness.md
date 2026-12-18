@@ -68,8 +68,9 @@ The tool carries a fifth copy of that file.
 No check compares the five: change one and copy it to the others
 in the same change.
 After each round the user changes a decision, continues,
-or leaves the rest to the agent, which then asks nothing more
-and decides on its own judgement.
+or leaves remaining non-thickness decisions to the agent, which then asks nothing more
+about those decisions and judges them itself; layer thicknesses are delegated only on
+explicit user instruction.
 Nothing is written before the user approved a plan that names each file
 or covers it by a placeholder,
 and publishing, remote settings, deletions, and wider agent permissions
@@ -101,22 +102,34 @@ The rules live in `references/overview.md`, the same file in both entries;
 no check compares the two: change one and copy it to the other.
 
 The upper levels of the tree are fixed by the entries:
-goal and non-goals; the project's conditions
+goal and non-goals, plus any baseline blocker (empty-repo stack,
+existing rule contradictions); then an explicit choice on whether to interview
+the remaining project-management conditions
 (cost of a wrong change, maintenance horizon, who relies on the conventions,
 how unattended agents are, whether the goal of a change can be stated
-before work starts, hosting platform, clients and weakest model);
-the goal condition is always asked, and the repository only sets
-the answer offered first;
+before work starts; clients and weakest model are deferred into this interview
+or the layer decisions that need them, and hosting platform is observed);
+when interviewed, the goal-statability condition is always asked, and the
+repository only sets the answer offered first; when skipped, no unasked
+condition is fabricated;
 what to inherit from each reference; each layer's thickness;
 then each layer's own decisions, which its builder returns.
 
 Thickness (`layer-thickness`) is omitted, light, medium, or thick,
-one per layer, confirmed by the user, settled before the layer's
-other decisions. The words stay in the conversation.
-A builder recommends a thickness only when the conditions select one;
-otherwise it returns the thickness open and the entry asks.
-The round that confirms thicknesses says what each one concretely is
-in the project, with a short reason and the marks.
+explicitly chosen by the user per touched layer in order (all seven layers in
+`harness-create` and full-overhaul `harness-improve`, or only touched layers in
+localized `harness-improve`), settled before the layer's other decisions, and
+never delegated without explicit user instruction. The words stay in the
+conversation.
+Each option states concrete deliverables and concrete impact on the project
+(protection, workflow or maintenance cost, or remaining risk).
+Question-tool grouping across calls is left to the client framework via
+`references/question-tools.md`.
+A builder recommends a thickness only when settled conditions select one;
+otherwise, or when the interview was skipped, the entry still marks a
+recommended default whenever stated goals or repository facts clearly lean one way.
+Every thickness presentation shows what each option concretely is
+in the project, its impact, a short reason, and the marks.
 
 ## Harness Markdown documents and references
 

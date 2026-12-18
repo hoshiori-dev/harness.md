@@ -36,7 +36,8 @@ through the client's question tool, else in one message;
 no default replaces a question.
 After answers, show your decisions with evidence, the user's answers,
 and what opened or closed, then offer: change a decision, go on,
-or leave the rest to you (ask no more; judge it yourself).
+or leave remaining non-thickness decisions to you
+(layer thicknesses are delegated only on explicit user instruction).
 A user change binds; challenge it once if evidence contradicts it.
 <!-- /shared:decision-rounds -->
 
