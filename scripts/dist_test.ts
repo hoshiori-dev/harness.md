@@ -21,6 +21,8 @@ test("dist archives the portable plugin with every client's generated files", ()
   const root = makeTree({
     ...fixturePlugin(),
     LICENSE: "license\n",
+    "README.md": "# Fixture\n",
+    "README.zh.md": "# 镜像\n",
     "spec/spec.md": "# not shipped\n",
   });
   assert.equal(runScript("gen.ts", [], root).code, 0);
@@ -37,6 +39,8 @@ test("dist archives the portable plugin with every client's generated files", ()
   for (const expected of [
     "fixture-plugin/plugin.json",
     "fixture-plugin/LICENSE",
+    "fixture-plugin/README.md",
+    "fixture-plugin/README.zh.md",
     "fixture-plugin/skills/alpha/SKILL.md",
     "fixture-plugin/.claude-plugin/plugin.json",
     "fixture-plugin/.claude-plugin/marketplace.json",
