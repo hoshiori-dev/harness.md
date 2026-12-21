@@ -147,14 +147,13 @@ Every shipped skill SHALL appear in the skill table of `README.md` and of
 - **THEN** `just harness-check` fails naming the README and the skill
 
 ### Requirement: Entries decide in rounds
-An entry SHALL settle its open decisions in rounds, each taking
-those whose prerequisites are settled. It finds facts itself. Where
-facts in the repository, what the user said, or established practice point
-clearly one way, it decides and records that evidence; it asks the rest
-together, recommended first with its reason, and no default stands
-in for a question. After the answers it SHALL show its decisions and
-the user's answers, and offer: change a decision, continue, or leave
-the rest to it.
+An entry SHALL settle open decisions in rounds over settled parents,
+finding facts itself, deciding clear evidence with reasons,
+and asking the rest together with a recommended option first.
+After answers it SHALL show decisions and answers,
+and offer to change a decision, continue,
+or delegate remaining non-thickness decisions;
+layer thicknesses are delegated only on explicit user instruction.
 
 #### Scenario: Decision the repository settles
 - **WHEN** the repository has a `justfile` whose recipes run the tests and the linter
@@ -170,23 +169,23 @@ the rest to it.
 
 #### Scenario: Round closes
 - **WHEN** the user has answered a round's questions
-- **THEN** the agent shows the decisions it made with their evidence and the user's answers, and asks whether to change one, continue to the next round, or leave the rest to the agent
+- **THEN** the agent shows the decisions it made with their evidence and the user's answers, and asks whether to change one, continue to the next round, or leave remaining non-thickness decisions to the agent
 
 #### Scenario: User changes a shown decision
 - **WHEN** the round showed "secret scanner: keep the one in the pre-commit configuration" and the user says to replace it
 - **THEN** the agent adopts the change, says once if the evidence speaks against it, and reopens the decisions that depended on the old one
 
 #### Scenario: Rest left to the agent
-- **WHEN** the user chooses to leave the remaining decisions to the agent
-- **THEN** the agent asks no further design question, decides the rest on its own judgement, and lists every such decision, marked as decided by the agent, in what it presents for approval
+- **WHEN** the user chooses to leave remaining non-thickness decisions to the agent after layer thicknesses are settled, or explicitly instructs the agent to decide remaining thicknesses too
+- **THEN** the agent asks no further covered design question, decides the delegated scope on its own judgement, and lists every such decision, marked as decided by the agent, in what it presents for approval
 
 #### Scenario: Dependent question held back
 - **WHEN** which checks run in CI depends on a thickness the user has not yet confirmed
 - **THEN** the CI question is not asked in the same round as the thickness
 
 #### Scenario: Evidence points no way
-- **WHEN** the project's conditions match none of the conditions that select a thickness for a layer, and the user has not left the rest to the agent
-- **THEN** the round asks which thickness the layer gets, with a recommended option and its reason, and no fallback thickness is shown as decided
+- **WHEN** the project's conditions match none of the conditions that select a thickness for a layer, and the user has not delegated layer thicknesses
+- **THEN** the round asks which thickness the layer gets, with concrete project impacts for each option and a recommended option when goals or repository evidence lean one way, and no fallback thickness is shown as decided
 
 #### Scenario: Established practice as evidence
 - **WHEN** the project publishes a package and nothing in the repository scans commits for secrets
@@ -225,12 +224,13 @@ including when the remaining decisions were left to the agent.
 - **THEN** no file has changed and the agent summarises the decisions so far so the work can resume
 
 ### Requirement: Thickness per layer
-An entry that designs or changes a harness SHALL settle, for each layer it
-touches, one thickness the user confirms: omitted, light, medium, or thick.
-It SHALL define the four words where it shows them, SHALL settle a layer's
-thickness before that layer's other decisions, and SHALL NOT write the
-words into a file in the target project or into a Harness Markdown document
-without their definition.
+An entry designing or changing a harness SHALL obtain an explicit user
+thickness choice (omitted, light, medium, or thick) for each touched layer
+in order before that layer's other decisions, never skipped or delegated
+without explicit user instruction.
+It SHALL define the four words where shown,
+state each option's concrete project impact,
+and NOT write them into target files or Harness Markdown without definitions.
 
 #### Scenario: Thickness prunes decisions
 - **WHEN** the user confirms the Entropy layer as omitted
@@ -238,7 +238,15 @@ without their definition.
 
 #### Scenario: Project label offered as a thickness
 - **WHEN** the user says "it's a research repo, keep everything light"
-- **THEN** the agent treats the label as evidence, proposes a thickness for each layer from the project's conditions, and asks what a wrong change to the data costs before accepting light for the layers that guard it
+- **THEN** the agent treats the label as evidence, steps through the affected layers with concrete project impacts, and asks what a wrong change to the data costs before accepting light for the layers that guard it
+
+#### Scenario: Thickness options state concrete project impact
+- **WHEN** an entry presents thickness options for a layer
+- **THEN** each option names the concrete deliverables and states what choosing it changes for the project (protection gained, workflow or maintenance cost added, or risk left open) rather than giving a bare level label
+
+#### Scenario: Thickness not delegated without explicit instruction
+- **WHEN** the user accepted "leave the rest to the agent" during an earlier non-thickness round or only asked to continue
+- **THEN** the entry still obtains explicit user thickness choices for every touched layer in order unless the user explicitly instructed it to choose layer thicknesses
 
 ### Requirement: Builders share four modes and seven steps
 A layer builder SHALL work in four modes (decide, describe, build, audit)
@@ -342,18 +350,25 @@ Keeping what the project already uses is not such a decision.
 - **THEN** the overview names that layer under what is not built, with the reason and that the agent decided it
 
 ### Requirement: The thickness round says what is built
-When an entry shows proposed thicknesses, each layer's row SHALL say what
-that thickness concretely is in this project and give a short reason, and
-a row that leaves a layer out or introduces a workflow or a tool SHALL be
-marked as such.
+When presenting thickness choices for a touched layer,
+the entry SHALL state what exists now,
+describe each option's concrete files, tools, and project impact
+(protection, workflow or maintenance overhead, or remaining risk),
+mark options omitting a layer or adding a workflow or tool,
+and mark a recommended option when conditions, stated goals,
+or repository evidence clearly lean one way.
 
 #### Scenario: Row for a layer that gains a workflow
-- **WHEN** the proposed thickness for the Completion layer means a specification contract and a specification tool the project does not have
-- **THEN** the row names the contract file and the tool, gives the reason in one sentence, and carries the mark for a new workflow and a new tool
+- **WHEN** a thickness option for the Completion layer means a specification contract and a specification tool the project does not have
+- **THEN** the option names the contract file and the tool, states the workflow impact in one concise sentence, and carries the mark for a new workflow and a new tool
 
 #### Scenario: Row for an unchanged layer
-- **WHEN** a layer keeps what the project already has
-- **THEN** the row says what exists and that it stays, with no mark
+- **WHEN** a layer option keeps what the project already has
+- **THEN** the option says what exists and that it stays, states that no new overhead is added, and carries no mark
+
+#### Scenario: Default offered from repo and goal without interview
+- **WHEN** the user skipped the project-management conditions interview, and repository evidence (such as a publish script or existing CI) or the stated goal clearly leans toward a thickness for a layer
+- **THEN** that layer's thickness options still mark a recommended default with its reason alongside the concrete impacts of all options
 
 ### Requirement: The overview before approval
 Before approval an entry that builds or changes a harness SHALL show an
