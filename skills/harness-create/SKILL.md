@@ -273,8 +273,10 @@ Levels whose parents are already settled share a round.
    open thicknesses) hand the layer to its builder in **decide** mode with
    every confirmed thickness and inherited reference choice. Ask clients or
    weakest model only now if a layer's open decision requires them and they
-   were not settled earlier. Merge returned decisions into the tree, asking
-   open ones once their parents are settled until none remain.
+   were not settled earlier. Merge returned decisions into the tree: show
+   settled decisions with their evidence, show marked ones on their own with
+   who decided each and why, and ask open ones once their parents are settled
+   until none remain.
 
 After layer thicknesses are settled, when the user leaves the rest to you,
 ask no further design question and judge remaining non-thickness decisions
@@ -293,10 +295,11 @@ asking for the plan only. The handover carries the goal and non-goals,
 the settled conditions (or only observed facts and explicit user choices when
 the conditions interview was skipped, fabricating no unasked condition),
 every layer's thickness, and the layer's agreed decisions with chosen assets;
-for Knowledge also any settled volatile premises, key cross-layer decisions
-(`Why`), and omitted layers with reasons and reopen triggers
-(`AGENTS.md`, plus `.agents/knowledge/harness-decisions.md` when knowledge
-files exist; none without an entrypoint).
+for Knowledge also any settled volatile premises (or the stated goal and
+observed facts as the design basis when the interview was skipped), key
+cross-layer decisions (`Why`), and omitted layers with reasons and reopen
+triggers (`AGENTS.md`, plus `.agents/knowledge/harness-decisions.md` when
+knowledge files exist; none without an entrypoint).
 Plan each builder's file and each skeleton file by its project-relative
 path and one line on its shape; where a name is known only during
 the build, plan its directory, kind of file, and decision.

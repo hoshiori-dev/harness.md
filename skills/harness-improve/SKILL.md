@@ -346,8 +346,10 @@ choices when a full overhaul skipped the interview, fabricating no unasked
 condition), all thicknesses, its agreed decisions,
 findings with dispositions, and chosen reference assets;
 for Knowledge (when premises or `.agents/knowledge/harness-decisions.md`
-change or start), also any settled volatile conditions, cross-layer decisions (`Why`),
-and omitted layers with reasons and reopen triggers;
+change or start), also any settled volatile conditions (or stated goal and
+observed facts as the design basis when a full overhaul skipped the interview),
+cross-layer decisions (`Why`), and omitted layers with reasons and reopen
+triggers;
 for Entropy, also all harness paths created or kept;
 for Completion, also check commands and merge-authority decisions.
 Without a subagent, read that builder's `SKILL.md` in full plus its

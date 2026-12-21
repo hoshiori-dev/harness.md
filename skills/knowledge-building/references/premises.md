@@ -41,6 +41,9 @@ reworked from the Premises section of [the entrypoint shape](../assets/agents-md
   how closely a person watches the agents;
   whether the goal of a change can be stated before work starts;
   how long the project is meant to live;
+  or, when the conditions interview was skipped, a plain-words design-basis
+  line stating the project goal and key observed facts (noting project-management
+  conditions were not interviewed, fabricating none);
 - each layer left out as a whole, one line each:
   what is absent, why, and the event that reopens the decision.
   A part left out of a layer that was built gets no line;
