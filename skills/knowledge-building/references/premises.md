@@ -10,9 +10,10 @@ and can say so when a condition has moved.
 
 ## When one is written
 
-- The handover carries the project's conditions,
-  and no agreed decision declines the record: write it,
-  with the layers left out when there are any.
+- The handover carries settled conditions, a skipped-interview design basis
+  (observed facts, stated goals, key cross-layer decisions), or layers left out,
+  and no agreed decision declines the record: write it without inventing any
+  unasked condition.
   In a record the entrypoint already holds, change only the lines
   the handover changes; a dated note of what the user decided stays.
   Asked for the plan only, return the entrypoint and, where the shape
@@ -24,8 +25,8 @@ and can say so when a condition has moved.
   A left-out layer handed over without its reason or its event
   gets no invented one: write what was given
   and report the missing part as a pending decision.
-- No conditions were settled (the skill runs directly to split
-  or tidy an entrypoint): invent none.
+- No conditions, design basis, or omitted layers were handed over (the skill
+  runs directly to split or tidy an entrypoint): invent none.
   Say in the hand back that no record was written and why.
   A record the entrypoint already holds is kept word for word.
 - No entrypoint is built: record nothing, and say so in the hand back.
@@ -40,6 +41,9 @@ reworked from the Premises section of [the entrypoint shape](../assets/agents-md
   how closely a person watches the agents;
   whether the goal of a change can be stated before work starts;
   how long the project is meant to live;
+  or, when the conditions interview was skipped, a plain-words design-basis
+  line stating the project goal and key observed facts (noting project-management
+  conditions were not interviewed, fabricating none);
 - each layer left out as a whole, one line each:
   what is absent, why, and the event that reopens the decision.
   A part left out of a layer that was built gets no line;
@@ -50,8 +54,9 @@ It does not hold the conditions that rarely move
 and it never lists a layer that was built thin:
 that layer's sentence is already in the entrypoint.
 
-**The harness-decisions file (`.agents/knowledge/harness-decisions.md`)** holds every condition with how it was settled
-and the date, key cross-layer decisions with their rationale (`Why`), and left-out layers,
+**The harness-decisions file (`.agents/knowledge/harness-decisions.md`)** holds every settled condition with how it was settled
+and the date (or observed facts and stated goals when the conditions interview was skipped, fabricating no unasked condition),
+key cross-layer decisions with their rationale (`Why`), and left-out layers,
 reworked from [the harness-decisions shape](../assets/harness-decisions.md).
 Write it only where the agreed shape has knowledge files,
 behind its own `AGENTS.md` routing row (for checking or changing the harness, or when a premise moves).

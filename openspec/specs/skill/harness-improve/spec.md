@@ -89,12 +89,13 @@ work. It SHALL then offer to stop with the report.
 - **THEN** it is reported as excessive only with that evidence, and "nobody remembers why it exists" is not offered as evidence
 
 ### Requirement: The work is settled in rounds
-After the report the agent SHALL settle in rounds: each finding's
-disposition; repair or rebuild; the kinds of work (hardening, thinning,
-carrier or platform migration, re-layering) and what each preserves; what
-to inherit from each reference; the new thickness of each layer the work
-touches; then each touched layer's decisions from its builder. Untouched
-layers SHALL be listed as unchanged and not asked about.
+After the report, the agent SHALL settle dispositions, repair or rebuild,
+work kinds, reference inheritance, touched-layer thicknesses, and their decisions.
+For a rebuild or large overhaul touching all layers' thicknesses,
+it SHALL offer an optional conditions interview and step through every layer
+in order with impact-bearing options;
+for localized changes, it SHALL cover only touched layers
+and list untouched layers unchanged.
 
 #### Scenario: Reference is a whole project
 - **WHEN** the reference given is the address or path of a repository and not a Harness Markdown document
@@ -119,6 +120,14 @@ layers SHALL be listed as unchanged and not asked about.
 #### Scenario: Rebuild recommended
 - **WHEN** no entrypoint survives the findings and most findings are stale or contradictory
 - **THEN** the agent recommends a rebuild, still keeps the task runner, lint configuration, and conventions in use, and waits for the choice
+
+#### Scenario: Large overhaul touching all layers
+- **WHEN** the user selects a rebuild or a large-scale hardening or overhaul that touches all seven layers' thicknesses
+- **THEN** the agent first asks whether to run an optional conditions interview, then steps through all seven layers in order with concrete deliverables and project impacts per option (marking defaults where conditions, goal, or repository evidence lean one way)
+
+#### Scenario: Localized improvement touches one layer
+- **WHEN** the user runs the skill to repair a stale check in Gates without changing other layers
+- **THEN** the agent does not run a full conditions interview or ask thicknesses for all seven layers, covers only the touched layer with concrete impact options, and lists untouched layers as unchanged
 
 ### Requirement: One approved plan, executed layer by layer
 The agent SHALL present one overview under the catalog's overview
@@ -211,19 +220,25 @@ update the record or propose creating it when missing.
 - **THEN** the report flags the stale rationale with affected layers and the approved plan updates `.agents/knowledge/harness-decisions.md`
 
 ### Requirement: Whether the goal can be stated is a condition
-Among the project's conditions the agent SHALL hold whether the goal of
-a change can be stated before work starts. It SHALL take the value from
-the project's recorded premises where there is one and confirm it when
-the invocation or the repository suggests it moved; otherwise it SHALL
-ask it in the first decision round and SHALL NOT infer it.
+The agent SHALL track whether a change's goal can be stated first from
+recorded premises when present and confirm when the request or repo
+suggests it moved.
+With no record, it SHALL ask it during an opted-in conditions interview
+on a full overhaul or when Completion is touched and depends on it,
+offering the repo-suggested default and never inferring it;
+localized changes outside Completion do not ask it.
 
 #### Scenario: Recorded as exploratory, now a product
 - **WHEN** the record says feasibility is being explored and the user invokes the skill with "we are keeping this and building it out"
 - **THEN** the agent confirms that the goal of a change can now be stated, and proposes deciding the Completion layer again
 
 #### Scenario: No record
-- **WHEN** the project records no premises
-- **THEN** the first round asks the condition, with what the repository suggests as the default answer
+- **WHEN** the project records no premises and the agreed work is a full overhaul with an opted-in conditions interview, or touches Completion without a recorded premise
+- **THEN** the round asks the condition, with what the repository suggests as the default answer
+
+#### Scenario: Localized fix outside Completion with no record
+- **WHEN** the project records no premises and the user asks only to fix a stale command in Knowledge or Gates
+- **THEN** the agent does not ask whether the goal of a change can be stated before work starts
 
 ### Requirement: Review that does not converge is a symptom
 When the user reports that agent review rounds do not end, that reviewers keep reporting problems nobody could reach, or that review fixes keep making code or text longer, the agent SHALL examine the Completion layer first, for a review basis and a rule that ends a review, before any other layer, and SHALL NOT propose a stricter reviewer or more rounds as the repair.

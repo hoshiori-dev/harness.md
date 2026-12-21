@@ -32,19 +32,23 @@ through the client's question tool, else in one message;
 no default replaces a question.
 After answers, show your decisions with evidence, the user's answers,
 and what opened or closed, then offer: change a decision, go on,
-or leave the rest to you (ask no more; judge it yourself).
+or leave remaining non-thickness decisions to you
+(layer thicknesses are delegated only on explicit user instruction).
 A user change binds; challenge it once if evidence contradicts it.
 <!-- /shared:decision-rounds -->
 
 Read [references/question-tools.md](references/question-tools.md) before asking the first round's questions.
 
 <!-- shared:layer-thickness -->
-Each layer gets one user-confirmed thickness before its other decisions:
+Each touched layer gets one explicit user-chosen thickness before its other decisions
+(never delegated without explicit user instruction):
 **omitted** (nothing built), **light** (one sentence or entry),
 **medium** (dedicated file or configuration kept by convention),
 **thick** (machine-enforced).
-Set it per layer from the project's conditions;
-a label ("research code", "production") is evidence for conditions, not a thickness.
+When presenting options, state each level's concrete deliverables and impact on the project
+(protection, workflow or maintenance cost, or remaining risk).
+Set recommendations from settled conditions, stated goals, or repository evidence;
+a label ("research code", "production") is evidence, not a thickness.
 Keep these words in the conversation:
 write none into a target-project file or a Harness Markdown document without this definition beside it.
 <!-- /shared:layer-thickness -->
@@ -266,10 +270,12 @@ and the user chose to go on, or the work ended here.
 Settle the work in this order; a later level waits
 until the levels above it are settled.
 
-1. **The request and the conditions.** Restate the goal from step 1
+1. **The request and moved conditions.** Restate the goal from step 1
    beside the findings: confirm, change, or drop it.
-   Ask the conditions the repository does not show and confirm each
-   one the analysis found to have moved.
+   Confirm each recorded condition the analysis found to have moved, and ask
+   only conditions that localized findings or Completion depend on; hold any
+   full project-management conditions interview until substep 5 if the work
+   touches all seven layers.
 2. **Each finding's disposition.** Findings the evidence settles
    (a stale command the task runner corrects) are decided and shown;
    contradictions of intent, removals, and kept constraints are asked.
@@ -287,41 +293,63 @@ until the levels above it are settled.
      and the copy to delete; no rule is dropped in a move.
 
    Read [references/reclamation.md](references/reclamation.md) when the project is maintained for years and nothing cleans the harness periodically, or when the user asks how to keep it from decaying again.
-5. **What to inherit from each reference**, decision by decision,
+5. **Optional conditions interview (full overhauls only).**
+   When a rebuild or large-scale overhaul touches all seven layers'
+   thicknesses, ask whether the user wants a project-management conditions
+   interview to assist thickness recommendations.
+   - **Yes**: interview unobserved or moved project-management conditions
+     (including goal statability per fitness.md).
+   - **No**: skip the full interview (including goal statability) and fabricate
+     no unasked condition.
+   For localized changes, skip this step; do not run a full interview or ask
+   goal statability unless Completion is touched without a recorded premise.
+6. **What to inherit from each reference**, decision by decision,
    and which of its assets to use, as references.md states.
-6. **The new thickness of each layer the work touches.**
-   Hand each touched layer to its builder in **decide** mode with the goal
-   and non-goals, the conditions, the layer's findings and dispositions,
-   every layer's thickness (observed, or settled),
-   and the inherited parts of each reference.
-   Show observed and recommended thickness,
-   what the new one concretely is here, and a short reason; mark a row
-   that leaves a layer out or brings a workflow or tool the project lacks,
-   with who decided it.
-   Read [references/overview.md](references/overview.md) before showing these rows.
-   An open thickness is asked. The user confirms each row.
-   A layer no agreed work touches is listed as unchanged
-   with its observed thickness.
-7. **Each touched layer's decisions**, as its builder returned them:
+7. **The new thickness of each layer the work touches.**
+   Read [references/overview.md](references/overview.md) before showing these choices.
+   Hand each touched layer to its builder in **decide** mode with the goal,
+   non-goals, settled conditions (or observed facts and stated goals when the
+   interview was skipped), the layer's findings and dispositions, every layer's
+   thickness (observed or settled), and inherited reference parts.
+   On a rebuild or large overhaul touching all layers, step through all seven
+   layers in order (`Environment` through `Entropy`), grouping question-tool
+   calls per question-tools.md as fits the client framework. On a localized
+   change, cover only the touched layers and list untouched layers as
+   unchanged with their observed thickness.
+   Define the four thickness words where shown; for each touched layer show
+   observed thickness and options naming concrete deliverables and project
+   impact (protection, workflow or maintenance cost, or remaining risk),
+   marking options leaving a layer out or adding a workflow or tool and
+   marking a recommended option when conditions, goals, or repository evidence
+   clearly lean one way. Every touched layer gets an explicit user choice
+   unless the user explicitly instructs you to decide thicknesses.
+8. **Each touched layer's decisions**, as its builder returned them:
    the settled ones shown with their evidence, the marked ones
    on their own with who decided each, the open ones asked.
-   When the user confirmed another thickness than the builder recommended,
-   or one returned open,
-   hand the layer over again with it first.
+   When the user chose another thickness than the builder recommended,
+   when one returned open, when another layer's thickness changed,
+   or after a skipped interview,
+   hand the layer over again in **decide** mode with every confirmed thickness first.
    A layer confirmed as omitted has no further decision.
 
-Done when: no decision is open, or the user left the rest to you;
-every finding has a disposition the user gave or was shown;
-every layer appears with a thickness, changed and confirmed or unchanged.
+Done when: no non-thickness decision is open (or the user left remaining
+non-thickness decisions to you),
+every finding has a disposition the user gave or was shown,
+and every layer appears with an explicit user-chosen thickness (unless
+explicitly delegated) or is listed unchanged.
 
 ### 6. Overview and approval
 
 Hand each touched layer to its builder in **build** mode ("plan only")
-with goal, non-goals, conditions, all thicknesses, its agreed decisions,
+with goal, non-goals, settled conditions (or observed facts and explicit user
+choices when a full overhaul skipped the interview, fabricating no unasked
+condition), all thicknesses, its agreed decisions,
 findings with dispositions, and chosen reference assets;
 for Knowledge (when premises or `.agents/knowledge/harness-decisions.md`
-change or start), also volatile conditions, cross-layer decisions (`Why`),
-and omitted layers with reasons and reopen triggers;
+change or start), also any settled volatile conditions (or stated goal and
+observed facts as the design basis when a full overhaul skipped the interview),
+cross-layer decisions (`Why`), and omitted layers with reasons and reopen
+triggers;
 for Entropy, also all harness paths created or kept;
 for Completion, also check commands and merge-authority decisions.
 Without a subagent, read that builder's `SKILL.md` in full plus its

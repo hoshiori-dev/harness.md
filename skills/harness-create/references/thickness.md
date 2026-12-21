@@ -1,6 +1,6 @@
 # Thickness Per Layer
 
-Read before proposing a thickness in step 4,
+Read before presenting thickness choices in step 4,
 or when the user disputes one.
 A thickness is set per layer, never for the project:
 real projects are mixed, and one setting for the whole project
@@ -19,55 +19,64 @@ is wrong in some part of it.
 State this definition wherever the words are shown to the user.
 Write none of the four words into a file of the project.
 
-## How to propose
+## Ordered traversal protocol
 
-1. Take the builder's recommended thickness and its reasons.
-2. Check it against the layer's table below and the settled conditions.
-   Where the two disagree, show both and the condition that decides,
-   and recommend the one the conditions select.
-   Where the conditions select no row, or the builder returned
-   the thickness open, ask which thickness the layer gets,
-   with a recommended option and its reason;
-   show no thickness as decided there.
-   After the user left the rest to you, judge it yourself
-   and give the reason; no row is a fallback.
-   A layer whose thickness came back open is handed to its builder again
-   in decide mode once the thickness is confirmed;
-   what the builder returned before was a preview.
-3. State what exists now. A layer the project already realises
-   at some thickness starts there: the plan builds only the difference,
-   and thinning what works is a suggestion for a separate change.
-4. Where two rows match and neither the builder's rules nor the
-   layer's table give an order, recommend the thicker and name both
-   conditions. A stated order (Completion's, below) comes first.
-   A layer no row selects is asked, never filled in.
-5. Where a non-goal constrains a layer ("no changes to CI"),
-   the row names the non-goal as the reason.
+Walk through all seven layers in fixed build order:
+`Environment` → `Knowledge` → `Feedback` → `Gates` → `Authority` → `Completion` → `Entropy`.
 
-## What a row says
+- **Mandatory explicit user choice.** Every layer gets an explicit user choice
+  before moving to per-layer detail decisions. Never skip a layer,
+  and never proactively offer to delegate remaining thicknesses;
+  delegate remaining thicknesses only on an explicit user instruction.
+- **Framework-determined grouping.** Follow `references/question-tools.md`
+  to fit the client's question tool (one layer per call or small ordered batches
+  within tool limits), always preserving the seven-layer order and updating
+  later options when an earlier layer triggers a dependency below.
+- **Assisted mode (conditions interview ran).**
+  Hand each layer to its builder in **decide** mode first.
+  Check the builder's recommendation against the layer's table below and the
+  settled conditions; where they disagree, show both and recommend the one the
+  conditions select. Where two rows match without a stated order, recommend
+  the thicker and name both conditions. Put the recommended option first with
+  its one-sentence reason. When no condition selects a row, present options
+  without inventing a fallback (or mark a repo/goal default if one clearly
+  leans one way).
+- **Direct mode (conditions interview skipped).**
+  Do not invent unasked project-management conditions.
+  Whenever the stated goal or observed repository facts clearly lean one way
+  (for example, an existing dev container, a deploy pipeline, a publish goal,
+  or a specification tool already in the repo), mark that option first as the
+  recommended default with its evidence; otherwise present the options neutrally
+  from what exists today.
+- **When a non-goal constrains a layer** ("no changes to CI"),
+  state the non-goal in the option descriptions and recommendation.
 
-Each row of the table shown to the user holds: the layer; what exists now;
-the proposed thickness; what that thickness concretely is in this project,
-naming the files and tools (a contract file and a specification tool,
-not "a dedicated file"); a reason of one sentence; and a mark.
-Where the decision behind a name is still open (which specification tool),
-the row says so and gives the options; it shows none as chosen.
+## What every option shows
 
-- A layer that keeps what the project has says what exists
-  and that it stays, with no mark.
-- A row that leaves a layer out is marked as leaving it out
-  and names the event that reopens the decision: the builder's,
-  or one you propose, which the user confirms with the row.
-- A row that brings a workflow or a tool the project does not have
-  is marked as a new workflow, a new tool, or both.
-  The builder's marks on the decisions it returned say which rows these are;
-  a thickness whose table row names a hook, a routine, a required step,
-  or a program the project lacks is marked whatever the builder returned.
-- A marked row says who decided it: the user, when they asked for it
-  or chose it among options they were asked;
-  otherwise the agent, and the user confirms or changes the row.
-- A row repeats what its builder says is given up
-  (no agreement before work that nobody watches starts).
+Never present bare labels (`omitted`, `light`, `medium`, `thick`) alone.
+For each layer, state **what exists now** (or "nothing"),
+then give all four options tailored to this project, each stating:
+
+1. **Concrete deliverables**: the files, checks, recipes, hooks, or tools by
+   name (or "nothing built; keeps current state" / "adds no new file").
+   Where the decision behind a name is still open (which specification tool),
+   say so and list the options rather than picking silently.
+2. **Impact on this project**: what choosing it changes in practice —
+   the protection or capability gained, the workflow or maintenance overhead
+   added, or the exposure and rework risk left open.
+3. **Marks and basis**:
+   - Keeping what the project already uses stays unmarked and notes that it
+     adds no new overhead.
+   - Leaving a layer out carries the `left out` mark and states the reopen
+     event (from the builder or proposed by you for user confirmation).
+   - Introducing a hook, routine, required step, or program the project lacks
+     carries the `new workflow` and/or `new tool` mark.
+   - Repeat what a builder notes as given up (e.g., no pre-agreement before
+     unattended work starts).
+
+Once the user chooses a thickness in direct mode (or changes a recommended
+thickness in assisted mode), hand that layer to its builder in **decide** mode
+with the confirmed thicknesses so its open/settled sub-decisions reflect the choice.
 
 ## The layers
 
@@ -75,98 +84,89 @@ the row says so and gives the options; it shows none as chosen.
 
 Where the agent runs and what it can reach.
 
-| Thickness | What it means here | Conditions that select it |
-| --- | --- | --- |
-| omitted | nothing built: agents run where the session already runs, with what it already holds | a short-lived project with nothing sensitive in reach where, in addition, no exposure was observed |
-| light | the host or existing environment as it is; each token and its scopes named in one entrypoint sentence; non-interactive variables exported by the task runner | a short-lived project with nothing sensitive in reach |
-| medium | a declared dev container (the same file for people and agents), an environment knowledge file, hard read-only files kept by convention, and the network open | a person reviews each result while the agent holds credentials or mistakes are costly to undo; a container is already in use |
-| thick | a restricted container or VM, a deny-by-default network allowlist, hard read-only files on read-only mounts, and a token that cannot write to the default branch | no person reviews each result (agents unattended, or started by content anyone can write); a wrong change reaches production, customer data, or money |
+| Thickness | What it means here | Project impact (protection, cost, risk) | Conditions / signals that favour it |
+| --- | --- | --- | --- |
+| omitted | nothing built: agents run where the session already runs, with what it already holds | zero setup or maintenance cost; gives up boundary documentation and isolation if credentials or sensitive files are in reach | short-lived project with nothing sensitive in reach and no exposure observed |
+| light | host or existing environment as-is; each token and scope named in one entrypoint sentence; non-interactive defaults exported by the task runner | keeps current speed with minimal upkeep; prevents hung prompts, while credentials and filesystem writes remain unisolated | short-lived project with nothing sensitive in reach; simple host workflow |
+| medium | a declared dev container shared by people and agents, an environment knowledge file, hard read-only files kept by convention, open network | reproducible setup and clear tool boundaries; adds container config upkeep while open network still relies on agent discipline | person reviews each result while agents hold credentials or mistakes cost work; container already in use |
+| thick | restricted container or VM, deny-by-default network allowlist, hard read-only files on read-only mounts, token restricted off default branch | machine-enforces filesystem, network, and token isolation; highest environment setup and network allowlist maintenance | agents unattended or triggered by untrusted input; wrong change reaches production, user data, or money |
 
 ### Knowledge
 
 The entrypoint, the knowledge files read on demand, and the routes between them.
 
-| Thickness | What it means here | Conditions that select it |
-| --- | --- | --- |
-| omitted | no entrypoint and no knowledge files; agents work from the code and human docs | only when nothing needs stating that an agent cannot infer and every other layer is omitted; any other layer needs a place for its one sentence, so recommend light at least |
-| light | a single-file harness: one root `AGENTS.md` alone, up to about 200 lines, no knowledge folder; any client-specific file only imports it | one maintainer, a short horizon, watched sessions, little non-standard practice |
-| medium | a root `AGENTS.md` of about 100 lines, never over 120, with a routing table, knowledge files loaded on demand, and a skills folder | maintained for a year or more; several people; procedures an agent cannot infer from the code |
-| thick | the same, with a check that fails when a route's path is missing, a knowledge file is unrouted, a named recipe does not exist, or the entrypoint is over budget; requires Entropy and Gates not to be omitted | maintained for years; many people or outside contributors; unattended agents; a costly wrong change |
+| Thickness | What it means here | Project impact (protection, cost, risk) | Conditions / signals that favour it |
+| --- | --- | --- | --- |
+| omitted | no entrypoint and no knowledge files; agents work from code and human docs | zero doc upkeep; agents guess non-standard conventions and other layers lose their entrypoint home | only when nothing non-standard exists and every other layer is omitted |
+| light | one root `AGENTS.md` (up to ~200 lines), no knowledge folder; client-specific files only import it | fast to maintain in one place; no route structure if practices grow, risking context bloat later | one maintainer, short horizon, watched sessions, little non-standard practice |
+| medium | root `AGENTS.md` (~100 lines, never over 120) with routing table, on-demand knowledge files, and skills folder | keeps session startup light while preserving deep procedures on demand; requires maintaining routes as docs evolve | maintained past a quarter, several people, or recurring non-standard workflows |
+| thick | medium, plus machine check failing on broken routes, unrouted knowledge files, missing recipes, or entrypoint over budget (requires Entropy and Gates not omitted) | stops silent doc/route rot automatically; adds CI check maintenance and strict entrypoint line discipline | maintained for years, many contributors, unattended agents, or costly mistakes |
 
 ### Feedback
 
 What an agent can run and observe to verify its own work.
 
-| Thickness | What it means here | Conditions that select it |
-| --- | --- | --- |
-| omitted | nothing built; the closing report says nothing can be run and lists what a human verifies | a repository with nothing executable |
-| light | the fast and full checks as two task-runner entries over existing commands, named in the entrypoint, with one sentence on what a human verifies; no knowledge file | discarded within weeks |
-| medium | the fast and full checks, a scoped test returning in seconds, recipes that start, check, stop, and smoke-test the system, and a verification knowledge file routed from the entrypoint | kept beyond weeks, a wrong change cheap to undo, and agents attended |
-| thick | medium, plus a browser- or device-driving tool with screenshots for an interface (or queryable logs and smoke requests for a service), a session-start check where agents run unattended, and evidence in the pull or merge request text; still nothing that blocks | kept beyond weeks, and agents unattended or a wrong change costs real work to undo |
+| Thickness | What it means here | Project impact (protection, cost, risk) | Conditions / signals that favour it |
+| --- | --- | --- | --- |
+| omitted | nothing built; closing report states nothing is runnable and lists what humans verify | zero test-harness work; agents stop at "looks done" and humans become the test runner | repository with nothing executable |
+| light | fast and full checks as two task-runner entries over existing commands, named in entrypoint, plus one sentence on manual checks | gives agents one clear verification entry with tiny upkeep; lacks scoped fast loops or runtime observation | discarded within weeks or minimal scriptable surface |
+| medium | fast/full checks, seconds-fast scoped test, start/check/stop/smoke recipes, and verification knowledge file | fast agent self-correction without waiting for full runs; adds recipe and verification-doc upkeep | kept beyond weeks, cheap mistakes, attended sessions |
+| thick | medium, plus browser/device driver or queryable logs/smoke requests, unattended session-start check, and PR/MR evidence (non-blocking) | agents verify live runtime behaviour before handoff; highest tooling and recipe maintenance cost | kept beyond weeks with unattended agents or costly wrong changes |
 
 ### Gates
 
 What blocks a defect whether or not the agent looked.
 
-| Thickness | What it means here | Conditions that select it |
-| --- | --- | --- |
-| omitted | no hook and no CI check | only when no agent commits; while any agent commits, the secret scan stays, so challenge once and keep at least light |
-| light | formatter and secret scan in the commit hook and in CI where a platform exists; lint, typecheck, and tests are deliberately not gated | a wrong change costs a revert; thrown away; one maintainer |
-| medium | light, plus lint, typecheck, and tests: all in CI and the full recipe, in the hook where they fit the budget, and a checks knowledge file; nothing requires the result | a wrong change costs real work to undo; more than one person; maintained past one release cycle |
-| thick | medium, plus structure checks for enforceable rules, a summary gate proposed as the one required check, and an agent-turn hook running the fast recipe where agents run unattended on a client that supports it | a wrong change reaches production, customers, or money; agents unattended; protected default branch; more than one person merges |
+| Thickness | What it means here | Project impact (protection, cost, risk) | Conditions / signals that favour it |
+| --- | --- | --- | --- |
+| omitted | no hook and no CI check | zero hook latency or CI setup; exposes repo to leaked secrets, broken formatting, and failing commits | only when no agent commits; while any agent commits, challenge once and keep at least light |
+| light | formatter and secret scan in commit hook and CI (if remote exists); lint, typecheck, and tests deliberately not gated | stops secret leaks and formatting noise fast; logic or type regressions can still land on commits | wrong change costs only a revert; throwaway; single maintainer |
+| medium | light, plus lint, typecheck, and tests in CI and full recipe (in hook when fast), plus checks knowledge file; non-required | catches broken builds/tests automatically in CI; adds hook/CI runtime and config maintenance | wrong change costs real cleanup, team > 1, or maintained past one release |
+| thick | medium, plus enforceable structure checks, one required summary gate, and agent-turn hook running fast recipe where supported | blocks defects from merging or lingering across turns; highest CI/hook latency and check upkeep | wrong change hits production/users/money, unattended agents, or protected default branch |
 
 ### Authority
 
-What an agent may do without asking, and the platform lifecycle
-(commits, branches, merge method, labels, templates, releases).
+What an agent may do without asking, and the platform lifecycle.
 
-| Thickness | What it means here | Conditions that select it |
-| --- | --- | --- |
-| omitted | nothing built; agents act under each client's own defaults | only when no agent can write to the repository or its remote |
-| light | the core sentences in the entrypoint's always-on rules (reversibility classes, standing pre-authorisations, refusals, commit convention and attribution), nothing else | a throwaway project |
-| medium | light, plus a written policy file with checkpoint and commit rules; on a hosted remote also the platform knowledge file, label file, forms, request template, project skill, and a settings register whose protections are conventions with named owners | a kept repository where nothing can enforce the rules: no client in use has a permission file this layer generates, and the platform plan cannot enforce branch rules |
-| thick | medium, plus what a machine refuses: per-client permission files (allow and deny entries, no "ask" entries), refusing checkpoint recipes, and on a hosted remote the merge-method setting, default-branch protection, required check, and label sync job | a repository that is kept and agents commit to; unattended agents; many people or outside contributors; a costly wrong change |
-
-A strongly isolated environment allows a wider allow list at any thickness.
+| Thickness | What it means here | Project impact (protection, cost, risk) | Conditions / signals that favour it |
+| --- | --- | --- | --- |
+| omitted | nothing built; agents act under each client's own defaults | zero policy setup; behaviour varies by client and risks unreviewed pushes, attribution, or unsafe commands | only when no agent can write to the repository or its remote |
+| light | core sentences in entrypoint always-on rules (reversibility classes, pre-authorisations, refusals, commit style) | consistent ground rules with almost no upkeep; enforced only by prompt compliance | throwaway project or single watched session |
+| medium | light, plus written policy file with checkpoint/commit rules; on hosted remotes also platform doc, labels, forms, templates, project skill, convention-kept protections | clear team and platform lifecycle with repeatable workflows; protections depend on convention, not machine locks | kept repository where clients lack permission files or platform plan cannot enforce branch rules |
+| thick | medium, plus machine-refusing per-client permission files (allow/deny, no "ask"), refusing checkpoint recipes, and enforced branch protection, required check, and label sync | prevents destructive local/remote mistakes mechanically; requires syncing client permission files and remote settings | kept repo that agents commit to, unattended agents, multiple contributors, or high mistake cost |
 
 ### Completion
 
 How a change is agreed before work and how done is decided.
 
-| Thickness | What it means here | Conditions that select it |
-| --- | --- | --- |
-| omitted | nothing; plan mode aligns the goal and the Feedback and Gates checks define done | the goal of a change cannot be stated before work starts; or watched sessions, cheap wrong changes, and discarded within a quarter |
-| light | one entrypoint entry: behaviour-changing work is agreed in plan mode with the four answers stated in the conversation, and the full check ends every task; no contract file or tool | the goal is roughly known and no specification tool is in use; or one maintainer present in every conversation, no change outlasts one session, and no specification tool in use |
-| medium | a specification contract in the knowledge base and a specification tool or per-change `SPEC.md`/`PLAN.md` with checkable scenarios, both approvals given in conversation and kept by convention | maintained past one release; a costly wrong change; a specification tool already in use |
-| thick | the same contract, with approval recorded on the pull or merge request (a label a person adds), machine validation of the carrier, and a check blocking the merge until the record is frozen | several committers; outside contributors; agents working with no one in the conversation |
+| Thickness | What it means here | Project impact (protection, cost, risk) | Conditions / signals that favour it |
+| --- | --- | --- | --- |
+| omitted | nothing; plan mode aligns goal and Feedback/Gates define done | zero spec overhead and maximum flexibility for exploration; gives up written acceptance baselines | change goal cannot be stated upfront; or watched short-lived prototype with cheap mistakes |
+| light | one entrypoint entry: agree behaviour changes in plan mode with four answers in conversation, end with full check | aligns intent before coding with negligible overhead; agreement stays ephemeral in chat history | goal roughly known without spec tool; or solo maintainer with single-session changes |
+| medium | knowledge-base spec contract plus spec tool or per-change `SPEC.md`/`PLAN.md` with checkable scenarios, approved in conversation | durable checkable acceptance criteria across sessions; introduces spec authoring and archive/update workflow | maintained past one release, costly mistakes, or spec tool already in use |
+| thick | medium, plus approval recorded on PR/MR (human label), machine carrier validation, and merge check blocking until frozen | audits spec approval before merge automatically; adds formal review/label/freeze steps on every change | several committers, outside contributors, or unattended agents |
 
-Whether the goal can be stated is read first: "no" proposes omitted,
-and "roughly" proposes light where no specification tool is in use,
-whatever the horizon; the user confirms either.
-A specification tool in use and a goal that cannot be stated
-is asked, with keeping the tool and leaving the layer out as the options:
-the question is whether the layer is built, never whether a tool in use
-is replaced.
-Otherwise the first row that matches is proposed, in this order:
-omitted, thick, light, medium. When none matches, ask;
-medium is never a fallback.
-
-How agents review a finished change is one of this layer's decisions
-and no row above sets it: the layer's builder returns it
-from how unattended agents are and whether any agent reviews code.
-Where agents review changes the builder does not propose omitted;
-it says what the layer then holds, and that is what the user confirms.
+Whether the goal can be stated (when settled) is read first:
+"no" recommends omitting Completion, and "roughly" recommends light where no
+specification tool is in use, whatever the horizon.
+A specification tool already in use is marked as a default for medium when the
+interview was skipped, or asked against omitting when the goal cannot be stated.
+Otherwise try in order: omitted, thick, light, medium; when none matches, present
+options without inventing a fallback.
+How agents review a finished change is settled in Completion's sub-decisions;
+where agents review changes, note that omitting the layer still leaves review
+rules unbuilt.
 
 ### Entropy
 
 What keeps the harness true to the code.
 
-| Thickness | What it means here | Conditions that select it |
-| --- | --- | --- |
-| omitted | nothing | discarded within a quarter, and nobody besides the author relies on its conventions |
-| light | one drift sentence in the entrypoint; no table, self-check, or routine | one person, no release in sight, kept longer than a quarter |
-| medium | a keep-in-sync section (three dispositions, ruling rule, sync table or sync skills) and a self-check in a recipe, aggregate check, and CI without blocking a merge; no reclamation | maintained past one release, or anyone besides the author relies on its conventions, while a wrong change is cheap |
-| thick | medium, plus the required CI gate depending on the self-check and a dated periodic reclamation routine | maintained for years or a heavy harness; a wrong change is costly, or agents work unattended |
+| Thickness | What it means here | Project impact (protection, cost, risk) | Conditions / signals that favour it |
+| --- | --- | --- | --- |
+| omitted | nothing built | zero maintenance overhead; harness docs, routes, and checks can silently drift out of sync | discarded within a quarter and only author relies on conventions |
+| light | one drift sentence in entrypoint; no table, self-check, or routine | reminds agents to fix drift inline with zero scripting cost; no automated detection of broken routes | single maintainer, no release in sight, kept past a quarter |
+| medium | keep-in-sync section (dispositions, ruling rule, sync table/skills) plus non-blocking self-check in recipe and CI | catches broken links, paths, and missing mirrors automatically without blocking merges; requires keeping sync rules current | maintained past one release or > 1 person relies on conventions, with cheap mistakes |
+| thick | medium, plus required CI gate on the self-check and a dated periodic reclamation routine | forces harness accuracy before merge and schedules cleanup of stale rules; adds blocking CI and periodic review overhead | maintained for years, heavy harness, costly mistakes, or unattended agents |
 
 ## Labels are evidence
 
@@ -175,13 +175,13 @@ is evidence for the conditions and never a thickness.
 When the user offers one as a thickness ("keep everything light"):
 
 1. Say which conditions the label suggests and show them as inferences.
-2. Propose a thickness per layer from the conditions.
+2. Walk through the layers with concrete options and project impacts.
 3. Before accepting light or omitted for a layer that guards something
    costly (the data of a research repository, a published package,
    credentials), ask what a wrong change to that thing costs.
 4. Adopt the user's answer. Challenge once when the evidence contradicts it.
 
-Typical mixes, as a check on a proposal and never as a preset:
+Typical mixes, as a sanity check and never as a preset:
 
 - A research repository with a data pipeline that must not break:
   Gates and Entropy follow the pipeline's cost and horizon; the rest is light.
@@ -195,7 +195,7 @@ Typical mixes, as a check on a proposal and never as a preset:
 
 ## Dependencies between layers
 
-Show these when a change the user makes triggers one:
+Show these immediately when choosing an earlier layer constrains later layers:
 
 - Knowledge omitted leaves no entrypoint:
   every other layer's one sentence and every route has no place.
